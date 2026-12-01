@@ -88,7 +88,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Politik Luar Negeri Bebas Aktif: Mandiri tanpa tekanan blok kekuatan mana pun + aktif memperjuangkan perdamaian & keadilan ekonomi (Alinea IV UUD 1945)."
     ],
     "carcep": "Cari opsi yang mengutamakan KEMANDIRIAN BANGSA (TKDN, hilirisasi, alih teknologi), KOLABORASI LINTAS SEKTOR (tanpa ego sektoral), dan PEMERATAAN EKONOMI seluruh Nusantara (tol laut, disparitas harga). Hindari opsi isolasionis/menutup diri!",
-    "jebakan": "Hati-hati terkecoh antara 'nasionalisme sempit/chauvinisme' (menolak total produk/budaya asing) dengan 'nasionalisme progresif' (berdaya saing global sambil menjaga jati diri)."
+    "jebakan": "Hati-hati terkecoh antara 'nasionalisme sempit/chauvinisme' (menolak total produk/budaya asing) dengan 'nasionalisme progresif' (berdaya saing global sambil menjaga jati diri).",
+    "pageNum": 1,
+    "ribbonTitle": "Nasionalisme & Wawasan Kebangsaan",
+    "sectionATitle": "A. Tiga Pilar Nasionalisme Modern",
+    "sectionAIntro": "Nasionalisme bukan sekadar rasa bangga, melainkan tindakan nyata menjaga persatuan, kemandirian bangsa, dan keutuhan Nusantara.",
+    "clipboards": [
+      {
+        "title": "Berdaulat Politik",
+        "icon": "🏛️",
+        "text": "Mandiri menentukan arah kebijakan bangsa tanpa intervensi asing, berlandaskan politik luar negeri Bebas Aktif."
+      },
+      {
+        "title": "Berdikari Ekonomi",
+        "icon": "🏭",
+        "text": "Mengutamakan produk dalam negeri (TKDN), hilirisasi industri, alih teknologi, dan pemerataan ekonomi Nusantara."
+      },
+      {
+        "title": "Berkepribadian Budaya",
+        "icon": "🎭",
+        "text": "Merawat jati diri bangsa, persatuan lintas suku, serta terbuka pada kemajuan global tanpa kehilangan akar budaya."
+      }
+    ],
+    "flowLabel": "Contoh Penerapan:",
+    "flowSteps": [
+      {
+        "icon": "📜",
+        "label": "Sumpah Pemuda 1928:",
+        "text": "Hapus ego kedaerahan & sektoral."
+      },
+      {
+        "icon": "🌊",
+        "label": "Deklarasi Djuanda 1957:",
+        "text": "Laut adalah penghubung NKRI."
+      },
+      {
+        "icon": "🚀",
+        "label": "Aksi ASN Modern:",
+        "text": "Prioritaskan TKDN & alih teknologi."
+      }
+    ],
+    "sectionBTitle": "B. Tonggak Sejarah & Wawasan Nusantara",
+    "sectionBIntro": "Pahami tonggak sejarah persatuan bangsa yang paling sering keluar di soal HOTS TWK Nasionalisme!",
+    "sectionBSub": "Empat Poin Wajib Hafal Nasionalisme",
+    "arrowPoints": [
+      {
+        "icon": "🇮🇩",
+        "label": "PDRI 1948",
+        "text": "Bukittinggi (Sjafruddin Prawiranegara) — bukti pemerintahan RI TIDAK pernah vakum saat Agresi Belanda II."
+      },
+      {
+        "icon": "🌾",
+        "label": "Diplomasi Beras",
+        "text": "Bantuan beras RI ke India (1946) & Roem-Royen (1949) — solidaritas kemanusiaan menembus blokade."
+      },
+      {
+        "icon": "⚖️",
+        "label": "Bebas Aktif",
+        "text": "Mandiri tanpa ikatan blok militer dan aktif memperjuangkan perdamaian dunia (Alinea IV UUD 1945)."
+      },
+      {
+        "icon": "⚡",
+        "label": "Trik Cepat CAT",
+        "text": "Pilih opsi yang mengutamakan KEMANDIRIAN, KOLABORASI lintas sektor, dan PEMERATAAN ekonomi daerah!"
+      }
+    ],
+    "penting": "Nasionalisme progresif TIDAK sama dengan chauvinisme! Menolak mentah-mentah kerja sama atau budaya asing justru keliru; kuncinya berdaya saing global sambil menjaga jati diri."
   },
   "Integritas & Anti-Korupsi": {
     "subtest": "TWK",
@@ -104,7 +169,67 @@ window.CPNS_STUDY_MATERIALS = {
       "Tipologi Korupsi: Mengunci merek/spesifikasi tender (brand locking) = perbuatan curang & penyalahgunaan wewenang; Jual beli jabatan merusak meritokrasi."
     ],
     "carcep": "Prinsip Emas Integritas: TOLAK TEGAS kecurangan/suap/manipulasi data + CATAT SESUAI FAKTA RIIL + LAPORKAN melalui jalur resmi (UPG, KPK, Whistleblowing System, Pengawas Internal). Jangan pernah kompromi 'sekali ini saja'!",
-    "jebakan": "Sering muncul dilema emosional (misal: dana fiktif untuk biaya berobat pegawai sakit, atau parsel di bawah Rp1 juta di rumah). Tetap TIDAK BOLEH melanggar aturan keuangan negara; solusi yang benar = tolak fiktif & galang donasi sukarela!"
+    "jebakan": "Sering muncul dilema emosional (misal: dana fiktif untuk biaya berobat pegawai sakit, atau parsel di bawah Rp1 juta di rumah). Tetap TIDAK BOLEH melanggar aturan keuangan negara; solusi yang benar = tolak fiktif & galang donasi sukarela!",
+    "pageNum": 2,
+    "ribbonTitle": "Integritas & Budaya Anti-Korupsi",
+    "sectionATitle": "A. Tiga Kunci Utama Integritas ASN",
+    "sectionAIntro": "Integritas adalah keselarasan utuh antara pikiran, perkataan, sikap, dan tindakan berdasarkan kejujuran serta kepatuhan hukum.",
+    "clipboards": [
+      {
+        "title": "9 Nilai KPK",
+        "icon": "⭐",
+        "text": "JuPe ManDi TangKer SeBerAd: Jujur, Peduli, Mandiri, Disiplin, Tanggung Jawab, Kerja Keras, Sederhana, Berani, Adil."
+      },
+      {
+        "title": "Aturan Gratifikasi",
+        "icon": "🎁",
+        "text": "Hadiah/parsel dari rekanan terkait jabatan WAJIB ditolak, atau dilaporkan ke UPG/KPK maksimal 30 hari kerja."
+      },
+      {
+        "title": "Anti Konflik Kepentingan",
+        "icon": "⚖️",
+        "text": "Wajib deklarasi tertulis & menarik diri dari seleksi/tender jika ada hubungan keluarga atau kepentingan pribadi."
+      }
+    ],
+    "flowLabel": "Alur Sikap Berintegritas:",
+    "flowSteps": [
+      {
+        "icon": "🚫",
+        "label": "1. Tolak Tegas:",
+        "text": "Tolak suap, parsel, & SPJ fiktif."
+      },
+      {
+        "icon": "📝",
+        "label": "2. Catat Riil:",
+        "text": "Sisa dinas setor ke kas negara (at cost)."
+      },
+      {
+        "icon": "📣",
+        "label": "3. Lapor Resmi:",
+        "text": "Lapor via UPG, KPK, atau WBS."
+      }
+    ],
+    "sectionBTitle": "B. Tipologi Pelanggaran & Akuntabilitas",
+    "sectionBIntro": "Waspadai modus pelanggaran integritas halus yang sering dijadikan studi kasus dilema di soal SKD CPNS!",
+    "sectionBSub": "Tiga Aturan Mutlak Anti-Korupsi",
+    "arrowPoints": [
+      {
+        "icon": "🔒",
+        "label": "Brand Locking",
+        "text": "Mengunci merek/spesifikasi tender demi vendor tertentu = perbuatan curang & penyalahgunaan wewenang."
+      },
+      {
+        "icon": "💰",
+        "label": "Kas & BAST",
+        "text": "Haram membuat kuitansi/BAST fiktif, mark-up, atau meminjam kas kecil untuk urusan pribadi."
+      },
+      {
+        "icon": "🏛️",
+        "label": "Meritokrasi",
+        "text": "Rekrutmen & promosi wajib berbasis rubrik kompetensi objektif — tolak keras jual beli jabatan!"
+      }
+    ],
+    "penting": "Integritas TIDAK mengenal kompromi 'sekali ini saja' meski berdalih kemanusiaan atau parsel di bawah Rp1 juta! Jika ada rekan sakit, tolak dana fiktif & galang donasi sukarela."
   },
   "Bela Negara": {
     "subtest": "TWK",
@@ -119,7 +244,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Bela Negara Nirmiliter Modern: Perlindungan data pribadi/NIK, offline backup anti-ransomware, pendaftaran Indikasi Geografis tenun/kopi, hilirisasi bahan baku obat, mikrogrid energi surya, pencegahan karhutla, inspeksi K3."
     ],
     "carcep": "Bedakan 5 Nilai Dasar Bela Negara lewat kata kuncinya: Produk lokal/budaya = Cinta Tanah Air; Lepas untung pribadi demi rakyat = Rela Berkorban; Keahlian/literasi digital/profesi = Kemampuan Awal Bela Negara.",
-    "jebakan": "Jangan pilih jawaban yang memaksakan militerisasi warga sipil atau memblokir total internet/medsos! Bela negara ASN selalu berbasis PROFESI, LITERASI, dan SOLUSI KONSTITUSIONAL."
+    "jebakan": "Jangan pilih jawaban yang memaksakan militerisasi warga sipil atau memblokir total internet/medsos! Bela negara ASN selalu berbasis PROFESI, LITERASI, dan SOLUSI KONSTITUSIONAL.",
+    "pageNum": 3,
+    "ribbonTitle": "Bela Negara & Sishankamrata",
+    "sectionATitle": "A. Pilar Pertahanan & Ancaman Modern",
+    "sectionAIntro": "Bela negara (Pasal 27 ayat 3 UUD 1945 & UU 23/2019 PSDN) adalah pengabdian sesuai profesi menjaga kedaulatan dari ancaman militer & nirmiliter.",
+    "clipboards": [
+      {
+        "title": "Sishankamrata",
+        "icon": "🛡️",
+        "text": "Pasal 30 ayat (2) UUD 1945: TNI & Polri = Komponen Utama; Rakyat/ASN = Komponen Pendukung (Kerakyatan, Kesemestaan, Kewilayahan)."
+      },
+      {
+        "title": "Ancaman Nirmiliter",
+        "icon": "💻",
+        "text": "Serangan siber/ransomware, hoaks/disinformasi, ketergantungan impor obat/pangan, krisis energi, dan pencurian budaya."
+      },
+      {
+        "title": "Wujud Profesi ASN",
+        "icon": "🌟",
+        "text": "Backup data aman, literasi digital anti-hoaks, daftarkan Indikasi Geografis produk lokal, hilirisasi obat, & mitigasi karhutla."
+      }
+    ],
+    "flowLabel": "Cara Cepat Bedakan 5 Nilai Dasar:",
+    "flowSteps": [
+      {
+        "icon": "❤️",
+        "label": "Cinta Tanah Air:",
+        "text": "Bangga produk UMKM/SNI & budaya."
+      },
+      {
+        "icon": "🤝",
+        "label": "Rela Berkorban:",
+        "text": "Utamakan publik di atas profit pribadi."
+      },
+      {
+        "icon": "🧠",
+        "label": "Kemampuan Awal:",
+        "text": "Profesionalisme, literasi digital & sehat."
+      }
+    ],
+    "sectionBTitle": "B. Wajib Hafal: Perbedaan AGHT",
+    "sectionBIntro": "Empat jenis potensi gangguan kedaulatan ini paling sering ditukar-tukar dalam soal TWK Bela Negara!",
+    "sectionBSub": "Empat Kategori AGHT",
+    "arrowPoints": [
+      {
+        "icon": "🚨",
+        "label": "Ancaman",
+        "text": "Usaha TERKONSEP & SENGAJA dari dalam/luar yang membahayakan kedaulatan (terorisme, ransomware)."
+      },
+      {
+        "icon": "⚡",
+        "label": "Gangguan",
+        "text": "Usaha TIDAK terkonsep tapi SENGAJA berasal dari luar yang melemahkan (hate speech, provokasi)."
+      },
+      {
+        "icon": "🧱",
+        "label": "Hambatan",
+        "text": "Usaha dari diri sendiri yang TIDAK terkonsep & TIDAK sengaja melemahkan (apatis, golput)."
+      },
+      {
+        "icon": "🔥",
+        "label": "Tantangan",
+        "text": "Hal atau usaha yang bertujuan menggugah kemampuan / potensi perpecahan (isu SARA, disparitas)."
+      }
+    ],
+    "penting": "Bela negara ASN TIDAK diwujudkan dengan memblokir total internet atau militerisasi warga sipil! Solusi benar selalu berbasis PROFESI, LITERASI, dan jalur konstitusional."
   },
   "Pilar Negara (Pancasila)": {
     "subtest": "TWK",
@@ -135,7 +325,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Sejarah: 1 Juni 1945 Pidato Ir. Soekarno (Hari Lahir Pancasila) — intisari Pancasila adalah GOTONG ROYONG (kolaborasi lintas elemen bangsa)."
     ],
     "carcep": "Hubungkan kasus dengan silanya: Ibadah/Toleransi = Sila 1; Martabat/HAM/Bantuan Bencana/Pekerja = Sila 2; Persatuan/Cinta Produk = Sila 3; Musyawarah Mufakat/Hukum = Sila 4; Subsidi Tepat Sasaran/Keadilan Distributif = Sila 5.",
-    "jebakan": "Sering tertukar antara Keadilan Distributif (proporsional sesuai kebutuhan -> Sila 5) dengan Keadilan Komutatif (sama rata tanpa lihat status). Untuk subsidi negara, jawabannya selalu KEADILAN DISTRIBUTIF!"
+    "jebakan": "Sering tertukar antara Keadilan Distributif (proporsional sesuai kebutuhan -> Sila 5) dengan Keadilan Komutatif (sama rata tanpa lihat status). Untuk subsidi negara, jawabannya selalu KEADILAN DISTRIBUTIF!",
+    "pageNum": 4,
+    "ribbonTitle": "Nilai Pancasila & Ideologi Terbuka",
+    "sectionATitle": "A. Tiga Tingkatan Nilai Pancasila",
+    "sectionAIntro": "Nilai Pancasila merupakan pedoman yang diwujudkan secara bertahap dalam aturan dan tindakan nyata.",
+    "clipboards": [
+      {
+        "title": "Nilai Dasar",
+        "icon": "⭐",
+        "text": "Prinsip pokok yang bersifat tetap, melekat, dan menjadi landasan dalam lima sila Pancasila (Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, Keadilan)."
+      },
+      {
+        "title": "Nilai Instrumental",
+        "icon": "📜",
+        "text": "Penjabaran nilai dasar dalam bentuk peraturan perundang-undangan (UUD 1945, UU, PP), kebijakan, atau program penyelenggaraan negara."
+      },
+      {
+        "title": "Nilai Praksis",
+        "icon": "🤝",
+        "text": "Pelaksanaan nyata nilai Pancasila dalam kehidupan sehari-hari, baik di keluarga, sekolah, masyarakat, maupun pekerjaan ASN."
+      }
+    ],
+    "flowLabel": "Contoh Penerapan:",
+    "flowSteps": [
+      {
+        "icon": "⚖️",
+        "label": "Nilai dasar:",
+        "text": "Keadilan sosial (distributif sesuai kebutuhan)."
+      },
+      {
+        "icon": "📋",
+        "label": "Nilai instrumental:",
+        "text": "Peraturan tentang bantuan sosial tepat sasaran."
+      },
+      {
+        "icon": "📦",
+        "label": "Nilai praksis:",
+        "text": "Menyalurkan bantuan secara adil & transparan."
+      }
+    ],
+    "sectionBTitle": "B. Pancasila sebagai Ideologi Terbuka",
+    "sectionBIntro": "Pancasila sebagai ideologi terbuka adalah sistem nilai yang dapat menyesuaikan penerapannya dengan perkembangan zaman, ilmu pengetahuan, dan kebutuhan masyarakat, tanpa mengubah nilai dasarnya.",
+    "sectionBSub": "Tiga Dimensi Ideologi Terbuka",
+    "arrowPoints": [
+      {
+        "icon": "🌍",
+        "label": "Realitas",
+        "text": "Bersumber dari nilai-nilai kehidupan nyata yang hidup dan berakar dalam masyarakat Indonesia."
+      },
+      {
+        "icon": "🎯",
+        "label": "Idealitas",
+        "text": "Mengandung cita-cita, tujuan, dan nilai luhur bangsa yang ingin diwujudkan (tetap & abadi)."
+      },
+      {
+        "icon": "⚙️",
+        "label": "Fleksibilitas",
+        "text": "Dapat dikembangkan dan diterapkan sesuai perkembangan zaman (dimensi normatif/dinamis), tanpa mengubah nilai dasarnya."
+      },
+      {
+        "icon": "🦅",
+        "label": "Kunci Sila 1–5",
+        "text": "Sila 1: Toleransi | Sila 2: HAM & Martabat | Sila 3: Persatuan | Sila 4: Musyawarah Hikmat | Sila 5: Keadilan Distributif!"
+      }
+    ],
+    "penting": "Ideologi terbuka TIDAK berarti kelima sila Pancasila boleh diubah, dihilangkan, atau diganti sesuka hati. Dan ingat: untuk subsidi negara, Sila ke-5 bermakna KEADILAN DISTRIBUTIF (proporsional sesuai kebutuhan), bukan dibagi sama rata!"
   },
   "Pilar Negara (UUD NRI 1945)": {
     "subtest": "TWK",
@@ -153,7 +408,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Pasal 33 ayat (3) — 5 Fungsi 'Dikuasai Negara' (Putusan MK): Kebijakan (beleid), Pengurusan (bestuursdaad), Pengaturan (regelendaad), Pengelolaan (beheersdaad), Pengawasan (toezichthoudensdaad)."
     ],
     "carcep": "Hafalkan pasangan keramat: Uji Perda/PP terhadap UU = MA (Pasal 24A) | Uji UU terhadap UUD = MK (Pasal 24C) | Grasi-Rehab = MA | Amnesti-Abolisi = DPR | Triumvirat = Menlu-Mendagri-Menhan!",
-    "jebakan": "Banyak peserta terkecoh memilih Mahkamah Konstitusi (MK) untuk menguji Perda terhadap UU! Ingat: Perda itu DI BAWAH UU, jadi wewenang MAHKAMAH AGUNG (MA)!"
+    "jebakan": "Banyak peserta terkecoh memilih Mahkamah Konstitusi (MK) untuk menguji Perda terhadap UU! Ingat: Perda itu DI BAWAH UU, jadi wewenang MAHKAMAH AGUNG (MA)!",
+    "pageNum": 5,
+    "ribbonTitle": "UUD NRI 1945 & Lembaga Negara",
+    "sectionATitle": "A. Pasal Keramat UUD 1945 (Langganan SKD)",
+    "sectionAIntro": "UUD NRI 1945 mengatur mekanisme checks and balances antarlembaga negara, hak asasi mutlak, hingga mandat anggaran.",
+    "clipboards": [
+      {
+        "title": "Pasal 8 & 14",
+        "icon": "🏛️",
+        "text": "Pasal 8(3): Jika Presiden & Wapres berhalangan bersamaan -> Plt 3 Menteri (Menlu, Mendagri, Menhan). Pasal 14: Grasi/Rehab = MA; Amnesti/Abolisi = DPR."
+      },
+      {
+        "title": "Pasal 20 & 31",
+        "icon": "📜",
+        "text": "Pasal 20(5): RUU disetujui bersama DPR & Presiden, jika 30 hari tak disahkan -> SAH jadi UU! Pasal 31(4): Anggaran pendidikan minimal 20% APBN/APBD."
+      },
+      {
+        "title": "Pasal 28I & 33",
+        "icon": "🛡️",
+        "text": "Pasal 28I(1): 7 HAM mutlak (Non-Derogable Rights). Pasal 33(3): 5 fungsi 'Dikuasai Negara' (Kebijakan, Pengurusan, Pengaturan, Pengelolaan, Pengawasan)."
+      }
+    ],
+    "flowLabel": "Pasangan Keramat Judicial Review:",
+    "flowSteps": [
+      {
+        "icon": "⚖️",
+        "label": "Uji Perda/PP vs UU:",
+        "text": "Wewenang Mahkamah Agung (Pasal 24A)."
+      },
+      {
+        "icon": "🏛️",
+        "label": "Uji UU vs UUD 1945:",
+        "text": "Wewenang Mahkamah Konstitusi (Pasal 24C)."
+      },
+      {
+        "icon": "🔒",
+        "label": "Sifat Putusan MK:",
+        "text": "Final & mengikat sejak diucapkan!"
+      }
+    ],
+    "sectionBTitle": "B. Ringkasan Cepat Kewenangan Lembaga",
+    "sectionBIntro": "Hafalkan pasangan kewenangan antarlembaga berikut agar tidak pernah tertukar saat ujian CAT!",
+    "sectionBSub": "Empat Pasangan Wajib Hafal",
+    "arrowPoints": [
+      {
+        "icon": "👨‍⚖️",
+        "label": "MA (Ps. 24A)",
+        "text": "Kasasi + menguji peraturan DI BAWAH UU terhadap UU (PP, Perpres, Perda) + pertimbangan Grasi & Rehabilitasi."
+      },
+      {
+        "icon": "⚖️",
+        "label": "MK (Ps. 24C)",
+        "text": "Uji UU terhadap UUD 1945, sengketa lembaga negara, pembubaran parpol, sengketa hasil pemilu, & pendapat pemakzulan."
+      },
+      {
+        "icon": "💎",
+        "label": "7 HAM Mutlak",
+        "text": "Hak hidup, tidak disiksa, merdeka pikiran/hati nurani, beragama, tidak diperbudak, diakui hukum, non-retroaktif."
+      },
+      {
+        "icon": "🤝",
+        "label": "Triumvirat",
+        "text": "Pelaksana tugas kepresidenan sementara (Ps. 8 ayat 3): MENLU + MENDAGRI + MENHAN."
+      }
+    ],
+    "penting": "JANGAN memilih Mahkamah Konstitusi (MK) untuk menguji Perda atau PP terhadap UU! Peraturan di bawah UU adalah wewenang mutlak MAHKAMAH AGUNG (MA) sesuai Pasal 24A."
   },
   "Pilar Negara (Bhinneka Tunggal Ika)": {
     "subtest": "TWK",
@@ -167,7 +487,67 @@ window.CPNS_STUDY_MATERIALS = {
       "Pencegahan Etnosentrisme & Stereotip: Pertukaran penugasan ASN lintas pulau dibekali kompetensi antarbudaya (intercultural competence)."
     ],
     "carcep": "Pilih jawaban yang MENGAKOMODASI KERAGAMAN SECARA SETARA, DIALOG PARTISIPATIF, dan SALING MENGHORMATI. Tolak keras opsi yang menyeragamkan paksa budaya/bahasa atau mengutamakan mayoritas!",
-    "jebakan": "Sering ada opsi 'menyatukan semua dialek menjadi satu bahasa baru' atau 'menyeragamkan ornamen arsitektur'. Itu SALAH karena Bhinneka Tunggal Ika justru melestarikan kekhasan tiap budaya!"
+    "jebakan": "Sering ada opsi 'menyatukan semua dialek menjadi satu bahasa baru' atau 'menyeragamkan ornamen arsitektur'. Itu SALAH karena Bhinneka Tunggal Ika justru melestarikan kekhasan tiap budaya!",
+    "pageNum": 6,
+    "ribbonTitle": "Bhinneka Tunggal Ika & Kebinekaan",
+    "sectionATitle": "A. Tiga Sifat Utama Semboyan Bangsa",
+    "sectionAIntro": "Berasal dari Kitab Sutasoma karya Mpu Tantular ('berbeda-beda tetapi tetap satu'), merawat keragaman tanpa menyeragamkan paksa.",
+    "clipboards": [
+      {
+        "title": "Inklusif",
+        "icon": "🤗",
+        "text": "Merangkul seluruh kelompok agama, suku, bahasa, generasi, dan disabilitas secara setara dalam kebijakan publik."
+      },
+      {
+        "title": "Non-Sektarian",
+        "icon": "⚖️",
+        "text": "Tidak memihak golongan mayoritas maupun kelompok tertentu; menentang diskriminasi, stereotip, dan etnosentrisme."
+      },
+      {
+        "title": "Konvergen",
+        "icon": "🤝",
+        "text": "Mencari titik temu & harmoni melalui dialog partisipatif, bukan mempertajam perbedaan atau konflik."
+      }
+    ],
+    "flowLabel": "Contoh Penerapan Nyata:",
+    "flowSteps": [
+      {
+        "icon": "🗣️",
+        "label": "Bahasa Daerah:",
+        "text": "Kurikulum bahasa ibu minoritas berdampingan."
+      },
+      {
+        "icon": "🕌",
+        "label": "Lintas Agama:",
+        "text": "Forum dialog antar tokoh (Ps. 29 ayat 2)."
+      },
+      {
+        "icon": "🏛️",
+        "label": "Cagar Budaya:",
+        "text": "Libatkan komunitas adat & toponimi lokal."
+      }
+    ],
+    "sectionBTitle": "B. Strategi Menjawab Soal Kebinekaan",
+    "sectionBIntro": "Pahami perbedaan antara integrasi harmonis (BENAR) dengan asimilasi/penyeragaman paksa (SALAH).",
+    "sectionBSub": "Tiga Kunci Skor Penuh",
+    "arrowPoints": [
+      {
+        "icon": "🔄",
+        "label": "Rotasi & Setara",
+        "text": "Rotasi pimpinan rapat lintas generasi/budaya agar tidak ada dominasi satu kelompok."
+      },
+      {
+        "icon": "🌏",
+        "label": "Antarbudaya",
+        "text": "Penugasan ASN lintas pulau dibekali intercultural competence untuk mencegah etnosentrisme."
+      },
+      {
+        "icon": "💬",
+        "label": "Dialog Terbuka",
+        "text": "Selesaikan ketegangan sosial dengan musyawarah setara, bukan larangan sepihak."
+      }
+    ],
+    "penting": "Bhinneka Tunggal Ika TIDAK berarti menyeragamkan semua dialek jadi satu bahasa baru atau menghapus ornamen adat! Opsi penyeragaman paksa PASTI SALAH."
   },
   "Pilar Negara (NKRI)": {
     "subtest": "TWK",
@@ -182,7 +562,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Alinea IV UUD 1945: Negara wajib melindungi SEGENAP bangsa Indonesia & seluruh tumpah darah — termasuk evakuasi WNI di zona konflik luar negeri tanpa diskriminasi dokumen!"
     ],
     "carcep": "Hafal mati 6 Urusan Absolut Pusat (PoPerKe YuMoA) dan 4 Kriteria Urusan Konkuren (Akuntabilitas, Efisiensi, Eksternalitas, Kepentingan Strategis Nasional) — hampir pasti keluar di TWK!",
-    "jebakan": "Pariwisata, pendidikan dasar, kesehatan, dan tata ruang itu urusan KONKUREN (boleh dikelola daerah), bukan absolut pusat!"
+    "jebakan": "Pariwisata, pendidikan dasar, kesehatan, dan tata ruang itu urusan KONKUREN (boleh dikelola daerah), bukan absolut pusat!",
+    "pageNum": 7,
+    "ribbonTitle": "NKRI, Otonomi & Kewarganegaraan",
+    "sectionATitle": "A. Pembagian Urusan Pemerintahan",
+    "sectionAIntro": "Indonesia adalah Negara Kesatuan berbentuk Republik dengan asas desentralisasi (Pasal 18 UUD 1945) yang membagi urusan pusat & daerah.",
+    "clipboards": [
+      {
+        "title": "6 Urusan Absolut",
+        "icon": "🏛️",
+        "text": "Mutlak Pemerintah Pusat (PoPerKe YuMoA): Politik Luar Negeri, Pertahanan, Keamanan, Yustisi, Moneter & Fiskal Nasional, Agama."
+      },
+      {
+        "title": "Urusan Konkuren",
+        "icon": "🗺️",
+        "text": "Dibagi antara Pusat, Provinsi, & Kab/Kota (pendidikan, kesehatan, pariwisata, tata ruang) berdasar 4 kriteria resmi."
+      },
+      {
+        "title": "Perlindungan WNI",
+        "icon": "🛡️",
+        "text": "Alinea IV UUD 1945: Negara wajib melindungi SEGENAP bangsa, termasuk evakuasi WNI di zona konflik luar negeri tanpa diskriminasi!"
+      }
+    ],
+    "flowLabel": "4 Kriteria Urusan Konkuren:",
+    "flowSteps": [
+      {
+        "icon": "📊",
+        "label": "Akuntabilitas & Efisiensi:",
+        "text": "Siapa yang paling dekat & tepat melayani."
+      },
+      {
+        "icon": "🌐",
+        "label": "Eksternalitas:",
+        "text": "Dampak lintas daerah -> naik level."
+      },
+      {
+        "icon": "⭐",
+        "label": "Strategis Nasional:",
+        "text": "Menjaga keutuhan & kedaulatan NKRI."
+      }
+    ],
+    "sectionBTitle": "B. Asas Kewarganegaraan (Wajib Hafal)",
+    "sectionBIntro": "Sering muncul dalam studi kasus anak lahir di luar negeri atau perkawinan campuran!",
+    "sectionBSub": "Empat Istilah Kewarganegaraan",
+    "arrowPoints": [
+      {
+        "icon": "📍",
+        "label": "Ius Soli",
+        "text": "Penentuan kewarganegaraan berdasarkan TEMPAT / NEGARA KELAHIRAN (Soli = Soil/Tanah)."
+      },
+      {
+        "icon": "🩸",
+        "label": "Ius Sanguinis",
+        "text": "Penentuan kewarganegaraan berdasarkan KETURUNAN / DARAH orang tua (Sanguinis = Darah)."
+      },
+      {
+        "icon": "✌️",
+        "label": "Bipatride",
+        "text": "Status kewarganegaraan GANDA (orang tua asas Sanguinis melahirkan di negara asas Soli)."
+      },
+      {
+        "icon": "🚫",
+        "label": "Apatride",
+        "text": "Status TANPA kewarganegaraan (orang tua asas Soli melahirkan di negara asas Sanguinis)."
+      }
+    ],
+    "penting": "Pariwisata, pendidikan dasar, kesehatan, dan tata ruang adalah urusan KONKUREN (boleh dikelola daerah), TIDAK termasuk 6 Urusan Absolut Pusat (PoPerKe YuMoA)!"
   },
   "Bahasa Indonesia": {
     "subtest": "TWK",
@@ -199,7 +644,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Alamat Surat Dinas EYD V: 'Yth.' TANPA 'Kepada', gelar dipisah koma ('Prof. Dr. Nama, S.H., M.H.'), kata 'Jalan' & 'Nomor' ditulis LENGKAP tanpa titik di akhir baris."
     ],
     "carcep": "Cek cepat kalimat efektif: (1) Apakah ada Subjek + Predikat jelas? (2) Ada kata 'Meskipun... namun' atau 'Untuk... maka' atau 'Berdasarkan..., menunjukkan'? Kalau ada, itu PASTI TIDAK EFEKTIF!",
-    "jebakan": "Banyak peserta merasa 'diserahkan oleh saya' terdengar sopan dan benar, padahal secara sintaksis baku bahasa Indonesia SALAH! Yang baku adalah 'saya serahkan'."
+    "jebakan": "Banyak peserta merasa 'diserahkan oleh saya' terdengar sopan dan benar, padahal secara sintaksis baku bahasa Indonesia SALAH! Yang baku adalah 'saya serahkan'.",
+    "pageNum": 8,
+    "ribbonTitle": "Bahasa Indonesia (EYD V & Efektif)",
+    "sectionATitle": "A. Tiga Aturan Emas Kalimat Efektif",
+    "sectionAIntro": "Soal TWK Bahasa Indonesia menguji ketepatan EYD Edisi V, struktur Subjek-Predikat utuh, kata baku KBBI, surat dinas, & ide pokok.",
+    "clipboards": [
+      {
+        "title": "Anti Dobel Konjungsi",
+        "icon": "✂️",
+        "text": "JANGAN gabungkan dua konjungsi sekaligus: 'Meskipun..., namun...' atau 'Untuk..., maka...' -> hapus salah satunya!"
+      },
+      {
+        "title": "Subjek Tanpa Preposisi",
+        "icon": "📌",
+        "text": "JANGAN awali subjek dengan kata depan: 'Berdasarkan laporan..., menunjukkan...' -> hilangkan 'Berdasarkan' agar subjek muncul!"
+      },
+      {
+        "title": "Pasif Persona 1 & 2",
+        "icon": "✍️",
+        "text": "Untuk 'saya, aku, kami, Anda': pola baku [Objek + Pelaku + Verba TANPA di-]. Benar: 'Laporan saya serahkan' (bukan 'diserahkan oleh saya')."
+      }
+    ],
+    "flowLabel": "Cek Kilat Surat Dinas & EYD V:",
+    "flowSteps": [
+      {
+        "icon": "✉️",
+        "label": "Alamat Surat:",
+        "text": "Pakai 'Yth.' TANPA kata 'Kepada'."
+      },
+      {
+        "icon": "🎓",
+        "label": "Penulisan Gelar:",
+        "text": "Pisah koma: Prof. Dr. Nama, S.H., M.H."
+      },
+      {
+        "icon": "📍",
+        "label": "Jalan & Nomor:",
+        "text": "Tulis lengkap tanpa titik di akhir baris."
+      }
+    ],
+    "sectionBTitle": "B. Konjungsi Baku & Kata Serapan KBBI",
+    "sectionBIntro": "Hafalkan pasangan kata yang paling sering muncul sebagai pengecoh halus di soal TWK!",
+    "sectionBSub": "Empat Hafalan Anti-Salah EYD V",
+    "arrowPoints": [
+      {
+        "icon": "🔗",
+        "label": "Antarkalimat",
+        "text": "Baku: 'Namun,' atau 'Akan tetapi,' — SALAH jika menulis 'Namun demikian,'!"
+      },
+      {
+        "icon": "⚖️",
+        "label": "Korelatif",
+        "text": "'tidak hanya..., tetapi juga...' | 'bukan hanya..., melainkan juga...' | 'baik..., maupun...'."
+      },
+      {
+        "icon": "🧩",
+        "label": "Kata Serangkai",
+        "text": "Gabungan kata berimbuhan apitan ditulis SERANGKAI: 'menindaklanjuti', 'pertanggungjawaban', 'menggarisbawahi'."
+      },
+      {
+        "icon": "📚",
+        "label": "Kata Baku KBBI",
+        "text": "November (bukan Nopember), analisis (bukan analisa), efektivitas (bukan efektifitas), kualitas, komprehensif, fiskal."
+      }
+    ],
+    "penting": "Kalimat 'Laporan tersebut telah diserahkan oleh saya' terdengar sopan, tetapi secara tata bahasa baku Indonesia SALAH! Bentuk baku pasif persona pertama WAJIB 'Laporan tersebut telah saya serahkan'."
   },
   "Verbal - Analogi": {
     "subtest": "TIU",
@@ -212,7 +722,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Aturan Emas Arah: Jika kiri adalah [ALAT : OBJEK], maka kanan WAJIB [ALAT : OBJEK], bukan terbalik!"
     ],
     "carcep": "Buat kalimat jembatan super singkat yang menghubungkan kata 1 dan kata 2 (contoh: 'EPILOG adalah penutup dari DRAMA' -> 'KODA adalah penutup dari SIMFONI'). Uji setiap opsi dengan kalimat yang sama persis!",
-    "jebakan": "Hati-hati pada pasangan kata yang mirip topik tetapi beda fungsi/alat ukur! Contoh: Barometer mengukur TEKANAN UDARA (bukan suhu), Altimeter mengukur KETINGGIAN (bukan kedalaman laut), Antibiotik melawan BAKTERI (bukan virus!)."
+    "jebakan": "Hati-hati pada pasangan kata yang mirip topik tetapi beda fungsi/alat ukur! Contoh: Barometer mengukur TEKANAN UDARA (bukan suhu), Altimeter mengukur KETINGGIAN (bukan kedalaman laut), Antibiotik melawan BAKTERI (bukan virus!).",
+    "pageNum": 9,
+    "ribbonTitle": "TIU Verbal: Analogi Padanan Kata",
+    "sectionATitle": "A. Tiga Kunci Menaklukkan Analogi",
+    "sectionAIntro": "Analogi mencari kesetaraan hubungan logis antara pasangan kiri (A : B) dan pasangan kanan (C : D) dengan arah yang sama persis.",
+    "clipboards": [
+      {
+        "title": "Buat Kalimat Jembatan",
+        "icon": "🌉",
+        "text": "Rangkai A dan B dalam 1 kalimat super singkat, lalu uji setiap opsi dengan kalimat yang SAMA PERSIS."
+      },
+      {
+        "title": "Kunci Arah Hubungan",
+        "icon": "➡️",
+        "text": "Jika ruas kiri [ALAT : OBJEK], ruas kanan WAJIB [ALAT : OBJEK]. Jangan pernah terkecoh pilihan yang terbalik!"
+      },
+      {
+        "title": "Cek Spesifikasi Kata",
+        "icon": "🔍",
+        "text": "Jika ada 2 opsi mirip, persempit jenis hubungannya (apakah pembuka/penutup, alat ukur, pemicu, atau penetral)."
+      }
+    ],
+    "flowLabel": "Contoh Kalimat Jembatan:",
+    "flowSteps": [
+      {
+        "icon": "🎭",
+        "label": "Soal Kiri:",
+        "text": "EPILOG : DRAMA"
+      },
+      {
+        "icon": "💡",
+        "label": "Jembatan:",
+        "text": "___ adalah bagian penutup dari ___."
+      },
+      {
+        "icon": "🎵",
+        "label": "Jawaban Tepat:",
+        "text": "KODA : SIMFONI!"
+      }
+    ],
+    "sectionBTitle": "B. Pola Analogi Favorit CAT CPNS",
+    "sectionBIntro": "Kenali 4 pola hubungan terfavorit pembuat soal HOTS BKN agar bisa menjawab di bawah 15 detik!",
+    "sectionBSub": "Empat Pola Langganan Analogi",
+    "arrowPoints": [
+      {
+        "icon": "⚖️",
+        "label": "Pedoman-Profesi",
+        "text": "Jurisprudensi : Hakim = Protokol : Diplomat | Kode Etik : Dokter."
+      },
+      {
+        "icon": "📖",
+        "label": "Pembuka-Penutup",
+        "text": "Konsiderans : Peraturan = Mukadimah : Konstitusi | Prolog : Novel."
+      },
+      {
+        "icon": "⚡",
+        "label": "Mempercepat",
+        "text": "Katalisator : Reaksi = Insentif : Produktivitas."
+      },
+      {
+        "icon": "🌡️",
+        "label": "Alat Ukur & Lawan",
+        "text": "Anemometer : Angin = Higrometer : Kelembapan | Antidot : Racun = Vaksin : Patogen."
+      }
+    ],
+    "penting": "JANGAN tertukar alat ukur & fungsi biologi! Barometer mengukur TEKANAN UDARA (bukan suhu), Altimeter mengukur KETINGGIAN (bukan kedalaman laut), dan Antibiotik melawan BAKTERI (TIDAK mempan pada virus!)."
   },
   "Verbal - Silogisme": {
     "subtest": "TIU",
@@ -227,7 +802,67 @@ window.CPNS_STUDY_MATERIALS = {
       "Hukum Kuantor: (1) Semua + Sebagian = SEBAGIAN. (2) Positif + Negatif ('Tidak ada') = NEGATIF ('Tidak ada' / 'Sebagian tidak'). (3) Hati-hati membalik premis: 'Semua P adalah Q' TIDAK berarti 'Semua Q adalah P'!"
     ],
     "carcep": "Coret term tengah yang sama! Jika ada premis 'Sebagian', kesimpulan HARUS diawali 'Sebagian/Beberapa' (bukan 'Semua'). Jika ada premis negatif ('Tidak ada'), kesimpulan HARUS negatif!",
-    "jebakan": "Jebakan klasik: Memilih 'Semua...' padahal salah satu premisnya 'Sebagian...', atau menyimpulkan 'tidak dapat ditarik simpulan' padahal berlaku Modus Tollens (~R → ~P)!"
+    "jebakan": "Jebakan klasik: Memilih 'Semua...' padahal salah satu premisnya 'Sebagian...', atau menyimpulkan 'tidak dapat ditarik simpulan' padahal berlaku Modus Tollens (~R → ~P)!",
+    "pageNum": 10,
+    "ribbonTitle": "TIU Verbal: Silogisme & Logika",
+    "sectionATitle": "A. Tiga Rumus Sakti Penalaran Deduktif",
+    "sectionAIntro": "Tarik kesimpulan yang PASTI SAH hanya dari premis yang tersedia — dilarang keras menambah asumsi di luar teks soal!",
+    "clipboards": [
+      {
+        "title": "Modus Tollens",
+        "icon": "🔄",
+        "text": "Jika P → Q dan Q → R. Fakta: ~R (R tidak terjadi) => PASTI ~Q dan ~P (P tidak terjadi)!"
+      },
+      {
+        "title": "Silogisme Disjungtif",
+        "icon": "🔀",
+        "text": "Wajib memilih P ATAU Q (P ∨ Q). Fakta: ~Q (bukan Q) => maka PASTI P!"
+      },
+      {
+        "title": "Hukum Kuantor",
+        "icon": "📊",
+        "text": "Semua + Sebagian = SEBAGIAN. Positif + Negatif ('Tidak ada') = NEGATIF ('Sebagian tidak' / 'Tidak ada')."
+      }
+    ],
+    "flowLabel": "Langkah Cepat Coret Term Tengah:",
+    "flowSteps": [
+      {
+        "icon": "1️⃣",
+        "label": "Premis 1:",
+        "text": "Semua ASN [taat aturan]."
+      },
+      {
+        "icon": "2️⃣",
+        "label": "Premis 2:",
+        "text": "Sebagian [taat aturan] dapat bonus."
+      },
+      {
+        "icon": "✅",
+        "label": "Simpulan Sah:",
+        "text": "Sebagian ASN dapat bonus!"
+      }
+    ],
+    "sectionBTitle": "B. Hukum Negasi & Syarat Majemuk",
+    "sectionBIntro": "Pahami hukum DAN (Konjungsi) dan jebakan pembalikan premis yang sering mengecoh peserta!",
+    "sectionBSub": "Tiga Hukum Wajib Hafal",
+    "arrowPoints": [
+      {
+        "icon": "🔗",
+        "label": "Syarat DAN",
+        "text": "Jika syarat lulus adalah P DAN Q, lalu gagal di Q (~Q), maka syarat UTAMA PASTI GAGAL!"
+      },
+      {
+        "icon": "🚫",
+        "label": "Anti Balik",
+        "text": "'Semua P adalah Q' TIDAK berarti 'Semua Q adalah P'! (Yang benar: 'Sebagian Q adalah P')."
+      },
+      {
+        "icon": "⚡",
+        "label": "Ekuivalensi",
+        "text": "Pernyataan 'Jika P maka Q' (P → Q) setara dengan kontraposisinya: 'Jika ~Q maka ~P' (~Q → ~P)."
+      }
+    ],
+    "penting": "JANGAN memilih kesimpulan berawalan 'Semua...' jika salah satu premisnya memakai 'Sebagian/Beberapa'! Dan jangan terburu memilih 'tidak dapat disimpulkan' sebelum mengecek Modus Tollens (~R → ~P)."
   },
   "Verbal - Penalaran Analitis": {
     "subtest": "TIU",
@@ -242,7 +877,67 @@ window.CPNS_STUDY_MATERIALS = {
       "Langkah 4: Gunakan syarat NEGATIF ('tidak boleh bersama', 'bukan Senin/Jumat') untuk mengeliminasi sisa slot."
     ],
     "carcep": "Singkat nama panjang menjadi inisial 1-2 huruf agar coretanmu super cepat! Pada soal peringkat ('A > B'), tulis langsung berantai `Terbesar > ... > Terkecil` dalam 1 baris.",
-    "jebakan": "Pada meja bundar, ingat bahwa 'sebelah kiri/kanan' diukur dari sudut pandang ORANG YANG DUDUK menghadap pusat meja, bukan dari kiri/kanan layar kita!"
+    "jebakan": "Pada meja bundar, ingat bahwa 'sebelah kiri/kanan' diukur dari sudut pandang ORANG YANG DUDUK menghadap pusat meja, bukan dari kiri/kanan layar kita!",
+    "pageNum": 11,
+    "ribbonTitle": "TIU Verbal: Penalaran Analitis",
+    "sectionATitle": "A. Tiga Jenis Teka-Teki Analitis",
+    "sectionAIntro": "Penalaran analitis menguji kemampuan memetakan syarat kompleks ke dalam sketsa posisi, urutan peringkat, dan jadwal.",
+    "clipboards": [
+      {
+        "title": "Urutan / Peringkat",
+        "icon": "🏆",
+        "text": "Tulis langsung dalam 1 garis berantai (Terbesar > ... > Terkecil) memakai inisial 1–2 huruf agar super cepat."
+      },
+      {
+        "title": "Meja Bundar",
+        "icon": "⭕",
+        "text": "Gambar lingkaran dengan slot simetris (6/8 kursi), kunci posisi orang yang berseberangan lebih dulu!"
+      },
+      {
+        "title": "Jadwal & Kombinasi",
+        "icon": "📅",
+        "text": "Buat tabel hari/tim, masukkan syarat PASTI dulu, lalu coret opsi yang melanggar syarat larangan."
+      }
+    ],
+    "flowLabel": "4 Langkah Anti-Bingung:",
+    "flowSteps": [
+      {
+        "icon": "✏️",
+        "label": "1. Gambar Slot:",
+        "text": "Tulis nomor 1-2-3-4-5 atau lingkaran."
+      },
+      {
+        "icon": "🔒",
+        "label": "2. Kunci Pasti:",
+        "text": "Isi syarat mutlak & blok berdekatan."
+      },
+      {
+        "icon": "❌",
+        "label": "3. Eliminasi:",
+        "text": "Pakai syarat negatif untuk kunci sisa!"
+      }
+    ],
+    "sectionBTitle": "B. Trik Hemat Waktu Penalaran Analitis",
+    "sectionBIntro": "Dengan coretan sistematis, soal cerita panjang bisa ditaklukkan tanpa membaca ulang berulang kali.",
+    "sectionBSub": "Tiga Kebiasaan Juara TIU",
+    "arrowPoints": [
+      {
+        "icon": "🔤",
+        "label": "Pakai Inisial",
+        "text": "Ubah nama panjang (Andi, Budi, Citra) jadi A, B, C agar coretan di kertas buram bersih & kilat."
+      },
+      {
+        "icon": "🧱",
+        "label": "Kunci Blok",
+        "text": "Jika 'S selalu tepat di kiri Q', ikat jadi satu blok [S-Q] yang bergerak bersama."
+      },
+      {
+        "icon": "🔎",
+        "label": "Cek Opsi",
+        "text": "Sering kali 3 dari 5 opsi langsung gugur hanya karena melanggar satu syarat larangan ('bukan Senin')!"
+      }
+    ],
+    "penting": "Pada soal MEJA BUNDAR, arah 'sebelah kiri/kanan' diukur dari sudut pandang ORANG YANG DUDUK menghadap pusat meja, BUKAN dari kiri/kanan layar monitor kita!"
   },
   "Numerik - Deret Angka": {
     "subtest": "TIU",
@@ -256,7 +951,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Pola Rekursif Favorit: ×2 - 1, ×2 + 1, selisih kelipatan 3^n (+1, +3, +9, +27, +81, +243), atau bergantian (+2 lalu ×2; ÷3 lalu +9)."
     ],
     "carcep": "Langkah 5 Detik: Cek selisih antar suku dulu! Jika angkanya melonjak sangat cepat, curigai perkalian/pangkat/faktorial. Jika naik-turun, langsung pisah jadi 2 larik (2 Towew)!",
-    "jebakan": "Jangan panik jika selisih tingkat 1 belum konstan — cek selisih tingkat 2 (misal +4, +8, +12... atau kuadrat +1, +4, +9, +16...)!"
+    "jebakan": "Jangan panik jika selisih tingkat 1 belum konstan — cek selisih tingkat 2 (misal +4, +8, +12... atau kuadrat +1, +4, +9, +16...)!",
+    "pageNum": 12,
+    "ribbonTitle": "TIU Numerik: Deret Angka & Towew",
+    "sectionATitle": "A. Konsep Towew (Trik Cepat JadiASN)",
+    "sectionAIntro": "Kenali pola barisan angka dalam hitungan detik menggunakan Konsep Towew (jumlah larik loncatan) dan pola istimewa.",
+    "clipboards": [
+      {
+        "title": "1 Towew (Urut)",
+        "icon": "📈",
+        "text": "Angka terus naik atau terus turun teratur -> cek selisih antarsuku (+, -, ×, ÷) atau selisih bertingkat (tingkat 2)."
+      },
+      {
+        "title": "2 Towew (Loncat 1)",
+        "icon": "🔀",
+        "text": "Angka naik-turun bergantian -> pecah menjadi 2 larik terpisah: suku ganjil (1, 3, 5) dan suku genap (2, 4, 6)!"
+      },
+      {
+        "title": "3 Towew (Loncat 2)",
+        "icon": "🌊",
+        "text": "Angka naik-naik-turun atau punya 3 irama -> pisahkan menjadi 3 larik sejajar (suku 1-4-7, 2-5-8, 3-6-9)."
+      }
+    ],
+    "flowLabel": "Langkah 5 Detik Saat Ujian:",
+    "flowSteps": [
+      {
+        "icon": "👀",
+        "label": "1. Amati Tren:",
+        "text": "Stabil, naik-turun, atau melonjak drastis?"
+      },
+      {
+        "icon": "➖",
+        "label": "2. Cek Selisih:",
+        "text": "Hitung beda tingkat 1 lalu tingkat 2."
+      },
+      {
+        "icon": "⚡",
+        "label": "3. Cek Pola Khusus:",
+        "text": "Fibonacci, kuadrat, kubik, atau faktorial!"
+      }
+    ],
+    "sectionBTitle": "B. Barisan Istimewa Wajib Hafal Sekilas",
+    "sectionBIntro": "Begitu melihat deretan angka berikut, otakmu harus langsung mengenali polanya tanpa menghitung panjang!",
+    "sectionBSub": "Empat Barisan Sakti CPNS",
+    "arrowPoints": [
+      {
+        "icon": "🔲",
+        "label": "Kuadrat (n²)",
+        "text": "1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225."
+      },
+      {
+        "icon": "🧊",
+        "label": "Kubik (n³)",
+        "text": "1, 8, 27, 64, 125, 216, 343, 512, 729, 1000."
+      },
+      {
+        "icon": "❗",
+        "label": "Faktorial & nⁿ",
+        "text": "Faktorial n!: 1, 2, 6, 24, 120, 720, 5040 | Pangkat nⁿ: 1, 4, 27, 256, 3125."
+      },
+      {
+        "icon": "🌀",
+        "label": "Fibonacci & ×2±1",
+        "text": "Fibonacci: suku = jumlah 2 suku sebelumnya (1,1,2,3,5,8,13,21) | Rekursif: ×2+1, ×2-1, atau +3ⁿ."
+      }
+    ],
+    "penting": "JANGAN langsung panik kalau selisih tingkat 1 terlihat acak! Coba tulis selisih TINGKAT 2 (misal +4, +8, +12 atau kuadrat +1, +4, +9, +16) — 80% soal HOTS sembunyi di situ!"
   },
   "Numerik - Perbandingan Kuantitatif": {
     "subtest": "TIU",
@@ -273,7 +1033,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Ciri Habis Dibagi (JadiASN): Bagi 3/9 = jumlah digit habis dibagi 3/9; Bagi 4 = 2 digit akhir; Bagi 8 = 3 digit akhir; Bagi 11 = selisih digit ganjil & genap habis dibagi 11."
     ],
     "carcep": "Jangan hitung manual sampai selesai jika bisa dibanding langsung! Pada pertidaksamaan (misal 0 < p < 1), uji dengan angka paling gampang seperti p = 1/2. Untuk (x - y) maksimum, ambil x TERBESAR dikurangi y TERKECIL!",
-    "jebakan": "Hati-hati ketika mengurangkan bilangan negatif: x_max = 3 dan y_min = -2 maka x - y = 3 - (-2) = 5 (bukan 1!)."
+    "jebakan": "Hati-hati ketika mengurangkan bilangan negatif: x_max = 3 dan y_min = -2 maka x - y = 3 - (-2) = 5 (bukan 1!).",
+    "pageNum": 13,
+    "ribbonTitle": "Perbandingan Kuantitatif & Pecahan",
+    "sectionATitle": "A. Tiga Senjata Hitung Kilat X vs Y",
+    "sectionAIntro": "Membandingkan X dan Y (atau P dan Q) jauh lebih cepat jika memakai Pecahan Istimewa, rumus aljabar, dan sifat bilangan.",
+    "clipboards": [
+      {
+        "title": "Pecahan Istimewa",
+        "icon": "🍰",
+        "text": "1/3 = 33,33% | 2/3 = 66,67% | 1/6 = 16,67% | 1/8 = 12,5% | 3/8 = 37,5% | 5/8 = 62,5% | 7/8 = 87,5%."
+      },
+      {
+        "title": "3 Rumus Aljabar",
+        "icon": "⚡",
+        "text": "a² - b² = (a-b)(a+b) [contoh: 2026² - 2025² = 1 × 4051!], (x+y)² = x²+y²+2xy, dan (x-y)² = x²+y²-2xy."
+      },
+      {
+        "title": "Trik Persen & Sisa",
+        "icon": "🎯",
+        "text": "Naik 25% lalu diskon 20% = 1,25 × 0,80 = 1,00 (TETAP!). Telescoping: 1/n(n+1) = 1/n - 1/(n+1)."
+      }
+    ],
+    "flowLabel": "Contoh Hitung 3 Detik:",
+    "flowSteps": [
+      {
+        "icon": "❓",
+        "label": "Soal:",
+        "text": "X = 37,5% dari 640"
+      },
+      {
+        "icon": "🔄",
+        "label": "Ubah Pecahan:",
+        "text": "37,5% = 3/8"
+      },
+      {
+        "icon": "✅",
+        "label": "Hasil Kilat:",
+        "text": "(3/8) × 640 = 3 × 80 = 240!"
+      }
+    ],
+    "sectionBTitle": "B. Ciri Habis Dibagi & Modular",
+    "sectionBIntro": "Gunakan aturan keterbagian (JadiASN) & aritmetika modular untuk menebak hasil angka raksasa tanpa kalkulator!",
+    "sectionBSub": "Empat Jurus Keterbagian & Batas",
+    "arrowPoints": [
+      {
+        "icon": "3️⃣",
+        "label": "Bagi 3 & 9",
+        "text": "Jumlah semua digit angka habis dibagi 3 (untuk bagi 3) atau habis dibagi 9 (untuk bagi 9)."
+      },
+      {
+        "icon": "4️⃣",
+        "label": "Bagi 4 & 8",
+        "text": "Cukup cek 2 digit terakhir (untuk bagi 4) atau 3 digit terakhir (untuk bagi 8)."
+      },
+      {
+        "icon": "🔁",
+        "label": "Sisa Pangkat",
+        "text": "7 ≡ 1 (mod 6) => 7²⁰²⁶ pasti sisa 1 | 5 ≡ -1 (mod 6) => (-1)^genap = sisa 1!"
+      },
+      {
+        "icon": "🧪",
+        "label": "Uji Angka",
+        "text": "Jika 0 < p < 1, uji dengan p = 1/2! Untuk nilai (x - y) maksimum, ambil x TERBESAR dikurangi y TERKECIL."
+      }
+    ],
+    "penting": "HATI-HATI tanda negatif saat menghitung selisih maksimum! Jika x_max = 3 dan y_min = -2, maka x - y = 3 - (-2) = 5 (BUKAN 1!)."
   },
   "Numerik - Soal Cerita": {
     "subtest": "TIU",
@@ -290,7 +1115,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Peluang & Kaidah Pencacahan: P(A) = n(A) / n(S); Kombinasi C(n, r) = n! / (r!(n-r)!)."
     ],
     "carcep": "Untuk soal sistem persamaan 2 variabel (misal 2x+3y=82rb & x+6y=122rb ditanya x+3y), cek apakah bisa langsung DIJUMLAH atau DIKURANG lalu dibagi — jauh lebih cepat dari eliminasi panjang!",
-    "jebakan": "Selalu baca kalimat terakhir! Yang ditanya 'pekerja TAMBAHAN' atau 'TOTAL pekerja'? 'Harga per BUAH' atau 'per LUSIN'? 'Waktu TOTAL' atau 'waktu SISA'?"
+    "jebakan": "Selalu baca kalimat terakhir! Yang ditanya 'pekerja TAMBAHAN' atau 'TOTAL pekerja'? 'Harga per BUAH' atau 'per LUSIN'? 'Waktu TOTAL' atau 'waktu SISA'?",
+    "pageNum": 14,
+    "ribbonTitle": "TIU Numerik: Soal Cerita Praktis",
+    "sectionATitle": "A. Tiga Rumus Inti Soal Cerita",
+    "sectionAIntro": "Terjemahkan cerita sehari-hari langsung ke rumus kilat Jarak-Kecepatan, Kerja Bersama/Proyek Terhenti, dan Untung-Rugi.",
+    "clipboards": [
+      {
+        "title": "Berpapasan & Sungai",
+        "icon": "🚗",
+        "text": "Berpapasan: t = Sisa Jarak / (v1 + v2) [kurangi jarak jalan duluan jika beda jam!]. Arus sungai: v_arus = (v_searah - v_lawan) / 2."
+      },
+      {
+        "title": "Proyek Terhenti",
+        "icon": "🏗️",
+        "text": "Sisa Beban = Pekerja × Sisa Hari Rencana. Pekerja Baru = Sisa Beban / Sisa Hari Aktual. Tambahan = Baru - Awal!"
+      },
+      {
+        "title": "Kerja / Pipa Bersama",
+        "icon": "🚰",
+        "text": "1/t_total = 1/tA + 1/tB - 1/tC (pipa penguras bertanda MINUS!). Untuk 2 orang: t_gab = (tA × tB) / (tA + tB)."
+      }
+    ],
+    "flowLabel": "Alur Cepat Proyek Terhenti:",
+    "flowSteps": [
+      {
+        "icon": "📦",
+        "label": "1. Sisa Beban:",
+        "text": "15 pekerja × 16 sisa hari = 240"
+      },
+      {
+        "icon": "⏳",
+        "label": "2. Bagi Sisa Aktual:",
+        "text": "Henti 4 hari -> 240 / 12 = 20 pekerja"
+      },
+      {
+        "icon": "➕",
+        "label": "3. Cari Tambahan:",
+        "text": "20 - 15 = 5 pekerja tambahan!"
+      }
+    ],
+    "sectionBTitle": "B. Untung-Rugi, Rata-Rata & Peluang",
+    "sectionBIntro": "Tiga rumus tambahan yang hampir selalu hadir di 35 soal TIU SKD CPNS!",
+    "sectionBSub": "Empat Rumus Wajib Hafal",
+    "arrowPoints": [
+      {
+        "icon": "💵",
+        "label": "Untung & Rugi",
+        "text": "Harga Jual = Harga Beli × (100% + %Untung) | Diskon berantai: kalikan langsung (misal ×0,8 ×0,9)."
+      },
+      {
+        "icon": "🤝",
+        "label": "Jabat Tangan",
+        "text": "n orang saling berjabat tangan tepat 1 kali = C(n, 2) = n × (n - 1) / 2."
+      },
+      {
+        "icon": "📊",
+        "label": "Rata-Rata Gab",
+        "text": "Total Baru = (n1 + n2) × x_baru; Selisih Total = Total Baru - Total Awal; Rata-rata kelompok baru = Selisih / n2."
+      },
+      {
+        "icon": "⚡",
+        "label": "Trik SPLDV",
+        "text": "Sebelum eliminasi panjang (misal 2x+3y & x+6y ditanya x+3y), cek apakah bisa langsung DIJUMLAH/DIKURANG lalu dibagi!"
+      }
+    ],
+    "penting": "SELALU baca ulang kalimat terakhir soal cerita! Pastikan apakah yang ditanyakan 'pekerja TAMBAHAN' atau 'TOTAL pekerja', 'harga per BUAH' atau 'per LUSIN', 'waktu TOTAL' atau 'waktu SISA'!"
   },
   "Figural & Spasial": {
     "subtest": "TIU",
@@ -306,7 +1196,72 @@ window.CPNS_STUDY_MATERIALS = {
       "Aturan Matriks 3×3: Cek baris kiri-ke-kanan & kolom atas-ke-bawah — biasanya setiap baris/kolom wajib punya 1 dari masing-masing bentuk & 1 dari masing-masing arsiran, atau Kolom 3 = gabungan Kolom 1 + Kolom 2."
     ],
     "carcep": "Pada soal kubus berguling: tulis 4 sisi (Atas, Bawah, Depan, Belakang) lalu geser satu langkah per gulingan! Ingat: memutar kubus horizontal (dilihat dari atas) TIDAK mengubah sisi Atas & Bawah!",
-    "jebakan": "Pada soal lipatan kertas, perhatikan letak lubang terhadap LIPATAN TENGAH vs TEPI LUAR! Lubang tepat di sudut pusat lipatan hanya menghasilkan 1 lubang di tengah kertas!"
+    "jebakan": "Pada soal lipatan kertas, perhatikan letak lubang terhadap LIPATAN TENGAH vs TEPI LUAR! Lubang tepat di sudut pusat lipatan hanya menghasilkan 1 lubang di tengah kertas!",
+    "pageNum": 15,
+    "ribbonTitle": "TIU Figural: Rotasi, Matriks & Kubus",
+    "sectionATitle": "A. Tiga Pola Visual Utama Figural",
+    "sectionAIntro": "Penalaran figural menguji kejelian mata terhadap perubahan sudut, pergeseran elemen, pola matriks 3×3, cermin, dan bangun ruang 3D.",
+    "clipboards": [
+      {
+        "title": "5 Operasi Gambar",
+        "icon": "🔄",
+        "text": "Clock Rotation (30°/45°/90°/180°), Reflection (cermin kiri-kanan), Addition/Subtraction (titik/garis), Movement, & Color Swap."
+      },
+      {
+        "title": "Matriks 3×3",
+        "icon": "⊞",
+        "text": "Cek baris (kiri→kanan) & kolom (atas→bawah): tiap baris wajib lengkap 3 bentuk & 3 arsiran, atau Kolom 3 = gabungan Kolom 1 + 2!"
+      },
+      {
+        "title": "Kubus & Dadu",
+        "icon": "🎲",
+        "text": "Dadu standar: jumlah 2 sisi berhadapan SELALU 7 (1↔6, 2↔5, 3↔4). Putar horizontal TIDAK mengubah sisi Atas & Bawah!"
+      }
+    ],
+    "flowLabel": "Rumus Kilat Cermin Jam Analog:",
+    "flowSteps": [
+      {
+        "icon": "🕒",
+        "label": "Jam Asli:",
+        "text": "Misal jarum di pukul 03.40"
+      },
+      {
+        "icon": "🪞",
+        "label": "Rumus Sakti:",
+        "text": "Kurangkan dari 11.60!"
+      },
+      {
+        "icon": "✅",
+        "label": "Bayangan Cermin:",
+        "text": "11.60 - 03.40 = 08.20!"
+      }
+    ],
+    "sectionBTitle": "B. Rumus Kubus Dicat n×n×n (Langganan HOTS)",
+    "sectionBIntro": "Jika kubus besar berukuran n×n×n dicat seluruh permukaannya lalu dipotong menjadi kubus kecil 1×1×1, hafalkan 4 rumus ini!",
+    "sectionBSub": "Empat Rumus Kubus Dicat",
+    "arrowPoints": [
+      {
+        "icon": "3️⃣",
+        "label": "3 Sisi (Pojok)",
+        "text": "Jumlah kubus kecil bercat 3 sisi SELALU 8 buah (berapa pun ukuran n!)."
+      },
+      {
+        "icon": "2️⃣",
+        "label": "2 Sisi (Rusuk)",
+        "text": "Jumlah kubus kecil bercat 2 sisi = 12 × (n - 2)."
+      },
+      {
+        "icon": "1️⃣",
+        "label": "1 Sisi (Tengah)",
+        "text": "Jumlah kubus kecil bercat 1 sisi = 6 × (n - 2)²."
+      },
+      {
+        "icon": "0️⃣",
+        "label": "0 Sisi (Dalam)",
+        "text": "Jumlah kubus kecil tanpa cat sama sekali = (n - 2)³."
+      }
+    ],
+    "penting": "Pada soal LIPATAN KERTAS, perhatikan posisi lubang terhadap LIPATAN TENGAH vs TEPI LUAR! Lubang tepat di sudut pusat lipatan TIDAK menjadi 4 lubang, melainkan menyatu jadi 1 lubang besar di tengah!"
   },
   "Pelayanan Publik": {
     "subtest": "TKP",
@@ -319,7 +1274,67 @@ window.CPNS_STUDY_MATERIALS = {
       "Carcep JadiASN: (1) Tetap berikan pelayanan apa pun hambatannya (server down -> antrean manual sementara), (2) Pilih aksi NYATA menuntaskan masalah + perbaikan akar sistem (misal buat checklist/tracking/simplifikasi formulir), (3) Utamakan kepentingan umum & kelompok rentan (lansia/darurat kesehatan)."
     ],
     "carcep": "Selalu pilih jawaban yang MENYELESAIKAN KEBUTUHAN WARGA HARI ITU JUGA secara santun sekaligus memperbaiki sistem agar tidak terulang — hindari melempar tanggung jawab atau menyuruh warga pulang/besok!",
-    "jebakan": "Jangan pilih jawaban 'membalas komentar negatif warga dengan bukti kesalahan warga di medsos' atau 'menegur rekan di depan warga'! Penyelesaian terbaik selalu SANTUN, PERSONAL, dan menjaga martabat warga."
+    "jebakan": "Jangan pilih jawaban 'membalas komentar negatif warga dengan bukti kesalahan warga di medsos' atau 'menegur rekan di depan warga'! Penyelesaian terbaik selalu SANTUN, PERSONAL, dan menjaga martabat warga.",
+    "pageNum": 16,
+    "ribbonTitle": "TKP: Pelayanan Publik (Skor 5!)",
+    "sectionATitle": "A. Tiga Pilar Pelayanan Prima ASN",
+    "sectionAIntro": "Mengukur sikap ramah, empatik, cekatan, tanpa pamrih, inklusif, dan proaktif memperbaiki mutu layanan kepada masyarakat.",
+    "clipboards": [
+      {
+        "title": "Ramah & Empatik",
+        "icon": "🤗",
+        "text": "Sambut warga dengan hangat, dengarkan keluhan tanpa memotong, dan jaga martabat masyarakat meski mereka sedang emosi."
+      },
+      {
+        "title": "Solutif Hari Ini",
+        "icon": "⚡",
+        "text": "Berikan solusi nyata saat itu juga meski ada kendala (misal server down -> alihkan ke antrean/pencatatan manual sementara)."
+      },
+      {
+        "title": "Inklusif & Bersih",
+        "icon": "♿",
+        "text": "Prioritaskan kelompok rentan (lansia, ibu hamil, disabilitas, darurat) serta tolak mutlak segala bentuk pungli/tip!"
+      }
+    ],
+    "flowLabel": "Pola Jawaban Skor 5:",
+    "flowSteps": [
+      {
+        "icon": "😊",
+        "label": "1. Tenangkan:",
+        "text": "Sapa santun & minta maaf tulus."
+      },
+      {
+        "icon": "🛠️",
+        "label": "2. Tuntaskan:",
+        "text": "Bantu selesaikan urusan hari itu juga."
+      },
+      {
+        "icon": "📈",
+        "label": "3. Perbaiki Sistem:",
+        "text": "Buat checklist/alur agar tak terulang!"
+      }
+    ],
+    "sectionBTitle": "B. Kata Kunci Pembeda Skor 5 vs Skor 4",
+    "sectionBIntro": "Di TKP semua opsi tampak baik! Bedakan skor 5 lewat kombinasi aksi nyata sekarang + perbaikan akar sistem.",
+    "sectionBSub": "Tiga Kata Kunci Emas",
+    "arrowPoints": [
+      {
+        "icon": "🚀",
+        "label": "Proaktif",
+        "text": "Langsung bertindak nyata menuntaskan kebutuhan warga, bukan sekadar memberi saran atau menyuruh kembali besok."
+      },
+      {
+        "icon": "✨",
+        "label": "Berkelanjutan",
+        "text": "Menyederhanakan formulir, membuat tracking status, atau menyediakan loket prioritas agar layanan makin bermutu."
+      },
+      {
+        "icon": "🛡️",
+        "label": "Sesuai SOP",
+        "text": "Tetap ramah & membantu tanpa melanggar aturan hukum atau membeda-bedakan latar belakang pemohon."
+      }
+    ],
+    "penting": "JANGAN memilih opsi 'membalas komentar negatif warga dengan bukti kesalahan mereka di medsos' atau 'menegur rekan di depan warga'! Penanganan terbaik selalu SANTUN, PERSONAL, dan solutif."
   },
   "Jejaring Kerja": {
     "subtest": "TKP",
@@ -332,7 +1347,67 @@ window.CPNS_STUDY_MATERIALS = {
       "Carcep JadiASN: (1) Saat beda pendapat/tumpang tindih -> fasilitasi dialog & cari irisan peran saling melengkapi, (2) Saat ada konflik tim/rekan turun kinerja -> bicara empat mata secara empatik, (3) Saat baru mutasi -> proaktif kenalan, pelajari dokumen, & tawarkan dukungan!"
     ],
     "carcep": "Cari opsi yang MERANGKUL SEMUA PIHAK dan MENJEMBATANI PERBEDAAN (misal data mapping bersama, format laporan berlapis, jadwal sinkronisasi). Hindari sikap sepihak, defensif, atau mengadu langsung ke atasan sebelum berdialog!",
-    "jebakan": "Saat membantu rekan divisi lain ketika kita sendiri punya tenggat tugas: JANGAN langsung tinggalkan tugas utama kita, tapi JANGAN pula menolak mentah-mentah — atur waktu luang/istirahat untuk membantunya!"
+    "jebakan": "Saat membantu rekan divisi lain ketika kita sendiri punya tenggat tugas: JANGAN langsung tinggalkan tugas utama kita, tapi JANGAN pula menolak mentah-mentah — atur waktu luang/istirahat untuk membantunya!",
+    "pageNum": 17,
+    "ribbonTitle": "TKP: Jejaring Kerja & Kolaborasi",
+    "sectionATitle": "A. Tiga Pilar Sinergi Lintas Unit",
+    "sectionAIntro": "Mengukur kemampuan membangun relasi positif, kerja sama internal-eksternal, berbagi informasi, dan negosiasi win-win.",
+    "clipboards": [
+      {
+        "title": "Proaktif Kenalan",
+        "icon": "👋",
+        "text": "Saat mutasi atau masuk tim baru -> segera perkenalkan diri, pelajari dokumen kerja, dan tawarkan dukungan nyata."
+      },
+      {
+        "title": "Win-Win Solution",
+        "icon": "🤝",
+        "text": "Saat ada tumpang tindih atau beda pendapat antarunit -> fasilitasi dialog & petakan irisan peran yang saling melengkapi."
+      },
+      {
+        "title": "Komunikasi Santun",
+        "icon": "💬",
+        "text": "Saat rekan turun kinerja atau berbeda paham -> ajak bicara empat mata secara empatik sebelum eskalasi ke atasan."
+      }
+    ],
+    "flowLabel": "Cara Menangani Konflik Tim:",
+    "flowSteps": [
+      {
+        "icon": "👂",
+        "label": "1. Dengarkan:",
+        "text": "Pahami sudut pandang semua unit."
+      },
+      {
+        "icon": "🗺️",
+        "label": "2. Sinkronkan:",
+        "text": "Buat data mapping & jadwal bersama."
+      },
+      {
+        "icon": "🌟",
+        "label": "3. Sinergikan:",
+        "text": "Fokus pada tujuan besar organisasi!"
+      }
+    ],
+    "sectionBTitle": "B. Kata Kunci Skor 5 Jejaring Kerja",
+    "sectionBIntro": "Pilih opsi yang menjembatani perbedaan dan menggerakkan peran aktif berbagai pihak demi tujuan organisasi.",
+    "sectionBSub": "Tiga Prinsip Kolaborasi ASN",
+    "arrowPoints": [
+      {
+        "icon": "🌐",
+        "label": "Merangkul",
+        "text": "Membuka ruang masukan, menerima kritik secara terbuka, dan berbagi informasi/praktik baik antarbagian."
+      },
+      {
+        "icon": "⏰",
+        "label": "Atur Waktu",
+        "text": "Jika rekan divisi lain minta bantuan saat kamu ada deadline -> selesaikan prioritasmu & bantu di waktu luang/istirahat!"
+      },
+      {
+        "icon": "🧩",
+        "label": "Saling Lengkapi",
+        "text": "Menghindari ego sektoral dengan menyusun format laporan berlapis yang memudahkan semua instansi."
+      }
+    ],
+    "penting": "Saat rekan divisi lain minta tolong di tengah deadline kita: JANGAN tinggalkan tugas utama kita, tapi TIDAK boleh pula menolak mentah-mentah — atur waktu luang/istirahat untuk membantunya!"
   },
   "Sosial Budaya": {
     "subtest": "TKP",
@@ -345,7 +1420,67 @@ window.CPNS_STUDY_MATERIALS = {
       "Carcep JadiASN: (1) Utamakan kepentingan umum & kerukunan di atas golongan, (2) Rangkul tokoh lokal/adat sebagai mitra perubahan (bukan larangan paksa!), (3) Hormati keramahan tuan rumah & pantangan makanan/agama secara tulus."
     ],
     "carcep": "Jika ada benturan proyek/aturan dengan adat setempat -> PILIH MUSYAWARAH MENCARI JALUR/ALTERNATIF YANG MENGHORMATI ADAT & TAAT HUKUM. Jika ada candaan stereotip -> alihkan halus lalu tegur empat mata!",
-    "jebakan": "Jangan pilih memisahkan tim/perumahan berdasarkan daerah asal atau usia! Pemisahan itu memicu eksklusivisme — TKP selalu mencari INTEGRASI & DIALOG HARMONIS."
+    "jebakan": "Jangan pilih memisahkan tim/perumahan berdasarkan daerah asal atau usia! Pemisahan itu memicu eksklusivisme — TKP selalu mencari INTEGRASI & DIALOG HARMONIS.",
+    "pageNum": 18,
+    "ribbonTitle": "TKP: Sosial Budaya & Kebinekaan",
+    "sectionATitle": "A. Tiga Sikap Harmonis di Masyarakat Majemuk",
+    "sectionAIntro": "Mengukur kemampuan beradaptasi dan bekerja efektif di tengah keragaman agama, suku, bahasa, budaya, dan lintas generasi.",
+    "clipboards": [
+      {
+        "title": "Toleransi Aktif",
+        "icon": "🕊️",
+        "text": "Mengatur jadwal rapat/piket yang menghormati waktu ibadah & cuti hari raya rekan lintas agama secara adil."
+      },
+      {
+        "title": "Kearifan Lokal",
+        "icon": "🏛️",
+        "text": "Merangkul tokoh adat/agama setempat sebagai mitra perubahan, belajar bahasa/salam lokal, dan menghormati tradisi."
+      },
+      {
+        "title": "Lintas Generasi",
+        "icon": "🤝",
+        "text": "Membangun reverse mentoring (junior bantu digital, senior bagi pengalaman) tanpa stereotip usia atau asal daerah."
+      }
+    ],
+    "flowLabel": "Saat Program Bentrok dengan Adat:",
+    "flowSteps": [
+      {
+        "icon": "🙏",
+        "label": "1. Hormati Adat:",
+        "text": "Kunjungi & dengarkan tokoh masyarakat."
+      },
+      {
+        "icon": "🗣️",
+        "label": "2. Musyawarah:",
+        "text": "Cari jalur/desain alternatif win-win."
+      },
+      {
+        "icon": "✅",
+        "label": "3. Harmoni:",
+        "text": "Program jalan & budaya tetap terjaga!"
+      }
+    ],
+    "sectionBTitle": "B. Panduan Memilih Skor 5 Sosial Budaya",
+    "sectionBIntro": "ASN adalah perekat dan pemersatu bangsa — selalu utamakan kerukunan serta penghormatan martabat budaya.",
+    "sectionBSub": "Tiga Kunci Skor Sempurna",
+    "arrowPoints": [
+      {
+        "icon": "🍽️",
+        "label": "Tepa Selira",
+        "text": "Menghormati keramahan tuan rumah serta menjaga pantangan makanan/keyakinan rekan secara tulus."
+      },
+      {
+        "icon": "🛑",
+        "label": "Cegah Stereotip",
+        "text": "Jika muncul candaan berbau SARA/stereotip di rapat -> alihkan dengan halus lalu ingatkan empat mata."
+      },
+      {
+        "icon": "🌈",
+        "label": "Integrasi",
+        "text": "Mendorong tim heterogen yang saling mengenal dan menghargai latar belakang budaya masing-masing."
+      }
+    ],
+    "penting": "JANGAN memilih memisahkan tim atau perumahan pegawai berdasarkan daerah asal, agama, atau usia! Pemisahan memicu eksklusivisme — TKP selalu memilih INTEGRASI & DIALOG HARMONIS."
   },
   "Teknologi Informasi & Komunikasi": {
     "subtest": "TKP",
@@ -358,7 +1493,67 @@ window.CPNS_STUDY_MATERIALS = {
       "Carcep JadiASN: (1) Terbuka & antusias terhadap sistem digital baru, (2) Utamakan keamanan data negara (jangan pakai Wi-Fi publik tanpa VPN, jangan pinjamkan laptop dinas ke keluarga), (3) Desain layanan digital yang inklusif (ringan/offline mode untuk daerah sinyal lemah)."
     ],
     "carcep": "Selalu cek 2 pilar TIK: (1) EFISIENSI/INOVASI (otomasi, standarisasi nama file, version history) + (2) KEAMANAN & ETIKA (lapor phishing/bug ke tim siber secara rahasia, verifikasi hasil AI dengan hukum primer).",
-    "jebakan": "Jangan pernah pilih membagikan password (walau sementara), mencolokkan flashdisk temuan untuk mencari pemiliknya, atau mengumumkan bug keamanan di grup chat pegawai!"
+    "jebakan": "Jangan pernah pilih membagikan password (walau sementara), mencolokkan flashdisk temuan untuk mencari pemiliknya, atau mengumumkan bug keamanan di grup chat pegawai!",
+    "pageNum": 19,
+    "ribbonTitle": "TKP: Adaptasi TIK & Keamanan Siber",
+    "sectionATitle": "A. Dua Pilar Utama TIK ASN Modern",
+    "sectionAIntro": "Mengukur kesigapan memanfaatkan teknologi secara inovatif, inklusif, dan AMAN (cyber hygiene) guna mempercepat tugas.",
+    "clipboards": [
+      {
+        "title": "Inovasi & Otomasi",
+        "icon": "🚀",
+        "text": "Antusias memakai cloud form, dashboard, chatbot + eskalasi manusia, standarisasi nama file, & deduplikasi NIK."
+      },
+      {
+        "title": "Keamanan Siber",
+        "icon": "🔐",
+        "text": "Gunakan VPN/tethering pribadi, tolak link phishing/.apk, serahkan USB temuan ke IT, & jaga kerahasiaan data negara!"
+      },
+      {
+        "title": "Inklusif & Dampingi",
+        "icon": "🤝",
+        "text": "Dampingi pegawai senior belajar aplikasi baru secara sabar & buat layanan ringan/offline mode untuk daerah sinyal lemah."
+      }
+    ],
+    "flowLabel": "Respon Cepat Insiden Siber:",
+    "flowSteps": [
+      {
+        "icon": "🛑",
+        "label": "1. Jangan Klik:",
+        "text": "Tolak file .apk / tautan mencurigakan."
+      },
+      {
+        "icon": "🔒",
+        "label": "2. Amankan:",
+        "text": "Jaga kerahasiaan bug/celah keamanan."
+      },
+      {
+        "icon": "👨‍💻",
+        "label": "3. Lapor Tim IT:",
+        "text": "Laporkan rahasia ke unit siber resmi!"
+      }
+    ],
+    "sectionBTitle": "B. Etika Digital & Pemanfaatan AI",
+    "sectionBIntro": "Pemanfaatan teknologi modern termasuk AI harus tetap mematuhi etika, akurasi hukum, dan perlindungan data pribadi.",
+    "sectionBSub": "Tiga Aturan Etis TIK",
+    "arrowPoints": [
+      {
+        "icon": "🤖",
+        "label": "Verifikasi AI",
+        "text": "Boleh memakai AI untuk efisiensi draf, tetapi WAJIB memverifikasi ulang isinya dengan peraturan hukum primer."
+      },
+      {
+        "icon": "🛡️",
+        "label": "Privasi Data",
+        "text": "DILARANG memasukkan data rahasia negara/NIK warga ke AI publik atau meminjamkan laptop dinas ke keluarga."
+      },
+      {
+        "icon": "📂",
+        "label": "Tata Kelola File",
+        "text": "Biasakan cloud backup, version history, dan format penamaan dokumen terstandar untuk kolaborasi tim."
+      }
+    ],
+    "penting": "JANGAN pernah membagikan password (meski sementara), mencolokkan flashdisk tak dikenal untuk mencari pemiliknya, atau menyebarkan celah keamanan/bug di grup chat pegawai!"
   },
   "Profesionalisme": {
     "subtest": "TKP",
@@ -371,7 +1566,67 @@ window.CPNS_STUDY_MATERIALS = {
       "Carcep JadiASN: (1) Tetap bekerja optimal meski ada hambatan/belum promosi, (2) Fokus pada TINDAKAN PENYELESAIAN (bukan mengeluh/menyalahkan staf), (3) Akui kontribusi tim secara terbuka saat dipuji pimpinan."
     ],
     "carcep": "Ketika ada kesalahan angka di presentasi atau data berbeda dari asumsi atasan -> PILIH MENGAKUI & MENYAJIKAN DATA EMPIRIS SECARA JUJUR + SOLUSI MITIGASI. Ketika tugas menumpuk -> buat matriks prioritas & blok waktu fokus!",
-    "jebakan": "Hindari jawaban 'multitasking mengerjakan 3 hal bersamaan setiap jam' atau 'lembur sampai dini hari tanpa jeda' — manajemen kerja profesional memakai SKALA PRIORITAS, BLOK FOKUS, dan KONTROL MUTU SILANG!"
+    "jebakan": "Hindari jawaban 'multitasking mengerjakan 3 hal bersamaan setiap jam' atau 'lembur sampai dini hari tanpa jeda' — manajemen kerja profesional memakai SKALA PRIORITAS, BLOK FOKUS, dan KONTROL MUTU SILANG!",
+    "pageNum": 20,
+    "ribbonTitle": "TKP: Profesionalisme & Etos Kerja",
+    "sectionATitle": "A. Tiga Karakteristik ASN Profesional",
+    "sectionAIntro": "Melaksanakan tugas jabatan secara tuntas, akuntabel, adaptif, bermutu tinggi, serta menjaga integritas data dan komitmen organisasi.",
+    "clipboards": [
+      {
+        "title": "Tuntas & Prioritas",
+        "icon": "📋",
+        "text": "Atur tugas menumpuk dengan Matriks Urgensi-Dampak, blok waktu fokus, dan kontrol mutu silang sebelum serah terima."
+      },
+      {
+        "title": "Jujur & Objektif",
+        "icon": "📊",
+        "text": "Berani mengakui kesalahan angka lalu langsung koreksi, serta menyajikan data empiris objektif meski beda dari asumsi atasan."
+      },
+      {
+        "title": "Agile & Growth",
+        "icon": "🌱",
+        "text": "Sigap siapkan Plan B kontingensi saat ada revisi mendadak, terus belajar mandiri, dan akui kontribusi tim saat dipuji!"
+      }
+    ],
+    "flowLabel": "Saat Terjadi Kesalahan Kerja:",
+    "flowSteps": [
+      {
+        "icon": "✋",
+        "label": "1. Akui Jujur:",
+        "text": "Jangan menyalahkan staf/pihak lain."
+      },
+      {
+        "icon": "🔧",
+        "label": "2. Koreksi Cepat:",
+        "text": "Sajikan data akurat & solusi mitigasi."
+      },
+      {
+        "icon": "📘",
+        "label": "3. Evaluasi:",
+        "text": "Jadikan pelajaran peningkatan mutu!"
+      }
+    ],
+    "sectionBTitle": "B. Komitmen & Akuntabilitas Kinerja",
+    "sectionBIntro": "Profesionalisme tetap stabil meski menghadapi tekanan tenggat, perubahan kebijakan, atau belum mendapat promosi.",
+    "sectionBSub": "Tiga Kunci Skor 5",
+    "arrowPoints": [
+      {
+        "icon": "🎯",
+        "label": "Fokus Solusi",
+        "text": "Saat muncul hambatan teknis, langsung fokus pada tindakan penyelesaian nyata — bukan mengeluh."
+      },
+      {
+        "icon": "⚖️",
+        "label": "Pisah Urusan",
+        "text": "Tetap bekerja optimal sesuai target meski ada urusan pribadi atau belum terpilih dalam seleksi promosi."
+      },
+      {
+        "icon": "🤝",
+        "label": "Apresiasi Tim",
+        "text": "Ketika dipuji pimpinan atas proyek bersama, sampaikan secara terbuka bahwa itu hasil kolaborasi seluruh tim."
+      }
+    ],
+    "penting": "TIDAK disarankan memilih 'multitasking mengerjakan 3 hal sekaligus tiap jam' atau 'lembur hingga dini hari tanpa jeda'! Manajemen kerja profesional selalu memakai SKALA PRIORITAS & BLOK FOKUS."
   },
   "Anti Radikalisme": {
     "subtest": "TKP",
@@ -384,7 +1639,67 @@ window.CPNS_STUDY_MATERIALS = {
       "Carcep JadiASN: (1) Amalkan Pancasila & jaga netralitas ASN sebagai perekat NKRI, (2) Di keluarga/lingkungan -> rangkul dengan dialog hangat tanpa menghakimi (jangan langsung memutus hubungan atau memarahi di depan umum), (3) Di kantor/seleksi/ancaman siber -> amankan bukti, tegakkan aturan tegas, dan koordinasi aparat/pembinaan internal!"
     ],
     "carcep": "Bedakan 2 situasi: (A) Indikasi paham di keluarga/rekan -> DIALOG HANGAT + TOKOH MODERAT + PEMBINAAN; (B) Ancaman kekerasan / seleksi pegawai berjejak organisasi terlarang / pamflet kebencian -> AMANKAN BUKTI + GUGURKAN/TARIK + LAPOR BERJENJANG!",
-    "jebakan": "Jangan pilih membiarkan saja atas nama 'kebebasan berpendapat', dan JANGAN pula main hakim sendiri (sebar screenshot ke medsos publik atau melabeli/memboikot rekan di depan umum)!"
+    "jebakan": "Jangan pilih membiarkan saja atas nama 'kebebasan berpendapat', dan JANGAN pula main hakim sendiri (sebar screenshot ke medsos publik atau melabeli/memboikot rekan di depan umum)!",
+    "pageNum": 21,
+    "ribbonTitle": "TKP: Anti Radikalisme & Moderasi",
+    "sectionATitle": "A. Tiga Pilar Pencegahan Radikalisme",
+    "sectionAIntro": "Menolak segala bentuk kekerasan dan pemaksaan kehendak atas keyakinan pribadi, serta setia teguh pada Pancasila & NKRI.",
+    "clipboards": [
+      {
+        "title": "Tenang & Rasional",
+        "icon": "🕊️",
+        "text": "Luruskan narasi ekstrem/hoaks kebencian secara tenang, berbasis fakta terverifikasi, dan tanamkan berpikir kritis."
+      },
+      {
+        "title": "Dialog Moderat",
+        "icon": "🤝",
+        "text": "Jika indikasi muncul di keluarga/lingkungan -> rangkul dengan dialog empatik tanpa menghakimi & libatkan tokoh agama moderat."
+      },
+      {
+        "title": "Tegas Sesuai Hukum",
+        "icon": "⚖️",
+        "text": "Jika terkait ancaman kekerasan, seleksi pegawai berjejak terlarang, atau pamflet kebencian -> amankan bukti & lapor berjenjang!"
+      }
+    ],
+    "flowLabel": "Bedakan Penanganan 2 Situasi:",
+    "flowSteps": [
+      {
+        "icon": "🏠",
+        "label": "Keluarga / Rekan:",
+        "text": "Dialog hangat + tokoh moderat + bina."
+      },
+      {
+        "icon": "🚨",
+        "label": "Ancaman / Seleksi:",
+        "text": "Dokumentasi bukti + gugurkan / tarik."
+      },
+      {
+        "icon": "🏛️",
+        "label": "Jalur Resmi:",
+        "text": "Lapor unit pembinaan SDM / aparat!"
+      }
+    ],
+    "sectionBTitle": "B. Peran ASN sebagai Perekat NKRI",
+    "sectionBIntro": "ASN wajib netral, moderat, toleran, dan proaktif melindungi ruang kerja maupun ruang digital dari infiltrasi paham anti-Pancasila.",
+    "sectionBSub": "Tiga Sikap Skor 5",
+    "arrowPoints": [
+      {
+        "icon": "🛡️",
+        "label": "Seleksi Bersih",
+        "text": "Tolak tegas kandidat yang memiliki rekam jejak organisasi terlarang atau sikap anti-Pancasila secara objektif."
+      },
+      {
+        "icon": "🔎",
+        "label": "Literasi Kritis",
+        "text": "Edukasi rekan & masyarakat untuk selalu verifikasi sumber berita sebelum menyebarkan konten provokatif."
+      },
+      {
+        "icon": "🕊️",
+        "label": "Moderasi Aktif",
+        "text": "Menerima perbedaan ideologi/keyakinan yang tidak bertentangan dengan Pancasila demi kerukunan bangsa."
+      }
+    ],
+    "penting": "JANGAN membiarkan narasi ekstrem atas nama 'kebebasan berpendapat', dan TIDAK boleh pula main hakim sendiri (sebar screenshot ke medsos publik atau memboikot rekan di depan umum)!"
   }
 };
 

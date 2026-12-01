@@ -20,14 +20,98 @@
   const STORAGE_SEEN_KEY = "kodi_cpns_seen_ids_v1";
   const STORAGE_FONT_KEY = "kodi_cpns_font_style_v1";
 
+  const STORAGE_FORMASI_KEY = "kodi_cpns_formasi_v1";
+
+  // Ketentuan Resmi KEPMENPAN-RB NOMOR 674 TAHUN 2026 (Ditetapkan 20 November 2026)
+  // Lampiran I (Durasi SKD 100 menit umum / 130 menit disabilitas sensorik netra)
+  // Lampiran II (Nilai Ambang Batas SKD Kebutuhan Umum & Kebutuhan Khusus)
+  const CPNS_FORMASI_RULES = window.CPNS_FORMASI_RULES = {
+    umum: {
+      key: "umum",
+      label: "Kebutuhan Umum",
+      shortLabel: "Umum (100 Mnt)",
+      icon: "🏛️",
+      durationFullMin: 100,
+      scaleFactor: 1.0,
+      ruleType: "per-subtest",
+      pgTWK: 65,
+      pgTIU: 80,
+      pgTKP: 166,
+      pgTotal: null,
+      summary: "TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 166 | Durasi 100 Menit (Lampiran II Huruf B)"
+    },
+    cumlaude: {
+      key: "cumlaude",
+      label: "Cum Laude / Diaspora",
+      shortLabel: "Cum Laude / Diaspora (100 Mnt)",
+      icon: "🎓",
+      durationFullMin: 100,
+      scaleFactor: 1.0,
+      ruleType: "cumulative-tiu",
+      pgTWK: 0,
+      pgTIU: 85,
+      pgTKP: 0,
+      pgTotal: 311,
+      summary: "Kumulatif SKD ≥ 311 & TIU ≥ 85 | Durasi 100 Menit (Lampiran II Huruf C.1)"
+    },
+    disabilitas: {
+      key: "disabilitas",
+      label: "Disabilitas (Non-Netra) / Putra-Putri Papua",
+      shortLabel: "Disabilitas / Papua (100 Mnt)",
+      icon: "🤝",
+      durationFullMin: 100,
+      scaleFactor: 1.0,
+      ruleType: "cumulative-tiu",
+      pgTWK: 0,
+      pgTIU: 60,
+      pgTKP: 0,
+      pgTotal: 286,
+      summary: "Kumulatif SKD ≥ 286 & TIU ≥ 60 | Durasi 100 Menit (Lampiran II Huruf C.2)"
+    },
+    netra: {
+      key: "netra",
+      label: "Disabilitas Sensorik Netra",
+      shortLabel: "Disabilitas Netra (130 Mnt)",
+      icon: "♿",
+      durationFullMin: 130,
+      scaleFactor: 1.3,
+      ruleType: "cumulative-tiu",
+      pgTWK: 0,
+      pgTIU: 60,
+      pgTKP: 0,
+      pgTotal: 286,
+      summary: "Kumulatif SKD ≥ 286 & TIU ≥ 60 | Durasi Khusus 130 Menit (Lampiran I F.2b & II C.2)"
+    },
+    olahragawan: {
+      key: "olahragawan",
+      label: "Olahragawan Berprestasi",
+      shortLabel: "Olahragawan (100 Mnt)",
+      icon: "🏅",
+      durationFullMin: 100,
+      scaleFactor: 1.0,
+      ruleType: "competitive",
+      pgTWK: 0,
+      pgTIU: 0,
+      pgTKP: 0,
+      pgTotal: null,
+      summary: "Ambang Batas Kompetitif Pelamar Olahragawan | Durasi 100 Menit (Lampiran II C.3)"
+    }
+  };
+
+  function getActiveFormasi() {
+    return CPNS_FORMASI_RULES[cpnsState.formasiKey] || CPNS_FORMASI_RULES.umum;
+  }
+
   const cpnsState = window.cpnsState = {
     view: "hub", // 'hub' | 'exam' | 'result' | 'materials'
     fontStyle: localStorage.getItem(STORAGE_FONT_KEY) || "combo", // 'combo' | 'comic' | 'calligraphy' | 'modern'
+    formasiKey: localStorage.getItem(STORAGE_FORMASI_KEY) || "umum",
+    showRegInfo: false,
     history: [],
     seenIds: [],
 
     // Active exam session
-    activeExam: null, // { id, title, subtitle, isAdaptive, adaptiveRound, targetTopics, prevTopicAcc, questions, answers, flagged, currentIndex, durationSec, remainingSec, timerHandle, startedAt, showConfirmModal, navFilter }
+    activeExam: null,
 
     // Last graded result
     lastResult: null,
@@ -44,6 +128,7 @@
     if (Array.isArray(savedHist)) cpnsState.history = savedHist;
     const savedSeen = JSON.parse(localStorage.getItem(STORAGE_SEEN_KEY) || "[]");
     if (Array.isArray(savedSeen)) cpnsState.seenIds = savedSeen;
+    if (!CPNS_FORMASI_RULES[cpnsState.formasiKey]) cpnsState.formasiKey = "umum";
   } catch (e) {
     console.warn("CPNS storage load warning:", e);
   }
@@ -53,6 +138,7 @@
       localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(cpnsState.history.slice(-20)));
       localStorage.setItem(STORAGE_SEEN_KEY, JSON.stringify(cpnsState.seenIds.slice(-600)));
       localStorage.setItem(STORAGE_FONT_KEY, cpnsState.fontStyle);
+      localStorage.setItem(STORAGE_FORMASI_KEY, cpnsState.formasiKey);
     } catch (e) {
       console.warn("CPNS storage save warning:", e);
     }
@@ -66,6 +152,16 @@
       .replace(/"/g, "&quot;");
   }
 
+  // Always HH:MM:SS for official CAT BKN realtime display
+  function formatTimeHMS(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const pad = n => String(n).padStart(2, "0");
+    return `${pad(h)}:${pad(m)}:${pad(r)}`;
+  }
+
   function formatTime(sec) {
     const s = Math.max(0, Math.floor(sec));
     const h = Math.floor(s / 3600);
@@ -75,6 +171,12 @@
     return h > 0 ? `${pad(h)}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
   }
 
+  function formatLocalClock() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
   function stopExamTimer() {
     if (cpnsState.activeExam && cpnsState.activeExam.timerHandle) {
       clearInterval(cpnsState.activeExam.timerHandle);
@@ -82,28 +184,111 @@
     }
   }
 
+  function updateRealtimeTimerDOM() {
+    const ex = cpnsState.activeExam;
+    if (!ex) return;
+
+    if (!ex.isPaused && ex.endTimestamp) {
+      const diffMs = ex.endTimestamp - Date.now();
+      ex.remainingSec = Math.max(0, Math.ceil(diffMs / 1000));
+    }
+
+    const elapsedSec = Math.max(0, ex.durationSec - ex.remainingSec);
+    const pctLeft = ex.durationSec > 0 ? Math.max(0, Math.min(100, (ex.remainingSec / ex.durationSec) * 100)) : 0;
+    const answeredCount = Object.keys(ex.answers || {}).length;
+    const paceSec = answeredCount > 0 ? Math.round(elapsedSec / answeredCount) : 0;
+
+    const timerEl = document.getElementById("cpns-timer-clock");
+    if (timerEl) {
+      timerEl.textContent = formatTimeHMS(ex.remainingSec);
+      timerEl.classList.toggle("cpns-timer-warn", ex.remainingSec <= 900 && ex.remainingSec > 300);
+      timerEl.classList.toggle("cpns-timer-urgent", ex.remainingSec <= 300);
+    }
+
+    const barEl = document.getElementById("cpns-timer-bar-fill");
+    if (barEl) {
+      barEl.style.width = `${pctLeft.toFixed(2)}%`;
+      barEl.classList.toggle("warn", ex.remainingSec <= 900 && ex.remainingSec > 300);
+      barEl.classList.toggle("urgent", ex.remainingSec <= 300);
+    }
+
+    const wibEl = document.getElementById("cpns-timer-wib");
+    if (wibEl) wibEl.textContent = formatLocalClock();
+
+    const elapsedEl = document.getElementById("cpns-timer-elapsed");
+    if (elapsedEl) elapsedEl.textContent = formatTime(elapsedSec);
+
+    const paceEl = document.getElementById("cpns-timer-pace");
+    if (paceEl) paceEl.textContent = answeredCount > 0 ? `${paceSec} dtk/soal` : "Belum dijawab";
+
+    const badgeEl = document.getElementById("cpns-timer-status-badge");
+    if (badgeEl) {
+      if (ex.isPaused) {
+        badgeEl.textContent = "⏸️ DIJEDA";
+        badgeEl.className = "cpns-rt-badge paused";
+      } else if (ex.remainingSec <= 300) {
+        badgeEl.textContent = "🚨 SISA < 5 MENIT!";
+        badgeEl.className = "cpns-rt-badge urgent";
+      } else if (ex.remainingSec <= 900) {
+        badgeEl.textContent = "⚠️ SISA < 15 MENIT";
+        badgeEl.className = "cpns-rt-badge warn";
+      } else {
+        badgeEl.textContent = "● LIVE REALTIME";
+        badgeEl.className = "cpns-rt-badge live";
+      }
+    }
+  }
+
   function startExamTimer() {
     stopExamTimer();
-    if (!cpnsState.activeExam) return;
-    cpnsState.activeExam.timerHandle = setInterval(() => {
+    const ex = cpnsState.activeExam;
+    if (!ex) return;
+    if (!ex.isPaused) {
+      ex.endTimestamp = Date.now() + ex.remainingSec * 1000;
+    }
+    updateRealtimeTimerDOM();
+    ex.timerHandle = setInterval(() => {
       if (!cpnsState.activeExam || cpnsState.view !== "exam") {
         stopExamTimer();
         return;
       }
-      cpnsState.activeExam.remainingSec -= 1;
-      const timerEl = document.getElementById("cpns-timer-clock");
-      if (timerEl) {
-        timerEl.textContent = formatTime(cpnsState.activeExam.remainingSec);
-        if (cpnsState.activeExam.remainingSec <= 300) {
-          timerEl.classList.add("cpns-timer-urgent");
-        }
-      }
-      if (cpnsState.activeExam.remainingSec <= 0) {
+      updateRealtimeTimerDOM();
+      if (!cpnsState.activeExam.isPaused && cpnsState.activeExam.remainingSec <= 0) {
         stopExamTimer();
         window.cpnsFinishAndGrade(true);
       }
-    }, 1000);
+    }, 250);
   }
+
+  window.cpnsTogglePause = function() {
+    const ex = cpnsState.activeExam;
+    if (!ex) return;
+    if (window.sfx) sfx.playClick();
+    if (!ex.isPaused) {
+      updateRealtimeTimerDOM();
+      ex.isPaused = true;
+      ex.endTimestamp = null;
+    } else {
+      ex.isPaused = false;
+      ex.endTimestamp = Date.now() + ex.remainingSec * 1000;
+    }
+    renderCpnsStudio();
+    updateRealtimeTimerDOM();
+  };
+
+  window.cpnsSetFormasi = function(formasiKey) {
+    if (!CPNS_FORMASI_RULES[formasiKey]) return;
+    if (window.sfx) sfx.playClick();
+    cpnsState.formasiKey = formasiKey;
+    saveCpnsStorage();
+    renderCpnsStudio();
+  };
+
+  window.cpnsToggleRegInfo = function() {
+    if (window.sfx) sfx.playClick();
+    cpnsState.showRegInfo = !cpnsState.showRegInfo;
+    renderCpnsStudio();
+  };
 
   // ===================================================================
   // SVG FIGURAL DIAGRAMS (6 Diagram Resmi PDF + Dynamic Adaptive Rotations)
@@ -590,32 +775,39 @@
     const pkg = (window.CPNS_PACKAGES || []).find(p => p.id === packageId);
     if (!pkg) return;
 
+    const formasi = getActiveFormasi();
     const pkgQs = bank.filter(q => q.packageId === packageId);
     let selected = [];
-    let durationMin = pkg.durationFull;
+    let durationMin = formasi.durationFullMin;
     let modeLabel = "Simulasi Full CAT BKN";
 
     if (mode === "full") {
       selected = pkgQs.slice();
-      durationMin = pkg.durationFull;
-      modeLabel = `Simulasi Full CAT (${selected.length} Soal)`;
+      durationMin = pkg.id === "paket-jadasn"
+        ? Math.round(25 * formasi.scaleFactor)
+        : formasi.durationFullMin; // 100 menit umum / 130 menit disabilitas sensorik netra
+      modeLabel = `Simulasi Full CAT (${selected.length} Soal • ${durationMin} Menit • ${formasi.shortLabel})`;
     } else if (mode === "mini") {
       selected = pickBalancedMini(pkgQs, 10);
-      durationMin = 30;
-      modeLabel = `Mini Tryout Cepat (${selected.length} Soal: 10 TWK, 10 TIU, 10 TKP)`;
+      durationMin = Math.round(28 * formasi.scaleFactor); // proporsional 30/110 dari 100 mnt (~28 mnt) atau 36 mnt netra
+      modeLabel = `Mini Tryout Cepat (${selected.length} Soal • ${durationMin} Menit • ${formasi.shortLabel})`;
     } else if (mode === "TWK" || mode === "TIU" || mode === "TKP") {
       selected = pkgQs.filter(q => q.subtest === mode);
-      durationMin = Math.max(20, Math.round(selected.length * 0.95));
-      modeLabel = `Fokus Subtes ${mode} (${selected.length} Soal)`;
+      durationMin = Math.max(18, Math.round((selected.length / 110) * formasi.durationFullMin));
+      modeLabel = `Fokus Subtes ${mode} (${selected.length} Soal • ${durationMin} Menit • ${formasi.shortLabel})`;
     }
 
     if (!selected.length) return;
+
+    const durationSec = durationMin * 60;
 
     cpnsState.activeExam = {
       id: `exam-${Date.now()}`,
       packageId,
       title: pkg.title,
       subtitle: modeLabel,
+      formasiKey: formasi.key,
+      formasiLabel: formasi.label,
       isAdaptive: false,
       adaptiveRound: 0,
       targetTopics: [],
@@ -624,8 +816,10 @@
       answers: {},
       flagged: {},
       currentIndex: 0,
-      durationSec: durationMin * 60,
-      remainingSec: durationMin * 60,
+      durationSec,
+      remainingSec: durationSec,
+      endTimestamp: Date.now() + durationSec * 1000,
+      isPaused: false,
       timerHandle: null,
       startedAt: Date.now(),
       showConfirmModal: false,
@@ -650,6 +844,7 @@
     const res = cpnsState.lastResult;
     if (!res) return;
 
+    const formasi = getActiveFormasi();
     const targetCount = cpnsState.adaptiveSize || 15;
     const bank = window.CPNS_QUESTION_BANK || [];
     const seenSet = new Set(cpnsState.seenIds || []);
@@ -727,13 +922,16 @@
     picked.sort((a, b) => (subOrder[a.subtest] || 9) - (subOrder[b.subtest] || 9));
 
     const nextRound = (res.adaptiveRound || 0) + 1;
-    const durationMin = Math.max(12, Math.round(picked.length * 1.1));
+    const durationMin = Math.max(12, Math.round((picked.length / 110) * formasi.durationFullMin * 1.15));
+    const durationSec = durationMin * 60;
 
     cpnsState.activeExam = {
       id: `adaptive-${Date.now()}`,
       packageId: "adaptive",
       title: `🚀 Tryout Adaptif Realtime — Putaran #${nextRound}`,
-      subtitle: `Soal BARU khusus menguatkan ${focusTopics.length} materi yang belum dikuasai (${picked.length} Soal)`,
+      subtitle: `Soal BARU khusus ${focusTopics.length} materi lemah (${picked.length} Soal • ${durationMin} Menit • ${formasi.shortLabel})`,
+      formasiKey: formasi.key,
+      formasiLabel: formasi.label,
       isAdaptive: true,
       adaptiveRound: nextRound,
       targetTopics: focusTopics,
@@ -742,8 +940,10 @@
       answers: {},
       flagged: {},
       currentIndex: 0,
-      durationSec: durationMin * 60,
-      remainingSec: durationMin * 60,
+      durationSec,
+      remainingSec: durationSec,
+      endTimestamp: Date.now() + durationSec * 1000,
+      isPaused: false,
       timerHandle: null,
       startedAt: Date.now(),
       showConfirmModal: false,
@@ -766,6 +966,7 @@
     if (!q) return;
     cpnsState.activeExam.answers[q.id] = letter;
     renderCpnsStudio();
+    updateRealtimeTimerDOM();
   };
 
   window.cpnsToggleFlag = function() {
@@ -775,6 +976,7 @@
     if (!q) return;
     cpnsState.activeExam.flagged[q.id] = !cpnsState.activeExam.flagged[q.id];
     renderCpnsStudio();
+    updateRealtimeTimerDOM();
   };
 
   window.cpnsJumpTo = function(idx) {
@@ -783,6 +985,7 @@
     if (window.sfx) sfx.playClick();
     cpnsState.activeExam.currentIndex = idx;
     renderCpnsStudio();
+    updateRealtimeTimerDOM();
   };
 
   window.cpnsSetNavFilter = function(sub) {
@@ -790,6 +993,7 @@
     if (window.sfx) sfx.playClick();
     cpnsState.activeExam.navFilter = sub;
     renderCpnsStudio();
+    updateRealtimeTimerDOM();
   };
 
   window.cpnsOpenConfirmFinish = function() {
@@ -797,6 +1001,7 @@
     if (window.sfx) sfx.playClick();
     cpnsState.activeExam.showConfirmModal = true;
     renderCpnsStudio();
+    updateRealtimeTimerDOM();
   };
 
   window.cpnsCloseConfirmFinish = function() {
@@ -804,6 +1009,7 @@
     if (window.sfx) sfx.playClick();
     cpnsState.activeExam.showConfirmModal = false;
     renderCpnsStudio();
+    updateRealtimeTimerDOM();
   };
 
   window.cpnsExitExam = function() {
@@ -814,12 +1020,15 @@
   };
 
   // ===================================================================
-  // PENILAIAN RESMI & ANALISIS DIAGNOSTIK REALTIME
+  // PENILAIAN RESMI (KEPMENPAN-RB NO. 674 TAHUN 2026) & ANALISIS DIAGNOSTIK
   // ===================================================================
   window.cpnsFinishAndGrade = function(autoTimeout) {
     const ex = cpnsState.activeExam;
     if (!ex) return;
+    updateRealtimeTimerDOM();
     stopExamTimer();
+
+    const formasi = CPNS_FORMASI_RULES[ex.formasiKey] || getActiveFormasi();
 
     const subStats = {
       TWK: { count: 0, correct: 0, score: 0, maxScore: 0, pg: 0, passed: true },
@@ -880,18 +1089,46 @@
       }
     });
 
-    // Proportional Passing Grade (Official KemenPAN-RB: TWK 65/150, TIU 80/175, TKP 166/225)
-    subStats.TWK.pg = subStats.TWK.count > 0 ? Math.round((65 / 150) * subStats.TWK.maxScore) : 0;
-    subStats.TIU.pg = subStats.TIU.count > 0 ? Math.round((80 / 175) * subStats.TIU.maxScore) : 0;
-    subStats.TKP.pg = subStats.TKP.count > 0 ? Math.round((166 / 225) * subStats.TKP.maxScore) : 0;
-
-    subStats.TWK.passed = subStats.TWK.count === 0 || subStats.TWK.score >= subStats.TWK.pg;
-    subStats.TIU.passed = subStats.TIU.count === 0 || subStats.TIU.score >= subStats.TIU.pg;
-    subStats.TKP.passed = subStats.TKP.count === 0 || subStats.TKP.score >= subStats.TKP.pg;
-
     const totalScore = subStats.TWK.score + subStats.TIU.score + subStats.TKP.score;
     const totalMax = subStats.TWK.maxScore + subStats.TIU.maxScore + subStats.TKP.maxScore;
-    const overallPassed = subStats.TWK.passed && subStats.TIU.passed && subStats.TKP.passed;
+
+    // Official KepmenPAN-RB No. 674 Tahun 2026 Lampiran II Passing Grade Logic
+    let totalPgTarget = null;
+    let overallPassed = false;
+
+    if (formasi.ruleType === "per-subtest") {
+      // Kebutuhan Umum: TWK >= 65/150, TIU >= 80/175, TKP >= 166/225
+      subStats.TWK.pg = subStats.TWK.count > 0 ? Math.round((65 / 150) * subStats.TWK.maxScore) : 0;
+      subStats.TIU.pg = subStats.TIU.count > 0 ? Math.round((80 / 175) * subStats.TIU.maxScore) : 0;
+      subStats.TKP.pg = subStats.TKP.count > 0 ? Math.round((166 / 225) * subStats.TKP.maxScore) : 0;
+
+      subStats.TWK.passed = subStats.TWK.count === 0 || subStats.TWK.score >= subStats.TWK.pg;
+      subStats.TIU.passed = subStats.TIU.count === 0 || subStats.TIU.score >= subStats.TIU.pg;
+      subStats.TKP.passed = subStats.TKP.count === 0 || subStats.TKP.score >= subStats.TKP.pg;
+
+      overallPassed = subStats.TWK.passed && subStats.TIU.passed && subStats.TKP.passed;
+    } else if (formasi.ruleType === "cumulative-tiu") {
+      // Cum Laude/Diaspora (Kumulatif >= 311, TIU >= 85) atau Disabilitas/Netra/Papua (Kumulatif >= 286, TIU >= 60)
+      totalPgTarget = Math.round((formasi.pgTotal / 550) * totalMax);
+      subStats.TWK.pg = 0;
+      subStats.TKP.pg = 0;
+      subStats.TIU.pg = subStats.TIU.count > 0 ? Math.round((formasi.pgTIU / 175) * subStats.TIU.maxScore) : 0;
+
+      subStats.TWK.passed = true;
+      subStats.TKP.passed = true;
+      subStats.TIU.passed = subStats.TIU.count === 0 || subStats.TIU.score >= subStats.TIU.pg;
+
+      overallPassed = (totalScore >= totalPgTarget) && subStats.TIU.passed;
+    } else {
+      // Olahragawan Berprestasi (kompetitif)
+      subStats.TWK.pg = 0;
+      subStats.TIU.pg = 0;
+      subStats.TKP.pg = 0;
+      subStats.TWK.passed = true;
+      subStats.TIU.passed = true;
+      subStats.TKP.passed = true;
+      overallPassed = totalScore > 0;
+    }
 
     const topicStats = Object.values(topicMap).map(ts => {
       const pct = ts.maxScore > 0 ? Math.round((ts.score / ts.maxScore) * 100) : 0;
@@ -907,16 +1144,23 @@
     }).sort((a, b) => a.pct - b.pct);
 
     const timeSpentSec = Math.max(1, ex.durationSec - ex.remainingSec);
+    const avgSecPerQ = ex.questions.length > 0 ? Math.round(timeSpentSec / ex.questions.length) : 0;
 
     const resultObj = {
       id: ex.id,
       timestamp: Date.now(),
       title: ex.title,
       subtitle: ex.subtitle,
+      formasiKey: formasi.key,
+      formasiLabel: formasi.label,
+      formasiSummary: formasi.summary,
+      totalPgTarget,
       isAdaptive: ex.isAdaptive,
       adaptiveRound: ex.adaptiveRound,
       autoTimeout: !!autoTimeout,
+      durationSec: ex.durationSec,
       timeSpentSec,
+      avgSecPerQ,
       totalScore,
       totalMax,
       totalPct: totalMax > 0 ? Math.round((totalScore / totalMax) * 100) : 0,
@@ -932,6 +1176,7 @@
       timestamp: resultObj.timestamp,
       title: resultObj.title,
       subtitle: resultObj.subtitle,
+      formasiLabel: formasi.shortLabel,
       isAdaptive: resultObj.isAdaptive,
       adaptiveRound: resultObj.adaptiveRound,
       totalScore,
@@ -1031,118 +1276,447 @@
   }
 
   // ===================================================================
-  // RENDER COMPONENT: COLORFUL STUDY MATERIAL CARD
+  // RENDER COMPONENT: SMART NOTES CPNS 2027 (SPIRAL NOTEBOOK SHEET!)
   // ===================================================================
+  function highlightCriticalWords(str) {
+    const escaped = escapeHtml(str || "");
+    // Highlight emphatic UPPERCASE keywords (TIDAK, JANGAN, WAJIB, SALAH, BUKAN, dll.) with bright yellow stabilo!
+    return escaped.replace(
+      /\b(TIDAK|JANGAN|WAJIB|SALAH|BUKAN|HARAM|SELALU|PASTI|MAHKAMAH AGUNG|KEADILAN DISTRIBUTIF|DILARANG|KONKUREN|ABSOLUT|SKALA PRIORITAS|INTEGRASI|PROFESI|LITERASI)\b/g,
+      '<mark class="sn-mark">$1</mark>'
+    );
+  }
+
+  function renderSmartNotesLeftEmblem(subtest) {
+    if (subtest === "TWK") {
+      // Cute Golden Shield / Garuda-inspired Badge SVG
+      return `
+        <svg viewBox="0 0 64 64" class="sn-emblem-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="snGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 20 Q4 26 10 38 Q16 48 24 44 L22 24 Z" fill="url(#snGold)" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M52 20 Q60 26 54 38 Q48 48 40 44 L42 24 Z" fill="url(#snGold)" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="32" cy="14" r="7" fill="url(#snGold)" stroke="#451a03" stroke-width="2.2"/>
+          <path d="M21 21 L43 21 L41 42 Q32 52 23 42 Z" fill="#fef9c3" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M22 22 L32 22 L32 32 L22 32 Z" fill="#ef4444"/>
+          <path d="M32 32 L42 32 L42 42 L32 42 Z" fill="#ef4444"/>
+          <polygon points="32,26 33.8,30.5 38.5,30.8 34.8,33.8 36,38.4 32,35.8 28,38.4 29.2,33.8 25.5,30.8 30.2,30.5" fill="#facc15" stroke="#451a03" stroke-width="1.3"/>
+          <path d="M18 52 Q32 59 46 52" fill="none" stroke="#451a03" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M20 51 Q32 57 44 51" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+    if (subtest === "TIU") {
+      // Cute Pastel Brain & Sparkle Stars SVG
+      return `
+        <svg viewBox="0 0 64 64" class="sn-emblem-svg" aria-hidden="true">
+          <circle cx="32" cy="34" r="22" fill="#e0f2fe" stroke="#1e3a8a" stroke-width="2.4"/>
+          <path d="M20 34 C18 24 27 18 32 23 C37 18 46 24 44 34 C47 41 39 48 32 44 C25 48 17 41 20 34 Z" fill="#fbcfe8" stroke="#4c1d95" stroke-width="2.2"/>
+          <path d="M32 23 L32 44 M24 30 Q28 33 24 37 M40 30 Q36 33 40 37" fill="none" stroke="#4c1d95" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="52,10 54,15 59,16 54.5,19 56,24 52,21 48,24 49.5,19 45,16 50,15" fill="#fde047" stroke="#451a03" stroke-width="1.4"/>
+        </svg>
+      `;
+    }
+    // TKP: Cute Harmony Heart-Shield SVG
+    return `
+      <svg viewBox="0 0 64 64" class="sn-emblem-svg" aria-hidden="true">
+        <circle cx="32" cy="34" r="22" fill="#dcfce7" stroke="#065f46" stroke-width="2.4"/>
+        <path d="M32 47 C20 39 16 31 19 24 C22 18 29 19 32 25 C35 19 42 18 45 24 C48 31 44 39 32 47 Z" fill="#fb7185" stroke="#4c0519" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="26" cy="27" r="2.2" fill="#ffffff"/>
+        <polygon points="52,11 54,16 59,17 54.5,20 56,25 52,22 48,25 49.5,20 45,17 50,16" fill="#fde047" stroke="#451a03" stroke-width="1.4"/>
+      </svg>
+    `;
+  }
+
+  function renderSmartNotesRightDoodle(subtest) {
+    if (subtest === "TWK") {
+      // Cute Waving Merah Putih Flag + Leaf Accent SVG
+      return `
+        <svg viewBox="0 0 64 64" class="sn-flag-svg" aria-hidden="true">
+          <line x1="16" y1="12" x2="11" y2="56" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="16.5" cy="10" r="3.5" fill="#facc15" stroke="#451a03" stroke-width="1.8"/>
+          <path d="M16 15 Q32 10 49 17 L46 29 Q30 23 14.5 27 Z" fill="#ef4444" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14.5 27 Q30 23 46 29 L43.5 40 Q28 34 13 38 Z" fill="#ffffff" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M40 50 Q48 42 54 46 Q48 54 40 50 Z" fill="#86efac" stroke="#14532d" stroke-width="1.6"/>
+        </svg>
+      `;
+    }
+    if (subtest === "TIU") {
+      // Cute Rocket & Lightbulb SVG
+      return `
+        <svg viewBox="0 0 64 64" class="sn-flag-svg" aria-hidden="true">
+          <path d="M32 10 C42 18 45 32 42 44 L22 44 C19 32 22 18 32 10 Z" fill="#7dd3fc" stroke="#1e3a8a" stroke-width="2.2"/>
+          <circle cx="32" cy="28" r="6" fill="#fef08a" stroke="#1e3a8a" stroke-width="2"/>
+          <path d="M22 38 L14 48 L24 45 Z M42 38 L50 48 L40 45 Z" fill="#f472b6" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M27 46 Q32 58 37 46 Z" fill="#fb923c" stroke="#7c2d12" stroke-width="1.8"/>
+        </svg>
+      `;
+    }
+    // TKP: Cute Trophy Star SVG
+    return `
+      <svg viewBox="0 0 64 64" class="sn-flag-svg" aria-hidden="true">
+        <path d="M18 16 L46 16 L43 33 Q32 44 21 33 Z" fill="#fde047" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M18 20 Q10 21 12 29 Q14 33 20 31 M46 20 Q54 21 52 29 Q50 33 44 31" fill="none" stroke="#451a03" stroke-width="2.2"/>
+        <rect x="28" y="40" width="8" height="9" fill="#f59e0b" stroke="#451a03" stroke-width="2"/>
+        <rect x="21" y="49" width="22" height="6" rx="3" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+        <polygon points="32,20 34,25 39,25.5 35,28.5 36.2,33 32,30.5 27.8,33 29,28.5 25,25.5 30,25" fill="#ffffff" stroke="#451a03" stroke-width="1.3"/>
+      </svg>
+    `;
+  }
+
+  function renderClipboardClipSvg() {
+    return `
+      <svg viewBox="0 0 60 22" class="sn-clip-svg" aria-hidden="true">
+        <rect x="14" y="6" width="32" height="13" rx="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.2"/>
+        <circle cx="30" cy="7" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+        <circle cx="30" cy="7" r="2" fill="#475569"/>
+      </svg>
+    `;
+  }
+
+  function renderBooksStackSvg(subtest) {
+    const cover = subtest === "TWK" ? "#ef4444" : (subtest === "TIU" ? "#3b82f6" : "#10b981");
+    const spine = subtest === "TWK" ? "#facc15" : (subtest === "TIU" ? "#a855f7" : "#f472b6");
+    return `
+      <svg viewBox="0 0 76 74" class="sn-books-svg" aria-hidden="true">
+        <path d="M12 52 L56 44 L66 54 L22 64 Z" fill="#60a5fa" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M12 52 L22 64 L22 70 L12 58 Z" fill="#3b82f6" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M14 40 L58 32 L68 42 L24 52 Z" fill="${spine}" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M22 10 L50 6 L58 38 L30 44 Z" fill="${cover}" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M22 10 L30 44 L24 45 L16 12 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="40" cy="24" r="6" fill="#fde047" stroke="#1e293b" stroke-width="1.6"/>
+        <path d="M6 34 Q10 26 16 32" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M60 28 Q68 22 70 30" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  function renderLightbulbSvg() {
+    return `
+      <svg viewBox="0 0 56 64" class="sn-bulb-svg" aria-hidden="true">
+        <line x1="28" y1="3" x2="28" y2="9" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="10" y1="12" x2="15" y2="16" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="46" y1="12" x2="41" y2="16" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="5" y1="28" x2="11" y2="28" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="51" y1="28" x2="45" y2="28" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M28 13 C18 13 13 21 15 30 C16.5 36 20 39 21 44 L35 44 C36 39 39.5 36 41 30 C43 21 38 13 28 13 Z" fill="#fde047" stroke="#1e293b" stroke-width="2.3" stroke-linejoin="round"/>
+        <rect x="21" y="45" width="14" height="5" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+        <rect x="23" y="51" width="10" height="4" rx="2" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+        <path d="M24 30 Q28 24 32 30" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  function renderWarningSvg() {
+    return `
+      <svg viewBox="0 0 52 48" class="sn-warn-svg" aria-hidden="true">
+        <path d="M26 4 L49 43 Q50 45 47 45 L5 45 Q2 45 3 43 Z" fill="#fde047" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="26" y1="17" x2="26" y2="30" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="26" cy="37" r="2.6" fill="#1e293b"/>
+      </svg>
+    `;
+  }
+
   function renderMaterialCard(topicName, mat, diagnosticStat) {
     if (!mat) return "";
-    const statusBadge = diagnosticStat
-      ? (diagnosticStat.status === "weak"
-          ? `<span class="cpns-mat-priority red">🔴 Prioritas Utama (${diagnosticStat.pct}%)</span>`
-          : diagnosticStat.status === "medium"
-            ? `<span class="cpns-mat-priority yellow">🟡 Perlu Diasah (${diagnosticStat.pct}%)</span>`
-            : `<span class="cpns-mat-priority green">🟢 Sudah Kuat (${diagnosticStat.pct}%)</span>`)
-      : `<span class="cpns-mat-priority info">${mat.subtest}</span>`;
 
-    const hlClasses = ["cpns-hl-yellow", "cpns-hl-pink", "cpns-hl-mint", "cpns-hl-cyan"];
+    const pageNum = mat.pageNum || 1;
+    const subLower = (mat.subtest || "TWK").toLowerCase();
+    const ribbonTitle = mat.ribbonTitle || mat.title;
+    const secATitle = mat.sectionATitle || "A. Ringkasan Inti & Konsep Kunci";
+    const secAIntro = mat.sectionAIntro || mat.ringkasan;
+    const clipboards = (mat.clipboards && mat.clipboards.length)
+      ? mat.clipboards
+      : (mat.wajibHafal || []).slice(0, 3).map((w, idx) => ({
+          title: `Poin Kunci ${idx + 1}`,
+          icon: ["⭐", "📜", "🌱"][idx % 3],
+          text: w
+        }));
+
+    const flowLabel = mat.flowLabel || "Contoh Penerapan:";
+    const flowSteps = (mat.flowSteps && mat.flowSteps.length)
+      ? mat.flowSteps
+      : [
+          { icon: "📌", label: "Konsep:", text: (mat.ringkasan || "").slice(0, 58) + "..." },
+          { icon: "⚡", label: "Trik Cepat:", text: (mat.carcep || "").slice(0, 62) + "..." },
+          { icon: "✅", label: "Target:", text: "Jawab akurat & hemat waktu!" }
+        ];
+
+    const secBTitle = mat.sectionBTitle || "B. Poin Wajib Hafal & Trik Cepat";
+    const secBIntro = mat.sectionBIntro || mat.carcep || "";
+    const secBSub = mat.sectionBSub || "Poin Hafalan Utama";
+    const arrowPoints = (mat.arrowPoints && mat.arrowPoints.length)
+      ? mat.arrowPoints
+      : (mat.wajibHafal || []).map((pt, i) => {
+          const ci = pt.indexOf(":");
+          return {
+            icon: ["🌍", "🎯", "⚙️", "💡"][i % 4],
+            label: ci > 0 && ci < 32 ? pt.slice(0, ci) : `Poin ${i + 1}`,
+            text: ci > 0 && ci < 32 ? pt.slice(ci + 1).trim() : pt
+          };
+        });
+
+    const pentingText = mat.penting || mat.jebakan || "";
+
+    const diagRibbon = diagnosticStat
+      ? (diagnosticStat.status === "weak"
+          ? `<span class="sn-diag-pill red">🔴 Prioritas Belajar (${diagnosticStat.pct}%)</span>`
+          : diagnosticStat.status === "medium"
+            ? `<span class="sn-diag-pill yellow">🟡 Perlu Diasah (${diagnosticStat.pct}%)</span>`
+            : `<span class="sn-diag-pill green">🟢 Sudah Kuat (${diagnosticStat.pct}%)</span>`)
+      : "";
+
+    const clipColors = ["blue", "pink", "green"];
+    const flowColors = ["yellow", "blue", "green"];
+    const rowColors = ["purple", "pink", "green", "sky"];
+
+    // 14 spiral binder rings down the left side
+    const spiralRings = Array.from({ length: 14 }, () => `<span class="sn-coil-ring"></span>`).join("");
 
     return `
-      <div class="cpns-material-card theme-${mat.colorTheme || 'sky'}">
-        <div class="cpns-mat-header">
-          <div class="cpns-mat-title-wrap">
-            <span class="cpns-mat-icon">${mat.icon}</span>
-            <div>
-              <div class="cpns-mat-subtag">${mat.subtest} • Ringkasan & Hafalan Wajib</div>
-              <h4 class="cpns-mat-title">${escapeHtml(mat.title)}</h4>
+      <article class="sn-sheet sn-sub-${subLower}">
+        <!-- LEFT SPIRAL COIL BINDER -->
+        <div class="sn-spiral-rail" aria-hidden="true">${spiralRings}</div>
+
+        <!-- NOTEBOOK INNER CONTENT -->
+        <div class="sn-page-body">
+          <!-- TOP HEADER ROW: EMBLEM + SMART NOTES PILLS + HAL. X + FLAG -->
+          <div class="sn-top-bar">
+            <div class="sn-top-left">
+              ${renderSmartNotesLeftEmblem(mat.subtest)}
+            </div>
+
+            <div class="sn-top-center">
+              <div class="sn-pills-row">
+                <span class="sn-pill-brand">SMART NOTES CPNS 2027</span>
+                <span class="sn-pill-sub sn-pill-${subLower}">SKD – ${escapeHtml(mat.subtest)}</span>
+                ${diagRibbon}
+              </div>
+
+              <!-- CURVED LAVENDER RIBBON BANNER -->
+              <div class="sn-ribbon-wrap">
+                <span class="sn-sparkle left">✦</span>
+                <h4 class="sn-ribbon-banner">${escapeHtml(ribbonTitle)}</h4>
+                <span class="sn-sparkle right">✦</span>
+              </div>
+            </div>
+
+            <div class="sn-top-right">
+              <span class="sn-page-tag">Hal. ${pageNum}</span>
+              ${renderSmartNotesRightDoodle(mat.subtest)}
             </div>
           </div>
-          ${statusBadge}
+
+          <!-- SECTION A: YELLOW HIGHLIGHTER PILL + INTRO + 3 CLIPBOARD CARDS -->
+          <div class="sn-section-a">
+            <div class="sn-sec-pill-row">
+              <span class="sn-sec-pill">${escapeHtml(secATitle)}</span>
+              <span class="sn-rays" aria-hidden="true">彡</span>
+            </div>
+
+            <div class="sn-intro-bubble">
+              ${escapeHtml(secAIntro)}
+            </div>
+
+            <!-- 3 PASTEL CLIPBOARD CARDS (BLUE / PINK / GREEN) -->
+            <div class="sn-clipboards-grid">
+              ${clipboards.slice(0, 3).map((cb, idx) => `
+                <div class="sn-clip-card clip-${clipColors[idx % 3]}">
+                  <div class="sn-clip-top">${renderClipboardClipSvg()}</div>
+                  <div class="sn-clip-title-pill">
+                    <span class="sn-mini-rays">✨</span> ${escapeHtml(cb.title)}
+                  </div>
+                  <p class="sn-clip-text">${escapeHtml(cb.text)}</p>
+                  <div class="sn-clip-corner-icon">${cb.icon || "⭐"}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <!-- CONTOH PENERAPAN / ALUR CEPAT FLOW STRIP -->
+            <div class="sn-flow-wrap">
+              <div class="sn-flow-tag">${escapeHtml(flowLabel)}</div>
+              <div class="sn-flow-row">
+                ${flowSteps.slice(0, 3).map((st, idx) => `
+                  <div class="sn-flow-box flow-${flowColors[idx % 3]}">
+                    <span class="sn-flow-ico">${st.icon || "📌"}</span>
+                    <div class="sn-flow-txt">
+                      <strong>${escapeHtml(st.label)}</strong>
+                      <span>${escapeHtml(st.text)}</span>
+                    </div>
+                  </div>
+                  ${idx < Math.min(flowSteps.length, 3) - 1 ? `<div class="sn-flow-arrow" aria-hidden="true">➜</div>` : ""}
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <!-- PURPLE DOODLE DIVIDER -->
+          <div class="sn-divider"></div>
+
+          <!-- SECTION B: YELLOW HIGHLIGHTER PILL + BOOKS DOODLE + HORIZONTAL ARROW ROWS -->
+          <div class="sn-section-b">
+            <div class="sn-sec-pill-row center">
+              <span class="sn-rays left" aria-hidden="true">彡</span>
+              <span class="sn-sec-pill">${escapeHtml(secBTitle)}</span>
+              <span class="sn-rays" aria-hidden="true">彡</span>
+            </div>
+
+            <div class="sn-secb-intro-row">
+              <div class="sn-secb-art">${renderBooksStackSvg(mat.subtest)}</div>
+              <div class="sn-secb-intro-text">
+                <p>${escapeHtml(secBIntro)}</p>
+                <div class="sn-sub-lavender-pill">${escapeHtml(secBSub)}</div>
+              </div>
+            </div>
+
+            <!-- HORIZONTAL ARROW ROWS + GLOWING LIGHTBULB -->
+            <div class="sn-arrow-area">
+              <div class="sn-arrow-rows">
+                ${arrowPoints.map((ap, idx) => `
+                  <div class="sn-arrow-row row-${rowColors[idx % rowColors.length]}">
+                    <span class="sn-row-ico">${ap.icon || "🌟"}</span>
+                    <span class="sn-row-pill pill-${rowColors[idx % rowColors.length]}">${escapeHtml(ap.label)}</span>
+                    <span class="sn-row-arrow" aria-hidden="true">➔</span>
+                    <span class="sn-row-desc">${highlightCriticalWords(ap.text)}</span>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="sn-bulb-wrap" title="Poin Wajib Hafal!">${renderLightbulbSvg()}</div>
+            </div>
+          </div>
+
+          <!-- BOTTOM DASHED PINK "PENTING!" WARNING BOX -->
+          <div class="sn-penting-box">
+            <div class="sn-penting-left">
+              ${renderWarningSvg()}
+              <strong>Penting!</strong>
+            </div>
+            <div class="sn-penting-sep"></div>
+            <div class="sn-penting-text">
+              ${highlightCriticalWords(pentingText)}
+            </div>
+          </div>
         </div>
-
-        <div class="cpns-mat-body">
-          <div class="cpns-mat-block">
-            <div class="cpns-mat-block-label">📌 Konsep Inti (Ringkas & Jelas)</div>
-            <p class="cpns-mat-prose">${escapeHtml(mat.ringkasan)}</p>
-          </div>
-
-          <div class="cpns-mat-block hafalan-block">
-            <div class="cpns-mat-block-label">🌟 POIN WAJIB HAFAL! (Highlight Penting)</div>
-            <ul class="cpns-hafalan-list">
-              ${(mat.wajibHafal || []).map((pt, i) => {
-                const colonIdx = pt.indexOf(":");
-                const hlCls = hlClasses[i % hlClasses.length];
-                if (colonIdx > 0 && colonIdx < 65) {
-                  const head = escapeHtml(pt.slice(0, colonIdx + 1));
-                  const tail = escapeHtml(pt.slice(colonIdx + 1));
-                  return `<li><mark class="${hlCls}">${head}</mark>${tail}</li>`;
-                }
-                return `<li><mark class="${hlCls}">${escapeHtml(pt)}</mark></li>`;
-              }).join("")}
-            </ul>
-          </div>
-
-          <div class="cpns-mat-two-col">
-            <div class="cpns-tip-box carcep">
-              <div class="cpns-tip-head">⚡ Trik Cepat (Carcep CAT)</div>
-              <p>${escapeHtml(mat.carcep)}</p>
-            </div>
-            <div class="cpns-tip-box trap">
-              <div class="cpns-tip-head">⚠️ Jebakan yang Harus Dihindari</div>
-              <p>${escapeHtml(mat.jebakan)}</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      </article>
     `;
   }
 
   // ===================================================================
-  // VIEW 1: DASHBOARD HUB CPNS
+  // VIEW 1: DASHBOARD HUB CPNS (KEPMENPAN-RB NO. 674 TAHUN 2026)
   // ===================================================================
   function renderHubView() {
     const packages = window.CPNS_PACKAGES || [];
     const bank = window.CPNS_QUESTION_BANK || [];
     const history = cpnsState.history || [];
+    const formasi = getActiveFormasi();
+    const miniMin = Math.round(28 * formasi.scaleFactor);
 
     return `
       <!-- HERO BANNER -->
       <div class="cpns-hero-banner">
         <div class="cpns-hero-top">
-          <span class="cpns-hero-pill">🏛️ SIMULASI CAT BKN • KISI-KISI KEMENPAN-RB 2026/2027</span>
+          <span class="cpns-hero-pill">🏛️ SIMULASI CAT BKN • KEPMENPAN-RB NO. 674 TAHUN 2026</span>
           ${renderFontBar()}
         </div>
         <h2 class="cpns-calligraphy-title">✨ Gerbang Sukses SKD CPNS 2026/2027 ✨</h2>
         <p class="cpns-hero-desc">
-          Latihan Tryout CAT berbasis <strong>355 Soal HOTS Asli</strong> (Arsip Bab 28, 29, 30 &amp; E-Book Sukses CPNS JadiASN)
-          <strong>tanpa bocoran kunci selama ujian</strong>, dilanjutkan <strong>Penilaian Passing Grade Realtime</strong>,
-          <strong>Materi &amp; Hafalan Warna-Warni</strong> sesuai kelemahanmu, dan <strong>Generator Tryout Adaptif Otomatis</strong>!
+          Latihan Tryout CAT berbasis <strong>355 Soal HOTS Asli</strong> dengan <strong>Timer Realtime Resmi</strong>
+          (<strong>100 Menit Umum</strong> / <strong>130 Menit Disabilitas Netra</strong> sesuai <strong>KepmenPAN-RB 674/2026</strong>),
+          <strong>tanpa bocoran kunci selama ujian</strong>, dilanjutkan <strong>Smart Notes CPNS 2027 warna-warni</strong> sesuai kelemahanmu,
+          dan <strong>Tryout Adaptif Realtime</strong>!
         </p>
+
+        <!-- PILIH JENIS KEBUTUHAN / FORMASI RESMI KEPMENPAN-RB 674/2026 -->
+        <div class="cpns-formasi-selector">
+          <div class="cpns-formasi-head">
+            <span>📜 <strong>Pilih Formasi / Jenis Kebutuhan</strong> (Timer &amp; Nilai Ambang Batas Otomatis Sesuai KepmenPAN-RB No. 674/2026):</span>
+            <button type="button" class="cpns-reg-toggle-btn" onclick="cpnsToggleRegInfo()">
+              ${cpnsState.showRegInfo ? "🔽 Tutup Ringkasan KepmenPAN-RB 674/2026" : "📖 Lihat Aturan Resmi PDF 674/2026"}
+            </button>
+          </div>
+          <div class="cpns-formasi-pills">
+            ${Object.values(CPNS_FORMASI_RULES).map(f => `
+              <button type="button"
+                      class="cpns-formasi-pill ${cpnsState.formasiKey === f.key ? 'active' : ''}"
+                      onclick="cpnsSetFormasi('${f.key}')">
+                ${f.icon} ${escapeHtml(f.shortLabel)}
+              </button>
+            `).join("")}
+          </div>
+          <div class="cpns-formasi-active-note">
+            ✅ <strong>Aktif: ${escapeHtml(formasi.label)}</strong> — ${escapeHtml(formasi.summary)}
+          </div>
+        </div>
+
+        ${cpnsState.showRegInfo ? `
+          <div class="cpns-reg-drawer">
+            <h4>📜 Ringkasan Resmi KepmenPAN-RB Nomor 674 Tahun 2026 (20 November 2026)</h4>
+            <div class="cpns-reg-grid">
+              <div class="cpns-reg-box">
+                <strong>⏱️ Durasi Waktu SKD (Lampiran I Huruf F.2)</strong>
+                <ul>
+                  <li><strong>100 Menit (01:40:00)</strong> untuk Kebutuhan Umum, Cum Laude, Diaspora, Disabilitas Non-Netra, Putra/Putri Papua, &amp; Olahragawan.</li>
+                  <li><strong>130 Menit (02:10:00)</strong> khusus pelamar <strong>Penyandang Disabilitas Sensorik Netra</strong> pada kebutuhan khusus disabilitas.</li>
+                </ul>
+              </div>
+              <div class="cpns-reg-box">
+                <strong>📝 Jumlah Soal &amp; Pembobotan SKD (110 Soal • Maks 550)</strong>
+                <ul>
+                  <li><strong>TWK (30 soal):</strong> Benar = 5, Salah/Kosong = 0 (Maks 150).</li>
+                  <li><strong>TIU (35 soal):</strong> Benar = 5, Salah/Kosong = 0 (Maks 175).</li>
+                  <li><strong>TKP (45 soal):</strong> Skala 1 s.d. 5, Tidak menjawab = 0 (Maks 225).</li>
+                </ul>
+              </div>
+              <div class="cpns-reg-box">
+                <strong>🎯 Nilai Ambang Batas SKD (Lampiran II)</strong>
+                <ul>
+                  <li><strong>Kebutuhan Umum:</strong> TWK ≥ 65, TIU ≥ 80, TKP ≥ 166.</li>
+                  <li><strong>Cum Laude &amp; Diaspora:</strong> Kumulatif SKD ≥ 311 &amp; TIU ≥ 85.</li>
+                  <li><strong>Disabilitas &amp; Putra/Putri Papua:</strong> Kumulatif SKD ≥ 286 &amp; TIU ≥ 60.</li>
+                  <li><strong>Olahragawan Berprestasi:</strong> Berdasarkan nilai terendah pelamar kebutuhan khusus tersebut.</li>
+                </ul>
+              </div>
+              <div class="cpns-reg-box">
+                <strong>📌 Info Tambahan SKB (Lampiran I Huruf G)</strong>
+                <ul>
+                  <li>Durasi SKB CAT BKN: <strong>90 Menit</strong> (Umum) atau <strong>120 Menit</strong> (Disabilitas Sensorik Netra).</li>
+                  <li>Jumlah soal SKB: <strong>80 soal</strong> (dominan hitung) atau <strong>100 soal</strong> (non-hitung), Benar = 5, Salah = 0.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        ` : ""}
 
         <div class="cpns-pg-strip">
           <div class="cpns-pg-chip twk">
             <span class="pg-tag">🇮🇩 TWK</span>
-            <strong>PG ≥ 65</strong>
+            <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 65" : "Maks 150"}</strong>
             <small>30 Soal • Benar +5</small>
           </div>
           <div class="cpns-pg-chip tiu">
             <span class="pg-tag">🧠 TIU</span>
-            <strong>PG ≥ 80</strong>
+            <strong>${formasi.pgTIU > 0 ? `PG ≥ ${formasi.pgTIU}` : "Kompetitif"}</strong>
             <small>35 Soal • Benar +5</small>
           </div>
           <div class="cpns-pg-chip tkp">
             <span class="pg-tag">🤝 TKP</span>
-            <strong>PG ≥ 166</strong>
+            <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 166" : "Maks 225"}</strong>
             <small>45 Soal • Skor 1–5</small>
           </div>
           <div class="cpns-pg-chip total">
-            <span class="pg-tag">🏆 MAKSIMAL</span>
-            <strong>550 Poin</strong>
-            <small>Durasi 100 Menit</small>
+            <span class="pg-tag">⏱️ TIMER REALTIME</span>
+            <strong>${formasi.durationFullMin} Menit</strong>
+            <small>${formasi.pgTotal ? `Kumulatif ≥ ${formasi.pgTotal} / 550` : "Maksimal 550 Poin"}</small>
           </div>
         </div>
 
         <div class="cpns-hero-actions">
           <button type="button" class="cpns-cta-rainbow" onclick="cpnsGoView('materials')">
-            🌈 Buka Pustaka Materi &amp; Hafalan Warna-Warni (21 Topik)
+            📓 Buka Smart Notes CPNS 2027 Warna-Warni (21 Halaman)
           </button>
           ${cpnsState.lastResult ? `
             <button type="button" class="cpns-cta-secondary" onclick="cpnsGoView('result')">
@@ -1154,11 +1728,11 @@
 
       <!-- ALUR BELAJAR PINTAR -->
       <div class="cpns-flow-banner">
-        <div class="cpns-flow-step s1"><span>1️⃣</span><div><strong>Kerjakan Tryout CAT</strong><small>Murni tanpa kunci jawaban</small></div></div>
+        <div class="cpns-flow-step s1"><span>1️⃣</span><div><strong>Tryout CAT + Timer Live</strong><small>Sesuai KepmenPAN-RB 674/2026</small></div></div>
         <div class="cpns-flow-arrow">➔</div>
         <div class="cpns-flow-step s2"><span>2️⃣</span><div><strong>Dinilai &amp; Analisis</strong><small>Cek PG &amp; peta kelemahan</small></div></div>
         <div class="cpns-flow-arrow">➔</div>
-        <div class="cpns-flow-step s3"><span>3️⃣</span><div><strong>Materi Warna-Warni</strong><small>Hafalan &amp; trik tepat sasaran</small></div></div>
+        <div class="cpns-flow-step s3"><span>3️⃣</span><div><strong>Smart Notes Ceria</strong><small>Buku catatan warna-warni</small></div></div>
         <div class="cpns-flow-arrow">➔</div>
         <div class="cpns-flow-step s4"><span>4️⃣</span><div><strong>Tryout Adaptif Baru!</strong><small>Soal baru khusus topik lemah</small></div></div>
       </div>
@@ -1166,12 +1740,13 @@
       <!-- PILIHAN PAKET TRYOUT -->
       <div class="cpns-section-heading">
         <h3>📝 Pilih Paket Simulasi Tryout SKD CPNS (${bank.length} Soal Tervalidasi)</h3>
-        <p>Tersedia mode <strong>Full CAT 110 Soal</strong>, <strong>Mini Tryout Cepat 30 Soal</strong>, hingga latihan fokus per subtes TWK / TIU / TKP!</p>
+        <p>Timer realtime otomatis mengikuti formasi aktif: <strong>${escapeHtml(formasi.label)} (${formasi.durationFullMin} Menit Full CAT)</strong>!</p>
       </div>
 
       <div class="cpns-packages-grid">
         ${packages.map(pkg => {
           const isFull110 = pkg.id !== "paket-jadasn";
+          const fullDur = isFull110 ? formasi.durationFullMin : Math.round(25 * formasi.scaleFactor);
           return `
             <div class="cpns-package-card">
               <div class="cpns-pkg-head" style="background: ${pkg.color};">
@@ -1184,18 +1759,18 @@
               </div>
               <div class="cpns-pkg-body">
                 <div class="cpns-pkg-specs">
-                  <span>⏱️ ${pkg.durationFull} Menit</span>
-                  <span>🎯 PG: ${pkg.passingGrade.TWK} / ${pkg.passingGrade.TIU} / ${pkg.passingGrade.TKP}</span>
+                  <span>⏱️ ${fullDur} Menit Realtime</span>
+                  <span>🎯 ${formasi.ruleType === "per-subtest" ? `PG: ${pkg.passingGrade.TWK}/${pkg.passingGrade.TIU}/${pkg.passingGrade.TKP}` : (formasi.pgTotal ? `SKD ≥ ${formasi.pgTotal} • TIU ≥ ${formasi.pgTIU}` : "Kompetitif")}</span>
                   <span>🔒 Tanpa Kunci Saat Ujian</span>
                 </div>
 
                 <div class="cpns-pkg-primary-btns">
                   <button type="button" class="cpns-btn-start full" onclick="cpnsStartPackage('${pkg.id}', 'full')">
-                    🏛️ ${isFull110 ? 'Mulai Full CAT (110 Soal)' : 'Mulai Tryout (25 Soal)'}
+                    🏛️ ${isFull110 ? `Mulai Full CAT (110 Soal • ${fullDur} Mnt)` : `Mulai Tryout (25 Soal • ${fullDur} Mnt)`}
                   </button>
                   ${isFull110 ? `
                     <button type="button" class="cpns-btn-start mini" onclick="cpnsStartPackage('${pkg.id}', 'mini')">
-                      ⚡ Mini Tryout (30 Soal • 30 Mnt)
+                      ⚡ Mini Tryout (30 Soal • ${miniMin} Mnt)
                     </button>
                   ` : ""}
                 </div>
@@ -1245,7 +1820,7 @@
   }
 
   // ===================================================================
-  // VIEW 2: RUANG UJIAN CAT BKN (STRICT — ZERO ANSWER KEY!)
+  // VIEW 2: RUANG UJIAN CAT BKN (STRICT + REALTIME TIMER KEPMENPAN-RB 674/2026)
   // ===================================================================
   function renderExamView() {
     const ex = cpnsState.activeExam;
@@ -1257,6 +1832,10 @@
     const unansweredCount = total - answeredCount;
     const currentAns = ex.answers[q.id] || null;
     const isFlagged = !!ex.flagged[q.id];
+    const pctLeft = ex.durationSec > 0 ? Math.max(0, Math.min(100, (ex.remainingSec / ex.durationSec) * 100)) : 0;
+    const elapsedSec = Math.max(0, ex.durationSec - ex.remainingSec);
+    const targetSecPerQ = Math.round(ex.durationSec / Math.max(1, total));
+    const paceSec = answeredCount > 0 ? Math.round(elapsedSec / answeredCount) : 0;
 
     const subColors = { TWK: "twk", TIU: "tiu", TKP: "tkp" };
     const subCls = subColors[q.subtest] || "twk";
@@ -1266,34 +1845,65 @@
       .filter(x => ex.navFilter === "ALL" || x.item.subtest === ex.navFilter);
 
     return `
-      <!-- STICKY EXAM TOP BAR -->
+      <!-- STICKY REALTIME CAT TIMER HUD (KEPMENPAN-RB NO. 674/2026) -->
       <div class="cpns-exam-topbar">
-        <div class="cpns-exam-title-area">
-          <span class="cpns-exam-mode-tag ${ex.isAdaptive ? 'adaptive' : ''}">
-            ${ex.isAdaptive ? `🚀 ADAPTIF PUTARAN #${ex.adaptiveRound}` : '🏛️ UJIAN CAT BKN'}
-          </span>
-          <div>
-            <h4>${escapeHtml(ex.title)}</h4>
-            <small>${escapeHtml(ex.subtitle)} • 🔒 Kunci &amp; Pembahasan dibuka setelah selesai dinilai</small>
+        <div class="cpns-exam-topbar-main">
+          <div class="cpns-exam-title-area">
+            <span class="cpns-exam-mode-tag ${ex.isAdaptive ? 'adaptive' : ''}">
+              ${ex.isAdaptive ? `🚀 ADAPTIF #${ex.adaptiveRound}` : '🏛️ CAT BKN 2026'}
+            </span>
+            <div>
+              <h4>${escapeHtml(ex.title)}</h4>
+              <small>${escapeHtml(ex.subtitle)} • 🔒 Kunci dibuka setelah dinilai</small>
+            </div>
+          </div>
+
+          <div class="cpns-exam-controls-right">
+            <div class="cpns-rt-timer-box">
+              <div class="cpns-rt-top">
+                <span id="cpns-timer-status-badge" class="cpns-rt-badge ${ex.isPaused ? 'paused' : (ex.remainingSec <= 300 ? 'urgent' : (ex.remainingSec <= 900 ? 'warn' : 'live'))}">
+                  ${ex.isPaused ? "⏸️ DIJEDA" : (ex.remainingSec <= 300 ? "🚨 SISA < 5 MENIT!" : (ex.remainingSec <= 900 ? "⚠️ SISA < 15 MENIT" : "● LIVE REALTIME"))}
+                </span>
+                <button type="button" class="cpns-pause-btn" onclick="cpnsTogglePause()" title="Jeda sementara khusus latihan mandiri">
+                  ${ex.isPaused ? "▶️ Lanjut" : "⏸️ Jeda"}
+                </button>
+              </div>
+              <div class="cpns-rt-digits-row">
+                <span class="cpns-rt-ico">⏱️</span>
+                <strong id="cpns-timer-clock" class="${ex.remainingSec <= 300 ? 'cpns-timer-urgent' : (ex.remainingSec <= 900 ? 'cpns-timer-warn' : '')}">${formatTimeHMS(ex.remainingSec)}</strong>
+              </div>
+            </div>
+
+            <div class="cpns-progress-chip">
+              ✅ <strong>${answeredCount}</strong> / ${total}
+            </div>
+            <button type="button" class="cpns-btn-finish" onclick="cpnsOpenConfirmFinish()">
+              📊 Selesai &amp; Nilai
+            </button>
+            <button type="button" class="cpns-btn-exit" onclick="cpnsExitExam()" title="Kembali ke Dashboard CPNS">
+              ✕
+            </button>
           </div>
         </div>
 
-        <div class="cpns-exam-controls-right">
-          <div class="cpns-timer-box">
-            <span>⏱️</span>
-            <strong id="cpns-timer-clock" class="${ex.remainingSec <= 300 ? 'cpns-timer-urgent' : ''}">${formatTime(ex.remainingSec)}</strong>
-          </div>
-          <div class="cpns-progress-chip">
-            ✅ <strong>${answeredCount}</strong> / ${total}
-          </div>
-          <button type="button" class="cpns-btn-finish" onclick="cpnsOpenConfirmFinish()">
-            📊 Selesai &amp; Nilai
-          </button>
-          <button type="button" class="cpns-btn-exit" onclick="cpnsExitExam()" title="Kembali ke Dashboard CPNS">
-            ✕
-          </button>
+        <!-- LIVE COUNTDOWN PROGRESS BAR + TELEMETRI KEPMENPAN-RB 674/2026 -->
+        <div class="cpns-rt-bar-track">
+          <div id="cpns-timer-bar-fill" class="cpns-rt-bar-fill ${ex.remainingSec <= 300 ? 'urgent' : (ex.remainingSec <= 900 ? 'warn' : '')}" style="width: ${pctLeft.toFixed(2)}%;"></div>
+        </div>
+        <div class="cpns-rt-telemetry">
+          <span>📜 <strong>KepmenPAN-RB 674/2026</strong> (${escapeHtml(ex.formasiLabel || "Kebutuhan Umum")})</span>
+          <span>🕒 Jam Lokal: <strong id="cpns-timer-wib">${formatLocalClock()}</strong></span>
+          <span>⏳ Terpakai: <strong id="cpns-timer-elapsed">${formatTime(elapsedSec)}</strong></span>
+          <span>⚡ Kecepatan: <strong id="cpns-timer-pace">${answeredCount > 0 ? `${paceSec} dtk/soal` : "Belum dijawab"}</strong> (Target ≤ ${targetSecPerQ} dtk/soal)</span>
         </div>
       </div>
+
+      ${ex.isPaused ? `
+        <div class="cpns-paused-banner">
+          <span>⏸️ <strong>Timer Latihan Sedang Dijeda</strong> (Catatan: pada ujian CAT BKN asli, timer tidak dapat dijeda).</span>
+          <button type="button" class="cpns-nav-btn primary" onclick="cpnsTogglePause()">▶️ Lanjutkan Timer Realtime</button>
+        </div>
+      ` : ""}
 
       <!-- EXAM WORKSPACE (2 COLUMNS: QUESTION LEFT + NAVIGATOR RIGHT) -->
       <div class="cpns-exam-layout">
@@ -1484,15 +2094,24 @@
           ${res.isAdaptive ? `Hasil Tryout Adaptif Putaran #${res.adaptiveRound}` : `Rapor Hasil ${escapeHtml(res.title)}`}
         </h2>
         <p class="cpns-score-subtitle">
-          ${escapeHtml(res.subtitle)} • ⏱️ Waktu Pengerjaan: <strong>${formatTime(res.timeSpentSec)}</strong>
-          ${res.autoTimeout ? ' • (Waktu Habis Otomatis)' : ''}
+          ${escapeHtml(res.subtitle)} • ⏱️ Waktu Terpakai: <strong>${formatTime(res.timeSpentSec)}</strong>
+          ${res.avgSecPerQ ? ` (⚡ ${res.avgSecPerQ} dtk/soal)` : ""}
+          ${res.autoTimeout ? ' • ⏰ (Waktu Habis Otomatis)' : ''}
         </p>
+        ${res.formasiSummary ? `
+          <div class="cpns-score-reg-pill">
+            📜 KepmenPAN-RB 674/2026 • <strong>${escapeHtml(res.formasiLabel || "Kebutuhan Umum")}</strong>: ${escapeHtml(res.formasiSummary)}
+          </div>
+        ` : ""}
 
         <div class="cpns-score-cards-row">
-          <div class="cpns-score-tile total">
+          <div class="cpns-score-tile total ${res.totalPgTarget ? (res.totalScore >= res.totalPgTarget ? 'pg-ok' : 'pg-low') : ''}">
             <span class="st-label">🏆 SKOR TOTAL</span>
             <div class="st-big">${res.totalScore} <span>/ ${res.totalMax}</span></div>
-            <div class="st-sub">Akurasi Keseluruhan: <strong>${res.totalPct}%</strong></div>
+            <div class="st-sub">
+              Akurasi: <strong>${res.totalPct}%</strong>
+              ${res.totalPgTarget ? ` • Target Kumulatif: <strong>${res.totalPgTarget}</strong>` : ""}
+            </div>
           </div>
 
           ${["TWK", "TIU", "TKP"].map(sub => {
@@ -1507,8 +2126,9 @@
                   <div class="st-pg-fill" style="width: ${pct}%;"></div>
                 </div>
                 <div class="st-sub">
-                  Target PG: <strong>${st.pg}</strong> •
-                  <strong class="${st.passed ? 'txt-ok' : 'txt-fail'}">${st.passed ? '✅ LULUS PG' : '❌ BELUM PG'}</strong>
+                  ${st.pg > 0
+                    ? `Target PG: <strong>${st.pg}</strong> • <strong class="${st.passed ? 'txt-ok' : 'txt-fail'}">${st.passed ? '✅ LULUS PG' : '❌ BELUM PG'}</strong>`
+                    : `Kontribusi Kumulatif • <strong class="txt-ok">✅ Tercatat</strong>`}
                 </div>
               </div>
             `;
@@ -1583,15 +2203,15 @@
         </ul>
       </div>
 
-      <!-- D. MATERI & HAFALAN CERIA WARNA-WARNI REALTIME -->
+      <!-- D. SMART NOTES CPNS 2027 REALTIME (BUKU CATATAN WARNA-WARNI!) -->
       <div class="cpns-realtime-materials-section">
         <div class="cpns-card-header-flex">
           <div>
-            <h3 class="cpns-calligraphy-sub">🌈 Ringkasan Materi &amp; Poin Wajib Hafal (Dibuat Realtime Untukmu!)</h3>
+            <h3 class="cpns-calligraphy-sub">📓 Smart Notes CPNS 2027 (Dibuat Realtime Khusus Materi Lemahmu!)</h3>
             <p>
               ${priorityStats.length > 0 && !cpnsState.showAllMaterialsInResult
-                ? `Menampilkan <strong>${displayStats.length} modul materi warna-warni</strong> khusus topik yang masih di Zona Merah &amp; Kuning hasil tryoutmu barusan!`
-                : `Menampilkan seluruh <strong>${displayStats.length} modul materi</strong> dari tryout ini!`}
+                ? `Menampilkan <strong>${displayStats.length} halaman Smart Notes warna-warni</strong> khusus topik yang masih di Zona Merah &amp; Kuning hasil tryoutmu barusan!`
+                : `Menampilkan seluruh <strong>${displayStats.length} halaman Smart Notes</strong> dari tryout ini!`}
             </p>
           </div>
           ${priorityStats.length > 0 && priorityStats.length < res.topicStats.length ? `
@@ -1601,7 +2221,7 @@
           ` : ""}
         </div>
 
-        <div class="cpns-materials-grid">
+        <div class="sn-sheets-stack">
           ${displayStats.map(ts => renderMaterialCard(ts.topic, materials[ts.topic], ts)).join("")}
         </div>
       </div>
@@ -1611,7 +2231,7 @@
         <div class="cpns-adapt-sparkle">🚀✨🎯</div>
         <h3 class="cpns-calligraphy-sub">Siap Naik Level Sekarang? Buat Tryout Adaptif Baru!</h3>
         <p class="cpns-adapt-desc">
-          Sudah baca materi &amp; poin hafalan warna-warni di atas? Klik tombol di bawah — sistem akan
+          Sudah baca Smart Notes &amp; poin hafalan warna-warni di atas? Klik tombol di bawah — sistem akan
           <strong>langsung meracik Tryout BARU secara realtime</strong> dengan <strong>soal-soal yang BERBEDA</strong>
           (diambil dari bank soal belum pernah kamu lihat + generator soal baru otomatis) yang
           <strong>100% menargetkan materi kelemahanmu tadi!</strong>
@@ -1717,7 +2337,7 @@
   }
 
   // ===================================================================
-  // VIEW 4: PUSTAKA LENGKAP 21 MATERI & HAFALAN WARNA-WARNI
+  // VIEW 4: PUSTAKA LENGKAP 21 HALAMAN SMART NOTES CPNS 2027
   // ===================================================================
   function renderMaterialsView() {
     const materials = window.CPNS_STUDY_MATERIALS || {};
@@ -1727,9 +2347,13 @@
     const entries = Object.entries(materials).filter(([k, m]) => {
       const matchSub = subF === "all" || m.subtest === subF;
       const matchQ = !q ||
-        m.title.toLowerCase().includes(q) ||
-        m.ringkasan.toLowerCase().includes(q) ||
-        (m.wajibHafal || []).some(w => w.toLowerCase().includes(q));
+        (m.title || "").toLowerCase().includes(q) ||
+        (m.ribbonTitle || "").toLowerCase().includes(q) ||
+        (m.ringkasan || "").toLowerCase().includes(q) ||
+        (m.penting || "").toLowerCase().includes(q) ||
+        (m.wajibHafal || []).some(w => w.toLowerCase().includes(q)) ||
+        (m.clipboards || []).some(c => (c.title + " " + c.text).toLowerCase().includes(q)) ||
+        (m.arrowPoints || []).some(a => (a.label + " " + a.text).toLowerCase().includes(q));
       return matchSub && matchQ;
     });
 
@@ -1740,19 +2364,19 @@
       </div>
 
       <div class="cpns-hero-banner compact">
-        <h2 class="cpns-calligraphy-title">🌈 Pustaka Ringkasan Materi &amp; Hafalan CPNS 2026/2027</h2>
+        <h2 class="cpns-calligraphy-title">📓 Smart Notes CPNS 2027 — Buku Catatan Ceria (21 Halaman)</h2>
         <p class="cpns-hero-desc">
-          Disusun ceria penuh warna &amp; highlight stabilo dari gabungan E-Book <strong>Sukses CPNS 2026/2027 (JadiASN)</strong>
-          dan <strong>Arsip HOTS Bab 28–30</strong> agar poin-poin penting langsung nempel di ingatan!
+          Ringkasan bergaya <strong>buku catatan spiral penuh warna &amp; highlight stabilo</strong> dari gabungan
+          <strong>KepmenPAN-RB 674/2026</strong>, E-Book <strong>Sukses CPNS JadiASN</strong>, dan <strong>Arsip HOTS Bab 28–30</strong>!
         </p>
 
         <div class="cpns-mat-toolbar">
           <div class="cpns-mat-filter-pills">
             ${[
-              { k: "all", lbl: "🌈 Semua (21)" },
-              { k: "TWK", lbl: "🇮🇩 TWK (8)" },
-              { k: "TIU", lbl: "🧠 TIU (7)" },
-              { k: "TKP", lbl: "🤝 TKP (6)" }
+              { k: "all", lbl: "🌈 Semua (21 Hal)" },
+              { k: "TWK", lbl: "🇮🇩 TWK (8 Hal)" },
+              { k: "TIU", lbl: "🧠 TIU (7 Hal)" },
+              { k: "TKP", lbl: "🤝 TKP (6 Hal)" }
             ].map(p => `
               <button type="button" class="cpns-rev-pill ${subF === p.k ? 'active' : ''}" onclick="cpnsSetMaterialFilter('${p.k}')">
                 ${p.lbl}
@@ -1761,16 +2385,16 @@
           </div>
           <input type="text"
                  class="cpns-mat-search"
-                 placeholder="🔍 Cari pasal UUD, pecahan istimewa, towew, EYD, TKP..."
+                 placeholder="🔍 Cari Pancasila, ideologi terbuka, pasal UUD, towew, pecahan, TKP..."
                  value="${escapeHtml(cpnsState.materialSearch || '')}"
                  oninput="cpnsSearchMaterials(this.value)" />
         </div>
       </div>
 
-      <div class="cpns-materials-grid">
+      <div class="sn-sheets-stack">
         ${entries.length > 0
           ? entries.map(([topicName, mat]) => renderMaterialCard(topicName, mat, null)).join("")
-          : `<div class="cpns-empty-review">Tidak ada materi yang cocok dengan pencarianmu.</div>`}
+          : `<div class="cpns-empty-review">Tidak ada halaman Smart Notes yang cocok dengan pencarianmu.</div>`}
       </div>
     `;
   }

@@ -29,7 +29,7 @@ window.formatMathFractions = function(text) {
 };
 
 // ===================================================================
-// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v25.0)
+// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v26.0)
 // ===================================================================
 window.forceAppUpdate = async function() {
   if (window.sfx && typeof window.sfx.playSuccess === "function") {
@@ -45,12 +45,12 @@ window.forceAppUpdate = async function() {
   modal.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(2,11,24,0.94);backdrop-filter:blur(14px);z-index:9999999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffffff;text-align:center;font-family:'Segoe UI',sans-serif;padding:24px;";
   modal.innerHTML = `
     <div style="background:linear-gradient(145deg, rgba(3,33,58,0.96), rgba(1,18,34,0.98));border:2px solid #facc15;border-radius:24px;padding:36px 32px;box-shadow:0 0 60px rgba(250,204,21,0.4);max-width:500px;width:92%;">
-      <div style="font-size:3.8rem;animation:floatBubble 2s ease-in-out infinite;display:inline-block;margin-bottom:12px;">🏛️</div>
+      <div style="font-size:3.8rem;animation:floatBubble 2s ease-in-out infinite;display:inline-block;margin-bottom:12px;">📓</div>
       <h2 style="font-size:1.45rem;font-weight:900;color:#fde047;margin:0 0 10px;letter-spacing:-0.2px;">
-        ✨ Memperbarui ke Versi 25.0 (Studio SKD CPNS Adaptif!)
+        ✨ Memperbarui ke Versi 26.0 (Smart Notes CPNS & Timer 674/2026!)
       </h2>
       <p style="font-size:0.92rem;color:#cbd5e1;line-height:1.55;margin:0 0 20px;">
-        Membersihkan cache lama, mengaktifkan Halaman Baru CPNS 2026/2027 (355 Soal TWK-TIU-TKP, Materi Warna-Warni + Hafalan Stabilo, Font Kaligrafi & Komik, serta Tryout Adaptif Realtime)...
+        Membersihkan cache lama, mengaktifkan Buku Catatan Smart Notes CPNS 2027 (21 Halaman Spiral Ceria) & Timer Realtime Resmi KepmenPAN-RB No. 674/2026 (100/130 Menit)...
       </p>
       <div style="background:rgba(255,255,255,0.08);border-radius:999px;height:10px;overflow:hidden;position:relative;margin-bottom:12px;border:1px solid rgba(250,204,21,0.35);">
         <div style="background:linear-gradient(90deg,#f43f5e,#facc15,#10b981,#38bdf8);height:100%;width:100%;border-radius:999px;animation:pulse 1s infinite alternate;"></div>
@@ -69,14 +69,14 @@ window.forceAppUpdate = async function() {
       const regs = await navigator.serviceWorker.getRegistrations();
       await Promise.all(regs.map(r => r.unregister()));
     }
-    localStorage.setItem('kodi_app_cache_version', 'v25.0');
+    localStorage.setItem('kodi_app_cache_version', 'v26.0');
     sessionStorage.clear();
   } catch (err) {
     console.warn("Purge cache warning:", err);
   }
 
   setTimeout(() => {
-    window.location.href = window.location.pathname + '?v=20261201-v25.0&t=' + Date.now();
+    window.location.href = window.location.pathname + '?v=20261201-v26.0&t=' + Date.now();
   }, 900);
 };
 
@@ -6059,8 +6059,8 @@ window.addEventListener("DOMContentLoaded", () => {
   loadProgress();
   renderQuestGrid();
   initDictionarySearch();
-  initPwaInstall();
-  speechEngine.updateAccentUi();
+  if (typeof initPwaInstall === "function") initPwaInstall();
+  if (window.speechEngine && typeof speechEngine.updateAccentUi === "function") speechEngine.updateAccentUi();
 
   // Pre-render Shortcut Vaults & CPNS Studio immediately on startup so they are always ready
   setTimeout(() => {
@@ -6069,16 +6069,16 @@ window.addEventListener("DOMContentLoaded", () => {
     if (typeof window.renderCpnsStudio === "function") window.renderCpnsStudio();
   }, 100);
 
-  // Auto-purge old caches if version is not v25.0
+  // Auto-purge old caches if version is not v26.0
   const lastVer = localStorage.getItem('kodi_app_cache_version');
-  if (lastVer !== 'v25.0') {
-    localStorage.setItem('kodi_app_cache_version', 'v25.0');
+  if (lastVer !== 'v26.0') {
+    localStorage.setItem('kodi_app_cache_version', 'v26.0');
     if ('caches' in window) {
       caches.keys().then(keys => {
-        const oldKeys = keys.filter(k => k !== 'kodi-it-academy-v25.0');
+        const oldKeys = keys.filter(k => k !== 'kodi-it-academy-v26.0');
         if (oldKeys.length > 0) {
           Promise.all(oldKeys.map(k => caches.delete(k))).then(() => {
-            console.log('Old caches purged automatically on startup for v25.0!');
+            console.log('Old caches purged automatically on startup for v26.0!');
           });
         }
       });

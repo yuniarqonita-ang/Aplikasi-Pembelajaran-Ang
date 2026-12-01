@@ -11453,6 +11453,882 @@ body.light-theme .rev-topic { color: #0284c7 !important; }
 body.light-theme .cpns-hist-row { background: #f8fafc !important; }
 body.light-theme .cpns-mini-score { background: #e0f2fe !important; color: #0369a1 !important; }
 
+/* ===================================================================
+   SECTION 12B: KEPMENPAN-RB 674/2026 FORMASI & REALTIME TIMER HUD
+   + SMART NOTES CPNS 2027 ILLUSTRATED SPIRAL NOTEBOOK SHEETS (v26.0)
+   =================================================================== */
 
+/* --- Formasi / Jenis Kebutuhan Selector (KepmenPAN-RB 674/2026) --- */
+.cpns-formasi-selector {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1.5px solid rgba(254, 240, 138, 0.5);
+  border-radius: 20px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(8px);
+}
+.cpns-formasi-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+  color: #fffbeb;
+}
+.cpns-reg-toggle-btn {
+  background: rgba(254, 240, 138, 0.2);
+  border: 1.5px solid #fde047;
+  color: #fef08a;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.cpns-reg-toggle-btn:hover {
+  background: #fde047;
+  color: #1e1b4b;
+  transform: translateY(-1px);
+}
+.cpns-formasi-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cpns-formasi-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.cpns-formasi-pill:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+.cpns-formasi-pill.active {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #1e1b4b;
+  border-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.45);
+}
+.cpns-formasi-active-note {
+  font-size: 0.8rem;
+  color: #bbf7d0;
+  background: rgba(6, 95, 70, 0.45);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 12px;
+  padding: 7px 12px;
+}
 
+/* Official Regulation Drawer */
+.cpns-reg-drawer {
+  background: rgba(15, 23, 42, 0.82);
+  border: 2px solid #7dd3fc;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  color: #f8fafc;
+}
+.cpns-reg-drawer h4 {
+  margin: 0 0 12px;
+  color: #fde047;
+  font-size: 0.98rem;
+}
+.cpns-reg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.cpns-reg-box {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.cpns-reg-box > strong {
+  color: #7dd3fc;
+  display: block;
+  margin-bottom: 6px;
+}
+.cpns-reg-box li strong {
+  color: #fde047;
+}
+.cpns-reg-box ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 
+/* --- Sticky Realtime CAT BKN Timer HUD --- */
+.cpns-exam-topbar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  padding: 14px 18px !important;
+}
+.cpns-exam-topbar-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cpns-rt-timer-box {
+  background: linear-gradient(135deg, #020617, #0f172a);
+  border: 2px solid #38bdf8;
+  border-radius: 16px;
+  padding: 6px 14px 8px;
+  min-width: 196px;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.28);
+}
+.cpns-rt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.cpns-rt-badge {
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.cpns-rt-badge.live {
+  background: rgba(16, 185, 129, 0.25);
+  color: #34d399;
+  border: 1px solid #34d399;
+  animation: cpnsLivePulse 1.6s infinite;
+}
+.cpns-rt-badge.warn {
+  background: rgba(245, 158, 11, 0.25);
+  color: #fde047;
+  border: 1px solid #fbbf24;
+}
+.cpns-rt-badge.urgent {
+  background: rgba(244, 63, 94, 0.35);
+  color: #fecdd3;
+  border: 1px solid #fb7185;
+  animation: cpnsLivePulse 0.8s infinite;
+}
+.cpns-rt-badge.paused {
+  background: rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  border: 1px solid #94a3b8;
+}
+@keyframes cpnsLivePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.cpns-pause-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cpns-pause-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.cpns-rt-digits-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.cpns-rt-ico { font-size: 1.15rem; }
+#cpns-timer-clock {
+  font-family: "JetBrains Mono", "Consolas", monospace !important;
+  font-size: 1.48rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #38bdf8;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+#cpns-timer-clock.cpns-timer-warn {
+  color: #fde047 !important;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+}
+#cpns-timer-clock.cpns-timer-urgent {
+  color: #fb7185 !important;
+  text-shadow: 0 0 14px rgba(244, 63, 94, 0.75);
+}
+
+.cpns-rt-bar-track {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.cpns-rt-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8);
+  border-radius: 999px;
+  transition: width 0.35s linear;
+}
+.cpns-rt-bar-fill.warn {
+  background: linear-gradient(90deg, #f59e0b, #fde047);
+}
+.cpns-rt-bar-fill.urgent {
+  background: linear-gradient(90deg, #e11d48, #fb7185);
+}
+.cpns-rt-telemetry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+.cpns-rt-telemetry strong { color: #fef08a; }
+
+.cpns-paused-banner {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(30, 41, 59, 0.92));
+  border: 2px dashed #fbbf24;
+  border-radius: 16px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #fef08a;
+  font-size: 0.88rem;
+}
+.cpns-score-reg-pill {
+  display: inline-block;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(254, 240, 138, 0.45);
+  color: #fef9c3;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+/* ===================================================================
+   SMART NOTES CPNS 2027 — ILLUSTRATED SPIRAL NOTEBOOK SHEETS!
+   (Faithful to Reference: Ruled Paper, Spiral Coils, Curved Lavender
+    Ribbon Banner, Yellow Highlighter Pills, 3 Pastel Clipboard Cards,
+    Contoh Penerapan Arrow Flow, Horizontal Arrow Rows & Dashed Penting!)
+   =================================================================== */
+.sn-sheets-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.sn-sheet {
+  position: relative;
+  display: flex;
+  background-color: #fcfbff;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 28px,
+      rgba(167, 139, 250, 0.22) 28px,
+      rgba(167, 139, 250, 0.22) 29.5px
+    );
+  border: 2.5px solid #c4b5fd;
+  border-radius: 26px;
+  box-shadow:
+    0 18px 42px rgba(15, 23, 42, 0.32),
+    0 4px 0 #ddd6fe;
+  color: #1e1b4b;
+  overflow: visible;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sn-sheet:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 22px 48px rgba(79, 70, 229, 0.28),
+    0 5px 0 #c4b5fd;
+}
+
+/* Left Spiral Binding Coil Strip */
+.sn-spiral-rail {
+  width: 44px;
+  flex-shrink: 0;
+  border-right: 2px solid rgba(196, 181, 253, 0.55);
+  background: linear-gradient(90deg, #ede9fe 0%, rgba(245, 243, 255, 0.4) 100%);
+  border-radius: 23px 0 0 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 18px 0;
+  position: relative;
+}
+.sn-coil-ring {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #ddd6fe;
+  border: 2px solid #8b5cf6;
+  box-shadow: inset 2px 2px 4px rgba(76, 29, 149, 0.25);
+}
+.sn-coil-ring::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 2px;
+  width: 24px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #c4b5fd 55%, #7c3aed 100%);
+  border: 1.6px solid #4c1d95;
+  box-shadow: 0 2px 4px rgba(76, 29, 149, 0.25);
+}
+
+.sn-page-body {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 24px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Top Header Row */
+.sn-top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sn-top-left,
+.sn-top-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.sn-emblem-svg,
+.sn-flag-svg {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 3px 5px rgba(30, 27, 75, 0.16));
+}
+.sn-top-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.sn-pills-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sn-pill-brand {
+  background: linear-gradient(135deg, #6d28d9, #7c3aed);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.82rem;
+  letter-spacing: 0.4px;
+  padding: 5px 15px;
+  border-radius: 999px;
+  border: 2px solid #4c1d95;
+  box-shadow: 0 3px 0 #4c1d95;
+}
+.sn-pill-sub {
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.82rem;
+  letter-spacing: 0.4px;
+  padding: 5px 15px;
+  border-radius: 999px;
+  border: 2px solid #1e1b4b;
+  box-shadow: 0 3px 0 rgba(30, 27, 75, 0.35);
+}
+.sn-pill-twk { background: linear-gradient(135deg, #f43f5e, #ec4899); }
+.sn-pill-tiu { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+.sn-pill-tkp { background: linear-gradient(135deg, #059669, #10b981); }
+
+.sn-diag-pill {
+  font-size: 0.74rem;
+  font-weight: 900;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 2px solid #1e1b4b;
+}
+.sn-diag-pill.red { background: #ffe4e6; color: #9f1239; }
+.sn-diag-pill.yellow { background: #fef9c3; color: #854d0e; }
+.sn-diag-pill.green { background: #dcfce7; color: #166534; }
+
+.sn-page-tag {
+  background: #ffffff;
+  color: #4c1d95;
+  border: 2px solid #8b5cf6;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  box-shadow: 0 2px 0 #ddd6fe;
+  white-space: nowrap;
+}
+
+/* Curved Folded Lavender Ribbon Banner Title */
+.sn-ribbon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.sn-sparkle {
+  color: #facc15;
+  font-size: 1.35rem;
+  text-shadow: 0 0 2px #b45309;
+  flex-shrink: 0;
+}
+.sn-ribbon-banner {
+  position: relative;
+  margin: 0;
+  background: linear-gradient(180deg, #e8dbff 0%, #d4baff 100%);
+  color: #1e1038 !important;
+  border: 2.5px solid #4c1d95;
+  border-radius: 22px 22px 16px 16px / 14px 14px 12px 12px;
+  padding: 9px 26px;
+  font-size: clamp(1.1rem, 2.3vw, 1.52rem);
+  font-weight: 900;
+  text-align: center;
+  box-shadow:
+    0 4px 0 #a78bfa,
+    inset 0 2px 0 rgba(255, 255, 255, 0.7);
+  max-width: 100%;
+}
+.sn-ribbon-banner::before,
+.sn-ribbon-banner::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  width: 18px;
+  height: 22px;
+  background: #c4b5fd;
+  border: 2px solid #4c1d95;
+  z-index: -1;
+  border-radius: 4px;
+}
+.sn-ribbon-banner::before {
+  left: -12px;
+  transform: skewY(12deg);
+}
+.sn-ribbon-banner::after {
+  right: -12px;
+  transform: skewY(-12deg);
+}
+
+/* Section A & B Yellow Highlighter Heading Pills */
+.sn-sec-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sn-sec-pill-row.center {
+  justify-content: center;
+}
+.sn-sec-pill {
+  display: inline-block;
+  background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+  color: #1e1038 !important;
+  border: 2.2px solid #2e1065;
+  border-radius: 999px;
+  padding: 6px 20px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 rgba(245, 158, 11, 0.45);
+}
+.sn-rays {
+  color: #f472b6;
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.sn-rays.left {
+  transform: scaleX(-1);
+}
+
+/* Soft Lavender Intro Callout Bubble */
+.sn-intro-bubble {
+  background: rgba(243, 232, 255, 0.82);
+  border: 2px solid #c4b5fd;
+  border-radius: 18px;
+  padding: 10px 18px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #1e1b4b;
+  margin-bottom: 18px;
+}
+
+/* 3 Pastel Clipboard Cards (Blue / Pink / Green) */
+.sn-clipboards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.sn-clip-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 20px 14px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 5px 14px rgba(30, 27, 75, 0.08);
+}
+.sn-clip-card.clip-blue {
+  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%);
+  border: 2.4px solid #60a5fa;
+}
+.sn-clip-card.clip-pink {
+  background: linear-gradient(180deg, #fce7f3 0%, #fff1f7 100%);
+  border: 2.4px solid #f472b6;
+}
+.sn-clip-card.clip-green {
+  background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 100%);
+  border: 2.4px solid #4ade80;
+}
+.sn-clip-top {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sn-clip-svg {
+  width: 56px;
+  height: 22px;
+}
+.sn-clip-title-pill {
+  display: inline-block;
+  font-weight: 900;
+  font-size: 0.96rem;
+  color: #1e1b4b;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+.clip-blue .sn-clip-title-pill { background: #bae6fd; }
+.clip-pink .sn-clip-title-pill { background: #fbcfe8; }
+.clip-green .sn-clip-title-pill { background: #bbf7d0; }
+
+.sn-mini-rays { font-size: 0.85rem; }
+.sn-clip-text {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #1e293b;
+  font-weight: 600;
+  text-align: left;
+}
+.sn-clip-corner-icon {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 1.55rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+}
+
+/* Contoh Penerapan / Alur Cepat Flow Strip */
+.sn-flow-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sn-flow-tag {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #fbcfe8, #f9a8d4);
+  color: #500724;
+  border: 2px solid #db2777;
+  border-radius: 10px 18px 18px 10px;
+  padding: 4px 16px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  transform: rotate(-1deg);
+  box-shadow: 0 2px 0 rgba(219, 39, 119, 0.35);
+}
+.sn-flow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sn-flow-box {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  box-shadow: 0 3px 8px rgba(30, 27, 75, 0.06);
+}
+.sn-flow-box.flow-yellow {
+  background: #fff9db;
+  border: 2px solid #f59e0b;
+}
+.sn-flow-box.flow-blue {
+  background: #e3f4ff;
+  border: 2px solid #38bdf8;
+}
+.sn-flow-box.flow-green {
+  background: #e7fae4;
+  border: 2px solid #4ade80;
+}
+.sn-flow-ico {
+  font-size: 1.65rem;
+  flex-shrink: 0;
+}
+.sn-flow-txt {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: #1e293b;
+}
+.sn-flow-txt strong {
+  color: #0f172a;
+  font-weight: 900;
+}
+.sn-flow-arrow {
+  color: #ec4899;
+  font-size: 1.45rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* Purple Doodle Divider */
+.sn-divider {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #c084fc 15%, #a855f7 50%, #c084fc 85%, transparent 100%);
+  margin: 2px 0;
+}
+
+/* Section B Intro + Books Art + Lavender Sub-pill */
+.sn-secb-intro-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.sn-secb-art {
+  flex-shrink: 0;
+}
+.sn-books-svg {
+  width: 72px;
+  height: 70px;
+  filter: drop-shadow(0 3px 5px rgba(30, 27, 75, 0.14));
+}
+.sn-secb-intro-text {
+  flex: 1;
+  min-width: 0;
+}
+.sn-secb-intro-text p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #1e293b;
+  font-weight: 700;
+}
+.sn-sub-lavender-pill {
+  display: inline-block;
+  background: linear-gradient(135deg, #e9d5ff, #ddd6fe);
+  color: #3b0764;
+  border: 2px solid #a855f7;
+  border-radius: 999px;
+  padding: 4px 16px;
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+/* Horizontal Arrow Rows (Realitas -> ... / Idealitas -> ... / Fleksibilitas -> ...) */
+.sn-arrow-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sn-arrow-rows {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.sn-arrow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 18px;
+  border: 1.8px solid rgba(139, 92, 246, 0.25);
+}
+.sn-arrow-row.row-purple { background: #f3f0ff; border-color: #c4b5fd; }
+.sn-arrow-row.row-pink   { background: #fff0f6; border-color: #f9a8d4; }
+.sn-arrow-row.row-green  { background: #f0fdf4; border-color: #86efac; }
+.sn-arrow-row.row-sky    { background: #f0f9ff; border-color: #7dd3fc; }
+
+.sn-row-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #4c1d95;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+.sn-row-pill {
+  display: inline-block;
+  padding: 4px 13px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: #1e1b4b;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 112px;
+  text-align: center;
+}
+.sn-row-pill.pill-purple { background: #ddd6fe; }
+.sn-row-pill.pill-pink   { background: #fbcfe8; }
+.sn-row-pill.pill-green  { background: #bbf7d0; }
+.sn-row-pill.pill-sky    { background: #bae6fd; }
+
+.sn-row-arrow {
+  color: #ec4899;
+  font-size: 1.25rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.sn-row-desc {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: #1e293b;
+  font-weight: 700;
+}
+.sn-bulb-wrap {
+  flex-shrink: 0;
+}
+.sn-bulb-svg {
+  width: 52px;
+  height: 60px;
+  filter: drop-shadow(0 3px 6px rgba(245, 158, 11, 0.35));
+}
+
+/* Bottom Dashed Pink "Penting!" Warning Box */
+.sn-penting-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff5f9;
+  border: 2.5px dashed #ec4899;
+  border-radius: 20px;
+  padding: 12px 18px;
+  box-shadow: inset 0 0 0 3px rgba(251, 207, 232, 0.35);
+}
+.sn-penting-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.sn-warn-svg {
+  width: 40px;
+  height: 36px;
+}
+.sn-penting-left strong {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #1e1038;
+}
+.sn-penting-sep {
+  width: 2.5px;
+  align-self: stretch;
+  background: #9d174d;
+  border-radius: 2px;
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+.sn-penting-text {
+  flex: 1;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #1e1b4b;
+  font-weight: 800;
+}
+
+/* Bright Yellow Stabilo Highlight inside Smart Notes! */
+.sn-mark {
+  background: linear-gradient(120deg, #fef08a 0%, #facc15 100%);
+  color: #1e1038 !important;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(202, 138, 4, 0.4);
+}
+
+/* Light Theme Refinements for Formasi & Timer HUD */
+body.light-theme .cpns-formasi-selector {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+body.light-theme .cpns-paused-banner {
+  background: #fffbeb !important;
+  color: #92400e !important;
+}
+
+/* Responsive Mobile Layout for Smart Notes & Timer HUD */
+@media (max-width: 780px) {
+  .sn-spiral-rail { width: 28px; }
+  .sn-coil-ring { width: 12px; height: 12px; }
+  .sn-coil-ring::before { left: -12px; width: 16px; height: 7px; }
+  .sn-page-body { padding: 14px 14px 18px 12px; }
+  .sn-emblem-svg, .sn-flag-svg { width: 42px; height: 42px; }
+  .sn-clipboards-grid { grid-template-columns: 1fr; gap: 20px; }
+  .sn-flow-row { flex-direction: column; align-items: stretch; }
+  .sn-flow-arrow { text-align: center; transform: rotate(90deg); }
+  .sn-secb-intro-row { flex-direction: column; align-items: flex-start; }
+  .sn-arrow-area { flex-direction: column; }
+  .sn-arrow-row { flex-wrap: wrap; }
+  .sn-penting-box { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .sn-penting-sep { width: 100%; height: 2px; }
+  .cpns-rt-timer-box { width: 100%; }
+}
