@@ -12,7 +12,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
 
-  <link rel="stylesheet" href="css/style.css?v=20261014-v24.1">
+  <!-- Unique Cheerful & Calligraphic Fonts for CPNS Studio (with local Lucida Calligraphy & Comic Sans MS fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Dancing+Script:wght@700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=20261201-v25.0">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
 </head>
 <body>
@@ -61,8 +66,8 @@
         <button id="btn-header-admin" class="theme-toggle-btn" onclick="switchTab('admin-panel')" title="Buka Master Admin Panel (Semua 11 Modul, Kunci Jawaban Lengkap, & Rekap Nilai)" style="background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(37, 99, 235, 0.45)); border: 1.5px solid #38bdf8; color: #ffffff; font-weight: 800; padding: 7px 14px;">
           🛠️ Master Admin
         </button>
-        <button id="btn-force-update" class="theme-toggle-btn" onclick="forceAppUpdate()" title="Bersihkan Cache & Perbarui Aplikasi ke Versi Terbaru (v24.1)" style="background: rgba(16, 185, 129, 0.25); border-color: var(--accent-green); color: #34d399; font-weight: 800;">
-          🔄 Update v24.1
+        <button id="btn-force-update" class="theme-toggle-btn" onclick="forceAppUpdate()" title="Bersihkan Cache & Perbarui Aplikasi ke Versi Terbaru (v25.0)" style="background: rgba(16, 185, 129, 0.25); border-color: var(--accent-green); color: #34d399; font-weight: 800;">
+          🔄 Update v25.0
         </button>
         <div class="stat-badge star-count">
           <span>⭐</span>
@@ -80,7 +85,7 @@
     <div id="app-update-banner" class="app-update-banner" style="display: none;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
         <span class="update-banner-text">
-          🚀 <strong>Versi Baru (v24.1) Tersedia!</strong> Standardisasi Opsi ABC (TOEFL, IELTS, SQL, Tech, Level Quiz), Distribusi Jawaban Acak Seimbang, & Pembetulan Sisipan Kotak [■ A-D]!
+          🏛️ <strong>Versi Baru (v25.0) Tersedia!</strong> Halaman Baru <strong>CPNS 2026/2027</strong>: 4 Paket Tryout CAT (355 Soal), Penilaian Passing Grade, Materi Warna-Warni + Hafalan Stabilo, &amp; Generator Tryout Adaptif Realtime!
         </span>
         <button class="btn-update-now" onclick="forceAppUpdate()">Perbarui Sekarang ⚡</button>
       </div>
@@ -90,12 +95,16 @@
     <nav class="main-nav-wrapper">
       <div class="nav-category-group">
         <div class="nav-group-header">
-          <span class="nav-group-badge">🎒 KURIKULUM & UJIAN SISWA</span>
+          <span class="nav-group-badge">🎒 KURIKULUM &amp; UJIAN SELEKSI</span>
         </div>
         <div class="nav-group-tabs">
           <button class="nav-tab active" data-tab="adventure" onclick="switchTab('adventure')" title="Peta Petualangan Belajar">
             <span class="nav-icon">🗺️</span>
             <span class="nav-label">Petualangan</span>
+          </button>
+          <button class="nav-tab" data-tab="cpns" onclick="switchTab('cpns')" title="Studio Tryout CAT SKD CPNS 2026/2027 (355 Soal TWK, TIU, TKP + Materi Warna-Warni & Tryout Adaptif Realtime)" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.28)); border-color: #facc15;">
+            <span class="nav-icon">🏛️</span>
+            <span class="nav-label">CPNS (355)</span>
           </button>
           <button class="nav-tab" data-tab="ihsaniyah-test" onclick="switchTab('ihsaniyah-test')" title="Ujian Formatif Matematika & Division Stories SD Ihsaniyah Gajahmada Tegal (27 Soal Lengkap Urut)">
             <span class="nav-icon">🎒</span>
@@ -355,6 +364,18 @@
       <div id="dictionary-content-area"></div>
     </section>
 
+    <!-- ================= TAB: STUDIO TRYOUT CAT SKD CPNS 2026/2027 ADAPTIF REALTIME ================= -->
+    <section id="tab-cpns" class="tab-content">
+      <div id="cpns-content-area">
+        <div style="text-align: center; padding: 42px 20px; color: #fde047;">
+          <div style="font-size: 2.8rem; margin-bottom: 10px;">🏛️</div>
+          <h3 style="font-size: 1.25rem; font-weight: 900; margin-bottom: 8px;">Memuat Studio Tryout SKD CPNS 2026/2027...</h3>
+          <p style="font-size: 0.9rem; color: #cbd5e1; max-width: 500px; margin: 0 auto 16px;">Menyiapkan 355 soal HOTS (TWK, TIU, TKP), 21 modul materi &amp; hafalan warna-warni, serta generator tryout adaptif realtime.</p>
+          <button type="button" class="btn-primary" onclick="if(window.renderCpnsStudio) renderCpnsStudio();" style="padding: 10px 22px; border-radius: 999px;">Buka Studio CPNS Sekarang ⚡</button>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <!-- ================= MODAL LEVEL DETAIL ================= -->
@@ -372,21 +393,23 @@
     </div>
   </div>
 
-  <!-- Scripts with Cache Buster v24.1 -->
-  <script src="js/sfx.js?v=20261014-v24.1"></script>
-  <script src="js/speech.js?v=20261014-v24.1"></script>
-  <script src="js/dictionary.js?v=20261014-v24.1"></script>
-  <script src="js/levels.js?v=20261014-v24.1"></script>
-  <script src="js/sql_trainer.js?v=20261014-v24.1"></script>
-  <script src="js/code_trainer.js?v=20261014-v24.1"></script>
-  <script src="js/english_trainer.js?v=20261014-v24.1"></script>
-  <script src="js/sentence_builder.js?v=20261014-v24.1"></script>
-  <script src="js/excel_trainer.js?v=20261014-v24.1"></script>
-  <script src="js/shortcut_trainer.js?v=20261014-v24.1"></script>
-  <script src="js/it_tech_trainer.js?v=20261014-v24.1"></script>
-  <script src="js/math_trainer.js?v=20261014-v24.1"></script>
-  <script src="js/ihsaniyah_math.js?v=20261014-v24.1"></script>
-  <script src="js/ai_tutor.js?v=20261014-v24.1"></script>
-  <script src="js/app.js?v=20261014-v24.1"></script>
+  <!-- Scripts with Cache Buster v25.0 -->
+  <script src="js/sfx.js?v=20261201-v25.0"></script>
+  <script src="js/speech.js?v=20261201-v25.0"></script>
+  <script src="js/dictionary.js?v=20261201-v25.0"></script>
+  <script src="js/levels.js?v=20261201-v25.0"></script>
+  <script src="js/sql_trainer.js?v=20261201-v25.0"></script>
+  <script src="js/code_trainer.js?v=20261201-v25.0"></script>
+  <script src="js/english_trainer.js?v=20261201-v25.0"></script>
+  <script src="js/sentence_builder.js?v=20261201-v25.0"></script>
+  <script src="js/excel_trainer.js?v=20261201-v25.0"></script>
+  <script src="js/shortcut_trainer.js?v=20261201-v25.0"></script>
+  <script src="js/it_tech_trainer.js?v=20261201-v25.0"></script>
+  <script src="js/math_trainer.js?v=20261201-v25.0"></script>
+  <script src="js/ihsaniyah_math.js?v=20261201-v25.0"></script>
+  <script src="js/cpns_data.js?v=20261201-v25.0"></script>
+  <script src="js/cpns_trainer.js?v=20261201-v25.0"></script>
+  <script src="js/ai_tutor.js?v=20261201-v25.0"></script>
+  <script src="js/app.js?v=20261201-v25.0"></script>
 </body>
 </html>

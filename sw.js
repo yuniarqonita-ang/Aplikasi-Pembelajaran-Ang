@@ -1,5 +1,5 @@
 /* Service Worker for Kodi IT Academy PWA */
-const CACHE_NAME = 'kodi-it-academy-v24.1';
+const CACHE_NAME = 'kodi-it-academy-v25.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -17,6 +17,8 @@ const ASSETS_TO_CACHE = [
   './js/it_tech_trainer.js',
   './js/math_trainer.js',
   './js/ihsaniyah_math.js',
+  './js/cpns_data.js',
+  './js/cpns_trainer.js',
   './js/ai_tutor.js',
   './js/app.js',
   './manifest.json',

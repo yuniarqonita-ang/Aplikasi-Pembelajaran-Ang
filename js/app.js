@@ -29,7 +29,7 @@ window.formatMathFractions = function(text) {
 };
 
 // ===================================================================
-// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v24.1)
+// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v25.0)
 // ===================================================================
 window.forceAppUpdate = async function() {
   if (window.sfx && typeof window.sfx.playSuccess === "function") {
@@ -44,16 +44,16 @@ window.forceAppUpdate = async function() {
   modal.id = "app-force-update-modal";
   modal.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(2,11,24,0.94);backdrop-filter:blur(14px);z-index:9999999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffffff;text-align:center;font-family:'Segoe UI',sans-serif;padding:24px;";
   modal.innerHTML = `
-    <div style="background:linear-gradient(145deg, rgba(3,33,58,0.96), rgba(1,18,34,0.98));border:2px solid #38bdf8;border-radius:24px;padding:36px 32px;box-shadow:0 0 60px rgba(56,189,248,0.45);max-width:500px;width:92%;">
-      <div style="font-size:3.8rem;animation:floatBubble 2s ease-in-out infinite;display:inline-block;margin-bottom:12px;">🌊</div>
-      <h2 style="font-size:1.45rem;font-weight:900;color:#38bdf8;margin:0 0 10px;letter-spacing:-0.2px;">
-        ✨ Memperbarui ke Versi 24.1 (Standardisasi ABC & Soal Seimbang)
+    <div style="background:linear-gradient(145deg, rgba(3,33,58,0.96), rgba(1,18,34,0.98));border:2px solid #facc15;border-radius:24px;padding:36px 32px;box-shadow:0 0 60px rgba(250,204,21,0.4);max-width:500px;width:92%;">
+      <div style="font-size:3.8rem;animation:floatBubble 2s ease-in-out infinite;display:inline-block;margin-bottom:12px;">🏛️</div>
+      <h2 style="font-size:1.45rem;font-weight:900;color:#fde047;margin:0 0 10px;letter-spacing:-0.2px;">
+        ✨ Memperbarui ke Versi 25.0 (Studio SKD CPNS Adaptif!)
       </h2>
       <p style="font-size:0.92rem;color:#cbd5e1;line-height:1.55;margin:0 0 20px;">
-        Membersihkan cache lama, mengaktifkan badge pilihan ganda ABC terstandar di TOEFL, IELTS, SQL & IT Tech, distribusi kunci jawaban seimbang, dan penanda sisipan kotak [■ A-D]...
+        Membersihkan cache lama, mengaktifkan Halaman Baru CPNS 2026/2027 (355 Soal TWK-TIU-TKP, Materi Warna-Warni + Hafalan Stabilo, Font Kaligrafi & Komik, serta Tryout Adaptif Realtime)...
       </p>
-      <div style="background:rgba(255,255,255,0.08);border-radius:999px;height:10px;overflow:hidden;position:relative;margin-bottom:12px;border:1px solid rgba(56,189,248,0.3);">
-        <div style="background:linear-gradient(90deg,#0284c7,#38bdf8,#34d399,#a855f7);height:100%;width:100%;border-radius:999px;animation:pulse 1s infinite alternate;"></div>
+      <div style="background:rgba(255,255,255,0.08);border-radius:999px;height:10px;overflow:hidden;position:relative;margin-bottom:12px;border:1px solid rgba(250,204,21,0.35);">
+        <div style="background:linear-gradient(90deg,#f43f5e,#facc15,#10b981,#38bdf8);height:100%;width:100%;border-radius:999px;animation:pulse 1s infinite alternate;"></div>
       </div>
       <div style="font-size:0.8rem;color:#94a3b8;font-weight:700;">Memuat ulang halaman otomatis dalam 1 detik...</div>
     </div>
@@ -69,14 +69,14 @@ window.forceAppUpdate = async function() {
       const regs = await navigator.serviceWorker.getRegistrations();
       await Promise.all(regs.map(r => r.unregister()));
     }
-    localStorage.setItem('kodi_app_cache_version', 'v24.1');
+    localStorage.setItem('kodi_app_cache_version', 'v25.0');
     sessionStorage.clear();
   } catch (err) {
     console.warn("Purge cache warning:", err);
   }
 
   setTimeout(() => {
-    window.location.href = window.location.pathname + '?v=20261014-v24.1&t=' + Date.now();
+    window.location.href = window.location.pathname + '?v=20261201-v25.0&t=' + Date.now();
   }, 900);
 };
 
@@ -372,6 +372,12 @@ function switchTab(tabName) {
     setKodiSpeech(
       "Selamat datang di Brankas Dokumen Kantor & Pintasan Word! 📝 Ada 8 dokumen resmi (.docx) dari CV ATS sampai Surat Dinas Pemkot!",
       "Unduh dokumen aslinya untuk praktik langsung di Word desktop, dan gunakan tabel pintasan di bawah untuk rapikan naskah dalam sekejap!"
+    );
+  } else if (tabName === 'cpns') {
+    if (window.renderCpnsStudio) renderCpnsStudio();
+    setKodiSpeech(
+      "Selamat datang di Gerbang Sukses SKD CPNS 2026/2027! 🏛️ Pilih paket tryout CAT (TWK, TIU, TKP) — kerjakan dulu tanpa kunci jawaban, lalu lihat rapor kelemahan, materi warna-warni, dan langsung latihan Tryout Adaptif BARU secara realtime!",
+      "Kamu juga bisa ganti gaya font ke Kaligrafi Lucida atau Comic Ceria di pojok kanan atas banner!"
     );
   } else if (tabName === 'dictionary') {
     renderDictionary();
@@ -6056,22 +6062,23 @@ window.addEventListener("DOMContentLoaded", () => {
   initPwaInstall();
   speechEngine.updateAccentUi();
 
-  // Pre-render Shortcut Vaults immediately on startup so they are always visible
+  // Pre-render Shortcut Vaults & CPNS Studio immediately on startup so they are always ready
   setTimeout(() => {
     if (typeof window.renderExcelShortcutStudio === "function") window.renderExcelShortcutStudio();
     if (typeof window.renderWordShortcutStudio === "function") window.renderWordShortcutStudio();
+    if (typeof window.renderCpnsStudio === "function") window.renderCpnsStudio();
   }, 100);
 
-  // Auto-purge old caches if version is not v24.1
+  // Auto-purge old caches if version is not v25.0
   const lastVer = localStorage.getItem('kodi_app_cache_version');
-  if (lastVer !== 'v24.1') {
-    localStorage.setItem('kodi_app_cache_version', 'v24.1');
+  if (lastVer !== 'v25.0') {
+    localStorage.setItem('kodi_app_cache_version', 'v25.0');
     if ('caches' in window) {
       caches.keys().then(keys => {
-        const oldKeys = keys.filter(k => k !== 'kodi-it-academy-v24.1');
+        const oldKeys = keys.filter(k => k !== 'kodi-it-academy-v25.0');
         if (oldKeys.length > 0) {
           Promise.all(oldKeys.map(k => caches.delete(k))).then(() => {
-            console.log('Old caches purged automatically on startup for v24.1!');
+            console.log('Old caches purged automatically on startup for v25.0!');
           });
         }
       });
