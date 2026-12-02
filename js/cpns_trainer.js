@@ -104,9 +104,15 @@
 
   const cpnsState = window.cpnsState = {
     view: "hub", // 'hub' | 'exam' | 'result' | 'materials'
+    hubTab: "tryout", // 'tryout' | 'formasi' | 'history'
+    resultTab: "summary", // 'summary' | 'notes' | 'adaptive' | 'review'
+    navDrawerOpen: false,
+    materialPageIdx: 0,
+    resultNoteIdx: 0,
+    reviewPage: 1,
     fontStyle: localStorage.getItem(STORAGE_FONT_KEY) || "combo", // 'combo' | 'comic' | 'calligraphy' | 'modern'
     formasiKey: localStorage.getItem(STORAGE_FORMASI_KEY) || "umum",
-    showRegInfo: false,
+    showRegInfo: true,
     history: [],
     seenIds: [],
 
@@ -984,8 +990,10 @@
     if (idx < 0 || idx >= cpnsState.activeExam.questions.length) return;
     if (window.sfx) sfx.playClick();
     cpnsState.activeExam.currentIndex = idx;
+    cpnsState.navDrawerOpen = false;
     renderCpnsStudio();
     updateRealtimeTimerDOM();
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   window.cpnsSetNavFilter = function(sub) {
@@ -1203,15 +1211,19 @@
     }
 
     cpnsState.activeExam = null;
+    cpnsState.navDrawerOpen = false;
     cpnsState.reviewFilter = "wrong";
+    cpnsState.reviewPage = 1;
+    cpnsState.resultTab = "summary";
+    cpnsState.resultNoteIdx = 0;
     cpnsState.showAllMaterialsInResult = false;
     cpnsState.view = "result";
     renderCpnsStudio();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   // ===================================================================
-  // HELPER CONTROLS (FONT SWITCHER, FILTERS, NAVIGATION)
+  // HELPER CONTROLS (FONT SWITCHER, APP SUB-TABS, BOOK FLIPPER, DRAWER)
   // ===================================================================
   window.cpnsSetFont = function(styleKey) {
     if (window.sfx) sfx.playClick();
@@ -1222,32 +1234,81 @@
 
   window.cpnsGoView = function(viewName) {
     if (window.sfx) sfx.playClick();
-    if (viewName !== "exam") stopExamTimer();
+    if (viewName !== "exam") {
+      stopExamTimer();
+      cpnsState.navDrawerOpen = false;
+    }
     cpnsState.view = viewName;
     renderCpnsStudio();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  window.cpnsSetHubTab = function(tabKey) {
+    if (window.sfx) sfx.playClick();
+    cpnsState.hubTab = tabKey;
+    renderCpnsStudio();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  window.cpnsSetResultTab = function(tabKey) {
+    if (window.sfx) sfx.playClick();
+    cpnsState.resultTab = tabKey;
+    renderCpnsStudio();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  window.cpnsToggleExamNav = function(forceVal) {
+    if (window.sfx) sfx.playClick();
+    cpnsState.navDrawerOpen = typeof forceVal === "boolean" ? forceVal : !cpnsState.navDrawerOpen;
+    renderCpnsStudio();
+    updateRealtimeTimerDOM();
   };
 
   window.cpnsSetReviewFilter = function(f) {
     if (window.sfx) sfx.playClick();
     cpnsState.reviewFilter = f;
+    cpnsState.reviewPage = 1;
     renderCpnsStudio();
+  };
+
+  window.cpnsSetReviewPage = function(p) {
+    if (window.sfx) sfx.playClick();
+    cpnsState.reviewPage = Math.max(1, p);
+    renderCpnsStudio();
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   window.cpnsToggleAllMaterialsResult = function() {
     if (window.sfx) sfx.playClick();
     cpnsState.showAllMaterialsInResult = !cpnsState.showAllMaterialsInResult;
+    cpnsState.resultNoteIdx = 0;
     renderCpnsStudio();
+  };
+
+  window.cpnsSetResultNoteIdx = function(idx) {
+    if (window.sfx) sfx.playClick();
+    cpnsState.resultNoteIdx = Math.max(0, idx);
+    renderCpnsStudio();
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   window.cpnsSetMaterialFilter = function(sub) {
     if (window.sfx) sfx.playClick();
     cpnsState.materialSubtestFilter = sub;
+    cpnsState.materialPageIdx = 0;
     renderCpnsStudio();
+  };
+
+  window.cpnsSetMaterialPage = function(idx) {
+    if (window.sfx) sfx.playClick();
+    cpnsState.materialPageIdx = Math.max(0, idx);
+    renderCpnsStudio();
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   window.cpnsSearchMaterials = function(val) {
     cpnsState.materialSearch = val;
+    cpnsState.materialPageIdx = 0;
     renderCpnsStudio();
   };
 
@@ -1605,8 +1666,21 @@
     `;
   }
 
+  function renderQuestionVisual(q) {
+    if (!q) return "";
+    let out = renderCpnsDiagram(q.diagramId, q.dynamicSpec);
+    if (q.imageSrc) {
+      out += `
+        <div class="cpns-diagram-stage cpns-img-stage">
+          <img src="${escapeHtml(q.imageSrc)}" alt="Ilustrasi Soal" class="cpns-question-img" loading="lazy" />
+        </div>
+      `;
+    }
+    return out;
+  }
+
   // ===================================================================
-  // VIEW 1: DASHBOARD HUB CPNS (KEPMENPAN-RB NO. 674 TAHUN 2026)
+  // VIEW 1: DASHBOARD HUB CPNS (APP SUB-TABS — TANPA SCROLL PANJANG!)
   // ===================================================================
   function renderHubView() {
     const packages = window.CPNS_PACKAGES || [];
@@ -1614,30 +1688,104 @@
     const history = cpnsState.history || [];
     const formasi = getActiveFormasi();
     const miniMin = Math.round(28 * formasi.scaleFactor);
+    const activeHub = cpnsState.hubTab || "tryout";
 
     return `
-      <!-- HERO BANNER -->
-      <div class="cpns-hero-banner">
-        <div class="cpns-hero-top">
-          <span class="cpns-hero-pill">🏛️ SIMULASI CAT BKN • KEPMENPAN-RB NO. 674 TAHUN 2026</span>
+      <!-- COMPACT APP-STYLE CPNS HEADER STRIP -->
+      <div class="cpns-app-top-card">
+        <div class="cpns-app-top-row">
+          <div class="cpns-app-title-block">
+            <span class="cpns-hero-pill">🏛️ CAT BKN • KEPMENPAN-RB 674/2026</span>
+            <h2 class="cpns-calligraphy-title compact">✨ Studio SKD CPNS 2026/2027 ✨</h2>
+            <p class="cpns-app-subline">
+              <strong>${bank.length} Soal HOTS</strong> • Aktif: <strong>${escapeHtml(formasi.shortLabel)}</strong> • 🔒 Kunci dibuka setelah dinilai
+            </p>
+          </div>
           ${renderFontBar()}
         </div>
-        <h2 class="cpns-calligraphy-title">✨ Gerbang Sukses SKD CPNS 2026/2027 ✨</h2>
-        <p class="cpns-hero-desc">
-          Latihan Tryout CAT berbasis <strong>355 Soal HOTS Asli</strong> dengan <strong>Timer Realtime Resmi</strong>
-          (<strong>100 Menit Umum</strong> / <strong>130 Menit Disabilitas Netra</strong> sesuai <strong>KepmenPAN-RB 674/2026</strong>),
-          <strong>tanpa bocoran kunci selama ujian</strong>, dilanjutkan <strong>Smart Notes CPNS 2027 warna-warni</strong> sesuai kelemahanmu,
-          dan <strong>Tryout Adaptif Realtime</strong>!
-        </p>
 
-        <!-- PILIH JENIS KEBUTUHAN / FORMASI RESMI KEPMENPAN-RB 674/2026 -->
-        <div class="cpns-formasi-selector">
-          <div class="cpns-formasi-head">
-            <span>📜 <strong>Pilih Formasi / Jenis Kebutuhan</strong> (Timer &amp; Nilai Ambang Batas Otomatis Sesuai KepmenPAN-RB No. 674/2026):</span>
-            <button type="button" class="cpns-reg-toggle-btn" onclick="cpnsToggleRegInfo()">
-              ${cpnsState.showRegInfo ? "🔽 Tutup Ringkasan KepmenPAN-RB 674/2026" : "📖 Lihat Aturan Resmi PDF 674/2026"}
+        <!-- 4 APP SUB-TABS (KLIK LANGSUNG GANTI HALAMAN, ZERO SCROLL!) -->
+        <div class="cpns-subtabs-bar" role="tablist">
+          <button type="button" class="cpns-subtab-btn ${activeHub === 'tryout' ? 'active' : ''}" onclick="cpnsSetHubTab('tryout')">
+            📝 Paket Tryout (${packages.length})
+          </button>
+          <button type="button" class="cpns-subtab-btn ${activeHub === 'formasi' ? 'active' : ''}" onclick="cpnsSetHubTab('formasi')">
+            ⚙️ Formasi &amp; Aturan (${formasi.durationFullMin}m)
+          </button>
+          <button type="button" class="cpns-subtab-btn" onclick="cpnsGoView('materials')">
+            📓 Smart Notes (21 Hal)
+          </button>
+          <button type="button" class="cpns-subtab-btn ${activeHub === 'history' ? 'active' : ''}" onclick="cpnsSetHubTab('history')">
+            📈 Riwayat (${history.length})
+          </button>
+          ${cpnsState.lastResult ? `
+            <button type="button" class="cpns-subtab-btn highlight" onclick="cpnsGoView('result')">
+              📊 Rapor Terakhir
             </button>
-          </div>
+          ` : ""}
+        </div>
+      </div>
+
+      ${activeHub === "tryout" ? `
+        <!-- PASSING GRADE QUICK STRIP -->
+        <div class="cpns-pg-mini-bar">
+          <span>🇮🇩 TWK: <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 65" : "Maks 150"}</strong></span>
+          <span>🧠 TIU: <strong>${formasi.pgTIU > 0 ? `PG ≥ ${formasi.pgTIU}` : "Kompetitif"}</strong></span>
+          <span>🤝 TKP: <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 166" : "Maks 225"}</strong></span>
+          <span>⏱️ Durasi: <strong>${formasi.durationFullMin} Menit</strong></span>
+          <button type="button" class="cpns-mini-link-btn" onclick="cpnsSetHubTab('formasi')">Ganti Formasi ▸</button>
+        </div>
+
+        <div class="cpns-packages-grid">
+          ${packages.map(pkg => {
+            const isFull110 = pkg.id !== "paket-jadasn";
+            const fullDur = isFull110 ? formasi.durationFullMin : Math.round(25 * formasi.scaleFactor);
+            return `
+              <div class="cpns-package-card">
+                <div class="cpns-pkg-head" style="background: ${pkg.color};">
+                  <div class="cpns-pkg-icon">${pkg.icon}</div>
+                  <div class="cpns-pkg-meta">
+                    <span class="cpns-pkg-badge">${pkg.badge}</span>
+                    <h4>${escapeHtml(pkg.title)}</h4>
+                    <p>${escapeHtml(pkg.subtitle)}</p>
+                  </div>
+                </div>
+                <div class="cpns-pkg-body">
+                  <div class="cpns-pkg-specs">
+                    <span>⏱️ ${fullDur} Mnt Realtime</span>
+                    <span>🎯 ${formasi.ruleType === "per-subtest" ? `PG: ${pkg.passingGrade.TWK}/${pkg.passingGrade.TIU}/${pkg.passingGrade.TKP}` : (formasi.pgTotal ? `SKD ≥ ${formasi.pgTotal} • TIU ≥ ${formasi.pgTIU}` : "Kompetitif")}</span>
+                    <span>🔒 Tanpa Kunci</span>
+                  </div>
+
+                  <div class="cpns-pkg-primary-btns">
+                    <button type="button" class="cpns-btn-start full" onclick="cpnsStartPackage('${pkg.id}', 'full')">
+                      🏛️ ${isFull110 ? `Full CAT (110 Soal • ${fullDur}m)` : `Mulai Tryout (25 Soal • ${fullDur}m)`}
+                    </button>
+                    ${isFull110 ? `
+                      <button type="button" class="cpns-btn-start mini" onclick="cpnsStartPackage('${pkg.id}', 'mini')">
+                        ⚡ Mini (30 Soal • ${miniMin}m)
+                      </button>
+                    ` : ""}
+                  </div>
+
+                  ${isFull110 ? `
+                    <div class="cpns-subtest-quick-row">
+                      <span class="sub-quick-label">Per subtes:</span>
+                      <button type="button" class="cpns-sub-pill twk" onclick="cpnsStartPackage('${pkg.id}', 'TWK')">🇮🇩 TWK (30)</button>
+                      <button type="button" class="cpns-sub-pill tiu" onclick="cpnsStartPackage('${pkg.id}', 'TIU')">🧠 TIU (35)</button>
+                      <button type="button" class="cpns-sub-pill tkp" onclick="cpnsStartPackage('${pkg.id}', 'TKP')">🤝 TKP (45)</button>
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      ` : activeHub === "formasi" ? `
+        <!-- FORMASI & ATURAN KEPMENPAN-RB 674/2026 SUB-PAGE -->
+        <div class="cpns-surface-card">
+          <h3 class="cpns-surface-title">📜 Pilih Formasi / Jenis Kebutuhan (KepmenPAN-RB No. 674/2026)</h3>
+          <p class="cpns-surface-sub">Timer realtime (100 menit / 130 menit) &amp; Nilai Ambang Batas otomatis menyesuaikan pilihanmu di bawah:</p>
           <div class="cpns-formasi-pills">
             ${Object.values(CPNS_FORMASI_RULES).map(f => `
               <button type="button"
@@ -1650,177 +1798,89 @@
           <div class="cpns-formasi-active-note">
             ✅ <strong>Aktif: ${escapeHtml(formasi.label)}</strong> — ${escapeHtml(formasi.summary)}
           </div>
-        </div>
 
-        ${cpnsState.showRegInfo ? `
-          <div class="cpns-reg-drawer">
-            <h4>📜 Ringkasan Resmi KepmenPAN-RB Nomor 674 Tahun 2026 (20 November 2026)</h4>
-            <div class="cpns-reg-grid">
-              <div class="cpns-reg-box">
-                <strong>⏱️ Durasi Waktu SKD (Lampiran I Huruf F.2)</strong>
-                <ul>
-                  <li><strong>100 Menit (01:40:00)</strong> untuk Kebutuhan Umum, Cum Laude, Diaspora, Disabilitas Non-Netra, Putra/Putri Papua, &amp; Olahragawan.</li>
-                  <li><strong>130 Menit (02:10:00)</strong> khusus pelamar <strong>Penyandang Disabilitas Sensorik Netra</strong> pada kebutuhan khusus disabilitas.</li>
-                </ul>
-              </div>
-              <div class="cpns-reg-box">
-                <strong>📝 Jumlah Soal &amp; Pembobotan SKD (110 Soal • Maks 550)</strong>
-                <ul>
-                  <li><strong>TWK (30 soal):</strong> Benar = 5, Salah/Kosong = 0 (Maks 150).</li>
-                  <li><strong>TIU (35 soal):</strong> Benar = 5, Salah/Kosong = 0 (Maks 175).</li>
-                  <li><strong>TKP (45 soal):</strong> Skala 1 s.d. 5, Tidak menjawab = 0 (Maks 225).</li>
-                </ul>
-              </div>
-              <div class="cpns-reg-box">
-                <strong>🎯 Nilai Ambang Batas SKD (Lampiran II)</strong>
-                <ul>
-                  <li><strong>Kebutuhan Umum:</strong> TWK ≥ 65, TIU ≥ 80, TKP ≥ 166.</li>
-                  <li><strong>Cum Laude &amp; Diaspora:</strong> Kumulatif SKD ≥ 311 &amp; TIU ≥ 85.</li>
-                  <li><strong>Disabilitas &amp; Putra/Putri Papua:</strong> Kumulatif SKD ≥ 286 &amp; TIU ≥ 60.</li>
-                  <li><strong>Olahragawan Berprestasi:</strong> Berdasarkan nilai terendah pelamar kebutuhan khusus tersebut.</li>
-                </ul>
-              </div>
-              <div class="cpns-reg-box">
-                <strong>📌 Info Tambahan SKB (Lampiran I Huruf G)</strong>
-                <ul>
-                  <li>Durasi SKB CAT BKN: <strong>90 Menit</strong> (Umum) atau <strong>120 Menit</strong> (Disabilitas Sensorik Netra).</li>
-                  <li>Jumlah soal SKB: <strong>80 soal</strong> (dominan hitung) atau <strong>100 soal</strong> (non-hitung), Benar = 5, Salah = 0.</li>
-                </ul>
-              </div>
+          <div class="cpns-reg-grid" style="margin-top: 16px;">
+            <div class="cpns-reg-box">
+              <strong>⏱️ Durasi Waktu SKD (Lampiran I Huruf F.2)</strong>
+              <ul>
+                <li><strong>100 Menit (01:40:00)</strong> untuk Umum, Cum Laude, Diaspora, Disabilitas Non-Netra, Putra/Putri Papua, &amp; Olahragawan.</li>
+                <li><strong>130 Menit (02:10:00)</strong> khusus pelamar <strong>Disabilitas Sensorik Netra</strong>.</li>
+              </ul>
+            </div>
+            <div class="cpns-reg-box">
+              <strong>📝 Jumlah Soal &amp; Pembobotan (110 Soal • Maks 550)</strong>
+              <ul>
+                <li><strong>TWK (30 soal):</strong> Benar = 5, Salah/Kosong = 0 (Maks 150).</li>
+                <li><strong>TIU (35 soal):</strong> Benar = 5, Salah/Kosong = 0 (Maks 175).</li>
+                <li><strong>TKP (45 soal):</strong> Skala 1 s.d. 5, Kosong = 0 (Maks 225).</li>
+              </ul>
+            </div>
+            <div class="cpns-reg-box">
+              <strong>🎯 Nilai Ambang Batas SKD (Lampiran II)</strong>
+              <ul>
+                <li><strong>Umum:</strong> TWK ≥ 65, TIU ≥ 80, TKP ≥ 166.</li>
+                <li><strong>Cum Laude &amp; Diaspora:</strong> Kumulatif ≥ 311 &amp; TIU ≥ 85.</li>
+                <li><strong>Disabilitas &amp; Papua:</strong> Kumulatif ≥ 286 &amp; TIU ≥ 60.</li>
+                <li><strong>Olahragawan:</strong> Kompetitif antar pelamar kebutuhan khusus.</li>
+              </ul>
+            </div>
+            <div class="cpns-reg-box">
+              <strong>📌 Ketentuan SKB (Lampiran I Huruf G)</strong>
+              <ul>
+                <li>Durasi SKB CAT BKN: <strong>90 Menit</strong> (Umum) atau <strong>120 Menit</strong> (Disabilitas Netra).</li>
+                <li>Jumlah soal: <strong>80 soal</strong> (dominan hitung) atau <strong>100 soal</strong> (non-hitung).</li>
+              </ul>
             </div>
           </div>
-        ` : ""}
 
-        <div class="cpns-pg-strip">
-          <div class="cpns-pg-chip twk">
-            <span class="pg-tag">🇮🇩 TWK</span>
-            <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 65" : "Maks 150"}</strong>
-            <small>30 Soal • Benar +5</small>
-          </div>
-          <div class="cpns-pg-chip tiu">
-            <span class="pg-tag">🧠 TIU</span>
-            <strong>${formasi.pgTIU > 0 ? `PG ≥ ${formasi.pgTIU}` : "Kompetitif"}</strong>
-            <small>35 Soal • Benar +5</small>
-          </div>
-          <div class="cpns-pg-chip tkp">
-            <span class="pg-tag">🤝 TKP</span>
-            <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 166" : "Maks 225"}</strong>
-            <small>45 Soal • Skor 1–5</small>
-          </div>
-          <div class="cpns-pg-chip total">
-            <span class="pg-tag">⏱️ TIMER REALTIME</span>
-            <strong>${formasi.durationFullMin} Menit</strong>
-            <small>${formasi.pgTotal ? `Kumulatif ≥ ${formasi.pgTotal} / 550` : "Maksimal 550 Poin"}</small>
-          </div>
-        </div>
-
-        <div class="cpns-hero-actions">
-          <button type="button" class="cpns-cta-rainbow" onclick="cpnsGoView('materials')">
-            📓 Buka Smart Notes CPNS 2027 Warna-Warni (21 Halaman)
-          </button>
-          ${cpnsState.lastResult ? `
-            <button type="button" class="cpns-cta-secondary" onclick="cpnsGoView('result')">
-              📊 Lihat Rapor &amp; Tryout Adaptif Terakhir
+          <div style="margin-top: 16px; text-align: right;">
+            <button type="button" class="cpns-btn-start full" onclick="cpnsSetHubTab('tryout')" style="max-width: 280px;">
+              📝 Lanjut Pilih Paket Tryout ▶
             </button>
-          ` : ""}
+          </div>
         </div>
-      </div>
-
-      <!-- ALUR BELAJAR PINTAR -->
-      <div class="cpns-flow-banner">
-        <div class="cpns-flow-step s1"><span>1️⃣</span><div><strong>Tryout CAT + Timer Live</strong><small>Sesuai KepmenPAN-RB 674/2026</small></div></div>
-        <div class="cpns-flow-arrow">➔</div>
-        <div class="cpns-flow-step s2"><span>2️⃣</span><div><strong>Dinilai &amp; Analisis</strong><small>Cek PG &amp; peta kelemahan</small></div></div>
-        <div class="cpns-flow-arrow">➔</div>
-        <div class="cpns-flow-step s3"><span>3️⃣</span><div><strong>Smart Notes Ceria</strong><small>Buku catatan warna-warni</small></div></div>
-        <div class="cpns-flow-arrow">➔</div>
-        <div class="cpns-flow-step s4"><span>4️⃣</span><div><strong>Tryout Adaptif Baru!</strong><small>Soal baru khusus topik lemah</small></div></div>
-      </div>
-
-      <!-- PILIHAN PAKET TRYOUT -->
-      <div class="cpns-section-heading">
-        <h3>📝 Pilih Paket Simulasi Tryout SKD CPNS (${bank.length} Soal Tervalidasi)</h3>
-        <p>Timer realtime otomatis mengikuti formasi aktif: <strong>${escapeHtml(formasi.label)} (${formasi.durationFullMin} Menit Full CAT)</strong>!</p>
-      </div>
-
-      <div class="cpns-packages-grid">
-        ${packages.map(pkg => {
-          const isFull110 = pkg.id !== "paket-jadasn";
-          const fullDur = isFull110 ? formasi.durationFullMin : Math.round(25 * formasi.scaleFactor);
-          return `
-            <div class="cpns-package-card">
-              <div class="cpns-pkg-head" style="background: ${pkg.color};">
-                <div class="cpns-pkg-icon">${pkg.icon}</div>
-                <div class="cpns-pkg-meta">
-                  <span class="cpns-pkg-badge">${pkg.badge}</span>
-                  <h4>${escapeHtml(pkg.title)}</h4>
-                  <p>${escapeHtml(pkg.subtitle)}</p>
-                </div>
-              </div>
-              <div class="cpns-pkg-body">
-                <div class="cpns-pkg-specs">
-                  <span>⏱️ ${fullDur} Menit Realtime</span>
-                  <span>🎯 ${formasi.ruleType === "per-subtest" ? `PG: ${pkg.passingGrade.TWK}/${pkg.passingGrade.TIU}/${pkg.passingGrade.TKP}` : (formasi.pgTotal ? `SKD ≥ ${formasi.pgTotal} • TIU ≥ ${formasi.pgTIU}` : "Kompetitif")}</span>
-                  <span>🔒 Tanpa Kunci Saat Ujian</span>
-                </div>
-
-                <div class="cpns-pkg-primary-btns">
-                  <button type="button" class="cpns-btn-start full" onclick="cpnsStartPackage('${pkg.id}', 'full')">
-                    🏛️ ${isFull110 ? `Mulai Full CAT (110 Soal • ${fullDur} Mnt)` : `Mulai Tryout (25 Soal • ${fullDur} Mnt)`}
-                  </button>
-                  ${isFull110 ? `
-                    <button type="button" class="cpns-btn-start mini" onclick="cpnsStartPackage('${pkg.id}', 'mini')">
-                      ⚡ Mini Tryout (30 Soal • ${miniMin} Mnt)
-                    </button>
-                  ` : ""}
-                </div>
-
-                ${isFull110 ? `
-                  <div class="cpns-subtest-quick-row">
-                    <span class="sub-quick-label">Atau latihan per subtes:</span>
-                    <button type="button" class="cpns-sub-pill twk" onclick="cpnsStartPackage('${pkg.id}', 'TWK')">🇮🇩 TWK (30)</button>
-                    <button type="button" class="cpns-sub-pill tiu" onclick="cpnsStartPackage('${pkg.id}', 'TIU')">🧠 TIU (35)</button>
-                    <button type="button" class="cpns-sub-pill tkp" onclick="cpnsStartPackage('${pkg.id}', 'TKP')">🤝 TKP (45)</button>
-                  </div>
-                ` : ""}
-              </div>
-            </div>
-          `;
-        }).join("")}
-      </div>
-
-      <!-- RIWAYAT & PERKEMBANGAN SKOR -->
-      ${history.length > 0 ? `
+      ` : `
+        <!-- RIWAYAT NILAI SUB-PAGE -->
         <div class="cpns-history-card">
           <div class="cpns-history-head">
             <h3>📈 Jejak Perkembangan Skormu (${history.length} Sesi Selesai)</h3>
             <span class="cpns-hist-badge">Tersimpan Otomatis</span>
           </div>
-          <div class="cpns-history-list">
-            ${history.slice().reverse().slice(0, 8).map(h => `
-              <div class="cpns-hist-row">
-                <div class="cpns-hist-info">
-                  <strong>${escapeHtml(h.title)}</strong>
-                  <small>${escapeHtml(h.subtitle)} • ${new Date(h.timestamp).toLocaleString("id-ID")}</small>
+          ${history.length === 0 ? `
+            <div class="cpns-empty-state">
+              <div style="font-size: 2.5rem; margin-bottom: 8px;">🎯</div>
+              <p>Belum ada sesi tryout yang diselesaikan. Yuk mulai Tryout pertamamu sekarang!</p>
+              <button type="button" class="cpns-btn-start full" onclick="cpnsSetHubTab('tryout')" style="max-width: 260px; margin: 10px auto 0;">
+                📝 Pilih Paket Tryout
+              </button>
+            </div>
+          ` : `
+            <div class="cpns-history-list">
+              ${history.slice().reverse().slice(0, 15).map(h => `
+                <div class="cpns-hist-row">
+                  <div class="cpns-hist-info">
+                    <strong>${escapeHtml(h.title)}</strong>
+                    <small>${escapeHtml(h.subtitle)} • ${new Date(h.timestamp).toLocaleString("id-ID")}</small>
+                  </div>
+                  <div class="cpns-hist-scores">
+                    <span class="cpns-mini-score">TWK: ${h.twk}</span>
+                    <span class="cpns-mini-score">TIU: ${h.tiu}</span>
+                    <span class="cpns-mini-score">TKP: ${h.tkp}</span>
+                    <span class="cpns-total-pill ${h.overallPassed ? 'pass' : 'fail'}">
+                      ${h.totalScore}/${h.totalMax} (${h.totalPct}%) ${h.overallPassed ? '✅ LULUS PG' : '🔥 LATIH LAGI'}
+                    </span>
+                  </div>
                 </div>
-                <div class="cpns-hist-scores">
-                  <span class="cpns-mini-score">TWK: ${h.twk}</span>
-                  <span class="cpns-mini-score">TIU: ${h.tiu}</span>
-                  <span class="cpns-mini-score">TKP: ${h.tkp}</span>
-                  <span class="cpns-total-pill ${h.overallPassed ? 'pass' : 'fail'}">
-                    ${h.totalScore}/${h.totalMax} (${h.totalPct}%) ${h.overallPassed ? '✅ LULUS PG' : '🔥 LATIH LAGI'}
-                  </span>
-                </div>
-              </div>
-            `).join("")}
-          </div>
+              `).join("")}
+            </div>
+          `}
         </div>
-      ` : ""}
+      `}
     `;
   }
 
   // ===================================================================
-  // VIEW 2: RUANG UJIAN CAT BKN (STRICT + REALTIME TIMER KEPMENPAN-RB 674/2026)
+  // VIEW 2: RUANG UJIAN CAT BKN (MOBILE-FIRST APP + SLIDE-OVER PETA SOAL!)
   // ===================================================================
   function renderExamView() {
     const ex = cpnsState.activeExam;
@@ -1845,137 +1905,133 @@
       .filter(x => ex.navFilter === "ALL" || x.item.subtest === ex.navFilter);
 
     return `
-      <!-- STICKY REALTIME CAT TIMER HUD (KEPMENPAN-RB NO. 674/2026) -->
-      <div class="cpns-exam-topbar">
+      <!-- COMPACT STICKY REALTIME CAT TIMER BAR (PAS UNTUK HP, TABLET & PC!) -->
+      <div class="cpns-exam-topbar compact-cat">
         <div class="cpns-exam-topbar-main">
-          <div class="cpns-exam-title-area">
-            <span class="cpns-exam-mode-tag ${ex.isAdaptive ? 'adaptive' : ''}">
-              ${ex.isAdaptive ? `🚀 ADAPTIF #${ex.adaptiveRound}` : '🏛️ CAT BKN 2026'}
-            </span>
-            <div>
-              <h4>${escapeHtml(ex.title)}</h4>
-              <small>${escapeHtml(ex.subtitle)} • 🔒 Kunci dibuka setelah dinilai</small>
+          <div class="cpns-exam-left-compact">
+            <button type="button" class="cpns-btn-exit" onclick="cpnsExitExam()" title="Keluar ke Hub CPNS">✕</button>
+            <div class="cpns-rt-timer-box compact">
+              <div class="cpns-rt-digits-row">
+                <span id="cpns-timer-status-badge" class="cpns-rt-badge ${ex.isPaused ? 'paused' : (ex.remainingSec <= 300 ? 'urgent' : (ex.remainingSec <= 900 ? 'warn' : 'live'))}">
+                  ${ex.isPaused ? "⏸️" : "● LIVE"}
+                </span>
+                <strong id="cpns-timer-clock" class="${ex.remainingSec <= 300 ? 'cpns-timer-urgent' : (ex.remainingSec <= 900 ? 'cpns-timer-warn' : '')}">${formatTimeHMS(ex.remainingSec)}</strong>
+                <button type="button" class="cpns-pause-btn" onclick="cpnsTogglePause()" title="Jeda sementara">${ex.isPaused ? "▶" : "⏸"}</button>
+              </div>
             </div>
           </div>
 
           <div class="cpns-exam-controls-right">
-            <div class="cpns-rt-timer-box">
-              <div class="cpns-rt-top">
-                <span id="cpns-timer-status-badge" class="cpns-rt-badge ${ex.isPaused ? 'paused' : (ex.remainingSec <= 300 ? 'urgent' : (ex.remainingSec <= 900 ? 'warn' : 'live'))}">
-                  ${ex.isPaused ? "⏸️ DIJEDA" : (ex.remainingSec <= 300 ? "🚨 SISA < 5 MENIT!" : (ex.remainingSec <= 900 ? "⚠️ SISA < 15 MENIT" : "● LIVE REALTIME"))}
-                </span>
-                <button type="button" class="cpns-pause-btn" onclick="cpnsTogglePause()" title="Jeda sementara khusus latihan mandiri">
-                  ${ex.isPaused ? "▶️ Lanjut" : "⏸️ Jeda"}
-                </button>
-              </div>
-              <div class="cpns-rt-digits-row">
-                <span class="cpns-rt-ico">⏱️</span>
-                <strong id="cpns-timer-clock" class="${ex.remainingSec <= 300 ? 'cpns-timer-urgent' : (ex.remainingSec <= 900 ? 'cpns-timer-warn' : '')}">${formatTimeHMS(ex.remainingSec)}</strong>
-              </div>
-            </div>
-
-            <div class="cpns-progress-chip">
-              ✅ <strong>${answeredCount}</strong> / ${total}
-            </div>
-            <button type="button" class="cpns-btn-finish" onclick="cpnsOpenConfirmFinish()">
-              📊 Selesai &amp; Nilai
+            <button type="button" class="cpns-map-toggle-btn" onclick="cpnsToggleExamNav()" title="Buka Peta Nomor Soal">
+              🗺️ Peta <strong>${answeredCount}/${total}</strong>
             </button>
-            <button type="button" class="cpns-btn-exit" onclick="cpnsExitExam()" title="Kembali ke Dashboard CPNS">
-              ✕
+            <button type="button" class="cpns-btn-finish" onclick="cpnsOpenConfirmFinish()">
+              ✅ Selesai
             </button>
           </div>
         </div>
 
-        <!-- LIVE COUNTDOWN PROGRESS BAR + TELEMETRI KEPMENPAN-RB 674/2026 -->
         <div class="cpns-rt-bar-track">
           <div id="cpns-timer-bar-fill" class="cpns-rt-bar-fill ${ex.remainingSec <= 300 ? 'urgent' : (ex.remainingSec <= 900 ? 'warn' : '')}" style="width: ${pctLeft.toFixed(2)}%;"></div>
         </div>
         <div class="cpns-rt-telemetry">
-          <span>📜 <strong>KepmenPAN-RB 674/2026</strong> (${escapeHtml(ex.formasiLabel || "Kebutuhan Umum")})</span>
-          <span>🕒 Jam Lokal: <strong id="cpns-timer-wib">${formatLocalClock()}</strong></span>
-          <span>⏳ Terpakai: <strong id="cpns-timer-elapsed">${formatTime(elapsedSec)}</strong></span>
-          <span>⚡ Kecepatan: <strong id="cpns-timer-pace">${answeredCount > 0 ? `${paceSec} dtk/soal` : "Belum dijawab"}</strong> (Target ≤ ${targetSecPerQ} dtk/soal)</span>
+          <span>📜 <strong>${escapeHtml(ex.formasiLabel || "Umum")}</strong></span>
+          <span>🕒 <strong id="cpns-timer-wib">${formatLocalClock()}</strong></span>
+          <span>⏳ <strong id="cpns-timer-elapsed">${formatTime(elapsedSec)}</strong></span>
+          <span>⚡ <strong id="cpns-timer-pace">${answeredCount > 0 ? `${paceSec} dtk/soal` : "0 dtk/soal"}</strong> (Target ≤${targetSecPerQ}d)</span>
         </div>
       </div>
 
       ${ex.isPaused ? `
         <div class="cpns-paused-banner">
-          <span>⏸️ <strong>Timer Latihan Sedang Dijeda</strong> (Catatan: pada ujian CAT BKN asli, timer tidak dapat dijeda).</span>
-          <button type="button" class="cpns-nav-btn primary" onclick="cpnsTogglePause()">▶️ Lanjutkan Timer Realtime</button>
+          <span>⏸️ <strong>Timer Dijeda</strong> (CAT BKN asli tidak dapat dijeda).</span>
+          <button type="button" class="cpns-nav-btn primary" onclick="cpnsTogglePause()">▶️ Lanjutkan</button>
         </div>
       ` : ""}
 
-      <!-- EXAM WORKSPACE (2 COLUMNS: QUESTION LEFT + NAVIGATOR RIGHT) -->
-      <div class="cpns-exam-layout">
-        <!-- LEFT: ACTIVE QUESTION CARD -->
+      <!-- CLEAN FULL-FOCUS QUESTION CARD (NO SIDEBAR CLUTTER ON SCREEN!) -->
+      <div class="cpns-exam-focus-stage">
         <div class="cpns-question-card">
           <div class="cpns-q-meta-bar">
-            <span class="cpns-q-num-pill">Soal ${ex.currentIndex + 1} dari ${total}</span>
+            <span class="cpns-q-num-pill">Soal ${ex.currentIndex + 1} / ${total}</span>
             <span class="cpns-q-sub-badge ${subCls}">${q.subtest}</span>
             <span class="cpns-q-topic-badge">📌 ${escapeHtml(q.topic)}</span>
             ${q.isDynamic ? `<span class="cpns-q-dyn-badge">✨ Soal Baru Realtime</span>` : ""}
-            <span class="cpns-q-diff-badge">${escapeHtml(q.difficulty || (q.subtest === 'TKP' ? 'Skor 1–5' : 'HOTS'))}</span>
           </div>
 
           <div class="cpns-q-stem">
             ${escapeHtml(q.question)}
           </div>
 
-          ${renderCpnsDiagram(q.diagramId, q.dynamicSpec)}
+          ${renderQuestionVisual(q)}
 
-          <!-- OPTIONS A - E (NO KEY / NO RIGHT-WRONG REVEALED!) -->
-          <div class="cpns-options-list">
+          <!-- OPTIONS A - E (BESAR, NYAMAN DI HP & PC, KONTRAS TINGGI!) -->
+          <div class="cpns-options-list ${q.optionImages ? 'has-opt-images' : ''}">
             ${q.options.map((optText, oi) => {
               const letter = LETTERS[oi];
               const isChosen = currentAns === letter;
+              const optImg = q.optionImages && q.optionImages[oi];
               return `
                 <button type="button"
-                        class="cpns-option-btn ${isChosen ? 'selected' : ''}"
+                        class="cpns-option-btn ${isChosen ? 'selected' : ''} ${optImg ? 'with-opt-img' : ''}"
                         onclick="cpnsSelectOption('${letter}')">
                   <span class="cpns-opt-letter">${letter}</span>
-                  <span class="cpns-opt-text">${escapeHtml(optText)}</span>
-                  ${isChosen ? `<span class="cpns-opt-chosen-dot">● Dipilih</span>` : ""}
+                  ${optImg ? `
+                    <span class="cpns-opt-img-wrap">
+                      <img src="${escapeHtml(optImg)}" alt="Pilihan ${letter}" class="cpns-opt-img" loading="lazy" />
+                    </span>
+                  ` : `
+                    <span class="cpns-opt-text">${escapeHtml(optText)}</span>
+                  `}
+                  ${isChosen ? `<span class="cpns-opt-chosen-dot">✓</span>` : ""}
                 </button>
               `;
             }).join("")}
           </div>
-
-          <!-- BOTTOM ACTION BAR -->
-          <div class="cpns-q-footer">
-            <button type="button" class="cpns-nav-btn" onclick="cpnsJumpTo(${ex.currentIndex - 1})" ${ex.currentIndex === 0 ? 'disabled' : ''}>
-              ◀ Soal Sebelumnya
-            </button>
-
-            <button type="button" class="cpns-flag-btn ${isFlagged ? 'active' : ''}" onclick="cpnsToggleFlag()">
-              🚩 ${isFlagged ? 'Ditandai Ragu-Ragu' : 'Tandai Ragu-Ragu'}
-            </button>
-
-            ${ex.currentIndex < total - 1 ? `
-              <button type="button" class="cpns-nav-btn primary" onclick="cpnsJumpTo(${ex.currentIndex + 1})">
-                Soal Berikutnya ▶
-              </button>
-            ` : `
-              <button type="button" class="cpns-nav-btn finish" onclick="cpnsOpenConfirmFinish()">
-                ✅ Selesai &amp; Nilai Sekarang!
-              </button>
-            `}
-          </div>
         </div>
+      </div>
 
-        <!-- RIGHT: QUESTION NUMBER NAVIGATOR -->
-        <aside class="cpns-navigator-panel">
-          <div class="cpns-nav-panel-head">
-            <h4>🗺️ Peta Nomor Soal</h4>
-            <div class="cpns-nav-filter-row">
-              ${["ALL", "TWK", "TIU", "TKP"].map(sf => `
-                <button type="button" class="cpns-nav-filter-btn ${ex.navFilter === sf ? 'active' : ''}" onclick="cpnsSetNavFilter('${sf}')">
-                  ${sf === "ALL" ? "Semua" : sf}
-                </button>
-              `).join("")}
-            </div>
+      <!-- STICKY THUMB-FRIENDLY EXAM FOOTER BAR -->
+      <div class="cpns-exam-dock-footer">
+        <button type="button" class="cpns-nav-btn" onclick="cpnsJumpTo(${ex.currentIndex - 1})" ${ex.currentIndex === 0 ? 'disabled' : ''}>
+          ◀ Prev
+        </button>
+
+        <button type="button" class="cpns-flag-btn ${isFlagged ? 'active' : ''}" onclick="cpnsToggleFlag()">
+          🚩 ${isFlagged ? 'Ragu' : 'Ragu'}
+        </button>
+
+        <button type="button" class="cpns-nav-btn" onclick="cpnsToggleExamNav()">
+          🗺️ ${ex.currentIndex + 1}/${total}
+        </button>
+
+        ${ex.currentIndex < total - 1 ? `
+          <button type="button" class="cpns-nav-btn primary" onclick="cpnsJumpTo(${ex.currentIndex + 1})">
+            Next ▶
+          </button>
+        ` : `
+          <button type="button" class="cpns-nav-btn finish" onclick="cpnsOpenConfirmFinish()">
+            ✅ Nilai!
+          </button>
+        `}
+      </div>
+
+      <!-- SLIDE-OVER PETA NOMOR SOAL DRAWER (TERSEMBUNYI SAAT MENGERJAKAN, KLIK 🗺️ PETA UNTUK BUKA!) -->
+      ${cpnsState.navDrawerOpen ? `
+        <div class="cpns-nav-drawer-backdrop" onclick="cpnsToggleExamNav(false)"></div>
+        <aside class="cpns-nav-drawer-sheet">
+          <div class="cpns-nav-drawer-head">
+            <h4>🗺️ Peta Nomor Soal (${answeredCount}/${total})</h4>
+            <button type="button" class="drawer-close-btn" onclick="cpnsToggleExamNav(false)">✕</button>
           </div>
-
-          <div class="cpns-nav-grid">
+          <div class="cpns-nav-filter-row">
+            ${["ALL", "TWK", "TIU", "TKP"].map(sf => `
+              <button type="button" class="cpns-nav-filter-btn ${ex.navFilter === sf ? 'active' : ''}" onclick="cpnsSetNavFilter('${sf}')">
+                ${sf === "ALL" ? "Semua" : sf}
+              </button>
+            `).join("")}
+          </div>
+          <div class="cpns-nav-grid drawer-grid">
             ${filteredIndices.map(({ item, idx }) => {
               const isCurr = idx === ex.currentIndex;
               const isAns = !!ex.answers[item.id];
@@ -1991,35 +2047,30 @@
               `;
             }).join("")}
           </div>
-
           <div class="cpns-nav-legend">
             <span><i class="lg-dot current"></i> Aktif</span>
             <span><i class="lg-dot answered"></i> Dijawab (${answeredCount})</span>
             <span><i class="lg-dot flagged"></i> Ragu</span>
             <span><i class="lg-dot empty"></i> Kosong (${unansweredCount})</span>
           </div>
-
-          <div class="cpns-exam-reminder">
-            🔒 <strong>Mode CAT BKN Asli:</strong> Kunci jawaban, analisis kelemahan, materi warna-warni, &amp; tryout adaptif langsung muncul begitu kamu klik <em>Selesai &amp; Nilai</em>!
-          </div>
         </aside>
-      </div>
+      ` : ""}
 
-      <!-- CONFIRM SUBMIT MODAL -->
+      <!-- CONFIRM SUBMIT MODAL (HIGH CONTRAST IN BOTH DARK & LIGHT MODE!) -->
       ${ex.showConfirmModal ? `
-        <div class="cpns-modal-backdrop">
+        <div class="cpns-modal-backdrop" onclick="if(event.target===this) cpnsCloseConfirmFinish()">
           <div class="cpns-confirm-modal">
             <div class="cpns-modal-emoji">📊</div>
             <h3>Selesai &amp; Nilai Tryout Sekarang?</h3>
-            <p>
+            <p class="cpns-modal-main-p">
               Kamu telah menjawab <strong>${answeredCount} dari ${total} soal</strong>.
-              ${unansweredCount > 0 ? `<br><span class="cpns-warn-txt">⚠️ Masih ada <strong>${unansweredCount} soal belum dijawab</strong> (bernilai 0).</span>` : "<br>🎉 Semua soal sudah terisi lengkap!"}
+              ${unansweredCount > 0 ? `<br><span class="cpns-warn-txt">⚠️ Masih ada <strong>${unansweredCount} soal belum dijawab</strong> (bernilai 0).</span>` : "<br><span class='cpns-ok-txt'>🎉 Semua soal sudah terisi lengkap!</span>"}
             </p>
             <p class="cpns-modal-sub">
-              Setelah dinilai, kamu akan langsung mendapatkan <strong>Skor Passing Grade</strong>, <strong>Peta Kelemahan Materi</strong>, <strong>Materi &amp; Hafalan Warna-Warni Realtime</strong>, <strong>Kunci &amp; Pembahasan Lengkap</strong>, dan <strong>Tryout Adaptif Baru</strong>!
+              Setelah dinilai, kamu langsung mendapatkan <strong>Skor Passing Grade</strong>, <strong>Peta Kelemahan</strong>, <strong>Smart Notes Warna-Warni</strong>, <strong>Kunci &amp; Pembahasan</strong>, dan <strong>Tryout Adaptif Baru</strong>!
             </p>
             <div class="cpns-modal-actions">
-              <button type="button" class="cpns-nav-btn" onclick="cpnsCloseConfirmFinish()">◀ Kembali Cek Soal</button>
+              <button type="button" class="cpns-nav-btn modal-cancel" onclick="cpnsCloseConfirmFinish()">◀ Kembali Cek Soal</button>
               <button type="button" class="cpns-btn-finish" onclick="cpnsFinishAndGrade(false)">✅ Ya, Nilai Sekarang!</button>
             </div>
           </div>
@@ -2029,7 +2080,7 @@
   }
 
   // ===================================================================
-  // VIEW 3: RAPOR DIAGNOSTIK + ARAHAN + MATERI WARNA-WARNI + TRYOUT ADAPTIF + PEMBAHASAN
+  // VIEW 3: RAPOR DIAGNOSTIK (4 SUB-HALAMAN BERSIH — ZERO SCROLL PANJANG!)
   // ===================================================================
   function renderResultView() {
     const res = cpnsState.lastResult;
@@ -2040,304 +2091,348 @@
     const mediumTopics = res.topicStats.filter(t => t.status === "medium");
     const strongTopics = res.topicStats.filter(t => t.status === "strong");
 
-    // Topics to showcase in Realtime Study Material section
     const priorityStats = [...weakTopics, ...mediumTopics];
     const displayStats = cpnsState.showAllMaterialsInResult
       ? res.topicStats
       : (priorityStats.length > 0 ? priorityStats : res.topicStats.slice(0, 4));
 
-    // Adaptive progress comparison (if adaptive round)
     const improvedTopics = res.topicStats.filter(t => t.delta !== null);
+    const activeTab = cpnsState.resultTab || "summary";
 
-    // Filter review items
+    // Filter & paginate review items (10 per page — zero endless scroll!)
     const filteredReview = res.details.filter(d => {
       if (cpnsState.reviewFilter === "wrong") return !d.isPerfect;
       if (cpnsState.reviewFilter === "correct") return d.isPerfect;
       if (["TWK", "TIU", "TKP"].includes(cpnsState.reviewFilter)) return d.question.subtest === cpnsState.reviewFilter;
       return true;
     });
+    const REV_PER_PAGE = 8;
+    const revTotalPages = Math.max(1, Math.ceil(filteredReview.length / REV_PER_PAGE));
+    const revCurPage = Math.max(1, Math.min(revTotalPages, cpnsState.reviewPage || 1));
+    const revSlice = filteredReview.slice((revCurPage - 1) * REV_PER_PAGE, revCurPage * REV_PER_PAGE);
 
-    // Build personalized coaching directions
+    const noteIdx = Math.max(0, Math.min(displayStats.length - 1, cpnsState.resultNoteIdx || 0));
+    const currentNoteStat = displayStats[noteIdx];
+
     const directions = [];
     ["TWK", "TIU", "TKP"].forEach(sub => {
       const st = res.subStats[sub];
       if (st.count > 0 && !st.passed) {
         const gap = st.pg - st.score;
-        directions.push(`🎯 <strong>Prioritas Passing Grade ${sub}:</strong> Skor ${sub} kamu saat ini <strong>${st.score}</strong> (butuh <strong>+${gap} poin lagi</strong> untuk tembus ambang batas ${st.pg}).`);
+        directions.push(`🎯 <strong>Prioritas PG ${sub}:</strong> Skor ${sub} saat ini <strong>${st.score}</strong> (butuh <strong>+${gap} poin lagi</strong> untuk tembus ${st.pg}).`);
       }
     });
     if (weakTopics.length > 0) {
-      directions.push(`🔴 <strong>Fokus Zona Merah (${weakTopics.length} Materi):</strong> Pelajari dan hafalkan poin stabilo pada topik <em>${weakTopics.map(t => t.topic).join(", ")}</em> terlebih dahulu sebelum lanjut tryout adaptif.`);
+      directions.push(`🔴 <strong>Fokus Zona Merah (${weakTopics.length} Materi):</strong> Baca Smart Notes pada topik <em>${weakTopics.map(t => t.topic).join(", ")}</em> terlebih dahulu.`);
     }
     if (mediumTopics.length > 0) {
-      directions.push(`🟡 <strong>Asah Zona Kuning (${mediumTopics.length} Materi):</strong> Kamu sudah paham dasarnya di <em>${mediumTopics.map(t => t.topic).join(", ")}</em> — cukup latih trik cepat (Carcep) dan hindari jebakan soal.`);
+      directions.push(`🟡 <strong>Asah Zona Kuning (${mediumTopics.length} Materi):</strong> Latih trik cepat pada <em>${mediumTopics.map(t => t.topic).join(", ")}</em>.`);
     }
-    if (weakTopics.length === 0 && mediumTopics.length === 0) {
-      directions.push(`🏆 <strong>Luar Biasa! Semua Materi Sudah Hijau!</strong> Pertahankan ketajamanmu dengan mengambil Tryout Adaptif HOTS atau paket Bab berikutnya agar makin siap menghadapi CAT BKN 2026!`);
-    } else {
-      directions.push(`🚀 <strong>Langkah Wajib Berikutnya:</strong> Setelah membaca ringkasan materi warna-warni di bawah selama 5–10 menit, langsung klik tombol <strong>"Buat Tryout Adaptif Baru"</strong> agar sistem menguji ulang topik lemahmu dengan soal-soal BARU!`);
-    }
+    directions.push(`🚀 <strong>Langkah Berikutnya:</strong> Buka tab <strong>📓 Smart Notes Lemah</strong>, lalu langsung uji ulang di tab <strong>🚀 Tryout Adaptif</strong> dengan soal-soal BARU!`);
 
     return `
-      <!-- TOP BAR -->
-      <div class="cpns-result-topbar">
-        <button type="button" class="cpns-nav-btn" onclick="cpnsGoView('hub')">⬅️ Kembali ke Hub CPNS</button>
-        ${renderFontBar()}
+      <!-- COMPACT RESULT TOP BAR + 4 CLEAN SUB-TABS -->
+      <div class="cpns-app-top-card result-header-bar">
+        <div class="cpns-result-topbar" style="margin-bottom: 10px;">
+          <button type="button" class="cpns-nav-btn" onclick="cpnsGoView('hub')">⬅️ Hub CPNS</button>
+          <span class="cpns-res-status-chip ${res.overallPassed ? 'pass' : 'fail'}">
+            ${res.overallPassed ? '🎉 LULUS PG' : '🔥 LATIH LAGI'} • ${res.totalScore}/${res.totalMax} (${res.totalPct}%)
+          </span>
+          ${renderFontBar()}
+        </div>
+
+        <div class="cpns-subtabs-bar">
+          <button type="button" class="cpns-subtab-btn ${activeTab === 'summary' ? 'active' : ''}" onclick="cpnsSetResultTab('summary')">
+            📊 Nilai &amp; Diagnosa
+          </button>
+          <button type="button" class="cpns-subtab-btn ${activeTab === 'notes' ? 'active' : ''}" onclick="cpnsSetResultTab('notes')">
+            📓 Smart Notes (${displayStats.length})
+          </button>
+          <button type="button" class="cpns-subtab-btn highlight ${activeTab === 'adaptive' ? 'active' : ''}" onclick="cpnsSetResultTab('adaptive')">
+            🚀 Tryout Adaptif Baru
+          </button>
+          <button type="button" class="cpns-subtab-btn ${activeTab === 'review' ? 'active' : ''}" onclick="cpnsSetResultTab('review')">
+            🔑 Kunci &amp; Pembahasan (${res.details.length})
+          </button>
+        </div>
       </div>
 
-      <!-- A. SCOREBOARD BANNER -->
-      <div class="cpns-score-hero ${res.overallPassed ? 'passed' : 'needs-work'}">
-        <div class="cpns-score-badge-top">
-          ${res.overallPassed ? '🎉 SELAMAT! LULUS AMBANG BATAS (PASSING GRADE)!' : '💪 TERUS SEMANGAT! AYO PERBAIKI ZONA MERAHMU SEKARANG!'}
+      ${activeTab === "summary" ? `
+        <!-- SUB-HALAMAN 1: NILAI, PASSING GRADE, DIAGNOSA & ARAHAN -->
+        <div class="cpns-score-hero ${res.overallPassed ? 'passed' : 'needs-work'}">
+          <div class="cpns-score-badge-top">
+            ${res.overallPassed ? '🎉 SELAMAT! LULUS AMBANG BATAS (PASSING GRADE)!' : '💪 TERUS SEMANGAT! AYO PERBAIKI ZONA MERAHMU SEKARANG!'}
+          </div>
+          <h2 class="cpns-calligraphy-title compact">
+            ${res.isAdaptive ? `Hasil Tryout Adaptif Putaran #${res.adaptiveRound}` : `Rapor ${escapeHtml(res.title)}`}
+          </h2>
+          <p class="cpns-score-subtitle">
+            ⏱️ Waktu: <strong>${formatTime(res.timeSpentSec)}</strong>${res.avgSecPerQ ? ` (⚡ ${res.avgSecPerQ} dtk/soal)` : ""}
+            • 📜 ${escapeHtml(res.formasiLabel || "Umum")}
+          </p>
+
+          <div class="cpns-score-cards-row">
+            <div class="cpns-score-tile total">
+              <span class="st-label">🏆 SKOR TOTAL</span>
+              <div class="st-big">${res.totalScore} <span>/ ${res.totalMax}</span></div>
+              <div class="st-sub">Akurasi: <strong>${res.totalPct}%</strong>${res.totalPgTarget ? ` • Target ≥ ${res.totalPgTarget}` : ""}</div>
+            </div>
+
+            ${["TWK", "TIU", "TKP"].map(sub => {
+              const st = res.subStats[sub];
+              if (st.count === 0) return "";
+              const pct = Math.round((st.score / st.maxScore) * 100);
+              return `
+                <div class="cpns-score-tile ${sub.toLowerCase()} ${st.passed ? 'pg-ok' : 'pg-low'}">
+                  <span class="st-label">${sub === 'TWK' ? '🇮🇩 TWK' : (sub === 'TIU' ? '🧠 TIU' : '🤝 TKP')} (${st.count})</span>
+                  <div class="st-big">${st.score} <span>/ ${st.maxScore}</span></div>
+                  <div class="st-pg-bar"><div class="st-pg-fill" style="width: ${pct}%;"></div></div>
+                  <div class="st-sub">
+                    ${st.pg > 0
+                      ? `PG: <strong>${st.pg}</strong> • <strong class="${st.passed ? 'txt-ok' : 'txt-fail'}">${st.passed ? '✅ LULUS' : '❌ BELUM'}</strong>`
+                      : `<strong class="txt-ok">✅ Kumulatif</strong>`}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="cpns-score-quick-ctas">
+            <button type="button" class="cpns-cta-rainbow" onclick="cpnsSetResultTab('notes')">
+              📓 Pelajari Smart Notes Lemah (${displayStats.length}) ▶
+            </button>
+            <button type="button" class="cpns-btn-launch-adaptive compact" onclick="cpnsSetResultTab('adaptive')">
+              🚀 Buat Tryout Adaptif Baru ▶
+            </button>
+          </div>
         </div>
-        <h2 class="cpns-calligraphy-title">
-          ${res.isAdaptive ? `Hasil Tryout Adaptif Putaran #${res.adaptiveRound}` : `Rapor Hasil ${escapeHtml(res.title)}`}
-        </h2>
-        <p class="cpns-score-subtitle">
-          ${escapeHtml(res.subtitle)} • ⏱️ Waktu Terpakai: <strong>${formatTime(res.timeSpentSec)}</strong>
-          ${res.avgSecPerQ ? ` (⚡ ${res.avgSecPerQ} dtk/soal)` : ""}
-          ${res.autoTimeout ? ' • ⏰ (Waktu Habis Otomatis)' : ''}
-        </p>
-        ${res.formasiSummary ? `
-          <div class="cpns-score-reg-pill">
-            📜 KepmenPAN-RB 674/2026 • <strong>${escapeHtml(res.formasiLabel || "Kebutuhan Umum")}</strong>: ${escapeHtml(res.formasiSummary)}
+
+        ${res.isAdaptive && improvedTopics.length > 0 ? `
+          <div class="cpns-growth-card">
+            <h3>📈 Perkembanganmu di Putaran Adaptif #${res.adaptiveRound}!</h3>
+            <div class="cpns-growth-grid">
+              ${improvedTopics.map(t => `
+                <div class="cpns-growth-item ${t.delta > 0 ? 'up' : (t.delta === 0 ? 'same' : 'down')}">
+                  <div class="gi-topic">${escapeHtml(t.topic)}</div>
+                  <div class="gi-nums">
+                    <span class="gi-old">${t.prevPct}%</span>
+                    <span class="gi-arrow">➔</span>
+                    <span class="gi-new">${t.pct}%</span>
+                    <span class="gi-delta">${t.delta > 0 ? `🚀 +${t.delta}% NAIK!` : (t.delta === 0 ? '➖ Tetap' : `${t.delta}%`)}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
           </div>
         ` : ""}
 
-        <div class="cpns-score-cards-row">
-          <div class="cpns-score-tile total ${res.totalPgTarget ? (res.totalScore >= res.totalPgTarget ? 'pg-ok' : 'pg-low') : ''}">
-            <span class="st-label">🏆 SKOR TOTAL</span>
-            <div class="st-big">${res.totalScore} <span>/ ${res.totalMax}</span></div>
-            <div class="st-sub">
-              Akurasi: <strong>${res.totalPct}%</strong>
-              ${res.totalPgTarget ? ` • Target Kumulatif: <strong>${res.totalPgTarget}</strong>` : ""}
+        <div class="cpns-roadmap-card">
+          <h3>🧭 Arahan Belajar Personalmu</h3>
+          <ul class="cpns-roadmap-list">
+            ${directions.map(d => `<li>${d}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="cpns-diagnostic-card">
+          <div class="cpns-card-header-flex">
+            <div>
+              <h3>🔍 Peta Kelemahan &amp; Kekuatan Per Materi</h3>
+              <p>Diurutkan otomatis dari Zona Merah 🔴 (prioritas utama) ke Zona Hijau 🟢:</p>
+            </div>
+            <div class="cpns-zone-pills">
+              <span class="zp red">🔴 Lemah: ${weakTopics.length}</span>
+              <span class="zp yellow">🟡 Cukup: ${mediumTopics.length}</span>
+              <span class="zp green">🟢 Kuat: ${strongTopics.length}</span>
             </div>
           </div>
 
-          ${["TWK", "TIU", "TKP"].map(sub => {
-            const st = res.subStats[sub];
-            if (st.count === 0) return "";
-            const pct = Math.round((st.score / st.maxScore) * 100);
-            return `
-              <div class="cpns-score-tile ${sub.toLowerCase()} ${st.passed ? 'pg-ok' : 'pg-low'}">
-                <span class="st-label">${sub === 'TWK' ? '🇮🇩 TWK' : (sub === 'TIU' ? '🧠 TIU' : '🤝 TKP')} (${st.count} Soal)</span>
-                <div class="st-big">${st.score} <span>/ ${st.maxScore}</span></div>
-                <div class="st-pg-bar">
-                  <div class="st-pg-fill" style="width: ${pct}%;"></div>
+          <div class="cpns-topic-bars-grid">
+            ${res.topicStats.map(ts => {
+              const zoneLabel = ts.status === "weak" ? "🔴 Belajar Ulang" : (ts.status === "medium" ? "🟡 Latih Trik" : "🟢 Sudah Kuat");
+              return `
+                <div class="cpns-topic-bar-item zone-${ts.status}">
+                  <div class="tbi-top">
+                    <span class="tbi-name"><span class="tbi-sub">${ts.subtest}</span> ${escapeHtml(ts.topic)}</span>
+                    <span class="tbi-val">${ts.pct}%</span>
+                  </div>
+                  <div class="tbi-track"><div class="tbi-fill zone-${ts.status}" style="width: ${ts.pct}%;"></div></div>
+                  <div class="tbi-foot">
+                    <span>${zoneLabel}</span>
+                    <span>${ts.score}/${ts.maxScore} poin</span>
+                  </div>
                 </div>
-                <div class="st-sub">
-                  ${st.pg > 0
-                    ? `Target PG: <strong>${st.pg}</strong> • <strong class="${st.passed ? 'txt-ok' : 'txt-fail'}">${st.passed ? '✅ LULUS PG' : '❌ BELUM PG'}</strong>`
-                    : `Kontribusi Kumulatif • <strong class="txt-ok">✅ Tercatat</strong>`}
-                </div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      </div>
-
-      <!-- ADAPTIVE GROWTH COMPARISON (SHOWN AFTER ADAPTIVE ROUND!) -->
-      ${res.isAdaptive && improvedTopics.length > 0 ? `
-        <div class="cpns-growth-card">
-          <h3>📈 Bukti Perkembanganmu di Putaran Adaptif #${res.adaptiveRound}!</h3>
-          <p>Perbandingan penguasaan materimu pada topik yang sebelumnya masih kurang:</p>
-          <div class="cpns-growth-grid">
-            ${improvedTopics.map(t => `
-              <div class="cpns-growth-item ${t.delta > 0 ? 'up' : (t.delta === 0 ? 'same' : 'down')}">
-                <div class="gi-topic">${escapeHtml(t.topic)}</div>
-                <div class="gi-nums">
-                  <span class="gi-old">${t.prevPct}%</span>
-                  <span class="gi-arrow">➔</span>
-                  <span class="gi-new">${t.pct}%</span>
-                  <span class="gi-delta">${t.delta > 0 ? `🚀 +${t.delta}% NAIK!` : (t.delta === 0 ? '➖ Tetap' : `${t.delta}%`)}</span>
-                </div>
-              </div>
-            `).join("")}
+              `;
+            }).join("")}
           </div>
         </div>
-      ` : ""}
-
-      <!-- B. DIAGNOSTIK KELEMAHAN PER SUB-MATERI -->
-      <div class="cpns-diagnostic-card">
-        <div class="cpns-card-header-flex">
-          <div>
-            <h3>🔍 Analisis Kelemahan &amp; Kekuatan Per Materi</h3>
-            <p>Diurutkan otomatis dari materi yang <strong>paling perlu kamu kuatkan (Zona Merah 🔴)</strong> hingga yang sudah kuat (Zona Hijau 🟢):</p>
+      ` : activeTab === "notes" ? `
+        <!-- SUB-HALAMAN 2: SMART NOTES PAGE-FLIPPER (1 HALAMAN PER LAYAR — ZERO SCROLL PANJANG!) -->
+        <div class="cpns-book-flipper-bar">
+          <button type="button" class="cpns-nav-btn" onclick="cpnsSetResultNoteIdx(${noteIdx - 1})" ${noteIdx <= 0 ? 'disabled' : ''}>
+            ◀ Materi Sebelumnya
+          </button>
+          <div class="cpns-flipper-center">
+            <strong>Materi ${noteIdx + 1} / ${displayStats.length}</strong>
+            <select class="cpns-topic-jump-select" onchange="cpnsSetResultNoteIdx(Number(this.value))">
+              ${displayStats.map((ts, i) => `
+                <option value="${i}" ${i === noteIdx ? 'selected' : ''}>${i + 1}. [${ts.subtest}] ${escapeHtml(ts.topic)} (${ts.pct}%)</option>
+              `).join("")}
+            </select>
           </div>
-          <div class="cpns-zone-pills">
-            <span class="zp red">🔴 Lemah: ${weakTopics.length}</span>
-            <span class="zp yellow">🟡 Cukup: ${mediumTopics.length}</span>
-            <span class="zp green">🟢 Kuat: ${strongTopics.length}</span>
-          </div>
-        </div>
-
-        <div class="cpns-topic-bars-grid">
-          ${res.topicStats.map(ts => {
-            const zoneLabel = ts.status === "weak" ? "🔴 Perlu Belajar Ulang" : (ts.status === "medium" ? "🟡 Perlu Latihan Trik" : "🟢 Sudah Kuat");
-            return `
-              <div class="cpns-topic-bar-item zone-${ts.status}">
-                <div class="tbi-top">
-                  <span class="tbi-name">
-                    <span class="tbi-sub">${ts.subtest}</span> ${escapeHtml(ts.topic)}
-                  </span>
-                  <span class="tbi-val">${ts.score}/${ts.maxScore} (${ts.pct}%)</span>
-                </div>
-                <div class="tbi-track">
-                  <div class="tbi-fill zone-${ts.status}" style="width: ${ts.pct}%;"></div>
-                </div>
-                <div class="tbi-foot">
-                  <span>${zoneLabel}</span>
-                  <span>${ts.subtest === 'TKP' ? `Skor 5: ${ts.perfect}/${ts.count} soal` : `Benar: ${ts.perfect}/${ts.count} soal`}</span>
-                </div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      </div>
-
-      <!-- C. ARAHAN BELAJAR PERSONAL REALTIME -->
-      <div class="cpns-roadmap-card">
-        <h3>🧭 Arahan Belajar Kedepannya (Rencana Aksi Personalmu)</h3>
-        <ul class="cpns-roadmap-list">
-          ${directions.map(d => `<li>${d}</li>`).join("")}
-        </ul>
-      </div>
-
-      <!-- D. SMART NOTES CPNS 2027 REALTIME (BUKU CATATAN WARNA-WARNI!) -->
-      <div class="cpns-realtime-materials-section">
-        <div class="cpns-card-header-flex">
-          <div>
-            <h3 class="cpns-calligraphy-sub">📓 Smart Notes CPNS 2027 (Dibuat Realtime Khusus Materi Lemahmu!)</h3>
-            <p>
-              ${priorityStats.length > 0 && !cpnsState.showAllMaterialsInResult
-                ? `Menampilkan <strong>${displayStats.length} halaman Smart Notes warna-warni</strong> khusus topik yang masih di Zona Merah &amp; Kuning hasil tryoutmu barusan!`
-                : `Menampilkan seluruh <strong>${displayStats.length} halaman Smart Notes</strong> dari tryout ini!`}
-            </p>
-          </div>
-          ${priorityStats.length > 0 && priorityStats.length < res.topicStats.length ? `
-            <button type="button" class="cpns-cta-secondary" onclick="cpnsToggleAllMaterialsResult()">
-              ${cpnsState.showAllMaterialsInResult ? '🎯 Tampilkan Hanya Topik Lemah' : `📚 Lihat Semua ${res.topicStats.length} Topik`}
-            </button>
-          ` : ""}
+          <button type="button" class="cpns-nav-btn primary" onclick="cpnsSetResultNoteIdx(${noteIdx + 1})" ${noteIdx >= displayStats.length - 1 ? 'disabled' : ''}>
+            Materi Berikutnya ▶
+          </button>
         </div>
 
         <div class="sn-sheets-stack">
-          ${displayStats.map(ts => renderMaterialCard(ts.topic, materials[ts.topic], ts)).join("")}
-        </div>
-      </div>
-
-      <!-- E. BINTANG UTAMA: GENERATOR TRYOUT ADAPTIF REALTIME! -->
-      <div class="cpns-adaptive-launch-card">
-        <div class="cpns-adapt-sparkle">🚀✨🎯</div>
-        <h3 class="cpns-calligraphy-sub">Siap Naik Level Sekarang? Buat Tryout Adaptif Baru!</h3>
-        <p class="cpns-adapt-desc">
-          Sudah baca Smart Notes &amp; poin hafalan warna-warni di atas? Klik tombol di bawah — sistem akan
-          <strong>langsung meracik Tryout BARU secara realtime</strong> dengan <strong>soal-soal yang BERBEDA</strong>
-          (diambil dari bank soal belum pernah kamu lihat + generator soal baru otomatis) yang
-          <strong>100% menargetkan materi kelemahanmu tadi!</strong>
-        </p>
-
-        <div class="cpns-adapt-targets">
-          <span>🎯 Target Latihan Adaptifmu:</span>
-          ${(priorityStats.length > 0 ? priorityStats : res.topicStats.slice(0, 4)).map(t => `
-            <span class="cpns-adapt-chip">${escapeHtml(t.topic)} (${t.pct}%)</span>
-          `).join("")}
+          ${currentNoteStat ? renderMaterialCard(currentNoteStat.topic, materials[currentNoteStat.topic], currentNoteStat) : ""}
         </div>
 
-        <div class="cpns-adapt-size-row">
-          <span>Pilih Jumlah Soal Adaptif:</span>
-          ${[12, 15, 25].map(sz => `
-            <button type="button" class="cpns-size-pill ${cpnsState.adaptiveSize === sz ? 'active' : ''}" onclick="cpnsSetAdaptiveSize(${sz})">
-              ${sz === 12 ? '⚡ 12 Soal Cepat' : (sz === 15 ? '🎯 15 Soal Fokus' : '🔥 25 Soal Intensif')}
+        <div class="cpns-book-flipper-bar bottom">
+          ${priorityStats.length > 0 && priorityStats.length < res.topicStats.length ? `
+            <button type="button" class="cpns-nav-btn" onclick="cpnsToggleAllMaterialsResult()">
+              ${cpnsState.showAllMaterialsInResult ? '🎯 Hanya Topik Lemah' : `📚 Semua (${res.topicStats.length})`}
             </button>
-          `).join("")}
+          ` : "<span></span>"}
+          <button type="button" class="cpns-btn-launch-adaptive compact" onclick="cpnsSetResultTab('adaptive')">
+            🚀 Selesai Baca? Mulai Tryout Adaptif Baru! ▶
+          </button>
         </div>
+      ` : activeTab === "adaptive" ? `
+        <!-- SUB-HALAMAN 3: TRYOUT ADAPTIF REALTIME -->
+        <div class="cpns-adaptive-launch-card">
+          <div class="cpns-adapt-sparkle">🚀✨🎯</div>
+          <h3 class="cpns-calligraphy-sub">Siap Naik Level Sekarang? Buat Tryout Adaptif Baru!</h3>
+          <p class="cpns-adapt-desc">
+            Sistem akan <strong>langsung meracik Tryout BARU secara realtime</strong> dengan <strong>soal-soal BERBEDA</strong>
+            (belum pernah kamu kerjakan + generator soal TIU otomatis) yang <strong>100% menargetkan materi kelemahanmu tadi!</strong>
+          </p>
 
-        <button type="button" class="cpns-btn-launch-adaptive" onclick="cpnsLaunchAdaptiveTryout()">
-          ✨ Buat &amp; Mulai Tryout Adaptif Putaran #${(res.adaptiveRound || 0) + 1} Sekarang! 🚀
-        </button>
-      </div>
-
-      <!-- F. KUNCI JAWABAN & PEMBAHASAN LENGKAP (BARU TERBUKA SETELAH DINILAI!) -->
-      <div class="cpns-review-section">
-        <div class="cpns-card-header-flex">
-          <div>
-            <h3>🔑 Kunci Jawaban &amp; Pembahasan Lengkap</h3>
-            <p>Pelajari alasan logis setiap soal agar tidak mengulangi kesalahan yang sama!</p>
+          <div class="cpns-adapt-targets">
+            <span>🎯 Target Latihan Adaptifmu:</span>
+            ${(priorityStats.length > 0 ? priorityStats : res.topicStats.slice(0, 4)).map(t => `
+              <span class="cpns-adapt-chip">${escapeHtml(t.topic)} (${t.pct}%)</span>
+            `).join("")}
           </div>
-          <div class="cpns-review-filters">
-            ${[
-              { k: "wrong", lbl: `❌ Perlu Diperbaiki (${res.details.filter(d => !d.isPerfect).length})` },
-              { k: "correct", lbl: `✅ Sempurna (${res.details.filter(d => d.isPerfect).length})` },
-              { k: "all", lbl: `📋 Semua (${res.details.length})` },
-              { k: "TWK", lbl: "TWK" },
-              { k: "TIU", lbl: "TIU" },
-              { k: "TKP", lbl: "TKP" }
-            ].map(rf => `
-              <button type="button" class="cpns-rev-pill ${cpnsState.reviewFilter === rf.k ? 'active' : ''}" onclick="cpnsSetReviewFilter('${rf.k}')">
-                ${rf.lbl}
+
+          <div class="cpns-adapt-size-row">
+            <span>Pilih Jumlah Soal Adaptif:</span>
+            ${[12, 15, 25].map(sz => `
+              <button type="button" class="cpns-size-pill ${cpnsState.adaptiveSize === sz ? 'active' : ''}" onclick="cpnsSetAdaptiveSize(${sz})">
+                ${sz === 12 ? '⚡ 12 Soal Cepat' : (sz === 15 ? '🎯 15 Soal Fokus' : '🔥 25 Soal Intensif')}
               </button>
             `).join("")}
           </div>
+
+          <button type="button" class="cpns-btn-launch-adaptive" onclick="cpnsLaunchAdaptiveTryout()">
+            ✨ Buat &amp; Mulai Tryout Adaptif Putaran #${(res.adaptiveRound || 0) + 1} Sekarang! 🚀
+          </button>
         </div>
+      ` : `
+        <!-- SUB-HALAMAN 4: KUNCI JAWABAN & PEMBAHASAN (DENGAN PAGINASI 8 SOAL/HAL!) -->
+        <div class="cpns-review-section">
+          <div class="cpns-card-header-flex">
+            <div>
+              <h3>🔑 Kunci Jawaban &amp; Pembahasan (${filteredReview.length} Soal)</h3>
+              <p>Halaman <strong>${revCurPage} dari ${revTotalPages}</strong> — klik tombol Prev/Next agar tidak perlu scroll panjang!</p>
+            </div>
+            <div class="cpns-review-filters">
+              ${[
+                { k: "wrong", lbl: `❌ Salah (${res.details.filter(d => !d.isPerfect).length})` },
+                { k: "correct", lbl: `✅ Benar (${res.details.filter(d => d.isPerfect).length})` },
+                { k: "all", lbl: `📋 Semua (${res.details.length})` },
+                { k: "TWK", lbl: "TWK" },
+                { k: "TIU", lbl: "TIU" },
+                { k: "TKP", lbl: "TKP" }
+              ].map(rf => `
+                <button type="button" class="cpns-rev-pill ${cpnsState.reviewFilter === rf.k ? 'active' : ''}" onclick="cpnsSetReviewFilter('${rf.k}')">
+                  ${rf.lbl}
+                </button>
+              `).join("")}
+            </div>
+          </div>
 
-        <div class="cpns-review-list">
-          ${filteredReview.length === 0 ? `
-            <div class="cpns-empty-review">🎉 Tidak ada soal pada filter ini! Mantap sekali!</div>
-          ` : filteredReview.map(d => {
-            const q = d.question;
-            const isTkp = q.subtest === "TKP";
-            return `
-              <div class="cpns-review-item ${d.isPerfect ? 'rev-ok' : 'rev-wrong'}">
-                <div class="rev-head">
-                  <span class="rev-num">Soal #${d.index + 1}</span>
-                  <span class="cpns-q-sub-badge ${q.subtest.toLowerCase()}">${q.subtest}</span>
-                  <span class="rev-topic">${escapeHtml(q.topic)}</span>
-                  <span class="rev-score-tag ${d.isPerfect ? 'ok' : 'bad'}">
-                    ${d.isPerfect ? `✅ +${d.earned} Poin` : `❌ Dapat +${d.earned} / 5 Poin`}
-                  </span>
+          ${revTotalPages > 1 ? `
+            <div class="cpns-book-flipper-bar" style="margin-bottom: 14px;">
+              <button type="button" class="cpns-nav-btn" onclick="cpnsSetReviewPage(${revCurPage - 1})" ${revCurPage <= 1 ? 'disabled' : ''}>◀ Hal Sebelumnya</button>
+              <strong>Hal ${revCurPage} / ${revTotalPages}</strong>
+              <button type="button" class="cpns-nav-btn primary" onclick="cpnsSetReviewPage(${revCurPage + 1})" ${revCurPage >= revTotalPages ? 'disabled' : ''}>Hal Berikutnya ▶</button>
+            </div>
+          ` : ""}
+
+          <div class="cpns-review-list">
+            ${revSlice.length === 0 ? `
+              <div class="cpns-empty-review">🎉 Tidak ada soal pada filter ini! Mantap sekali!</div>
+            ` : revSlice.map(d => {
+              const q = d.question;
+              const isTkp = q.subtest === "TKP";
+              return `
+                <div class="cpns-review-item ${d.isPerfect ? 'rev-ok' : 'rev-wrong'}">
+                  <div class="rev-head">
+                    <span class="rev-num">Soal #${d.index + 1}</span>
+                    <span class="cpns-q-sub-badge ${q.subtest.toLowerCase()}">${q.subtest}</span>
+                    <span class="rev-topic">${escapeHtml(q.topic)}</span>
+                    <span class="rev-score-tag ${d.isPerfect ? 'ok' : 'bad'}">
+                      ${d.isPerfect ? `✅ +${d.earned} Poin` : `❌ +${d.earned} / 5`}
+                    </span>
+                  </div>
+
+                  <div class="rev-question">${escapeHtml(q.question)}</div>
+                  ${renderQuestionVisual(q)}
+
+                  <div class="rev-options">
+                    ${q.options.map((optTxt, oi) => {
+                      const ltr = LETTERS[oi];
+                      const isKey = ltr === q.answer;
+                      const isUser = ltr === d.userAns;
+                      const tkpVal = isTkp && q.scores ? q.scores[ltr] : null;
+                      let cls = "rev-opt";
+                      if (isKey) cls += " is-key";
+                      if (isUser && !isKey) cls += " is-user-wrong";
+                      if (isUser && isKey) cls += " is-user-right";
+                      const optImg = q.optionImages && q.optionImages[oi];
+                      return `
+                        <div class="${cls}">
+                          <span class="rev-opt-ltr">${ltr}</span>
+                          ${optImg ? `
+                            <span class="cpns-opt-img-wrap rev">
+                              <img src="${escapeHtml(optImg)}" alt="Pilihan ${ltr}" class="cpns-opt-img" loading="lazy" />
+                            </span>
+                          ` : `
+                            <span class="rev-opt-txt">${escapeHtml(optTxt)}</span>
+                          `}
+                          <span class="rev-opt-tags">
+                            ${isTkp ? `<em class="tkp-pts p${tkpVal}">Skor ${tkpVal}</em>` : ""}
+                            ${isKey ? `<strong class="tag-key">✓ Kunci</strong>` : ""}
+                            ${isUser ? `<strong class="tag-you">👈 Kamu</strong>` : ""}
+                          </span>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+
+                  <div class="rev-explanation">
+                    <strong>💡 Pembahasan:</strong> ${escapeHtml(q.explanation)}
+                  </div>
                 </div>
+              `;
+            }).join("")}
+          </div>
 
-                <div class="rev-question">${escapeHtml(q.question)}</div>
-                ${renderCpnsDiagram(q.diagramId, q.dynamicSpec)}
-
-                <div class="rev-options">
-                  ${q.options.map((optTxt, oi) => {
-                    const ltr = LETTERS[oi];
-                    const isKey = ltr === q.answer;
-                    const isUser = ltr === d.userAns;
-                    const tkpVal = isTkp && q.scores ? q.scores[ltr] : null;
-                    let cls = "rev-opt";
-                    if (isKey) cls += " is-key";
-                    if (isUser && !isKey) cls += " is-user-wrong";
-                    if (isUser && isKey) cls += " is-user-right";
-                    return `
-                      <div class="${cls}">
-                        <span class="rev-opt-ltr">${ltr}</span>
-                        <span class="rev-opt-txt">${escapeHtml(optTxt)}</span>
-                        <span class="rev-opt-tags">
-                          ${isTkp ? `<em class="tkp-pts p${tkpVal}">Skor ${tkpVal}</em>` : ""}
-                          ${isKey ? `<strong class="tag-key">✓ Kunci${isTkp ? ' (5)' : ''}</strong>` : ""}
-                          ${isUser ? `<strong class="tag-you">👈 Jawabanmu</strong>` : ""}
-                        </span>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-
-                <div class="rev-explanation">
-                  <strong>💡 Pembahasan:</strong> ${escapeHtml(q.explanation)}
-                </div>
-              </div>
-            `;
-          }).join("")}
+          ${revTotalPages > 1 ? `
+            <div class="cpns-book-flipper-bar" style="margin-top: 14px;">
+              <button type="button" class="cpns-nav-btn" onclick="cpnsSetReviewPage(${revCurPage - 1})" ${revCurPage <= 1 ? 'disabled' : ''}>◀ Hal Sebelumnya</button>
+              <strong>Hal ${revCurPage} / ${revTotalPages}</strong>
+              <button type="button" class="cpns-nav-btn primary" onclick="cpnsSetReviewPage(${revCurPage + 1})" ${revCurPage >= revTotalPages ? 'disabled' : ''}>Hal Berikutnya ▶</button>
+            </div>
+          ` : ""}
         </div>
-      </div>
+      `}
     `;
   }
 
   // ===================================================================
-  // VIEW 4: PUSTAKA LENGKAP 21 HALAMAN SMART NOTES CPNS 2027
+  // VIEW 4: SMART NOTES CPNS 2027 — BUKU CATATAN FLIPPER (1 HALAMAN PER LAYAR!)
   // ===================================================================
   function renderMaterialsView() {
     const materials = window.CPNS_STUDY_MATERIALS || {};
@@ -2357,26 +2452,24 @@
       return matchSub && matchQ;
     });
 
-    return `
-      <div class="cpns-result-topbar">
-        <button type="button" class="cpns-nav-btn" onclick="cpnsGoView('hub')">⬅️ Kembali ke Hub Tryout CPNS</button>
-        ${renderFontBar()}
-      </div>
+    const curIdx = Math.max(0, Math.min(entries.length - 1, cpnsState.materialPageIdx || 0));
+    const currentEntry = entries[curIdx];
 
-      <div class="cpns-hero-banner compact">
-        <h2 class="cpns-calligraphy-title">📓 Smart Notes CPNS 2027 — Buku Catatan Ceria (21 Halaman)</h2>
-        <p class="cpns-hero-desc">
-          Ringkasan bergaya <strong>buku catatan spiral penuh warna &amp; highlight stabilo</strong> dari gabungan
-          <strong>KepmenPAN-RB 674/2026</strong>, E-Book <strong>Sukses CPNS JadiASN</strong>, dan <strong>Arsip HOTS Bab 28–30</strong>!
-        </p>
+    return `
+      <div class="cpns-app-top-card">
+        <div class="cpns-result-topbar" style="margin-bottom: 10px;">
+          <button type="button" class="cpns-nav-btn" onclick="cpnsGoView('hub')">⬅️ Hub CPNS</button>
+          <span class="cpns-hero-pill">📓 SMART NOTES CPNS 2027 (${entries.length} Hal)</span>
+          ${renderFontBar()}
+        </div>
 
         <div class="cpns-mat-toolbar">
           <div class="cpns-mat-filter-pills">
             ${[
-              { k: "all", lbl: "🌈 Semua (21 Hal)" },
-              { k: "TWK", lbl: "🇮🇩 TWK (8 Hal)" },
-              { k: "TIU", lbl: "🧠 TIU (7 Hal)" },
-              { k: "TKP", lbl: "🤝 TKP (6 Hal)" }
+              { k: "all", lbl: "🌈 Semua (21)" },
+              { k: "TWK", lbl: "🇮🇩 TWK (8)" },
+              { k: "TIU", lbl: "🧠 TIU (7)" },
+              { k: "TKP", lbl: "🤝 TKP (6)" }
             ].map(p => `
               <button type="button" class="cpns-rev-pill ${subF === p.k ? 'active' : ''}" onclick="cpnsSetMaterialFilter('${p.k}')">
                 ${p.lbl}
@@ -2385,17 +2478,34 @@
           </div>
           <input type="text"
                  class="cpns-mat-search"
-                 placeholder="🔍 Cari Pancasila, ideologi terbuka, pasal UUD, towew, pecahan, TKP..."
+                 placeholder="🔍 Cari Pancasila, pasal UUD, towew, pecahan, TKP..."
                  value="${escapeHtml(cpnsState.materialSearch || '')}"
                  oninput="cpnsSearchMaterials(this.value)" />
         </div>
       </div>
 
-      <div class="sn-sheets-stack">
-        ${entries.length > 0
-          ? entries.map(([topicName, mat]) => renderMaterialCard(topicName, mat, null)).join("")
-          : `<div class="cpns-empty-review">Tidak ada halaman Smart Notes yang cocok dengan pencarianmu.</div>`}
-      </div>
+      ${entries.length > 0 ? `
+        <!-- BOOK PAGE FLIPPER BAR (BUKA PER HALAMAN SEPERTI BUKU ASLI!) -->
+        <div class="cpns-book-flipper-bar">
+          <button type="button" class="cpns-nav-btn" onclick="cpnsSetMaterialPage(${curIdx - 1})" ${curIdx <= 0 ? 'disabled' : ''}>
+            ◀ Hal. Sebelumnya
+          </button>
+          <div class="cpns-flipper-center">
+            <select class="cpns-topic-jump-select" onchange="cpnsSetMaterialPage(Number(this.value))">
+              ${entries.map(([k, m], idx) => `
+                <option value="${idx}" ${idx === curIdx ? 'selected' : ''}>Hal. ${m.pageNum || (idx + 1)} • [${m.subtest}] ${escapeHtml(m.ribbonTitle || m.title)}</option>
+              `).join("")}
+            </select>
+          </div>
+          <button type="button" class="cpns-nav-btn primary" onclick="cpnsSetMaterialPage(${curIdx + 1})" ${curIdx >= entries.length - 1 ? 'disabled' : ''}>
+            Hal. Berikutnya ▶
+          </button>
+        </div>
+
+        <div class="sn-sheets-stack">
+          ${renderMaterialCard(currentEntry[0], currentEntry[1], null)}
+        </div>
+      ` : `<div class="cpns-empty-review">Tidak ada halaman Smart Notes yang cocok dengan pencarianmu.</div>`}
     `;
   }
 

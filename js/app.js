@@ -29,7 +29,7 @@ window.formatMathFractions = function(text) {
 };
 
 // ===================================================================
-// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v26.0)
+// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v28.0)
 // ===================================================================
 window.forceAppUpdate = async function() {
   if (window.sfx && typeof window.sfx.playSuccess === "function") {
@@ -44,16 +44,16 @@ window.forceAppUpdate = async function() {
   modal.id = "app-force-update-modal";
   modal.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(2,11,24,0.94);backdrop-filter:blur(14px);z-index:9999999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffffff;text-align:center;font-family:'Segoe UI',sans-serif;padding:24px;";
   modal.innerHTML = `
-    <div style="background:linear-gradient(145deg, rgba(3,33,58,0.96), rgba(1,18,34,0.98));border:2px solid #facc15;border-radius:24px;padding:36px 32px;box-shadow:0 0 60px rgba(250,204,21,0.4);max-width:500px;width:92%;">
-      <div style="font-size:3.8rem;animation:floatBubble 2s ease-in-out infinite;display:inline-block;margin-bottom:12px;">📓</div>
-      <h2 style="font-size:1.45rem;font-weight:900;color:#fde047;margin:0 0 10px;letter-spacing:-0.2px;">
-        ✨ Memperbarui ke Versi 26.0 (Smart Notes CPNS & Timer 674/2026!)
+    <div style="background:linear-gradient(145deg, rgba(3,33,58,0.96), rgba(1,18,34,0.98));border:2px solid #34d399;border-radius:24px;padding:36px 32px;box-shadow:0 0 60px rgba(52,211,153,0.4);max-width:500px;width:92%;">
+      <div style="font-size:3.8rem;animation:floatBubble 2s ease-in-out infinite;display:inline-block;margin-bottom:12px;">✨</div>
+      <h2 style="font-size:1.45rem;font-weight:900;color:#6ee7b7;margin:0 0 10px;letter-spacing:-0.2px;">
+        ✨ Memperbarui ke Versi 28.0 (App UI + SKD 39 + Studio PDF!)
       </h2>
       <p style="font-size:0.92rem;color:#cbd5e1;line-height:1.55;margin:0 0 20px;">
-        Membersihkan cache lama, mengaktifkan Buku Catatan Smart Notes CPNS 2027 (21 Halaman Spiral Ceria) & Timer Realtime Resmi KepmenPAN-RB No. 674/2026 (100/130 Menit)...
+        Mengaktifkan Tampilan Ala Aplikasi HP (Menu ☰ & ⋮), Kontras Terang/Gelap 100% Jelas, Paket Try Out SKD 39 (110 Soal Urut!), & Studio PDF 1.000+ Foto Gratis...
       </p>
-      <div style="background:rgba(255,255,255,0.08);border-radius:999px;height:10px;overflow:hidden;position:relative;margin-bottom:12px;border:1px solid rgba(250,204,21,0.35);">
-        <div style="background:linear-gradient(90deg,#f43f5e,#facc15,#10b981,#38bdf8);height:100%;width:100%;border-radius:999px;animation:pulse 1s infinite alternate;"></div>
+      <div style="background:rgba(255,255,255,0.08);border-radius:999px;height:10px;overflow:hidden;position:relative;margin-bottom:12px;border:1px solid rgba(52,211,153,0.35);">
+        <div style="background:linear-gradient(90deg,#10b981,#38bdf8,#facc15,#ec4899);height:100%;width:100%;border-radius:999px;animation:pulse 1s infinite alternate;"></div>
       </div>
       <div style="font-size:0.8rem;color:#94a3b8;font-weight:700;">Memuat ulang halaman otomatis dalam 1 detik...</div>
     </div>
@@ -69,14 +69,14 @@ window.forceAppUpdate = async function() {
       const regs = await navigator.serviceWorker.getRegistrations();
       await Promise.all(regs.map(r => r.unregister()));
     }
-    localStorage.setItem('kodi_app_cache_version', 'v26.0');
+    localStorage.setItem('kodi_app_cache_version', 'v28.0');
     sessionStorage.clear();
   } catch (err) {
     console.warn("Purge cache warning:", err);
   }
 
   setTimeout(() => {
-    window.location.href = window.location.pathname + '?v=20261201-v26.0&t=' + Date.now();
+    window.location.href = window.location.pathname + '?v=20261202-v28.0&t=' + Date.now();
   }, 900);
 };
 
@@ -280,30 +280,92 @@ function renderQuestGrid() {
   }
 }
 
+// ================= APP SHELL: SLIDE-OUT DRAWER (☰) & MORE MENU (⋮) =================
+const APP_TAB_TITLES = {
+  'adventure': { title: '🏠 Akademi Kodi', sub: 'Peta Petualangan & Belajar' },
+  'cpns': { title: '🏛️ Studio CPNS 2026/2027', sub: 'CAT BKN • Smart Notes • Adaptif' },
+  'pdf-studio': { title: '📄 Studio PDF & 1000 Foto', sub: '100% Gratis • Tanpa Watermark' },
+  'ihsaniyah-test': { title: '🎒 SD Ihsaniyah (27)', sub: 'Math Formative & Division' },
+  'math-trainer': { title: '📐 Cambridge Math (100)', sub: 'Bilingual Mathematics Studio' },
+  'code-trainer': { title: '💻 Studio Koding (100)', sub: 'HTML • JS • Python • Java • C#' },
+  'sql-trainer': { title: '🗄️ SQL & Database (100)', sub: 'Query & Relational Tables' },
+  'excel-trainer': { title: '📊 Workbook Excel (5)', sub: 'Praktik Mandiri Spreadsheet' },
+  'shortcut-excel': { title: '📁 File & Pintasan Excel', sub: '12 Template Asli + 53 Pintasan' },
+  'shortcut-word': { title: '📝 File & Pintasan Word', sub: '8 Dokumen Asli + 55 Pintasan' },
+  'it-tech-trainer': { title: '🛠️ IT Lab & Jaringan', sub: 'CompTIA • Cisco • Security' },
+  'english-trainer': { title: '🗣️ Studio English (1.3k)', sub: 'Speaking • TOEFL • IELTS' },
+  'dictionary': { title: '📖 Kamus Pintar IT', sub: '1.000+ Istilah Nalar Bayi' },
+  'admin-panel': { title: '🛠️ Master Admin Panel', sub: 'Kunci Jawaban & Rekap Nilai' }
+};
+
+window.toggleNavDrawer = function() {
+  const drawer = document.getElementById('app-nav-drawer');
+  const backdrop = document.getElementById('app-drawer-backdrop');
+  if (!drawer || !backdrop) return;
+  const open = !drawer.classList.contains('open');
+  drawer.classList.toggle('open', open);
+  backdrop.classList.toggle('open', open);
+  if (open) closeMoreMenu();
+  if (window.sfx && typeof sfx.playClick === 'function') sfx.playClick();
+};
+
+window.closeNavDrawer = function() {
+  const drawer = document.getElementById('app-nav-drawer');
+  const backdrop = document.getElementById('app-drawer-backdrop');
+  if (drawer) drawer.classList.remove('open');
+  if (backdrop) backdrop.classList.remove('open');
+};
+
+window.toggleMoreMenu = function() {
+  const dd = document.getElementById('app-more-dropdown');
+  if (!dd) return;
+  const show = dd.style.display === 'none' || !dd.style.display;
+  dd.style.display = show ? 'flex' : 'none';
+  if (window.sfx && typeof sfx.playClick === 'function') sfx.playClick();
+};
+
+window.closeMoreMenu = function() {
+  const dd = document.getElementById('app-more-dropdown');
+  if (dd) dd.style.display = 'none';
+};
+
+// Close More dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  const wrap = document.querySelector('.app-more-wrap');
+  if (wrap && !wrap.contains(e.target)) {
+    closeMoreMenu();
+  }
+});
+
 // Switch Main Navigation Tabs
 function switchTab(tabName) {
-  sfx.playClick();
-  document.querySelectorAll(".nav-tab").forEach(tab => {
-    tab.classList.toggle("active", tab.dataset.tab === tabName);
+  if (window.sfx && typeof sfx.playClick === 'function') sfx.playClick();
+  closeMoreMenu();
+  closeNavDrawer();
+
+  document.querySelectorAll(".nav-tab, .bottom-nav-btn").forEach(tab => {
+    if (tab.dataset && tab.dataset.tab) {
+      tab.classList.toggle("active", tab.dataset.tab === tabName);
+    }
   });
   document.querySelectorAll(".tab-content").forEach(content => {
     content.classList.toggle("active", content.id === `tab-${tabName}`);
   });
 
-  const headerAdminBtn = document.getElementById("btn-header-admin");
-  if (headerAdminBtn) {
-    if (tabName === 'admin-panel') {
-      headerAdminBtn.style.background = "linear-gradient(135deg, #0284c7, #2563eb)";
-      headerAdminBtn.style.boxShadow = "0 0 16px rgba(56, 189, 248, 0.7)";
-      headerAdminBtn.style.border = "2px solid #7dd3fc";
-      headerAdminBtn.style.color = "#ffffff";
-    } else {
-      headerAdminBtn.style.background = "linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(37, 99, 235, 0.45))";
-      headerAdminBtn.style.boxShadow = "none";
-      headerAdminBtn.style.border = "1.5px solid #38bdf8";
-      headerAdminBtn.style.color = "#ffffff";
-    }
+  // Update slim app topbar title dynamically
+  const meta = APP_TAB_TITLES[tabName] || { title: 'Akademi Kodi', sub: 'Studio Belajar Interaktif' };
+  const hTitle = document.getElementById('app-header-title');
+  const hSub = document.getElementById('app-header-sub');
+  if (hTitle) hTitle.textContent = meta.title;
+  if (hSub) hSub.textContent = meta.sub;
+
+  // Show Kodi Hero Card ONLY on Beranda (adventure) so CPNS, Studio PDF & Labs start cleanly at top!
+  const kodiHero = document.getElementById('kodi-hero-section') || document.querySelector('.kodi-hero-card');
+  if (kodiHero) {
+    kodiHero.style.display = (tabName === 'adventure') ? '' : 'none';
   }
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
 
   if (tabName === 'sql-trainer') {
     renderSqlTrainer();
@@ -376,8 +438,14 @@ function switchTab(tabName) {
   } else if (tabName === 'cpns') {
     if (window.renderCpnsStudio) renderCpnsStudio();
     setKodiSpeech(
-      "Selamat datang di Gerbang Sukses SKD CPNS 2026/2027! 🏛️ Pilih paket tryout CAT (TWK, TIU, TKP) — kerjakan dulu tanpa kunci jawaban, lalu lihat rapor kelemahan, materi warna-warni, dan langsung latihan Tryout Adaptif BARU secara realtime!",
-      "Kamu juga bisa ganti gaya font ke Kaligrafi Lucida atau Comic Ceria di pojok kanan atas banner!"
+      "Selamat datang di Gerbang Sukses SKD CPNS 2026/2027! 🏛️ Pilih paket tryout CAT (TWK, TIU, TKP) — kerjakan dulu tanpa kunci jawaban, lalu lihat rapor kelemahan, Smart Notes warna-warni, dan langsung latihan Tryout Adaptif BARU secara realtime!",
+      "Kamu juga bisa pilih formasi sesuai KepmenPAN-RB 674/2026 (100/130 menit) & ganti gaya font Kaligrafi atau Comic!"
+    );
+  } else if (tabName === 'pdf-studio') {
+    if (window.renderPdfStudio) renderPdfStudio();
+    setKodiSpeech(
+      "Selamat datang di Studio PDF & Gambar 100% Gratis! 📄 Gabung hingga 1.000+ foto jadi 1 PDF, kompres ukuran PDF/gambar secara realtime, gabungkan PDF lossless, hingga edit PDF langsung di browser tanpa watermark!",
+      "🔒 Semua file diproses 100% lokal di perangkatmu — tidak pernah diupload ke server luar!"
     );
   } else if (tabName === 'dictionary') {
     renderDictionary();
@@ -6062,23 +6130,24 @@ window.addEventListener("DOMContentLoaded", () => {
   if (typeof initPwaInstall === "function") initPwaInstall();
   if (window.speechEngine && typeof speechEngine.updateAccentUi === "function") speechEngine.updateAccentUi();
 
-  // Pre-render Shortcut Vaults & CPNS Studio immediately on startup so they are always ready
+  // Pre-render Shortcut Vaults, CPNS Studio & PDF Studio immediately on startup
   setTimeout(() => {
     if (typeof window.renderExcelShortcutStudio === "function") window.renderExcelShortcutStudio();
     if (typeof window.renderWordShortcutStudio === "function") window.renderWordShortcutStudio();
     if (typeof window.renderCpnsStudio === "function") window.renderCpnsStudio();
+    if (typeof window.renderPdfStudio === "function") window.renderPdfStudio();
   }, 100);
 
-  // Auto-purge old caches if version is not v26.0
+  // Auto-purge old caches if version is not v28.0
   const lastVer = localStorage.getItem('kodi_app_cache_version');
-  if (lastVer !== 'v26.0') {
-    localStorage.setItem('kodi_app_cache_version', 'v26.0');
+  if (lastVer !== 'v28.0') {
+    localStorage.setItem('kodi_app_cache_version', 'v28.0');
     if ('caches' in window) {
       caches.keys().then(keys => {
-        const oldKeys = keys.filter(k => k !== 'kodi-it-academy-v26.0');
+        const oldKeys = keys.filter(k => k !== 'kodi-it-academy-v28.0');
         if (oldKeys.length > 0) {
           Promise.all(oldKeys.map(k => caches.delete(k))).then(() => {
-            console.log('Old caches purged automatically on startup for v26.0!');
+            console.log('Old caches purged automatically on startup for v28.0!');
           });
         }
       });

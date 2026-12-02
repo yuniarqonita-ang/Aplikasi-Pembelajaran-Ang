@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Dancing+Script:wght@700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261201-v26.0">
+  <link rel="stylesheet" href="css/style.css?v=20261202-v28.0">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
 </head>
 <body>
@@ -31,53 +31,158 @@
   <!-- Confetti Canvas -->
   <canvas id="confetti-canvas"></canvas>
 
-  <div class="app-wrapper">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="logo-area">
-        <div class="mascot-avatar-small">
-          <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="25" width="60" height="50" rx="15" fill="#38bdf8"/>
-            <circle cx="38" cy="48" r="8" fill="#0f172a"/>
-            <circle cx="62" cy="48" r="8" fill="#0f172a"/>
-            <circle cx="41" cy="45" r="3" fill="#fff"/>
-            <circle cx="65" cy="45" r="3" fill="#fff"/>
-            <rect x="38" y="62" width="24" height="4" rx="2" fill="#0f172a"/>
-            <rect x="47" y="10" width="6" height="15" fill="#facc15"/>
-            <circle cx="50" cy="8" r="6" fill="#f472b6"/>
-          </svg>
+  <!-- Slide-Over Navigation Drawer Backdrop -->
+  <div id="app-drawer-backdrop" class="app-drawer-backdrop" onclick="closeNavDrawer()"></div>
+
+  <!-- Hidden Slide-Over Navigation Drawer (Opened via ☰ Strip 3!) -->
+  <aside id="app-nav-drawer" class="app-nav-drawer" aria-label="Menu Navigasi Utama">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="drawer-brand-ico">🤖</span>
+        <div>
+          <strong>Akademi Kodi</strong>
+          <small id="drawer-progress-mini">Menu Lengkap Semua Modul</small>
         </div>
-        <div class="logo-text">
-          <h1>Akademi IT & Koding Kodi</h1>
-          <p>Belajar IT Support, SQL Tabel, Pemrograman, & English Wawancara</p>
+      </div>
+      <button type="button" class="drawer-close-btn" onclick="closeNavDrawer()" title="Tutup Menu">✕</button>
+    </div>
+
+    <div class="drawer-stats-strip">
+      <div class="drawer-stat-pill">⭐ <span id="header-stars">0 Bintang</span></div>
+      <div class="drawer-stat-pill">🏆 <span id="header-completed">0/5 Selesai</span></div>
+    </div>
+
+    <div class="drawer-scroll-body">
+      <div class="drawer-section-label">🎒 KURIKULUM &amp; UJIAN SELEKSI</div>
+      <button class="nav-tab active drawer-nav-item" data-tab="adventure" onclick="switchTab('adventure'); closeNavDrawer();">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label">Beranda &amp; Petualangan</span>
+      </button>
+      <button class="nav-tab drawer-nav-item highlight-cpns" data-tab="cpns" onclick="switchTab('cpns'); closeNavDrawer();">
+        <span class="nav-icon">🏛️</span>
+        <span class="nav-label">CPNS SKD 2026/2027 (465)</span>
+      </button>
+      <button class="nav-tab drawer-nav-item highlight-pdf" data-tab="pdf-studio" onclick="switchTab('pdf-studio'); closeNavDrawer();">
+        <span class="nav-icon">📄</span>
+        <span class="nav-label">Studio PDF &amp; 1000 Foto (Gratis)</span>
+      </button>
+      <button class="nav-tab drawer-nav-item" data-tab="ihsaniyah-test" onclick="switchTab('ihsaniyah-test'); closeNavDrawer();">
+        <span class="nav-icon">🎒</span>
+        <span class="nav-label">SD Ihsaniyah (27)</span>
+      </button>
+      <button class="nav-tab drawer-nav-item" data-tab="math-trainer" onclick="switchTab('math-trainer'); closeNavDrawer();">
+        <span class="nav-icon">📐</span>
+        <span class="nav-label">Cambridge Math (100)</span>
+      </button>
+
+      <div class="drawer-section-label">💻 STUDIO PRAKTIK &amp; LAB</div>
+      <button class="nav-tab drawer-nav-item" data-tab="code-trainer" onclick="switchTab('code-trainer'); closeNavDrawer();">
+        <span class="nav-icon">💻</span>
+        <span class="nav-label">Studio Koding (100)</span>
+      </button>
+      <button class="nav-tab drawer-nav-item" data-tab="sql-trainer" onclick="switchTab('sql-trainer'); closeNavDrawer();">
+        <span class="nav-icon">🗄️</span>
+        <span class="nav-label">SQL &amp; Database (100)</span>
+      </button>
+      <button class="nav-tab drawer-nav-item" data-tab="excel-trainer" onclick="switchTab('excel-trainer'); closeNavDrawer();">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Workbook Excel (5)</span>
+      </button>
+      <button class="nav-tab drawer-nav-item" data-tab="shortcut-excel" onclick="switchTab('shortcut-excel'); closeNavDrawer();">
+        <span class="nav-icon">📁</span>
+        <span class="nav-label">File &amp; Pintasan Excel (12)</span>
+      </button>
+      <button class="nav-tab drawer-nav-item" data-tab="shortcut-word" onclick="switchTab('shortcut-word'); closeNavDrawer();">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">File &amp; Pintasan Word (8)</span>
+      </button>
+      <button class="nav-tab drawer-nav-item" data-tab="it-tech-trainer" onclick="switchTab('it-tech-trainer'); closeNavDrawer();">
+        <span class="nav-icon">🛠️</span>
+        <span class="nav-label">IT Lab &amp; Jaringan (100)</span>
+      </button>
+      <button class="nav-tab drawer-nav-item" data-tab="english-trainer" onclick="switchTab('english-trainer'); closeNavDrawer();">
+        <span class="nav-icon">🗣️</span>
+        <span class="nav-label">English Speaking &amp; TOEFL (1.3k)</span>
+      </button>
+
+      <div class="drawer-section-label">📖 REFERENSI &amp; PENGATURAN</div>
+      <button class="nav-tab drawer-nav-item" data-tab="dictionary" onclick="switchTab('dictionary'); closeNavDrawer();">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">Kamus Pintar IT (1k)</span>
+      </button>
+      <button class="nav-tab drawer-nav-item" data-tab="admin-panel" onclick="switchTab('admin-panel'); closeNavDrawer();">
+        <span class="nav-icon">🛠️</span>
+        <span class="nav-label">Master Admin &amp; Rekap</span>
+      </button>
+      <button type="button" class="drawer-nav-item" onclick="openKodiAvatarGallery(); closeNavDrawer();">
+        <span class="nav-icon">🎨</span>
+        <span class="nav-label">Galeri 31 Karakter Kodi</span>
+      </button>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" id="btn-force-update" class="drawer-update-btn" onclick="forceAppUpdate()">
+        🔄 Perbarui ke Versi v28.0
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-wrapper">
+    <!-- Slim Native-Style Single-Row App Header -->
+    <header class="app-header app-topbar-slim">
+      <div class="app-topbar-left">
+        <button id="btn-open-drawer" type="button" class="app-icon-btn hamburger-btn" onclick="toggleNavDrawer()" title="Buka Menu Semua Modul (Strip 3)" aria-label="Buka Menu">
+          ☰
+        </button>
+        <div class="app-brand-compact" onclick="switchTab('adventure')" title="Kembali ke Beranda">
+          <div class="mascot-avatar-small">
+            <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="25" width="60" height="50" rx="15" fill="#38bdf8"/>
+              <circle cx="38" cy="48" r="8" fill="#0f172a"/>
+              <circle cx="62" cy="48" r="8" fill="#0f172a"/>
+              <circle cx="41" cy="45" r="3" fill="#fff"/>
+              <circle cx="65" cy="45" r="3" fill="#fff"/>
+              <rect x="38" y="62" width="24" height="4" rx="2" fill="#0f172a"/>
+              <rect x="47" y="10" width="6" height="15" fill="#facc15"/>
+              <circle cx="50" cy="8" r="6" fill="#f472b6"/>
+            </svg>
+          </div>
+          <div class="app-brand-titles">
+            <h1 id="app-header-title">Akademi Kodi</h1>
+            <span id="app-header-sub">CPNS • PDF • Koding • English</span>
+          </div>
         </div>
       </div>
 
-      <div class="header-stats">
+      <div class="app-topbar-right">
         <button id="btn-pwa-install" class="pwa-install-btn" onclick="triggerPwaInstall()">
-          📲 Pasang di HP
+          📲 Pasang
         </button>
-        <button id="accent-toggle-btn" class="accent-toggle-btn" onclick="toggleAccent()" title="Ganti Aksen Bahasa Inggris (Amerika / British)">
-          🇺🇸 US
-        </button>
-        <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="Ganti Mode Tampilan (Terang / Gelap)" style="font-size: 1.15rem; padding: 7px 12px;">
+        <button id="theme-toggle-btn" class="app-icon-btn theme-pill-btn" onclick="toggleTheme()" title="Ganti Mode Terang / Gelap">
           ☀️
         </button>
-        <button id="btn-header-admin" class="theme-toggle-btn" onclick="switchTab('admin-panel')" title="Buka Master Admin Panel (Semua 11 Modul, Kunci Jawaban Lengkap, & Rekap Nilai)" style="background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(37, 99, 235, 0.45)); border: 1.5px solid #38bdf8; color: #ffffff; font-weight: 800; padding: 7px 14px;">
-          🛠️ Master Admin
-        </button>
-        <button id="btn-force-update" class="theme-toggle-btn" onclick="forceAppUpdate()" title="Bersihkan Cache & Perbarui Aplikasi ke Versi Terbaru (v26.0)" style="background: rgba(16, 185, 129, 0.25); border-color: var(--accent-green); color: #34d399; font-weight: 800;">
-          🔄 Update v26.0
-        </button>
-        <div class="stat-badge star-count">
-          <span>⭐</span>
-          <span id="header-stars">0 Bintang</span>
+        <div class="app-more-wrap">
+          <button id="btn-more-menu" type="button" class="app-icon-btn more-dots-btn" onclick="toggleMoreMenu()" title="Pengaturan &amp; Opsi Lainnya (Titik 3)" aria-label="Opsi Lainnya">
+            ⋮
+          </button>
+          <div id="app-more-dropdown" class="app-more-dropdown" style="display:none;">
+            <button type="button" id="accent-toggle-btn" class="more-dd-item" onclick="toggleAccent(); closeMoreMenu();">
+              🇺🇸 Aksen English (US/UK)
+            </button>
+            <button type="button" id="sound-toggle" class="more-dd-item" onclick="closeMoreMenu();">
+              🔊 Suara Efek
+            </button>
+            <button type="button" class="more-dd-item" onclick="openKodiAvatarGallery(); closeMoreMenu();">
+              🎨 Galeri 31 Karakter Clay
+            </button>
+            <button type="button" id="btn-header-admin" class="more-dd-item" onclick="switchTab('admin-panel'); closeMoreMenu();">
+              🛠️ Master Admin Panel
+            </button>
+            <button type="button" class="more-dd-item accent" onclick="forceAppUpdate(); closeMoreMenu();">
+              🔄 Update Aplikasi v28.0
+            </button>
+          </div>
         </div>
-        <div class="stat-badge level-tag">
-          <span>🏆</span>
-          <span id="header-completed">0/5 Selesai</span>
-        </div>
-        <button id="sound-toggle" class="sound-toggle-btn" title="Nyalakan/Matikan Suara">🔊</button>
       </div>
     </header>
 
@@ -85,115 +190,31 @@
     <div id="app-update-banner" class="app-update-banner" style="display: none;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
         <span class="update-banner-text">
-          📓 <strong>Versi Baru (v26.0) Tersedia!</strong> <strong>Smart Notes CPNS 2027</strong> (21 Halaman Buku Catatan Spiral Warna-Warni) + <strong>Timer Realtime Resmi KepmenPAN-RB No. 674/2026</strong> (100 Menit Umum / 130 Menit Disabilitas Netra) &amp; Tryout Adaptif!
+          ✨ <strong>Versi Baru (v28.0) Tersedia!</strong> Tampilan Baru Ala Aplikasi HP (Menu ☰ &amp; ⋮), <strong>Kontras Terang &amp; Gelap 100% Jelas</strong>, Paket Baru <strong>Try Out SKD 39 (110 Soal Urut!)</strong>, &amp; <strong>Studio PDF 1.000+ Foto Gratis</strong>!
         </span>
         <button class="btn-update-now" onclick="forceAppUpdate()">Perbarui Sekarang ⚡</button>
       </div>
     </div>
 
-    <!-- Main Categorized Navigation Hub -->
-    <nav class="main-nav-wrapper">
-      <div class="nav-category-group">
-        <div class="nav-group-header">
-          <span class="nav-group-badge">🎒 KURIKULUM &amp; UJIAN SELEKSI</span>
-        </div>
-        <div class="nav-group-tabs">
-          <button class="nav-tab active" data-tab="adventure" onclick="switchTab('adventure')" title="Peta Petualangan Belajar">
-            <span class="nav-icon">🗺️</span>
-            <span class="nav-label">Petualangan</span>
-          </button>
-          <button class="nav-tab" data-tab="cpns" onclick="switchTab('cpns')" title="Studio Tryout CAT SKD CPNS 2026/2027 (355 Soal TWK, TIU, TKP + Materi Warna-Warni & Tryout Adaptif Realtime)" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.28)); border-color: #facc15;">
-            <span class="nav-icon">🏛️</span>
-            <span class="nav-label">CPNS (355)</span>
-          </button>
-          <button class="nav-tab" data-tab="ihsaniyah-test" onclick="switchTab('ihsaniyah-test')" title="Ujian Formatif Matematika & Division Stories SD Ihsaniyah Gajahmada Tegal (27 Soal Lengkap Urut)">
-            <span class="nav-icon">🎒</span>
-            <span class="nav-label">SD Ihsaniyah (27)</span>
-          </button>
-          <button class="nav-tab" data-tab="math-trainer" onclick="switchTab('math-trainer')" title="Studio Cambridge Bilingual Mathematics (100 Tantangan)">
-            <span class="nav-icon">📐</span>
-            <span class="nav-label">Math (100)</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="nav-category-group">
-        <div class="nav-group-header">
-          <span class="nav-group-badge">💻 STUDIO PRAKTIK & LAB</span>
-        </div>
-        <div class="nav-group-tabs">
-          <button class="nav-tab" data-tab="code-trainer" onclick="switchTab('code-trainer')" title="Studio Koding Manual: HTML, JS, Python, Java, C# (100 Tantangan)">
-            <span class="nav-icon">💻</span>
-            <span class="nav-label">Koding (100)</span>
-          </button>
-          <button class="nav-tab" data-tab="sql-trainer" onclick="switchTab('sql-trainer')" title="Tes Kueri SQL & Output Koding (100 Tantangan)">
-            <span class="nav-icon">🗄️</span>
-            <span class="nav-label">SQL (100)</span>
-          </button>
-          <button class="nav-tab" data-tab="excel-trainer" onclick="switchTab('excel-trainer')" title="Laboratorium 5 Workbook Praktik Mandiri Excel (.xlsx)">
-            <span class="nav-icon">📊</span>
-            <span class="nav-label">Workbook Excel (5)</span>
-          </button>
-          <button class="nav-tab" data-tab="shortcut-excel" onclick="switchTab('shortcut-excel')" title="Brankas File Latihan Nyata & Pintasan Excel Windows (12 Template Asli + 53 Pintasan)">
-            <span class="nav-icon">📁</span>
-            <span class="nav-label">File & Pintasan Excel (12)</span>
-          </button>
-          <button class="nav-tab" data-tab="shortcut-word" onclick="switchTab('shortcut-word')" title="Brankas Dokumen Kantor Nyata & Pintasan Word Windows (8 Dokumen Asli + 55 Pintasan)">
-            <span class="nav-icon">📝</span>
-            <span class="nav-label">File & Pintasan Word (8)</span>
-          </button>
-          <button class="nav-tab" data-tab="it-tech-trainer" onclick="switchTab('it-tech-trainer')" title="Laboratorium IT Tech, Jaringan, Hardware & Security (100 Tantangan)">
-            <span class="nav-icon">🛠️</span>
-            <span class="nav-label">IT Lab (100)</span>
-          </button>
-          <button class="nav-tab" data-tab="english-trainer" onclick="switchTab('english-trainer')" title="Studio English Speaking, Dikte & Tes (1.300 Tantangan)">
-            <span class="nav-icon">🗣️</span>
-            <span class="nav-label">English (1.3k)</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="nav-category-group">
-        <div class="nav-group-header">
-          <span class="nav-group-badge">📖 KAMUS PINTAR IT & REFERENSI</span>
-        </div>
-        <div class="nav-group-tabs">
-          <button class="nav-tab" data-tab="dictionary" onclick="switchTab('dictionary')" title="Kamus Pintar IT: 1.000+ Istilah Resmi Lengkap dengan Nalar Bayi & Kutipan Ebook Referensi">
-            <span class="nav-icon">📖</span>
-            <span class="nav-label">Kamus Pintar IT (1k)</span>
-          </button>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Kodi 3D Clay Mascot Hero Banner (Dari 31 Karakter Referensi PDF) -->
-    <section class="kodi-hero-card">
-      <div class="kodi-character-wrap" title="Klik Karakter untuk Berganti Avatar & Dengerin Lelucon IT!" onclick="cycleKodiAvatar()">
+    <!-- Kodi 3D Clay Mascot Hero Banner (Ditampilkan khusus di Beranda agar halaman lain langsung fokus & bebas scroll!) -->
+    <section id="kodi-hero-section" class="kodi-hero-card">
+      <div class="kodi-character-wrap" title="Klik Karakter untuk Berganti Avatar &amp; Dengerin Lelucon IT!" onclick="cycleKodiAvatar()">
         <img id="kodi-avatar-img" src="assets/illustrations/3d_tiles/tile_3d_01.png" class="kodi-character-3d" alt="Kodi 3D Clay Mascot" />
         <span class="avatar-change-hint">🔄 Ganti Karakter</span>
       </div>
 
       <div class="kodi-speech-bubble">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
-          <div class="kodi-speaker-name" id="kodi-speaker-name">🤖 Kodi - Sahabat Koding & IT Kamu</div>
-          <button class="btn-secondary" style="font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; font-weight: 700; border: 1.5px solid var(--accent-cyan); color: var(--accent-cyan); background: rgba(56, 189, 248, 0.1);" onclick="openKodiAvatarGallery()">
+          <div class="kodi-speaker-name" id="kodi-speaker-name">🤖 Kodi - Sahabat Koding &amp; IT Kamu</div>
+          <button class="btn-secondary kodi-gal-btn" onclick="openKodiAvatarGallery()">
             🎨 Galeri 31 Karakter Clay
           </button>
         </div>
         <div id="kodi-msg" class="kodi-message-text">
-          Halo temanku! Kenalin, namaku Kodi! Tenang, jangan panik ya! Di sini ga ada rumus rumit. Bersama aku, kita pelajari Koding, IT Support, kueri SQL tabel, dan English Speaking buat persiapan tes kerja!
-        </div>
-        <div class="visual-mission-flow" style="margin-top: 10px; margin-bottom: 6px; padding: 6px 12px;">
-          <div class="flow-step-item active">🚀 1. Pilih Modul</div>
-          <span class="flow-arrow-sep">➔</span>
-          <div class="flow-step-item">💡 2. Pahami Contoh & Nalar</div>
-          <span class="flow-arrow-sep">➔</span>
-          <div class="flow-step-item">⚡ 3. Kerjakan Kasus Nyata</div>
-          <span class="flow-arrow-sep">➔</span>
-          <div class="flow-step-item">🏆 4. Buka Badge & Skor 100%</div>
+          Halo temanku! Kenalin, namaku Kodi! Gunakan tombol menu <strong>☰</strong> di pojok kiri atas atau bilah bawah untuk langsung berpindah antar halaman CPNS, Studio PDF 1.000 Foto, Koding, SQL, &amp; English tanpa perlu scroll jauh!
         </div>
         <div id="kodi-subtip" class="kodi-subtip">
-          💡 <span>Klik pada avatar 3D Kodi untuk berganti dari 31 karakter clay unik & mendengarkan tips seru!</span>
+          💡 <span>Klik avatar 3D Kodi untuk berganti dari 31 karakter clay unik &amp; mendengarkan tips seru!</span>
         </div>
       </div>
     </section>
@@ -376,6 +397,18 @@
       </div>
     </section>
 
+    <!-- ================= TAB: STUDIO PDF & GAMBAR GRATIS (1.000+ FOTO, KOMPRES, GABUNG, EDIT REALTIME) ================= -->
+    <section id="tab-pdf-studio" class="tab-content">
+      <div id="pdf-studio-content-area">
+        <div style="text-align: center; padding: 42px 20px; color: #34d399;">
+          <div style="font-size: 2.8rem; margin-bottom: 10px;">📄</div>
+          <h3 style="font-size: 1.25rem; font-weight: 900; margin-bottom: 8px;">Memuat Studio PDF &amp; Gambar Gratis...</h3>
+          <p style="font-size: 0.9rem; color: #cbd5e1; max-width: 520px; margin: 0 auto 16px;">Menyiapkan konverter hingga 1.000+ gambar ke PDF, kompresor PDF/foto, penggabung PDF lossless, &amp; editor PDF realtime tanpa watermark.</p>
+          <button type="button" class="btn-primary" onclick="if(window.renderPdfStudio) renderPdfStudio();" style="padding: 10px 22px; border-radius: 999px;">Buka Studio PDF Sekarang ⚡</button>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <!-- ================= MODAL LEVEL DETAIL ================= -->
@@ -393,23 +426,52 @@
     </div>
   </div>
 
-  <!-- Scripts with Cache Buster v26.0 -->
-  <script src="js/sfx.js?v=20261201-v26.0"></script>
-  <script src="js/speech.js?v=20261201-v26.0"></script>
-  <script src="js/dictionary.js?v=20261201-v26.0"></script>
-  <script src="js/levels.js?v=20261201-v26.0"></script>
-  <script src="js/sql_trainer.js?v=20261201-v26.0"></script>
-  <script src="js/code_trainer.js?v=20261201-v26.0"></script>
-  <script src="js/english_trainer.js?v=20261201-v26.0"></script>
-  <script src="js/sentence_builder.js?v=20261201-v26.0"></script>
-  <script src="js/excel_trainer.js?v=20261201-v26.0"></script>
-  <script src="js/shortcut_trainer.js?v=20261201-v26.0"></script>
-  <script src="js/it_tech_trainer.js?v=20261201-v26.0"></script>
-  <script src="js/math_trainer.js?v=20261201-v26.0"></script>
-  <script src="js/ihsaniyah_math.js?v=20261201-v26.0"></script>
-  <script src="js/cpns_data.js?v=20261201-v26.0"></script>
-  <script src="js/cpns_trainer.js?v=20261201-v26.0"></script>
-  <script src="js/ai_tutor.js?v=20261201-v26.0"></script>
-  <script src="js/app.js?v=20261201-v26.0"></script>
+  <!-- Native-Style App Bottom Navigation Dock (1-Tap Page Switch!) -->
+  <nav class="app-bottom-bar" aria-label="Navigasi Cepat Aplikasi">
+    <button type="button" class="bottom-nav-btn active" data-tab="adventure" onclick="switchTab('adventure')">
+      <span class="bn-ico">🏠</span>
+      <span class="bn-lbl">Beranda</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="cpns" onclick="switchTab('cpns')">
+      <span class="bn-ico">🏛️</span>
+      <span class="bn-lbl">CPNS</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="pdf-studio" onclick="switchTab('pdf-studio')">
+      <span class="bn-ico">📄</span>
+      <span class="bn-lbl">PDF Gratis</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="english-trainer" onclick="switchTab('english-trainer')">
+      <span class="bn-ico">🗣️</span>
+      <span class="bn-lbl">English</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" onclick="toggleNavDrawer()">
+      <span class="bn-ico">☰</span>
+      <span class="bn-lbl">Semua</span>
+    </button>
+  </nav>
+
+  <!-- Local Offline-First PDF Engine Libraries (Zero Watermark, 100% Client-Side!) -->
+  <script src="js/vendor/pdf-lib.min.js?v=20261202-v28.0"></script>
+  <script src="js/vendor/pdf.min.js?v=20261202-v28.0"></script>
+
+  <!-- Scripts with Cache Buster v28.0 -->
+  <script src="js/sfx.js?v=20261202-v28.0"></script>
+  <script src="js/speech.js?v=20261202-v28.0"></script>
+  <script src="js/dictionary.js?v=20261202-v28.0"></script>
+  <script src="js/levels.js?v=20261202-v28.0"></script>
+  <script src="js/sql_trainer.js?v=20261202-v28.0"></script>
+  <script src="js/code_trainer.js?v=20261202-v28.0"></script>
+  <script src="js/english_trainer.js?v=20261202-v28.0"></script>
+  <script src="js/sentence_builder.js?v=20261202-v28.0"></script>
+  <script src="js/excel_trainer.js?v=20261202-v28.0"></script>
+  <script src="js/shortcut_trainer.js?v=20261202-v28.0"></script>
+  <script src="js/it_tech_trainer.js?v=20261202-v28.0"></script>
+  <script src="js/math_trainer.js?v=20261202-v28.0"></script>
+  <script src="js/ihsaniyah_math.js?v=20261202-v28.0"></script>
+  <script src="js/cpns_data.js?v=20261202-v28.0"></script>
+  <script src="js/cpns_trainer.js?v=20261202-v28.0"></script>
+  <script src="js/pdf_studio.js?v=20261202-v28.0"></script>
+  <script src="js/ai_tutor.js?v=20261202-v28.0"></script>
+  <script src="js/app.js?v=20261202-v28.0"></script>
 </body>
 </html>
