@@ -14476,6 +14476,613 @@ body.light-theme .cpns-sn-pdf-banner strong {
   color: #065f46 !important;
 }
 
+/* ===================================================================
+   SECTION 17: v30.0 NATIVE CAT TABLES + ANTI-LUCKY-GUESS + STATISTIK PETA BELAJAR
+   (High-Contrast Dark & Light Mode + Mobile/Tablet Responsive!)
+   =================================================================== */
+
+/* 1. Native CAT HTML Tables (Menggantikan Screenshot Tabel Kaku!) */
+.cpns-tables-stage {
+  margin: 12px 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.cpns-tables-stage.multi {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+.cpns-cat-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.65);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+.cpns-cat-table-wrap.compact-matrix {
+  min-width: 150px;
+}
+.cpns-cat-table-caption {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+  color: #e0f2fe;
+  background: rgba(30, 58, 138, 0.55);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+.cpns-cat-table {
+  border-collapse: collapse;
+  min-width: 240px;
+  width: 100%;
+  font-size: 0.92rem;
+  color: #f8fafc;
+}
+.cpns-cat-table-wrap.compact-matrix .cpns-cat-table {
+  min-width: 150px;
+}
+.cpns-cat-table thead th {
+  background: linear-gradient(135deg, #1e3a8a, #312e81);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 9px 14px;
+  text-align: center;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  white-space: nowrap;
+}
+.cpns-cat-table tbody td {
+  padding: 8px 14px;
+  text-align: center;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  font-weight: 600;
+  color: #f1f5f9;
+}
+.cpns-cat-table tbody tr:nth-child(even) td {
+  background: rgba(30, 41, 59, 0.55);
+}
+.cpns-cat-table tbody td.cell-unknown {
+  font-weight: 900;
+  font-size: 1.04rem;
+  color: #fde047;
+  background: rgba(234, 179, 8, 0.16);
+}
+
+/* Light Mode Native CAT Tables */
+body.light-theme .cpns-cat-table-wrap {
+  background: #ffffff !important;
+  border: 1.5px solid #94a3b8 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
+body.light-theme .cpns-cat-table-caption {
+  background: #eef2ff !important;
+  color: #1e1b4b !important;
+  border-bottom-color: #cbd5e1 !important;
+}
+body.light-theme .cpns-cat-table thead th {
+  background: linear-gradient(135deg, #312e81, #4338ca) !important;
+  color: #ffffff !important;
+  border-color: #6366f1 !important;
+}
+body.light-theme .cpns-cat-table tbody td {
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+  background: #ffffff !important;
+}
+body.light-theme .cpns-cat-table tbody tr:nth-child(even) td {
+  background: #f8fafc !important;
+}
+body.light-theme .cpns-cat-table tbody td.cell-unknown {
+  color: #b45309 !important;
+  background: #fef3c7 !important;
+}
+
+/* 2. Exam Confidence Strip & Dock Guess Button */
+.cpns-confidence-strip {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cpns-confidence-strip.is-guess {
+  background: rgba(124, 45, 18, 0.45);
+  border-color: #fb923c;
+}
+.conf-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+.conf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.conf-chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid rgba(148, 163, 184, 0.4);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  transition: all 0.15s ease;
+}
+.conf-chip.sure.active {
+  background: #047857;
+  border-color: #34d399;
+  color: #ffffff;
+}
+.conf-chip.guess.active {
+  background: #c2410c;
+  border-color: #fdba74;
+  color: #ffffff;
+}
+.conf-hint {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+.cpns-guess-dock-btn {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(251, 146, 60, 0.55);
+  background: rgba(124, 45, 18, 0.35);
+  color: #fed7aa;
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cpns-guess-dock-btn.active {
+  background: #ea580c;
+  border-color: #fdba74;
+  color: #ffffff;
+}
+.cpns-num-tile.guessed {
+  background: #ea580c !important;
+  color: #ffffff !important;
+  border-color: #fdba74 !important;
+}
+.lg-dot.guessed {
+  background: #ea580c;
+}
+
+/* Light Mode Confidence Strip & Guess Dock Button */
+body.light-theme .cpns-confidence-strip {
+  background: #f0f9ff !important;
+  border-color: #7dd3fc !important;
+}
+body.light-theme .cpns-confidence-strip.is-guess {
+  background: #fff7ed !important;
+  border-color: #ea580c !important;
+}
+body.light-theme .conf-label {
+  color: #0f172a !important;
+}
+body.light-theme .conf-chip {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+body.light-theme .conf-chip.sure.active {
+  background: #047857 !important;
+  border-color: #065f46 !important;
+  color: #ffffff !important;
+}
+body.light-theme .conf-chip.guess.active {
+  background: #c2410c !important;
+  border-color: #9a3412 !important;
+  color: #ffffff !important;
+}
+body.light-theme .conf-hint {
+  color: #334155 !important;
+}
+body.light-theme .cpns-guess-dock-btn {
+  background: #fff7ed !important;
+  border-color: #ea580c !important;
+  color: #9a3412 !important;
+}
+body.light-theme .cpns-guess-dock-btn.active {
+  background: #c2410c !important;
+  color: #ffffff !important;
+}
+
+/* 3. Result 4-Metric Anti-Lucky-Guess Bar & Orange Zone */
+.cpns-mastery-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.cms-pill {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.55);
+  color: #f8fafc;
+}
+.cms-pill.ok { border-color: #34d399; background: rgba(6, 78, 59, 0.55); }
+.cms-pill.lucky { border-color: #fb923c; background: rgba(154, 52, 18, 0.62); }
+.cms-pill.bad { border-color: #f87171; background: rgba(127, 29, 29, 0.55); }
+.cms-pill.true { border-color: #38bdf8; background: rgba(12, 74, 110, 0.65); }
+.cms-pill small { display: block; font-size: 0.72rem; opacity: 0.9; font-weight: 600; margin-top: 2px; }
+
+body.light-theme .cpns-score-hero .cms-pill {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+body.light-theme .cpns-score-hero .cms-pill.ok { border-color: #059669 !important; color: #065f46 !important; }
+body.light-theme .cpns-score-hero .cms-pill.lucky { border-color: #ea580c !important; background: #fff7ed !important; color: #9a3412 !important; }
+body.light-theme .cpns-score-hero .cms-pill.bad { border-color: #dc2626 !important; color: #991b1b !important; }
+body.light-theme .cpns-score-hero .cms-pill.true { border-color: #0284c7 !important; background: #f0f9ff !important; color: #0c4a6e !important; }
+
+.zp.orange {
+  background: #c2410c;
+  color: #ffffff;
+}
+.sn-diag-pill.orange {
+  background: #ea580c;
+  color: #ffffff;
+}
+.tbi-fill.zone-lucky {
+  background: linear-gradient(90deg, #ea580c, #f59e0b);
+}
+.cpns-topic-bar-item.zone-lucky {
+  border-color: #fb923c;
+}
+.tbi-raw-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* 4. Review Retroactive Honesty Bar */
+.cpns-review-item.rev-lucky {
+  border-left: 5px solid #ea580c !important;
+}
+.rev-score-tag.lucky {
+  background: #c2410c;
+  color: #ffffff;
+}
+.rev-honesty-bar {
+  margin: 8px 0 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1.5px dashed rgba(148, 163, 184, 0.45);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rev-honesty-bar.is-lucky {
+  background: rgba(154, 52, 18, 0.38);
+  border-style: solid;
+  border-color: #fb923c;
+}
+.rh-info {
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  flex: 1;
+  min-width: 210px;
+  line-height: 1.4;
+}
+.rev-honesty-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid #fb923c;
+  background: rgba(234, 88, 12, 0.25);
+  color: #ffedd5;
+  white-space: nowrap;
+}
+.rev-honesty-btn.active {
+  background: #047857;
+  border-color: #34d399;
+  color: #ffffff;
+}
+body.light-theme .rev-honesty-bar {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
+}
+body.light-theme .rev-honesty-bar.is-lucky {
+  background: #fff7ed !important;
+  border-color: #ea580c !important;
+}
+body.light-theme .rh-info {
+  color: #1e293b !important;
+}
+body.light-theme .rev-honesty-bar.is-lucky .rh-info strong {
+  color: #9a3412 !important;
+}
+body.light-theme .rev-honesty-btn {
+  background: #fff7ed !important;
+  border-color: #ea580c !important;
+  color: #9a3412 !important;
+}
+body.light-theme .rev-honesty-btn.active {
+  background: #047857 !important;
+  border-color: #065f46 !important;
+  color: #ffffff !important;
+}
+
+/* 5. Hub Statistik & Peta Belajar Sub-Tab */
+.cpns-stats-empty {
+  text-align: center;
+  padding: 28px 18px;
+}
+.cpns-stats-hero .cpns-hero-pill {
+  display: inline-block;
+  line-height: 1.35;
+}
+.cpns-stats-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.cpns-stats-hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.cpns-stats-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 10px;
+}
+.cpns-kpi-card {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cpns-kpi-card.ok { border-color: #34d399; }
+.cpns-kpi-card.lucky { border-color: #fb923c; }
+.cpns-kpi-card.bad { border-color: #f87171; }
+.kpi-lbl { font-size: 0.78rem; font-weight: 800; color: #cbd5e1; }
+.kpi-val { font-size: 1.65rem; font-weight: 900; color: #ffffff; line-height: 1.15; }
+.cpns-kpi-card small { font-size: 0.74rem; color: #94a3b8; }
+
+.cpns-zone-section {
+  margin-top: 14px;
+}
+.cpns-zone-section.zone-lucky { border-left: 5px solid #ea580c !important; }
+.cpns-zone-section.zone-need { border-left: 5px solid #dc2626 !important; }
+.cpns-zone-section.zone-master { border-left: 5px solid #059669 !important; }
+.cpns-zone-sec-head h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+.cpns-zone-sec-head p {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  opacity: 0.9;
+}
+.cpns-stat-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 12px;
+}
+.cpns-stat-topic-card {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cpns-stat-topic-card.zone-lucky { border-color: rgba(251, 146, 60, 0.65); }
+.cpns-stat-topic-card.zone-need { border-color: rgba(248, 113, 113, 0.6); }
+.stc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.stc-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: #f8fafc;
+}
+.stc-zone-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.stc-zone-pill.lucky { background: #c2410c; color: #ffffff; }
+.stc-zone-pill.need { background: #b91c1c; color: #ffffff; }
+.stc-zone-pill.master { background: #047857; color: #ffffff; }
+.stc-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+.stc-bar-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.stc-bar-raw {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(148, 163, 184, 0.42);
+  border-radius: 999px;
+}
+.stc-bar-true {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+}
+.stc-bar-true.lucky { background: linear-gradient(90deg, #ea580c, #f59e0b); }
+.stc-bar-true.need { background: linear-gradient(90deg, #dc2626, #f43f5e); }
+.stc-bar-true.master { background: linear-gradient(90deg, #059669, #10b981); }
+.stc-warn-note {
+  margin: 0;
+  font-size: 0.77rem;
+  color: #fed7aa;
+  background: rgba(154, 52, 18, 0.35);
+  padding: 6px 9px;
+  border-radius: 8px;
+  line-height: 1.38;
+}
+.stc-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+.cpns-mini-act-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.cpns-mini-act-btn.notes {
+  background: rgba(67, 56, 202, 0.35);
+  border-color: #818cf8;
+  color: #e0e7ff;
+}
+.cpns-mini-act-btn.drill {
+  background: linear-gradient(135deg, #047857, #0f766e);
+  color: #ffffff;
+}
+.cpns-mastered-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+.cpns-mastered-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(6, 78, 59, 0.32);
+  border: 1.5px solid rgba(52, 211, 153, 0.55);
+}
+.mc-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mc-info strong { font-size: 0.85rem; color: #ecfdf5; }
+.mc-info small { font-size: 0.73rem; color: #a7f3d0; }
+.cpns-zone-empty-ok {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(6, 78, 59, 0.3);
+  border: 1px solid #34d399;
+  color: #d1fae5;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+.cpns-zone-empty-muted {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.55);
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+/* Light Mode Overrides for Statistik & Peta Belajar */
+body.light-theme .cpns-kpi-card {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+body.light-theme .cpns-kpi-card.ok { border-color: #10b981 !important; background: #ecfdf5 !important; }
+body.light-theme .cpns-kpi-card.lucky { border-color: #ea580c !important; background: #fff7ed !important; }
+body.light-theme .cpns-kpi-card.bad { border-color: #ef4444 !important; background: #fef2f2 !important; }
+body.light-theme .kpi-lbl { color: #334155 !important; }
+body.light-theme .kpi-val { color: #0f172a !important; }
+body.light-theme .cpns-kpi-card small { color: #475569 !important; }
+body.light-theme .cpns-stat-topic-card {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+body.light-theme .cpns-stat-topic-card.zone-lucky { border-color: #ea580c !important; }
+body.light-theme .cpns-stat-topic-card.zone-need { border-color: #dc2626 !important; }
+body.light-theme .stc-title-wrap { color: #0f172a !important; }
+body.light-theme .stc-metrics { color: #334155 !important; }
+body.light-theme .stc-warn-note {
+  background: #fff7ed !important;
+  color: #9a3412 !important;
+  border: 1px solid #fdba74 !important;
+}
+body.light-theme .cpns-mini-act-btn.notes {
+  background: #eef2ff !important;
+  border-color: #4338ca !important;
+  color: #312e81 !important;
+}
+body.light-theme .cpns-mastered-chip {
+  background: #ecfdf5 !important;
+  border-color: #10b981 !important;
+}
+body.light-theme .mc-info strong { color: #064e3b !important; }
+body.light-theme .mc-info small { color: #047857 !important; }
+body.light-theme .cpns-zone-empty-ok {
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+}
+body.light-theme .cpns-zone-empty-muted {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+}
+
+@media (max-width: 600px) {
+  .cpns-exam-dock-footer {
+    gap: 5px !important;
+    padding: 8px 6px !important;
+  }
+  .cpns-exam-dock-footer button {
+    font-size: 0.74rem !important;
+    padding: 8px 7px !important;
+  }
+  .cpns-cat-table {
+    font-size: 0.82rem;
+  }
+  .cpns-cat-table thead th,
+  .cpns-cat-table tbody td {
+    padding: 7px 9px;
+  }
+}
+
 
 
 

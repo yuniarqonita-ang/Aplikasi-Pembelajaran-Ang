@@ -19,8 +19,8 @@
   const STORAGE_HISTORY_KEY = "kodi_cpns_history_v1";
   const STORAGE_SEEN_KEY = "kodi_cpns_seen_ids_v1";
   const STORAGE_FONT_KEY = "kodi_cpns_font_style_v1";
-
   const STORAGE_FORMASI_KEY = "kodi_cpns_formasi_v1";
+  const STORAGE_MASTERY_KEY = "kodi_cpns_mastery_v2";
 
   // Ketentuan Resmi KEPMENPAN-RB NOMOR 674 TAHUN 2026 (Ditetapkan 20 November 2026)
   // Lampiran I (Durasi SKD 100 menit umum / 130 menit disabilitas sensorik netra)
@@ -104,7 +104,7 @@
 
   const cpnsState = window.cpnsState = {
     view: "hub", // 'hub' | 'exam' | 'result' | 'materials'
-    hubTab: "tryout", // 'tryout' | 'formasi' | 'history'
+    hubTab: "tryout", // 'tryout' | 'stats' | 'formasi' | 'history'
     resultTab: "summary", // 'summary' | 'notes' | 'adaptive' | 'review'
     navDrawerOpen: false,
     materialPageIdx: 0,
@@ -115,25 +115,30 @@
     showRegInfo: true,
     history: [],
     seenIds: [],
+    mastery: {}, // { [topic]: { topic, subtest, attempts, confidentRight, luckyRight, wrong, score, maxScore, truePts, lastUpdated } }
 
     // Active exam session
     activeExam: null,
 
     // Last graded result
     lastResult: null,
-    reviewFilter: "wrong", // 'all' | 'wrong' | 'correct' | 'TWK' | 'TIU' | 'TKP'
+    reviewFilter: "wrong", // 'all' | 'wrong' | 'lucky' | 'correct' | 'TWK' | 'TIU' | 'TKP'
     showAllMaterialsInResult: false,
     materialSubtestFilter: "all",
     materialSearch: "",
     adaptiveSize: 15
   };
 
-  // Load saved history & seen question IDs
+  // Load saved history, seen question IDs, & cumulative mastery
   try {
     const savedHist = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
     if (Array.isArray(savedHist)) cpnsState.history = savedHist;
     const savedSeen = JSON.parse(localStorage.getItem(STORAGE_SEEN_KEY) || "[]");
     if (Array.isArray(savedSeen)) cpnsState.seenIds = savedSeen;
+    const savedMastery = JSON.parse(localStorage.getItem(STORAGE_MASTERY_KEY) || "{}");
+    if (savedMastery && typeof savedMastery === "object" && !Array.isArray(savedMastery)) {
+      cpnsState.mastery = savedMastery;
+    }
     if (!CPNS_FORMASI_RULES[cpnsState.formasiKey]) cpnsState.formasiKey = "umum";
   } catch (e) {
     console.warn("CPNS storage load warning:", e);
@@ -141,13 +146,47 @@
 
   function saveCpnsStorage() {
     try {
-      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(cpnsState.history.slice(-20)));
-      localStorage.setItem(STORAGE_SEEN_KEY, JSON.stringify(cpnsState.seenIds.slice(-600)));
+      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(cpnsState.history.slice(-25)));
+      localStorage.setItem(STORAGE_SEEN_KEY, JSON.stringify(cpnsState.seenIds.slice(-700)));
+      localStorage.setItem(STORAGE_MASTERY_KEY, JSON.stringify(cpnsState.mastery || {}));
       localStorage.setItem(STORAGE_FONT_KEY, cpnsState.fontStyle);
       localStorage.setItem(STORAGE_FORMASI_KEY, cpnsState.formasiKey);
     } catch (e) {
       console.warn("CPNS storage save warning:", e);
     }
+  }
+
+  // Hitung poin penguasaan sejati per soal (Anti-Nebak / Anti-Lucky-Guess)
+  // Benar + Paham = 5.0 | Benar tapi Nebak/Ragu = 1.75 (35%) | Salah/Parsial TKP
+  function computeTruePoints(subtest, earned, isPerfect, isLuckyGuess) {
+    if (isPerfect) {
+      return isLuckyGuess ? 1.75 : 5.0;
+    }
+    if (subtest === "TKP") {
+      return isLuckyGuess ? Math.min(earned * 0.5, 1.5) : earned * 0.75;
+    }
+    return 0;
+  }
+
+  function classifyTopicZone(rawPct, truePct, luckyCount) {
+    if (luckyCount > 0 && rawPct >= 65 && truePct < 80) {
+      return "lucky"; // Waspada: skor mentah terlihat oke tapi banyak nebak/ragu!
+    }
+    if (truePct < 65) return "weak"; // Wajib pelajari lagi
+    if (truePct < 80 || luckyCount > 0) return "medium"; // Perlu diasah
+    return "strong"; // Sudah kuat & paham!
+  }
+
+  function recordCurrentDwell(ex) {
+    if (!ex || !ex.questions || !ex.questions.length) return;
+    const q = ex.questions[ex.currentIndex];
+    if (!q) return;
+    if (!ex.timeSpentMs) ex.timeSpentMs = {};
+    if (ex.enteredAt && !ex.isPaused) {
+      const delta = Math.max(0, Math.min(600000, Date.now() - ex.enteredAt));
+      ex.timeSpentMs[q.id] = (ex.timeSpentMs[q.id] || 0) + delta;
+    }
+    ex.enteredAt = Date.now();
   }
 
   function escapeHtml(str) {
@@ -821,6 +860,10 @@
       questions: selected,
       answers: {},
       flagged: {},
+      guessed: {},
+      changes: {},
+      timeSpentMs: {},
+      enteredAt: Date.now(),
       currentIndex: 0,
       durationSec,
       remainingSec: durationSec,
@@ -844,34 +887,16 @@
     renderCpnsStudio();
   };
 
-  // POINT PENTING: REALTIME ADAPTIVE TRYOUT GENERATOR!
-  window.cpnsLaunchAdaptiveTryout = function() {
-    if (window.sfx) sfx.playSuccess();
-    const res = cpnsState.lastResult;
-    if (!res) return;
-
+  function launchTargetedAdaptiveSession(focusTopics, prevTopicAcc, nextRound, customTitle, targetCountOverride) {
     const formasi = getActiveFormasi();
-    const targetCount = cpnsState.adaptiveSize || 15;
+    const targetCount = targetCountOverride || cpnsState.adaptiveSize || 15;
     const bank = window.CPNS_QUESTION_BANK || [];
     const seenSet = new Set(cpnsState.seenIds || []);
-
-    // Identify weak topics (sorted weakest first)
-    const weakTopics = res.topicStats
-      .filter(ts => ts.status !== "strong")
-      .map(ts => ts.topic);
-
-    // If user nailed everything (all strong!), pick lowest-scoring 4 topics to push to 100%
-    const focusTopics = weakTopics.length > 0
-      ? weakTopics
-      : res.topicStats.slice(0, Math.min(4, res.topicStats.length)).map(ts => ts.topic);
-
-    const prevTopicAcc = {};
-    res.topicStats.forEach(ts => { prevTopicAcc[ts.topic] = ts.pct; });
 
     const picked = [];
     const pickedIds = new Set();
 
-    // Pass 1: Pull UNSEEN questions from the 355-question bank matching focusTopics (round-robin weakest first!)
+    // Pass 1: Pull UNSEEN questions from the entire question bank matching focusTopics
     const unseenByTopic = {};
     focusTopics.forEach(t => {
       unseenByTopic[t] = shuffleArray(bank.filter(q => q.topic === t && !seenSet.has(q.id)));
@@ -902,7 +927,6 @@
         picked.push(dynQ);
         pickedIds.add(dynQ.id);
       } else {
-        // For TWK/TKP when all unseen questions in that topic are exhausted, pick least-recently-seen with freshly shuffled options!
         const candidates = shuffleArray(bank.filter(q => q.topic === t && !pickedIds.has(q.id)));
         if (candidates.length > 0) {
           const freshClone = buildShuffledQuestion(candidates[0]);
@@ -913,7 +937,7 @@
       }
     }
 
-    // Pass 3: If still short, fill from any unseen bank questions in same subtests
+    // Pass 3: If still short, fill from any unseen bank questions
     if (picked.length < targetCount) {
       const remainingUnseen = shuffleArray(bank.filter(q => !seenSet.has(q.id) && !pickedIds.has(q.id)));
       for (const q of remainingUnseen) {
@@ -923,28 +947,30 @@
       }
     }
 
-    // Sort cleanly by subtest order TWK -> TIU -> TKP
     const subOrder = { TWK: 1, TIU: 2, TKP: 3 };
     picked.sort((a, b) => (subOrder[a.subtest] || 9) - (subOrder[b.subtest] || 9));
 
-    const nextRound = (res.adaptiveRound || 0) + 1;
     const durationMin = Math.max(12, Math.round((picked.length / 110) * formasi.durationFullMin * 1.15));
     const durationSec = durationMin * 60;
 
     cpnsState.activeExam = {
       id: `adaptive-${Date.now()}`,
       packageId: "adaptive",
-      title: `🚀 Tryout Adaptif Realtime — Putaran #${nextRound}`,
-      subtitle: `Soal BARU khusus ${focusTopics.length} materi lemah (${picked.length} Soal • ${durationMin} Menit • ${formasi.shortLabel})`,
+      title: customTitle || `🚀 Tryout Adaptif Realtime — Putaran #${nextRound}`,
+      subtitle: `Soal BARU khusus ${focusTopics.length} materi lemah/nebak (${picked.length} Soal • ${durationMin} Menit • ${formasi.shortLabel})`,
       formasiKey: formasi.key,
       formasiLabel: formasi.label,
       isAdaptive: true,
       adaptiveRound: nextRound,
       targetTopics: focusTopics,
-      prevTopicAcc,
+      prevTopicAcc: prevTopicAcc || {},
       questions: picked,
       answers: {},
       flagged: {},
+      guessed: {},
+      changes: {},
+      timeSpentMs: {},
+      enteredAt: Date.now(),
       currentIndex: 0,
       durationSec,
       remainingSec: durationSec,
@@ -960,36 +986,118 @@
     renderCpnsStudio();
     startExamTimer();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // POINT PENTING: REALTIME ADAPTIVE TRYOUT GENERATOR (MENARGETKAN ZONA MERAH + ZONA NEBAK!)
+  window.cpnsLaunchAdaptiveTryout = function() {
+    if (window.sfx) sfx.playSuccess();
+    const res = cpnsState.lastResult;
+    if (!res) return;
+
+    // Prioritize weak + lucky-guess + medium topics (sorted by lowest truePct first)
+    const needWork = res.topicStats
+      .filter(ts => ts.status !== "strong")
+      .map(ts => ts.topic);
+
+    const focusTopics = needWork.length > 0
+      ? needWork
+      : res.topicStats.slice(0, Math.min(4, res.topicStats.length)).map(ts => ts.topic);
+
+    const prevTopicAcc = {};
+    res.topicStats.forEach(ts => { prevTopicAcc[ts.topic] = ts.truePct !== undefined ? ts.truePct : ts.pct; });
+
+    const nextRound = (res.adaptiveRound || 0) + 1;
+    launchTargetedAdaptiveSession(focusTopics, prevTopicAcc, nextRound);
+  };
+
+  window.cpnsLaunchTopicDrill = function(topicName) {
+    if (window.sfx) sfx.playSuccess();
+    if (topicName === "__ALL_WEAK_AND_LUCKY__") {
+      const stats = getCumulativeMasterySummary();
+      const target = [...stats.needStudy, ...stats.luckyWatch].map(t => t.topic);
+      if (!target.length) return;
+      const prevMap = {};
+      [...stats.needStudy, ...stats.luckyWatch].forEach(t => { prevMap[t.topic] = t.truePct; });
+      launchTargetedAdaptiveSession(target, prevMap, 1, "🎯 Latihan Fokus: Materi Lemah & Asal Pilih", 15);
+      return;
+    }
+    const rec = (cpnsState.mastery || {})[topicName];
+    const prevPct = rec && rec.maxScore > 0 ? Math.round((rec.truePts / rec.maxScore) * 100) : null;
+    const prevMap = prevPct !== null ? { [topicName]: prevPct } : {};
+    launchTargetedAdaptiveSession([topicName], prevMap, 1, `🎯 Uji Pemahaman: ${topicName}`, 10);
+  };
+
+  window.cpnsOpenSmartNoteForTopic = function(topicName) {
+    if (window.sfx) sfx.playClick();
+    const materials = window.CPNS_STUDY_MATERIALS || {};
+    const keys = Object.keys(materials);
+    const idx = keys.indexOf(topicName);
+    cpnsState.materialSubtestFilter = "all";
+    cpnsState.materialSearch = "";
+    cpnsState.materialPageIdx = idx >= 0 ? idx : 0;
+    cpnsState.view = "materials";
+    renderCpnsStudio();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  window.cpnsResetMasteryStats = function() {
+    if (!confirm("Reset semua statistik pencapaian & peta belajar kumulatif?")) return;
+    if (window.sfx) sfx.playClick();
+    cpnsState.mastery = {};
+    saveCpnsStorage();
+    renderCpnsStudio();
   };
 
   // ===================================================================
-  // INTERAKSI SELAMA UJIAN (TANPA KUNCI JAWABAN!)
+  // INTERAKSI SELAMA UJIAN (TANPA KUNCI JAWABAN! + DETEKSI ASAL TEBAK)
   // ===================================================================
   window.cpnsSelectOption = function(letter) {
-    if (!cpnsState.activeExam) return;
+    const ex = cpnsState.activeExam;
+    if (!ex) return;
     if (window.sfx) sfx.playClick();
-    const q = cpnsState.activeExam.questions[cpnsState.activeExam.currentIndex];
+    const q = ex.questions[ex.currentIndex];
     if (!q) return;
-    cpnsState.activeExam.answers[q.id] = letter;
+    const prev = ex.answers[q.id];
+    if (prev && prev !== letter) {
+      if (!ex.changes) ex.changes = {};
+      ex.changes[q.id] = (ex.changes[q.id] || 0) + 1;
+    }
+    ex.answers[q.id] = letter;
     renderCpnsStudio();
     updateRealtimeTimerDOM();
   };
 
   window.cpnsToggleFlag = function() {
-    if (!cpnsState.activeExam) return;
+    const ex = cpnsState.activeExam;
+    if (!ex) return;
     if (window.sfx) sfx.playClick();
-    const q = cpnsState.activeExam.questions[cpnsState.activeExam.currentIndex];
+    const q = ex.questions[ex.currentIndex];
     if (!q) return;
-    cpnsState.activeExam.flagged[q.id] = !cpnsState.activeExam.flagged[q.id];
+    ex.flagged[q.id] = !ex.flagged[q.id];
+    renderCpnsStudio();
+    updateRealtimeTimerDOM();
+  };
+
+  window.cpnsToggleGuess = function(forceVal) {
+    const ex = cpnsState.activeExam;
+    if (!ex) return;
+    if (window.sfx) sfx.playClick();
+    const q = ex.questions[ex.currentIndex];
+    if (!q) return;
+    if (!ex.guessed) ex.guessed = {};
+    ex.guessed[q.id] = typeof forceVal === "boolean" ? forceVal : !ex.guessed[q.id];
     renderCpnsStudio();
     updateRealtimeTimerDOM();
   };
 
   window.cpnsJumpTo = function(idx) {
-    if (!cpnsState.activeExam) return;
-    if (idx < 0 || idx >= cpnsState.activeExam.questions.length) return;
+    const ex = cpnsState.activeExam;
+    if (!ex) return;
+    if (idx < 0 || idx >= ex.questions.length) return;
     if (window.sfx) sfx.playClick();
-    cpnsState.activeExam.currentIndex = idx;
+    recordCurrentDwell(ex);
+    ex.currentIndex = idx;
+    ex.enteredAt = Date.now();
     cpnsState.navDrawerOpen = false;
     renderCpnsStudio();
     updateRealtimeTimerDOM();
@@ -1027,12 +1135,166 @@
     renderCpnsStudio();
   };
 
+  function recomputeResultTopicStats(res) {
+    const topicMap = {};
+    let confidentCount = 0;
+    let luckyCount = 0;
+    let wrongCount = 0;
+    let totalTruePts = 0;
+    let totalMax = 0;
+
+    res.details.forEach(d => {
+      const q = d.question;
+      const truePts = computeTruePoints(q.subtest, d.earned, d.isPerfect, d.isLuckyGuess);
+      d.truePts = truePts;
+      totalTruePts += truePts;
+      totalMax += 5;
+
+      if (d.isPerfect) {
+        if (d.isLuckyGuess) luckyCount++;
+        else confidentCount++;
+      } else {
+        wrongCount++;
+      }
+
+      if (!topicMap[q.topic]) {
+        topicMap[q.topic] = {
+          topic: q.topic,
+          subtest: q.subtest,
+          count: 0,
+          perfect: 0,
+          confidentRight: 0,
+          luckyRight: 0,
+          wrong: 0,
+          score: 0,
+          truePts: 0,
+          maxScore: 0
+        };
+      }
+      const tm = topicMap[q.topic];
+      tm.count++;
+      tm.score += d.earned;
+      tm.truePts += truePts;
+      tm.maxScore += 5;
+      if (d.isPerfect) {
+        tm.perfect++;
+        if (d.isLuckyGuess) tm.luckyRight++;
+        else tm.confidentRight++;
+      } else {
+        tm.wrong++;
+      }
+    });
+
+    res.confidentCount = confidentCount;
+    res.luckyCount = luckyCount;
+    res.wrongCount = wrongCount;
+    res.trueMasteryPct = totalMax > 0 ? Math.round((totalTruePts / totalMax) * 100) : 0;
+
+    const prevMap = res.prevTopicAcc || {};
+    res.topicStats = Object.values(topicMap).map(ts => {
+      const pct = ts.maxScore > 0 ? Math.round((ts.score / ts.maxScore) * 100) : 0;
+      const truePct = ts.maxScore > 0 ? Math.round((ts.truePts / ts.maxScore) * 100) : 0;
+      const status = classifyTopicZone(pct, truePct, ts.luckyRight);
+      const prevPct = prevMap[ts.topic] !== undefined ? prevMap[ts.topic] : null;
+      return {
+        ...ts,
+        pct,
+        truePct,
+        status,
+        prevPct,
+        delta: prevPct !== null ? truePct - prevPct : null
+      };
+    }).sort((a, b) => a.truePct - b.truePct || b.luckyRight - a.luckyRight);
+  }
+
+  function getCumulativeMasterySummary() {
+    const m = cpnsState.mastery || {};
+    const list = Object.values(m).filter(r => r && r.attempts > 0).map(r => {
+      const rawPct = r.maxScore > 0 ? Math.round((r.score / r.maxScore) * 100) : 0;
+      const truePct = r.maxScore > 0 ? Math.round((r.truePts / r.maxScore) * 100) : 0;
+      const status = classifyTopicZone(rawPct, truePct, r.luckyRight || 0);
+      return {
+        ...r,
+        rawPct,
+        truePct,
+        status
+      };
+    }).sort((a, b) => a.truePct - b.truePct || (b.luckyRight || 0) - (a.luckyRight || 0));
+
+    let totalAttempts = 0, totalConfident = 0, totalLucky = 0, totalWrong = 0, sumScore = 0, sumTrue = 0, sumMax = 0;
+    list.forEach(r => {
+      totalAttempts += r.attempts || 0;
+      totalConfident += r.confidentRight || 0;
+      totalLucky += r.luckyRight || 0;
+      totalWrong += r.wrong || 0;
+      sumScore += r.score || 0;
+      sumTrue += r.truePts || 0;
+      sumMax += r.maxScore || 0;
+    });
+
+    const needStudy = list.filter(t => t.status === "weak" || t.status === "medium");
+    const luckyWatch = list.filter(t => t.status === "lucky");
+    const mastered = list.filter(t => t.status === "strong");
+
+    return {
+      all: list,
+      needStudy,
+      luckyWatch,
+      mastered,
+      totalAttempts,
+      totalConfident,
+      totalLucky,
+      totalWrong,
+      rawPct: sumMax > 0 ? Math.round((sumScore / sumMax) * 100) : 0,
+      truePct: sumMax > 0 ? Math.round((sumTrue / sumMax) * 100) : 0
+    };
+  }
+
+  // Retroactive Honest Toggle in Review: "Tadi Aku Asal Pilih / Belum Paham!"
+  window.cpnsToggleReviewLuckyGuess = function(detailIdx) {
+    const res = cpnsState.lastResult;
+    if (!res || !res.details || !res.details[detailIdx]) return;
+    const d = res.details[detailIdx];
+    if (!d.isPerfect) return;
+    if (window.sfx) sfx.playClick();
+
+    const wasLucky = !!d.isLuckyGuess;
+    const nowLucky = !wasLucky;
+    d.isLuckyGuess = nowLucky;
+    d.guessReasons = nowLucky
+      ? ["🎲 Ditandai jujur: Asal pilih / belum paham konsepnya"]
+      : [];
+
+    const oldTrue = computeTruePoints(d.question.subtest, d.earned, d.isPerfect, wasLucky);
+    const newTrue = computeTruePoints(d.question.subtest, d.earned, d.isPerfect, nowLucky);
+
+    // Sync cumulative mastery storage immediately!
+    const t = d.question.topic;
+    if (cpnsState.mastery && cpnsState.mastery[t]) {
+      const rec = cpnsState.mastery[t];
+      if (nowLucky) {
+        rec.confidentRight = Math.max(0, (rec.confidentRight || 0) - 1);
+        rec.luckyRight = (rec.luckyRight || 0) + 1;
+      } else {
+        rec.luckyRight = Math.max(0, (rec.luckyRight || 0) - 1);
+        rec.confidentRight = (rec.confidentRight || 0) + 1;
+      }
+      rec.truePts = Math.max(0, (rec.truePts || 0) + (newTrue - oldTrue));
+      rec.lastUpdated = Date.now();
+    }
+
+    recomputeResultTopicStats(res);
+    saveCpnsStorage();
+    renderCpnsStudio();
+  };
+
   // ===================================================================
   // PENILAIAN RESMI (KEPMENPAN-RB NO. 674 TAHUN 2026) & ANALISIS DIAGNOSTIK
   // ===================================================================
   window.cpnsFinishAndGrade = function(autoTimeout) {
     const ex = cpnsState.activeExam;
     if (!ex) return;
+    recordCurrentDwell(ex);
     updateRealtimeTimerDOM();
     stopExamTimer();
 
@@ -1044,7 +1306,6 @@
       TKP: { count: 0, correct: 0, score: 0, maxScore: 0, pg: 0, passed: true }
     };
 
-    const topicMap = {};
     const details = [];
 
     ex.questions.forEach((q, idx) => {
@@ -1068,27 +1329,65 @@
         if (isPerfect) subStats[q.subtest].correct++;
       }
 
-      if (!topicMap[q.topic]) {
-        topicMap[q.topic] = {
-          topic: q.topic,
-          subtest: q.subtest,
-          count: 0,
-          perfect: 0,
-          score: 0,
-          maxScore: 0
-        };
+      // Deteksi Anti-Nebak / Lucky Guess (Manual + Heuristik Otomatis!)
+      const manualGuessed = !!(ex.guessed && ex.guessed[q.id]);
+      const isFlagged = !!(ex.flagged && ex.flagged[q.id]);
+      const dwellMs = (ex.timeSpentMs && ex.timeSpentMs[q.id]) || 0;
+      const changeCount = (ex.changes && ex.changes[q.id]) || 0;
+      const stemLen = (q.question || "").length;
+      const tooFastOnLong = !!userAns && dwellMs > 0 && dwellMs < 4000 && stemLen > 120;
+      const indecisive = changeCount >= 3;
+
+      const guessReasons = [];
+      if (manualGuessed) guessReasons.push("🎲 Ditandai Asal Tebak saat ujian");
+      if (isFlagged) guessReasons.push("🚩 Ditandai Ragu-Ragu saat ujian");
+      if (indecisive) guessReasons.push(`🔄 Ganti pilihan ${changeCount}× (bimbang)`);
+      if (tooFastOnLong) guessReasons.push(`⚡ Dijawab kilat (${(dwellMs / 1000).toFixed(1)} dtk) pada soal panjang`);
+
+      const isLuckyGuess = isPerfect && guessReasons.length > 0;
+      const truePts = computeTruePoints(q.subtest, earned, isPerfect, isLuckyGuess);
+
+      // Update cumulative mastery record ONLY for answered questions (skip completely untouched items if user submits early, OR track all if answered)
+      if (userAns !== null) {
+        if (!cpnsState.mastery[q.topic]) {
+          cpnsState.mastery[q.topic] = {
+            topic: q.topic,
+            subtest: q.subtest,
+            attempts: 0,
+            confidentRight: 0,
+            luckyRight: 0,
+            wrong: 0,
+            score: 0,
+            truePts: 0,
+            maxScore: 0,
+            lastUpdated: Date.now()
+          };
+        }
+        const rec = cpnsState.mastery[q.topic];
+        rec.attempts++;
+        rec.score += earned;
+        rec.truePts += truePts;
+        rec.maxScore += 5;
+        if (isPerfect) {
+          if (isLuckyGuess) rec.luckyRight++;
+          else rec.confidentRight++;
+        } else {
+          rec.wrong++;
+        }
+        rec.lastUpdated = Date.now();
       }
-      topicMap[q.topic].count++;
-      topicMap[q.topic].score += earned;
-      topicMap[q.topic].maxScore += 5;
-      if (isPerfect) topicMap[q.topic].perfect++;
 
       details.push({
         index: idx,
         question: q,
         userAns,
         earned,
-        isPerfect
+        isPerfect,
+        isLuckyGuess,
+        guessReasons,
+        dwellMs,
+        changeCount,
+        truePts
       });
 
       // Mark question ID as seen so Adaptive Engine picks FRESH unseen questions!
@@ -1105,7 +1404,6 @@
     let overallPassed = false;
 
     if (formasi.ruleType === "per-subtest") {
-      // Kebutuhan Umum: TWK >= 65/150, TIU >= 80/175, TKP >= 166/225
       subStats.TWK.pg = subStats.TWK.count > 0 ? Math.round((65 / 150) * subStats.TWK.maxScore) : 0;
       subStats.TIU.pg = subStats.TIU.count > 0 ? Math.round((80 / 175) * subStats.TIU.maxScore) : 0;
       subStats.TKP.pg = subStats.TKP.count > 0 ? Math.round((166 / 225) * subStats.TKP.maxScore) : 0;
@@ -1116,7 +1414,6 @@
 
       overallPassed = subStats.TWK.passed && subStats.TIU.passed && subStats.TKP.passed;
     } else if (formasi.ruleType === "cumulative-tiu") {
-      // Cum Laude/Diaspora (Kumulatif >= 311, TIU >= 85) atau Disabilitas/Netra/Papua (Kumulatif >= 286, TIU >= 60)
       totalPgTarget = Math.round((formasi.pgTotal / 550) * totalMax);
       subStats.TWK.pg = 0;
       subStats.TKP.pg = 0;
@@ -1128,7 +1425,6 @@
 
       overallPassed = (totalScore >= totalPgTarget) && subStats.TIU.passed;
     } else {
-      // Olahragawan Berprestasi (kompetitif)
       subStats.TWK.pg = 0;
       subStats.TIU.pg = 0;
       subStats.TKP.pg = 0;
@@ -1137,19 +1433,6 @@
       subStats.TKP.passed = true;
       overallPassed = totalScore > 0;
     }
-
-    const topicStats = Object.values(topicMap).map(ts => {
-      const pct = ts.maxScore > 0 ? Math.round((ts.score / ts.maxScore) * 100) : 0;
-      const status = pct < 60 ? "weak" : (pct < 80 ? "medium" : "strong");
-      const prevPct = ex.prevTopicAcc && ex.prevTopicAcc[ts.topic] !== undefined ? ex.prevTopicAcc[ts.topic] : null;
-      return {
-        ...ts,
-        pct,
-        status,
-        prevPct,
-        delta: prevPct !== null ? pct - prevPct : null
-      };
-    }).sort((a, b) => a.pct - b.pct);
 
     const timeSpentSec = Math.max(1, ex.durationSec - ex.remainingSec);
     const avgSecPerQ = ex.questions.length > 0 ? Math.round(timeSpentSec / ex.questions.length) : 0;
@@ -1165,6 +1448,7 @@
       totalPgTarget,
       isAdaptive: ex.isAdaptive,
       adaptiveRound: ex.adaptiveRound,
+      prevTopicAcc: ex.prevTopicAcc || {},
       autoTimeout: !!autoTimeout,
       durationSec: ex.durationSec,
       timeSpentSec,
@@ -1174,9 +1458,11 @@
       totalPct: totalMax > 0 ? Math.round((totalScore / totalMax) * 100) : 0,
       overallPassed,
       subStats,
-      topicStats,
+      topicStats: [],
       details
     };
+
+    recomputeResultTopicStats(resultObj);
 
     cpnsState.lastResult = resultObj;
     cpnsState.history.push({
@@ -1190,6 +1476,8 @@
       totalScore,
       totalMax,
       totalPct: resultObj.totalPct,
+      trueMasteryPct: resultObj.trueMasteryPct,
+      luckyCount: resultObj.luckyCount,
       overallPassed,
       twk: subStats.TWK.score,
       tiu: subStats.TIU.score,
@@ -1525,10 +1813,12 @@
 
     const diagRibbon = diagnosticStat
       ? (diagnosticStat.status === "weak"
-          ? `<span class="sn-diag-pill red">🔴 Prioritas Belajar (${diagnosticStat.pct}%)</span>`
-          : diagnosticStat.status === "medium"
-            ? `<span class="sn-diag-pill yellow">🟡 Perlu Diasah (${diagnosticStat.pct}%)</span>`
-            : `<span class="sn-diag-pill green">🟢 Sudah Kuat (${diagnosticStat.pct}%)</span>`)
+          ? `<span class="sn-diag-pill red">🔴 Prioritas Belajar (${diagnosticStat.truePct !== undefined ? diagnosticStat.truePct : diagnosticStat.pct}%)</span>`
+          : diagnosticStat.status === "lucky"
+            ? `<span class="sn-diag-pill orange">🟠 Benar tapi Nebak (${diagnosticStat.truePct}%)</span>`
+            : diagnosticStat.status === "medium"
+              ? `<span class="sn-diag-pill yellow">🟡 Perlu Diasah (${diagnosticStat.truePct !== undefined ? diagnosticStat.truePct : diagnosticStat.pct}%)</span>`
+              : `<span class="sn-diag-pill green">🟢 Sudah Kuat (${diagnosticStat.truePct !== undefined ? diagnosticStat.truePct : diagnosticStat.pct}%)</span>`)
       : "";
 
     const clipColors = ["blue", "pink", "green"];
@@ -1666,9 +1956,41 @@
     `;
   }
 
+  function renderSingleCatTable(td) {
+    if (!td || !Array.isArray(td.rows)) return "";
+    const hasHeaders = Array.isArray(td.headers) && td.headers.length > 0;
+    const compactCls = td.compact ? " compact-matrix" : "";
+    return `
+      <div class="cpns-cat-table-wrap${compactCls}">
+        ${td.caption ? `<div class="cpns-cat-table-caption">${escapeHtml(td.caption)}</div>` : ""}
+        <table class="cpns-cat-table">
+          ${hasHeaders ? `
+            <thead>
+              <tr>${td.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+            </thead>
+          ` : ""}
+          <tbody>
+            ${td.rows.map(row => `
+              <tr>${row.map(cell => {
+                const cStr = String(cell);
+                const isUnknown = cStr === "?" || cStr === "x" || cStr === "y" || cStr === "t" || cStr === "n";
+                return `<td class="${isUnknown ? 'cell-unknown' : ''}">${escapeHtml(cStr)}</td>`;
+              }).join("")}</tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
   function renderQuestionVisual(q) {
     if (!q) return "";
     let out = renderCpnsDiagram(q.diagramId, q.dynamicSpec);
+    if (q.tableData) {
+      out += `<div class="cpns-tables-stage">${renderSingleCatTable(q.tableData)}</div>`;
+    } else if (Array.isArray(q.tables) && q.tables.length > 0) {
+      out += `<div class="cpns-tables-stage multi">${q.tables.map(renderSingleCatTable).join("")}</div>`;
+    }
     if (q.imageSrc) {
       out += `
         <div class="cpns-diagram-stage cpns-img-stage">
@@ -1679,6 +2001,174 @@
     return out;
   }
 
+  function renderStatsSubTab() {
+    const stats = getCumulativeMasterySummary();
+    const totalTopicsTracked = stats.all.length;
+    const masteredPct = totalTopicsTracked > 0 ? Math.round((stats.mastered.length / totalTopicsTracked) * 100) : 0;
+
+    if (stats.totalAttempts === 0) {
+      return `
+        <div class="cpns-surface-card cpns-stats-empty">
+          <div style="font-size: 2.8rem; margin-bottom: 8px;">📊</div>
+          <h3 class="cpns-surface-title">Statistik Pencapaian &amp; Detektor "Benar tapi Asal Pilih"</h3>
+          <p class="cpns-surface-sub" style="max-width: 560px; margin: 8px auto 16px;">
+            Selesaikan minimal 1 sesi Tryout (Full CAT, Mini 30 Soal, atau Per Subtes) untuk memetakan secara otomatis:
+            <strong>mana materi yang WAJIB dipelajari lagi</strong>, <strong>mana yang benar tapi masih nebak/ragu</strong>, dan <strong>mana yang sudah dikuasai</strong>!
+          </p>
+          <button type="button" class="cpns-btn-start full" onclick="cpnsSetHubTab('tryout')" style="max-width: 280px; margin: 0 auto;">
+            📝 Mulai Tryout Pertamamu ▶
+          </button>
+        </div>
+      `;
+    }
+
+    const needCount = stats.needStudy.length;
+    const luckyCount = stats.luckyWatch.length;
+    const masterCount = stats.mastered.length;
+
+    const renderTopicActionCard = (t, zoneType) => {
+      const badgeTxt = zoneType === "lucky"
+        ? `🟠 Benar Nebak (${t.luckyRight}×)`
+        : (zoneType === "need" ? `🔴 Wajib Belajar` : `🟢 Sudah Kuat`);
+      const safeTopic = escapeHtml(t.topic).replace(/'/g, "\\'");
+      return `
+        <div class="cpns-stat-topic-card zone-${zoneType}">
+          <div class="stc-head">
+            <div class="stc-title-wrap">
+              <span class="cpns-q-sub-badge ${t.subtest.toLowerCase()}">${t.subtest}</span>
+              <strong>${escapeHtml(t.topic)}</strong>
+            </div>
+            <span class="stc-zone-pill ${zoneType}">${badgeTxt}</span>
+          </div>
+          <div class="stc-metrics">
+            <span>Skor Mentah: <strong>${t.rawPct}%</strong></span>
+            <span>Penguasaan Sejati: <strong>${t.truePct}%</strong></span>
+            <span>✅ Paham: <strong>${t.confidentRight || 0}</strong></span>
+            <span>🎲 Nebak: <strong>${t.luckyRight || 0}</strong></span>
+            <span>❌ Salah: <strong>${t.wrong || 0}</strong></span>
+          </div>
+          <div class="stc-bar-track">
+            <div class="stc-bar-raw" style="width: ${t.rawPct}%;" title="Skor Mentah ${t.rawPct}%"></div>
+            <div class="stc-bar-true ${zoneType}" style="width: ${t.truePct}%;" title="Penguasaan Sejati ${t.truePct}%"></div>
+          </div>
+          ${zoneType === "lucky" ? `
+            <p class="stc-warn-note">⚠️ Jangan terkecoh skor mentah ${t.rawPct}%! Ada <strong>${t.luckyRight} soal</strong> yang benar tapi ditandai nebak/ragu/belum paham.</p>
+          ` : ""}
+          <div class="stc-actions">
+            <button type="button" class="cpns-mini-act-btn notes" onclick="cpnsOpenSmartNoteForTopic('${safeTopic}')">📓 Smart Notes</button>
+            <button type="button" class="cpns-mini-act-btn drill" onclick="cpnsLaunchTopicDrill('${safeTopic}')">
+              ${zoneType === "lucky" ? "🎯 Uji Ulang Biar Paham" : (zoneType === "need" ? "🚀 Latih Topik Ini" : "⚡ Pertajam")}
+            </button>
+          </div>
+        </div>
+      `;
+    };
+
+    return `
+      <!-- HERO RINGKASAN PENCAPAIAN KUMULATIF (ANTI-NEBAK!) -->
+      <div class="cpns-surface-card cpns-stats-hero">
+        <div class="cpns-stats-hero-top">
+          <div>
+            <span class="cpns-hero-pill">📊 PENGUASAAN SEJATI • ANTI-NEBAK</span>
+            <h3 class="cpns-surface-title" style="margin-top: 6px;">Peta Pencapaian Belajarmu (${totalTopicsTracked} Materi Terukur)</h3>
+            <p class="cpns-surface-sub">
+              Membedakan <strong>Benar karena Paham (100%)</strong> vs <strong>Benar karena Asal Pilih/Ragu (35%)</strong> agar kamu tahu persis materi mana yang masih wajib diulang!
+            </p>
+          </div>
+          <div class="cpns-stats-hero-btns">
+            ${(needCount + luckyCount) > 0 ? `
+              <button type="button" class="cpns-btn-launch-adaptive compact" onclick="cpnsLaunchTopicDrill('__ALL_WEAK_AND_LUCKY__')">
+                🚀 Latih ${needCount + luckyCount} Materi Lemah &amp; Nebak!
+              </button>
+            ` : ""}
+            <button type="button" class="cpns-nav-btn" onclick="cpnsResetMasteryStats()" title="Reset Statistik Kumulatif">🗑️ Reset</button>
+          </div>
+        </div>
+
+        <div class="cpns-stats-kpi-grid">
+          <div class="cpns-kpi-card">
+            <span class="kpi-lbl">📝 Total Soal Dikerjakan</span>
+            <strong class="kpi-val">${stats.totalAttempts}</strong>
+            <small>${totalTopicsTracked} sub-materi terpetakan</small>
+          </div>
+          <div class="cpns-kpi-card ok">
+            <span class="kpi-lbl">✅ Benar &amp; Paham</span>
+            <strong class="kpi-val">${stats.totalConfident}</strong>
+            <small>Penguasaan sejati: <strong>${stats.truePct}%</strong></small>
+          </div>
+          <div class="cpns-kpi-card lucky">
+            <span class="kpi-lbl">🎲 Benar tapi Nebak/Ragu</span>
+            <strong class="kpi-val">${stats.totalLucky}</strong>
+            <small>Skor mentah ${stats.rawPct}% (selisih ${Math.max(0, stats.rawPct - stats.truePct)}%)</small>
+          </div>
+          <div class="cpns-kpi-card bad">
+            <span class="kpi-lbl">❌ Salah / Kurang Tepat</span>
+            <strong class="kpi-val">${stats.totalWrong}</strong>
+            <small>${masterCount}/${totalTopicsTracked} topik sudah aman (${masteredPct}%)</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONA 1: ORANYE — WASPADA BENAR TAPI ASAL PILIH / BELUM PAHAM -->
+      ${luckyCount > 0 ? `
+        <div class="cpns-surface-card cpns-zone-section zone-lucky">
+          <div class="cpns-zone-sec-head">
+            <div>
+              <h3>🟠 Waspada: Benar tapi Masih Asal Pilih / Ragu (${luckyCount} Materi)</h3>
+              <p>Nilaimu tampak bagus di materi ini, tetapi terdeteksi ada jawaban benar yang asal pilih/ragu. Wajib uji ulang biar benar-benar paham!</p>
+            </div>
+          </div>
+          <div class="cpns-stat-topics-grid">
+            ${stats.luckyWatch.map(t => renderTopicActionCard(t, "lucky")).join("")}
+          </div>
+        </div>
+      ` : ""}
+
+      <!-- ZONA 2: MERAH — WAJIB DIPELAJARI LAGI -->
+      <div class="cpns-surface-card cpns-zone-section zone-need">
+        <div class="cpns-zone-sec-head">
+          <div>
+            <h3>🔴 Wajib Dipelajari Lagi (${needCount} Materi)</h3>
+            <p>Penguasaan sejati masih di bawah 80%. Baca Smart Notes lalu klik "Latih Topik Ini" untuk naik level!</p>
+          </div>
+        </div>
+        ${needCount === 0 ? `
+          <div class="cpns-zone-empty-ok">🎉 Keren! Tidak ada materi di zona merah saat ini.</div>
+        ` : `
+          <div class="cpns-stat-topics-grid">
+            ${stats.needStudy.map(t => renderTopicActionCard(t, "need")).join("")}
+          </div>
+        `}
+      </div>
+
+      <!-- ZONA 3: HIJAU — SUDAH KUAT (TIDAK PERLU DIPELAJARI DULU!) -->
+      <div class="cpns-surface-card cpns-zone-section zone-master">
+        <div class="cpns-zone-sec-head">
+          <div>
+            <h3>🟢 Sudah Kuat — Tidak Perlu Dipelajari Dulu (${masterCount} Materi)</h3>
+            <p>Penguasaan sejati ≥ 80% TANPA tebak-tebakan! Hemat waktumu dan fokuslah pada zona merah &amp; oranye di atas.</p>
+          </div>
+        </div>
+        ${masterCount === 0 ? `
+          <div class="cpns-zone-empty-muted">Belum ada materi yang mencapai ≥ 80% Penguasaan Sejati tanpa nebak. Terus berlatih!</div>
+        ` : `
+          <div class="cpns-mastered-chips-grid">
+            ${stats.mastered.map(t => `
+              <div class="cpns-mastered-chip">
+                <span class="cpns-q-sub-badge ${t.subtest.toLowerCase()}">${t.subtest}</span>
+                <div class="mc-info">
+                  <strong>${escapeHtml(t.topic)}</strong>
+                  <small>Penguasaan Sejati ${t.truePct}% • ${t.confidentRight}/${t.attempts} paham</small>
+                </div>
+                <span class="mc-check">✅</span>
+              </div>
+            `).join("")}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
   // ===================================================================
   // VIEW 1: DASHBOARD HUB CPNS (APP SUB-TABS — TANPA SCROLL PANJANG!)
   // ===================================================================
@@ -1686,6 +2176,7 @@
     const packages = window.CPNS_PACKAGES || [];
     const bank = window.CPNS_QUESTION_BANK || [];
     const history = cpnsState.history || [];
+    const masterySum = getCumulativeMasterySummary();
     const formasi = getActiveFormasi();
     const miniMin = Math.round(28 * formasi.scaleFactor);
     const activeHub = cpnsState.hubTab || "tryout";
@@ -1704,29 +2195,32 @@
           ${renderFontBar()}
         </div>
 
-        <!-- 4 APP SUB-TABS (KLIK LANGSUNG GANTI HALAMAN, ZERO SCROLL!) -->
+        <!-- 5 APP SUB-TABS (KLIK LANGSUNG GANTI HALAMAN, ZERO SCROLL!) -->
         <div class="cpns-subtabs-bar" role="tablist">
           <button type="button" class="cpns-subtab-btn ${activeHub === 'tryout' ? 'active' : ''}" onclick="cpnsSetHubTab('tryout')">
             📝 Paket Tryout (${packages.length})
           </button>
-          <button type="button" class="cpns-subtab-btn ${activeHub === 'formasi' ? 'active' : ''}" onclick="cpnsSetHubTab('formasi')">
-            ⚙️ Formasi &amp; Aturan (${formasi.durationFullMin}m)
+          <button type="button" class="cpns-subtab-btn ${activeHub === 'stats' ? 'active' : ''}" onclick="cpnsSetHubTab('stats')">
+            📊 Statistik &amp; Peta Belajar${masterySum.totalLucky > 0 ? ` (🎲${masterySum.totalLucky})` : (masterySum.all.length > 0 ? ` (${masterySum.truePct}%)` : '')}
           </button>
           <button type="button" class="cpns-subtab-btn" onclick="cpnsGoView('materials')">
             📓 Smart Notes (${Object.keys(window.CPNS_STUDY_MATERIALS || {}).length} Hal)
+          </button>
+          <button type="button" class="cpns-subtab-btn ${activeHub === 'formasi' ? 'active' : ''}" onclick="cpnsSetHubTab('formasi')">
+            ⚙️ Formasi (${formasi.durationFullMin}m)
           </button>
           <button type="button" class="cpns-subtab-btn ${activeHub === 'history' ? 'active' : ''}" onclick="cpnsSetHubTab('history')">
             📈 Riwayat (${history.length})
           </button>
           ${cpnsState.lastResult ? `
             <button type="button" class="cpns-subtab-btn highlight" onclick="cpnsGoView('result')">
-              📊 Rapor Terakhir
+              🏆 Rapor Terakhir
             </button>
           ` : ""}
         </div>
       </div>
 
-      ${activeHub === "tryout" ? `
+      ${activeHub === "stats" ? renderStatsSubTab() : activeHub === "tryout" ? `
         <!-- PASSING GRADE & QUICK SMART NOTES PDF STRIP -->
         <div class="cpns-pg-mini-bar">
           <span>🇮🇩 TWK: <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 65" : "Maks 150"}</strong></span>
@@ -1906,6 +2400,7 @@
     const unansweredCount = total - answeredCount;
     const currentAns = ex.answers[q.id] || null;
     const isFlagged = !!ex.flagged[q.id];
+    const isGuessed = !!(ex.guessed && ex.guessed[q.id]);
     const pctLeft = ex.durationSec > 0 ? Math.max(0, Math.min(100, (ex.remainingSec / ex.durationSec) * 100)) : 0;
     const elapsedSec = Math.max(0, ex.durationSec - ex.remainingSec);
     const targetSecPerQ = Math.round(ex.durationSec / Math.max(1, total));
@@ -2002,6 +2497,22 @@
               `;
             }).join("")}
           </div>
+
+          <!-- ANTI-ASAL-PILIH CONFIDENCE STRIP (1-TAP HONESTY CHECK!) -->
+          ${currentAns ? `
+            <div class="cpns-confidence-strip ${isGuessed ? 'is-guess' : 'is-sure'}">
+              <span class="conf-label">🧠 Kejujuran Pemahaman:</span>
+              <div class="conf-chips">
+                <button type="button" class="conf-chip sure ${!isGuessed ? 'active' : ''}" onclick="cpnsToggleGuess(false)">
+                  💡 Yakin Paham
+                </button>
+                <button type="button" class="conf-chip guess ${isGuessed ? 'active' : ''}" onclick="cpnsToggleGuess(true)">
+                  🎲 Asal Tebak / Belum Paham
+                </button>
+              </div>
+              <small class="conf-hint">${isGuessed ? 'Ditandai! Jika jawaban ini kebetulan benar, tetap masuk materi yang perlu diuji ulang.' : 'Klik "Asal Tebak" jika kamu memilih tanpa yakin paham konsepnya.'}</small>
+            </div>
+          ` : ""}
         </div>
       </div>
 
@@ -2011,8 +2522,12 @@
           ◀ Prev
         </button>
 
-        <button type="button" class="cpns-flag-btn ${isFlagged ? 'active' : ''}" onclick="cpnsToggleFlag()">
-          🚩 ${isFlagged ? 'Ragu' : 'Ragu'}
+        <button type="button" class="cpns-flag-btn ${isFlagged ? 'active' : ''}" onclick="cpnsToggleFlag()" title="Tandai Ragu-Ragu">
+          🚩 Ragu
+        </button>
+
+        <button type="button" class="cpns-guess-dock-btn ${isGuessed ? 'active' : ''}" onclick="cpnsToggleGuess()" title="Tandai Asal Pilih / Belum Paham">
+          🎲 ${isGuessed ? 'Nebak!' : 'Tebak'}
         </button>
 
         <button type="button" class="cpns-nav-btn" onclick="cpnsToggleExamNav()">
@@ -2050,12 +2565,14 @@
               const isCurr = idx === ex.currentIndex;
               const isAns = !!ex.answers[item.id];
               const isFlg = !!ex.flagged[item.id];
+              const isGss = !!(ex.guessed && ex.guessed[item.id]);
               let cls = "cpns-num-tile";
               if (isCurr) cls += " current";
+              else if (isGss) cls += " guessed";
               else if (isFlg) cls += " flagged";
               else if (isAns) cls += " answered";
               return `
-                <button type="button" class="${cls}" onclick="cpnsJumpTo(${idx})" title="Soal ${idx + 1} (${item.subtest})">
+                <button type="button" class="${cls}" onclick="cpnsJumpTo(${idx})" title="Soal ${idx + 1} (${item.subtest})${isGss ? ' • Asal Tebak' : ''}">
                   ${idx + 1}
                 </button>
               `;
@@ -2064,6 +2581,7 @@
           <div class="cpns-nav-legend">
             <span><i class="lg-dot current"></i> Aktif</span>
             <span><i class="lg-dot answered"></i> Dijawab (${answeredCount})</span>
+            <span><i class="lg-dot guessed"></i> Nebak (${Object.values(ex.guessed || {}).filter(Boolean).length})</span>
             <span><i class="lg-dot flagged"></i> Ragu</span>
             <span><i class="lg-dot empty"></i> Kosong (${unansweredCount})</span>
           </div>
@@ -2102,10 +2620,11 @@
 
     const materials = window.CPNS_STUDY_MATERIALS || {};
     const weakTopics = res.topicStats.filter(t => t.status === "weak");
+    const luckyTopics = res.topicStats.filter(t => t.status === "lucky");
     const mediumTopics = res.topicStats.filter(t => t.status === "medium");
     const strongTopics = res.topicStats.filter(t => t.status === "strong");
 
-    const priorityStats = [...weakTopics, ...mediumTopics];
+    const priorityStats = [...weakTopics, ...luckyTopics, ...mediumTopics];
     const displayStats = cpnsState.showAllMaterialsInResult
       ? res.topicStats
       : (priorityStats.length > 0 ? priorityStats : res.topicStats.slice(0, 4));
@@ -2113,9 +2632,12 @@
     const improvedTopics = res.topicStats.filter(t => t.delta !== null);
     const activeTab = cpnsState.resultTab || "summary";
 
-    // Filter & paginate review items (10 per page — zero endless scroll!)
+    const luckyDetailsCount = res.details.filter(d => d.isLuckyGuess).length;
+
+    // Filter & paginate review items (8 per page — zero endless scroll!)
     const filteredReview = res.details.filter(d => {
       if (cpnsState.reviewFilter === "wrong") return !d.isPerfect;
+      if (cpnsState.reviewFilter === "lucky") return !!d.isLuckyGuess;
       if (cpnsState.reviewFilter === "correct") return d.isPerfect;
       if (["TWK", "TIU", "TKP"].includes(cpnsState.reviewFilter)) return d.question.subtest === cpnsState.reviewFilter;
       return true;
@@ -2136,13 +2658,19 @@
         directions.push(`🎯 <strong>Prioritas PG ${sub}:</strong> Skor ${sub} saat ini <strong>${st.score}</strong> (butuh <strong>+${gap} poin lagi</strong> untuk tembus ${st.pg}).`);
       }
     });
+    if (luckyDetailsCount > 0) {
+      directions.push(`🟠 <strong>Waspada "Benar tapi Nebak" (${luckyDetailsCount} Soal):</strong> Ada jawaban yang kebetulan benar padahal ditandai nebak/ragu${luckyTopics.length > 0 ? ` (terutama pada <em>${luckyTopics.map(t => t.topic).join(", ")}</em>)` : ""}. Jangan terkecoh skor mentah — wajib diuji ulang agar benar-benar paham!`);
+    }
     if (weakTopics.length > 0) {
-      directions.push(`🔴 <strong>Fokus Zona Merah (${weakTopics.length} Materi):</strong> Baca Smart Notes pada topik <em>${weakTopics.map(t => t.topic).join(", ")}</em> terlebih dahulu.`);
+      directions.push(`🔴 <strong>Wajib Pelajari Lagi (${weakTopics.length} Materi):</strong> Baca Smart Notes pada topik <em>${weakTopics.map(t => t.topic).join(", ")}</em> terlebih dahulu.`);
     }
     if (mediumTopics.length > 0) {
       directions.push(`🟡 <strong>Asah Zona Kuning (${mediumTopics.length} Materi):</strong> Latih trik cepat pada <em>${mediumTopics.map(t => t.topic).join(", ")}</em>.`);
     }
-    directions.push(`🚀 <strong>Langkah Berikutnya:</strong> Buka tab <strong>📓 Smart Notes Lemah</strong>, lalu langsung uji ulang di tab <strong>🚀 Tryout Adaptif</strong> dengan soal-soal BARU!`);
+    if (strongTopics.length > 0) {
+      directions.push(`🟢 <strong>Sudah Kuat — Tidak Perlu Ulang Dulu (${strongTopics.length} Materi):</strong> <em>${strongTopics.map(t => t.topic).join(", ")}</em> sudah mantap tanpa nebak!`);
+    }
+    directions.push(`💡 <strong>Tips Jujur Anti-Nebak:</strong> Di tab <strong>🔑 Kunci &amp; Pembahasan</strong>, kalau ternyata ada soal benar lain yang tadi kamu cuma asal pilih, klik tombol <strong>"🎲 Jujur: Tadi Asal Pilih"</strong> — statistik &amp; Tryout Adaptif langsung otomatis diperbarui!`);
 
     return `
       <!-- COMPACT RESULT TOP BAR + 4 CLEAN SUB-TABS -->
@@ -2211,12 +2739,23 @@
             }).join("")}
           </div>
 
+          <!-- ANTI-LUCKY-GUESS 4-METRIC MASTERY STRIP -->
+          <div class="cpns-mastery-strip">
+            <div class="cms-pill ok">✅ Paham &amp; Benar: <strong>${res.confidentCount || 0}</strong></div>
+            <div class="cms-pill lucky">🎲 Benar tapi Nebak/Ragu: <strong>${res.luckyCount || 0}</strong></div>
+            <div class="cms-pill bad">❌ Salah/Kurang: <strong>${res.wrongCount || 0}</strong></div>
+            <div class="cms-pill true">🎯 Penguasaan Sejati: <strong>${res.trueMasteryPct !== undefined ? res.trueMasteryPct : res.totalPct}%</strong> <small>(Skor Mentah ${res.totalPct}%)</small></div>
+          </div>
+
           <div class="cpns-score-quick-ctas">
             <button type="button" class="cpns-cta-rainbow" onclick="cpnsSetResultTab('notes')">
               📓 Pelajari Smart Notes Lemah (${displayStats.length}) ▶
             </button>
             <button type="button" class="cpns-btn-launch-adaptive compact" onclick="cpnsSetResultTab('adaptive')">
               🚀 Buat Tryout Adaptif Baru ▶
+            </button>
+            <button type="button" class="cpns-nav-btn" onclick="cpnsGoView('hub'); cpnsSetHubTab('stats');">
+              📊 Peta Statistik Kumulatif
             </button>
           </div>
         </div>
@@ -2250,29 +2789,35 @@
         <div class="cpns-diagnostic-card">
           <div class="cpns-card-header-flex">
             <div>
-              <h3>🔍 Peta Kelemahan &amp; Kekuatan Per Materi</h3>
-              <p>Diurutkan otomatis dari Zona Merah 🔴 (prioritas utama) ke Zona Hijau 🟢:</p>
+              <h3>🔍 Peta Kelemahan, Deteksi Nebak &amp; Kekuatan Per Materi</h3>
+              <p>Diurutkan otomatis dari Penguasaan Sejati terendah (🔴 Wajib Belajar ➔ 🟠 Benar tapi Nebak ➔ 🟢 Sudah Kuat):</p>
             </div>
             <div class="cpns-zone-pills">
-              <span class="zp red">🔴 Lemah: ${weakTopics.length}</span>
-              <span class="zp yellow">🟡 Cukup: ${mediumTopics.length}</span>
-              <span class="zp green">🟢 Kuat: ${strongTopics.length}</span>
+              <span class="zp red">🔴 Wajib Belajar: ${weakTopics.length}</span>
+              ${luckyTopics.length > 0 ? `<span class="zp orange">🟠 Benar Nebak: ${luckyTopics.length}</span>` : ""}
+              <span class="zp yellow">🟡 Asah: ${mediumTopics.length}</span>
+              <span class="zp green">🟢 Aman: ${strongTopics.length}</span>
             </div>
           </div>
 
           <div class="cpns-topic-bars-grid">
             ${res.topicStats.map(ts => {
-              const zoneLabel = ts.status === "weak" ? "🔴 Belajar Ulang" : (ts.status === "medium" ? "🟡 Latih Trik" : "🟢 Sudah Kuat");
+              const tp = ts.truePct !== undefined ? ts.truePct : ts.pct;
+              const zoneLabel = ts.status === "weak"
+                ? "🔴 Wajib Pelajari Lagi"
+                : (ts.status === "lucky"
+                  ? `🟠 Waspada: ${ts.luckyRight}× Nebak!`
+                  : (ts.status === "medium" ? "🟡 Latih Trik" : "🟢 Sudah Kuat (Aman)"));
               return `
                 <div class="cpns-topic-bar-item zone-${ts.status}">
                   <div class="tbi-top">
                     <span class="tbi-name"><span class="tbi-sub">${ts.subtest}</span> ${escapeHtml(ts.topic)}</span>
-                    <span class="tbi-val">${ts.pct}%</span>
+                    <span class="tbi-val">${tp}%${tp !== ts.pct ? ` <small class="tbi-raw-sub">(Mentah ${ts.pct}%)</small>` : ""}</span>
                   </div>
-                  <div class="tbi-track"><div class="tbi-fill zone-${ts.status}" style="width: ${ts.pct}%;"></div></div>
+                  <div class="tbi-track"><div class="tbi-fill zone-${ts.status}" style="width: ${tp}%;"></div></div>
                   <div class="tbi-foot">
                     <span>${zoneLabel}</span>
-                    <span>${ts.score}/${ts.maxScore} poin</span>
+                    <span>✅${ts.confidentRight || 0} • 🎲${ts.luckyRight || 0} • ❌${ts.wrong || 0}</span>
                   </div>
                 </div>
               `;
@@ -2359,6 +2904,7 @@
             <div class="cpns-review-filters">
               ${[
                 { k: "wrong", lbl: `❌ Salah (${res.details.filter(d => !d.isPerfect).length})` },
+                { k: "lucky", lbl: `🎲 Benar Nebak (${luckyDetailsCount})` },
                 { k: "correct", lbl: `✅ Benar (${res.details.filter(d => d.isPerfect).length})` },
                 { k: "all", lbl: `📋 Semua (${res.details.length})` },
                 { k: "TWK", lbl: "TWK" },
@@ -2386,16 +2932,34 @@
             ` : revSlice.map(d => {
               const q = d.question;
               const isTkp = q.subtest === "TKP";
+              const itemCls = !d.isPerfect ? "rev-wrong" : (d.isLuckyGuess ? "rev-lucky" : "rev-ok");
+              const scoreTagCls = !d.isPerfect ? "bad" : (d.isLuckyGuess ? "lucky" : "ok");
+              const scoreTagTxt = !d.isPerfect
+                ? `❌ +${d.earned} / 5`
+                : (d.isLuckyGuess ? `🎲 Benar tapi Nebak (+${d.earned})` : `✅ Paham & Benar (+${d.earned})`);
               return `
-                <div class="cpns-review-item ${d.isPerfect ? 'rev-ok' : 'rev-wrong'}">
+                <div class="cpns-review-item ${itemCls}">
                   <div class="rev-head">
                     <span class="rev-num">Soal #${d.index + 1}</span>
                     <span class="cpns-q-sub-badge ${q.subtest.toLowerCase()}">${q.subtest}</span>
                     <span class="rev-topic">${escapeHtml(q.topic)}</span>
-                    <span class="rev-score-tag ${d.isPerfect ? 'ok' : 'bad'}">
-                      ${d.isPerfect ? `✅ +${d.earned} Poin` : `❌ +${d.earned} / 5`}
+                    <span class="rev-score-tag ${scoreTagCls}">
+                      ${scoreTagTxt}
                     </span>
                   </div>
+
+                  ${d.isPerfect ? `
+                    <div class="rev-honesty-bar ${d.isLuckyGuess ? 'is-lucky' : ''}">
+                      <div class="rh-info">
+                        ${d.isLuckyGuess
+                          ? `<strong>🟠 Terdeteksi Benar tapi Nebak/Ragu:</strong> ${(d.guessReasons || []).map(escapeHtml).join(" • ")}`
+                          : `<span>💡 Yakin paham soal ini? Kalau tadi sebenarnya cuma asal pilih, tandai di sebelah kanan agar masuk latihan ulang!</span>`}
+                      </div>
+                      <button type="button" class="rev-honesty-btn ${d.isLuckyGuess ? 'active' : ''}" onclick="cpnsToggleReviewLuckyGuess(${d.index})">
+                        ${d.isLuckyGuess ? '✅ Sudah Paham Sekarang' : '🎲 Jujur: Tadi Asal Pilih / Belum Paham'}
+                      </button>
+                    </div>
+                  ` : ""}
 
                   <div class="rev-question">${escapeHtml(q.question)}</div>
                   ${renderQuestionVisual(q)}
