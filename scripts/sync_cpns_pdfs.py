@@ -1,0 +1,1269 @@
+"""
+Auto-Sync CPNS PDF Builder (Akademi Kodi — Studio SKD CPNS 2026/2027)
+Setiap kali js/cpns_data.js diperbarui (tambah Try Out baru atau Smart Notes baru),
+cukup jalankan script ini untuk memperbarui OTOMATIS:
+  1. 1 Master PDF Smart Notes Spiral Notebook Warna-Warni (persis tampilan Web App!)
+  2. Seluruh PDF Paket Tryout (Bagian I: Soal & Pilihan A-E dulu -> Bagian II: Kunci & Pembahasan)
+"""
+import json, os, re, base64, time, socket, struct, subprocess, tempfile, shutil, urllib.request
+from pathlib import Path
+
+WORKSPACE = Path(r"d:\Aplikasi Pembelajaran")
+CPNS_DATA_JS = WORKSPACE / "js" / "cpns_data.js"
+PDF_OUT_DIR = WORKSPACE / "downloads" / "cpns"
+PDF_OUT_DIR.mkdir(parents=True, exist_ok=True)
+CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+
+PACKAGE_FILENAMES = {
+    "paket-28": "Tryout_1_SKD_CPNS_Bab_28_110_Soal.pdf",
+    "paket-29": "Tryout_2_SKD_CPNS_Bab_29_110_Soal.pdf",
+    "paket-30": "Tryout_3_SKD_CPNS_Bab_30_110_Soal.pdf",
+    "paket-jadasn": "Tryout_4_Sukses_CPNS_2026_2027_25_Soal.pdf",
+    "paket-skd39": "Tryout_5_Try_Out_SKD_39_110_Soal.pdf",
+    "paket-skd40": "Tryout_6_Try_Out_SKD_40_110_Soal.pdf",
+    "paket-skd41": "Tryout_7_Try_Out_SKD_41_110_Soal.pdf",
+}
+
+SMART_NOTES_FILENAME = "Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf"
+
+def esc(s):
+    return (str(s or "")
+            .replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+            .replace('"', "&quot;"))
+
+def highlight_critical(s):
+    e = esc(s)
+    pattern = r'\b(TIDAK|JANGAN|WAJIB|SALAH|BUKAN|HARAM|SELALU|PASTI|MAHKAMAH AGUNG|KEADILAN DISTRIBUTIF|DILARANG|KONKUREN|ABSOLUT|SKALA PRIORITAS|INTEGRASI|PROFESI|LITERASI|KEMANDIRIAN|KOLABORASI|PEMERATAAN|CUKUP|MEMPERKUAT|MEMPERLEMAH|TOLAK|SAMA|BAKU|SEGERA|MENGHADAP TENGAH|KELENGKAPAN SOLUSI|MANDIRI|PUTUS|SIMPAN)\b'
+    return re.sub(pattern, r'<mark class="sn-mark">\1</mark>', e)
+
+def img_data_uri(rel_path):
+    if not rel_path:
+        return None
+    p = WORKSPACE / rel_path.replace("/", os.sep)
+    if not p.exists():
+        return None
+    b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+    ext = p.suffix.lower().lstrip(".")
+    mime = "image/jpeg" if ext in ("jpg", "jpeg") else "image/png"
+    return f"data:{mime};base64,{b64}"
+
+def render_pdf_table(td):
+    if not td or not td.get("rows"):
+        return ""
+    headers = td.get("headers") or []
+    rows = td.get("rows") or []
+    cap = f'<div class="pdf-tbl-cap">{esc(td["caption"])}</div>' if td.get("caption") else ""
+    thead = "<thead><tr>" + "".join(f"<th>{esc(h)}</th>" for h in headers) + "</tr></thead>" if headers else ""
+    tbody_rows = []
+    for r in rows:
+        cells = []
+        for c in r:
+            cs = str(c)
+            cls = ' class="unk"' if cs in ("?", "x", "y", "t", "n") else ""
+            cells.append(f"<td{cls}>{esc(cs)}</td>")
+        tbody_rows.append("<tr>" + "".join(cells) + "</tr>")
+    tbody = "<tbody>" + "".join(tbody_rows) + "</tbody>"
+    compact_cls = " compact" if td.get("compact") else ""
+    return f'<div class="pdf-tbl-box{compact_cls}">{cap}<table class="pdf-tbl">{thead}{tbody}</table></div>'
+
+def render_svg_diagram_for_pdf(diagram_id):
+    if not diagram_id:
+        return ""
+    def tri_box(deg, dots):
+        return f'''<svg viewBox="0 0 90 96" width="64" height="68" style="display:inline-block;margin:2px;">
+          <rect x="4" y="4" width="82" height="88" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+          <g transform="translate(45,42) rotate({deg})">
+            <polygon points="0,-24 20,16 -20,16" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="0" cy="-24" r="3.8" fill="#e11d48"/>
+          </g>
+          <text x="45" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Titik: {dots}</text>
+        </svg>'''
+    qbox = '''<svg viewBox="0 0 90 96" width="64" height="68" style="display:inline-block;margin:2px;">
+      <rect x="4" y="4" width="82" height="88" rx="8" fill="#fefce8" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+      <text x="45" y="56" text-anchor="middle" font-size="28" font-weight="800" fill="#b45309">?</text>
+    </svg>'''
+    presets = {
+        "b28-q61": [(0,1),(45,2),(90,3),(135,4)],
+        "b29-q61": [(0,2),(90,3),(180,5),(270,8)],
+        "b30-q61": [(30,1),(60,3),(90,6),(120,10)],
+    }
+    if diagram_id in presets:
+        boxes = "".join(tri_box(d, t) for d, t in presets[diagram_id]) + qbox
+        return f'<div class="q-visual-box">{boxes}</div>'
+    if diagram_id in ("b28-q62", "b29-q62", "b30-q62"):
+        return '<div class="q-visual-box"><div style="font-size:9.5pt;color:#475569;font-weight:600;">[Diagram Jaring-Jaring Kubus — Gunakan orientasi sisi berhadapan]</div></div>'
+    return ""
+
+# =========================================================================
+# CUTE VECTOR SVG DOODLES — 100% IDENTICAL TO WEBSITE SMART NOTES UI!
+# =========================================================================
+def svg_left_emblem(sub):
+    if sub == "TWK":
+        return '''<svg viewBox="0 0 64 64" class="sn-emblem-svg">
+          <defs><linearGradient id="snGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+          <path d="M12 20 Q4 26 10 38 Q16 48 24 44 L22 24 Z" fill="url(#snGold)" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M52 20 Q60 26 54 38 Q48 48 40 44 L42 24 Z" fill="url(#snGold)" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="32" cy="14" r="7" fill="url(#snGold)" stroke="#451a03" stroke-width="2.2"/>
+          <path d="M21 21 L43 21 L41 42 Q32 52 23 42 Z" fill="#fef9c3" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M22 22 L32 22 L32 32 L22 32 Z" fill="#ef4444"/>
+          <path d="M32 32 L42 32 L42 42 L32 42 Z" fill="#ef4444"/>
+          <polygon points="32,26 33.8,30.5 38.5,30.8 34.8,33.8 36,38.4 32,35.8 28,38.4 29.2,33.8 25.5,30.8 30.2,30.5" fill="#facc15" stroke="#451a03" stroke-width="1.3"/>
+          <path d="M18 52 Q32 59 46 52" fill="none" stroke="#451a03" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M20 51 Q32 57 44 51" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>'''
+    if sub == "TIU":
+        return '''<svg viewBox="0 0 64 64" class="sn-emblem-svg">
+          <circle cx="32" cy="34" r="22" fill="#e0f2fe" stroke="#1e3a8a" stroke-width="2.4"/>
+          <path d="M20 34 C18 24 27 18 32 23 C37 18 46 24 44 34 C47 41 39 48 32 44 C25 48 17 41 20 34 Z" fill="#fbcfe8" stroke="#4c1d95" stroke-width="2.2"/>
+          <path d="M32 23 L32 44 M24 30 Q28 33 24 37 M40 30 Q36 33 40 37" fill="none" stroke="#4c1d95" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="52,10 54,15 59,16 54.5,19 56,24 52,21 48,24 49.5,19 45,16 50,15" fill="#fde047" stroke="#451a03" stroke-width="1.4"/>
+        </svg>'''
+    return '''<svg viewBox="0 0 64 64" class="sn-emblem-svg">
+      <circle cx="32" cy="34" r="22" fill="#dcfce7" stroke="#065f46" stroke-width="2.4"/>
+      <path d="M32 47 C20 39 16 31 19 24 C22 18 29 19 32 25 C35 19 42 18 45 24 C48 31 44 39 32 47 Z" fill="#fb7185" stroke="#4c0519" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="26" cy="27" r="2.2" fill="#ffffff"/>
+      <polygon points="52,11 54,16 59,17 54.5,20 56,25 52,22 48,25 49.5,20 45,17 50,16" fill="#fde047" stroke="#451a03" stroke-width="1.4"/>
+    </svg>'''
+
+def svg_right_doodle(sub):
+    if sub == "TWK":
+        return '''<svg viewBox="0 0 64 64" class="sn-flag-svg">
+          <line x1="16" y1="12" x2="11" y2="56" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="16.5" cy="10" r="3.5" fill="#facc15" stroke="#451a03" stroke-width="1.8"/>
+          <path d="M16 15 Q32 10 49 17 L46 29 Q30 23 14.5 27 Z" fill="#ef4444" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14.5 27 Q30 23 46 29 L43.5 40 Q28 34 13 38 Z" fill="#ffffff" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M40 50 Q48 42 54 46 Q48 54 40 50 Z" fill="#86efac" stroke="#14532d" stroke-width="1.6"/>
+        </svg>'''
+    if sub == "TIU":
+        return '''<svg viewBox="0 0 64 64" class="sn-flag-svg">
+          <path d="M32 10 C42 18 45 32 42 44 L22 44 C19 32 22 18 32 10 Z" fill="#7dd3fc" stroke="#1e3a8a" stroke-width="2.2"/>
+          <circle cx="32" cy="28" r="6" fill="#fef08a" stroke="#1e3a8a" stroke-width="2"/>
+          <path d="M22 38 L14 48 L24 45 Z M42 38 L50 48 L40 45 Z" fill="#f472b6" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M27 46 Q32 58 37 46 Z" fill="#fb923c" stroke="#7c2d12" stroke-width="1.8"/>
+        </svg>'''
+    return '''<svg viewBox="0 0 64 64" class="sn-flag-svg">
+      <path d="M18 16 L46 16 L43 33 Q32 44 21 33 Z" fill="#fde047" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M18 20 Q10 21 12 29 Q14 33 20 31 M46 20 Q54 21 52 29 Q50 33 44 31" fill="none" stroke="#451a03" stroke-width="2.2"/>
+      <rect x="28" y="40" width="8" height="9" fill="#f59e0b" stroke="#451a03" stroke-width="2"/>
+      <rect x="21" y="49" width="22" height="6" rx="3" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+      <polygon points="32,20 34,25 39,25.5 35,28.5 36.2,33 32,30.5 27.8,33 29,28.5 25,25.5 30,25" fill="#ffffff" stroke="#451a03" stroke-width="1.3"/>
+    </svg>'''
+
+SVG_CLIP = '''<svg viewBox="0 0 60 22" class="sn-clip-svg">
+  <rect x="14" y="6" width="32" height="13" rx="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="30" cy="7" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="30" cy="7" r="2" fill="#475569"/>
+</svg>'''
+
+def svg_books(sub):
+    cover = "#ef4444" if sub == "TWK" else ("#3b82f6" if sub == "TIU" else "#10b981")
+    spine = "#facc15" if sub == "TWK" else ("#a855f7" if sub == "TIU" else "#f472b6")
+    return f'''<svg viewBox="0 0 76 74" class="sn-books-svg">
+      <path d="M12 52 L56 44 L66 54 L22 64 Z" fill="#60a5fa" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M12 52 L22 64 L22 70 L12 58 Z" fill="#3b82f6" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M14 40 L58 32 L68 42 L24 52 Z" fill="{spine}" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M22 10 L50 6 L58 38 L30 44 Z" fill="{cover}" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M22 10 L30 44 L24 45 L16 12 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="40" cy="24" r="6" fill="#fde047" stroke="#1e293b" stroke-width="1.6"/>
+      <path d="M6 34 Q10 26 16 32" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M60 28 Q68 22 70 30" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>'''
+
+SVG_BULB = '''<svg viewBox="0 0 56 64" class="sn-bulb-svg">
+  <line x1="28" y1="3" x2="28" y2="9" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="12" x2="15" y2="16" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="46" y1="12" x2="41" y2="16" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="5" y1="28" x2="11" y2="28" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="51" y1="28" x2="45" y2="28" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M28 13 C18 13 13 21 15 30 C16.5 36 20 39 21 44 L35 44 C36 39 39.5 36 41 30 C43 21 38 13 28 13 Z" fill="#fde047" stroke="#1e293b" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="21" y="45" width="14" height="5" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+  <rect x="23" y="51" width="10" height="4" rx="2" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+  <path d="M24 30 Q28 24 32 30" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+</svg>'''
+
+SVG_WARN = '''<svg viewBox="0 0 52 48" class="sn-warn-svg">
+  <path d="M26 4 L49 43 Q50 45 47 45 L5 45 Q2 45 3 43 Z" fill="#fde047" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="26" y1="17" x2="26" y2="30" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="26" cy="37" r="2.6" fill="#1e293b"/>
+</svg>'''
+
+def load_cpns_data():
+    src = CPNS_DATA_JS.read_text(encoding="utf-8")
+    i_pkg = src.index("window.CPNS_PACKAGES = ")
+    i_mat = src.index("window.CPNS_STUDY_MATERIALS = ")
+    i_bank = src.index("window.CPNS_QUESTION_BANK = ")
+    pkgs = json.loads(src[i_pkg + len("window.CPNS_PACKAGES = "):i_mat].strip().rstrip(";"))
+    mats = json.loads(src[i_mat + len("window.CPNS_STUDY_MATERIALS = "):i_bank].strip().rstrip(";"))
+    bank = json.loads(src[i_bank + len("window.CPNS_QUESTION_BANK = "):].strip().rstrip(";"))
+    return pkgs, mats, bank
+
+# =========================================================================
+# 1. BUILD MASTER SMART NOTES PDF — 100% IDENTICAL TO SPIRAL NOTEBOOK WEB UI!
+# =========================================================================
+def build_smart_notes_html(mats, pkgs):
+    ordered = sorted(mats.items(), key=lambda kv: kv[1].get("pageNum", 99))
+    clip_colors = ["blue", "pink", "green"]
+    flow_colors = ["yellow", "blue", "green"]
+    row_colors = ["purple", "pink", "green", "sky"]
+    spiral_rings = "".join('<span class="sn-coil-ring"></span>' for _ in range(13))
+
+    pages_html = []
+    for topic_key, mat in ordered:
+        sub = mat.get("subtest", "TWK")
+        sub_l = sub.lower()
+        pnum = mat.get("pageNum", 1)
+        ribbon_title = mat.get("ribbonTitle") or mat.get("title") or topic_key
+        sec_a_title = mat.get("sectionATitle") or "A. Ringkasan Inti & Konsep Kunci"
+        sec_a_intro = mat.get("sectionAIntro") or mat.get("ringkasan") or ""
+        clips = mat.get("clipboards") or []
+        flow_lbl = mat.get("flowLabel") or "Contoh Penerapan:"
+        flows = mat.get("flowSteps") or []
+        sec_b_title = mat.get("sectionBTitle") or "B. Poin Wajib Hafal & Trik Cepat"
+        sec_b_intro = mat.get("sectionBIntro") or mat.get("carcep") or ""
+        sec_b_sub = mat.get("sectionBSub") or "Empat Poin Wajib Hafal"
+        arrows = mat.get("arrowPoints") or []
+        penting_txt = mat.get("penting") or mat.get("jebakan") or ""
+
+        clips_html = "".join(
+            f'''<div class="sn-clip-card clip-{clip_colors[i % 3]}">
+                  <div class="sn-clip-top">{SVG_CLIP}</div>
+                  <div class="sn-clip-title-pill"><span class="sn-mini-rays">✨</span> {esc(c.get("title",""))}</div>
+                  <p class="sn-clip-text">{esc(c.get("text",""))}</p>
+                  <div class="sn-clip-corner-icon">{c.get("icon","⭐")}</div>
+                </div>'''
+            for i, c in enumerate(clips[:3])
+        )
+
+        flow_items = []
+        for i, st in enumerate(flows[:3]):
+            flow_items.append(f'''
+              <div class="sn-flow-box flow-{flow_colors[i % 3]}">
+                <span class="sn-flow-ico">{st.get("icon","📌")}</span>
+                <div class="sn-flow-txt">
+                  <strong>{esc(st.get("label",""))}</strong>
+                  <span>{esc(st.get("text",""))}</span>
+                </div>
+              </div>
+            ''')
+            if i < min(len(flows), 3) - 1:
+                flow_items.append('<div class="sn-flow-arrow">➜</div>')
+        flow_html = "".join(flow_items)
+
+        arrows_html = "".join(
+            f'''<div class="sn-arrow-row row-{row_colors[i % 4]}">
+                  <span class="sn-row-ico">{a.get("icon","🌟")}</span>
+                  <span class="sn-row-pill pill-{row_colors[i % 4]}">{esc(a.get("label",""))}</span>
+                  <span class="sn-row-arrow">➜</span>
+                  <span class="sn-row-desc">{highlight_critical(a.get("text",""))}</span>
+                </div>'''
+            for i, a in enumerate(arrows[:4])
+        )
+
+        pages_html.append(f'''
+          <section class="sn-pdf-page">
+            <article class="sn-sheet sn-sub-{sub_l}">
+              <div class="sn-spiral-rail">{spiral_rings}</div>
+              <div class="sn-page-body">
+                <!-- TOP HEADER ROW -->
+                <div class="sn-top-bar">
+                  <div class="sn-top-left">{svg_left_emblem(sub)}</div>
+                  <div class="sn-top-center">
+                    <div class="sn-pills-row">
+                      <span class="sn-pill-brand">SMART NOTES CPNS 2027</span>
+                      <span class="sn-pill-sub sn-pill-{sub_l}">SKD – {esc(sub)}</span>
+                    </div>
+                    <div class="sn-ribbon-wrap">
+                      <span class="sn-sparkle">✦</span>
+                      <h2 class="sn-ribbon-banner">{esc(ribbon_title)}</h2>
+                      <span class="sn-sparkle">✦</span>
+                    </div>
+                  </div>
+                  <div class="sn-top-right">
+                    <span class="sn-page-tag">Hal. {pnum}</span>
+                    {svg_right_doodle(sub)}
+                  </div>
+                </div>
+
+                <!-- SECTION A -->
+                <div class="sn-section-a">
+                  <div class="sn-sec-pill-row">
+                    <span class="sn-sec-pill">{esc(sec_a_title)}</span>
+                    <span class="sn-rays">彡</span>
+                  </div>
+                  <div class="sn-intro-bubble">{esc(sec_a_intro)}</div>
+                  <div class="sn-clipboards-grid">{clips_html}</div>
+                  {f'<div class="sn-flow-wrap"><div class="sn-flow-tag">{esc(flow_lbl)}</div><div class="sn-flow-row">{flow_html}</div></div>' if flow_html else ''}
+                </div>
+
+                <div class="sn-divider"></div>
+
+                <!-- SECTION B -->
+                <div class="sn-section-b">
+                  <div class="sn-sec-pill-row center">
+                    <span class="sn-rays left">彡</span>
+                    <span class="sn-sec-pill">{esc(sec_b_title)}</span>
+                    <span class="sn-rays">彡</span>
+                  </div>
+                  <div class="sn-secb-intro-row">
+                    <div class="sn-secb-art">{svg_books(sub)}</div>
+                    <div class="sn-secb-intro-text">
+                      <p>{esc(sec_b_intro)}</p>
+                      <div class="sn-sub-lavender-pill">{esc(sec_b_sub)}</div>
+                    </div>
+                  </div>
+                  <div class="sn-arrow-area">
+                    <div class="sn-arrow-rows">{arrows_html}</div>
+                    <div class="sn-bulb-wrap">{SVG_BULB}</div>
+                  </div>
+                </div>
+
+                <!-- BOTTOM PENTING! BOX -->
+                <div class="sn-penting-box">
+                  <div class="sn-penting-left">
+                    {SVG_WARN}
+                    <strong>Penting!</strong>
+                  </div>
+                  <div class="sn-penting-sep"></div>
+                  <div class="sn-penting-text">{highlight_critical(penting_txt)}</div>
+                </div>
+              </div>
+            </article>
+          </section>
+        ''')
+
+    # Build cute spiral cover page matching the exact same Smart Notes aesthetic!
+    toc_items = "".join(
+        f'<div class="toc-chip"><span class="toc-hal">Hal. {m.get("pageNum",i+1)}</span><span class="toc-sub sub-{m["subtest"].lower()}">{m["subtest"]}</span><span class="toc-txt">{esc(m.get("ribbonTitle") or k)}</span></div>'
+        for i, (k, m) in enumerate(ordered)
+    )
+
+    return f'''<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<title>SMART NOTES CPNS 2026/2027 — Edisi Lengkap ({len(ordered)} Halaman)</title>
+<style>
+  @page {{
+    size: A4;
+    margin: 7mm 7mm 7mm 9mm;
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{
+    font-family: 'Segoe UI', 'Trebuchet MS', Arial, sans-serif;
+    color: #1e1b4b;
+    margin: 0;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }}
+
+  /* SPIRAL NOTEBOOK PAGE WRAPPER (EXACT 1 A4 PAGE PER SHEET!) */
+  .sn-pdf-page {{
+    page-break-after: always;
+    height: 282mm;
+    max-height: 282mm;
+    padding-left: 4mm;
+    display: flex;
+    align-items: stretch;
+  }}
+  .sn-pdf-page:last-child {{ page-break-after: auto; }}
+
+  .sn-sheet {{
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background-color: #fcfbff;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 23px,
+      rgba(167, 139, 250, 0.20) 23px,
+      rgba(167, 139, 250, 0.20) 24px
+    );
+    border: 2.2px solid #c4b5fd;
+    border-radius: 22px;
+    box-shadow: 0 3px 0 #ddd6fe;
+    color: #1e1b4b;
+    overflow: visible;
+  }}
+
+  /* LEFT SPIRAL BINDER COIL RAIL */
+  .sn-spiral-rail {{
+    width: 34px;
+    flex-shrink: 0;
+    border-right: 1.8px solid rgba(196, 181, 253, 0.55);
+    background: linear-gradient(90deg, #ede9fe 0%, rgba(245, 243, 255, 0.4) 100%);
+    border-radius: 19px 0 0 19px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 14px 0;
+    position: relative;
+  }}
+  .sn-coil-ring {{
+    position: relative;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ddd6fe;
+    border: 1.8px solid #8b5cf6;
+  }}
+  .sn-coil-ring::before {{
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 1.5px;
+    width: 20px;
+    height: 7.5px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff 0%, #c4b5fd 55%, #7c3aed 100%);
+    border: 1.4px solid #4c1d95;
+  }}
+
+  .sn-page-body {{
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px 13px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }}
+
+  /* TOP BAR */
+  .sn-top-bar {{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }}
+  .sn-top-left, .sn-top-right {{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }}
+  .sn-emblem-svg, .sn-flag-svg {{
+    width: 48px;
+    height: 48px;
+  }}
+  .sn-top-center {{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }}
+  .sn-pills-row {{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+  }}
+  .sn-pill-brand {{
+    background: linear-gradient(135deg, #6d28d9, #7c3aed);
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 8.5pt;
+    letter-spacing: 0.4px;
+    padding: 3.5px 13px;
+    border-radius: 999px;
+    border: 1.8px solid #4c1d95;
+    box-shadow: 0 2px 0 #4c1d95;
+  }}
+  .sn-pill-sub {{
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 8.5pt;
+    letter-spacing: 0.4px;
+    padding: 3.5px 13px;
+    border-radius: 999px;
+    border: 1.8px solid #1e1b4b;
+    box-shadow: 0 2px 0 rgba(30, 27, 75, 0.35);
+  }}
+  .sn-pill-twk {{ background: linear-gradient(135deg, #e11d48, #be123c); }}
+  .sn-pill-tiu {{ background: linear-gradient(135deg, #2563eb, #0284c7); }}
+  .sn-pill-tkp {{ background: linear-gradient(135deg, #059669, #047857); }}
+  .sn-page-tag {{
+    background: #ffffff;
+    color: #4c1d95;
+    border: 1.8px solid #8b5cf6;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 8pt;
+    font-weight: 900;
+    box-shadow: 0 1.5px 0 #ddd6fe;
+    white-space: nowrap;
+  }}
+
+  /* LAVENDER RIBBON BANNER */
+  .sn-ribbon-wrap {{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+  }}
+  .sn-sparkle {{
+    color: #eab308;
+    font-size: 13pt;
+    line-height: 1;
+    flex-shrink: 0;
+  }}
+  .sn-ribbon-banner {{
+    margin: 0;
+    background: linear-gradient(180deg, #e8dbff 0%, #d4baff 100%);
+    color: #1e1038;
+    border: 2.2px solid #4c1d95;
+    border-radius: 16px;
+    padding: 6px 20px;
+    font-size: 13.5pt;
+    font-weight: 900;
+    text-align: center;
+    box-shadow: 0 3px 0 #a78bfa;
+    line-height: 1.2;
+  }}
+
+  /* SECTION PILLS */
+  .sn-sec-pill-row {{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }}
+  .sn-sec-pill-row.center {{ justify-content: center; }}
+  .sn-sec-pill {{
+    display: inline-block;
+    background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+    color: #1e1038;
+    border: 2px solid #2e1065;
+    border-radius: 999px;
+    padding: 4px 16px;
+    font-size: 9.8pt;
+    font-weight: 900;
+    box-shadow: 0 2px 0 rgba(245, 158, 11, 0.45);
+  }}
+  .sn-rays {{
+    color: #1e1038;
+    font-size: 11pt;
+    font-weight: 900;
+    line-height: 1;
+  }}
+  .sn-rays.left {{ transform: scaleX(-1); }}
+
+  /* INTRO BUBBLE */
+  .sn-intro-bubble {{
+    background: rgba(243, 232, 255, 0.86);
+    border: 1.6px solid #c4b5fd;
+    border-radius: 14px;
+    padding: 7px 13px;
+    font-size: 8.6pt;
+    font-weight: 600;
+    line-height: 1.42;
+    color: #1e1b4b;
+    margin-bottom: 13px;
+  }}
+
+  /* 3 CLIPBOARD CARDS */
+  .sn-clipboards-grid {{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+  }}
+  .sn-clip-card {{
+    position: relative;
+    border-radius: 16px;
+    padding: 15px 10px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }}
+  .sn-clip-card.clip-blue  {{ background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%); border: 2px solid #60a5fa; }}
+  .sn-clip-card.clip-pink  {{ background: linear-gradient(180deg, #fce7f3 0%, #fff1f7 100%); border: 2px solid #f472b6; }}
+  .sn-clip-card.clip-green {{ background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 100%); border: 2px solid #4ade80; }}
+  .sn-clip-top {{
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+  }}
+  .sn-clip-svg {{ width: 46px; height: 18px; }}
+  .sn-clip-title-pill {{
+    display: inline-block;
+    font-weight: 900;
+    font-size: 8.8pt;
+    color: #1e1b4b;
+    padding: 2.5px 9px;
+    border-radius: 9px;
+    margin-bottom: 5px;
+    line-height: 1.2;
+  }}
+  .clip-blue .sn-clip-title-pill  {{ background: #bae6fd; }}
+  .clip-pink .sn-clip-title-pill  {{ background: #fbcfe8; }}
+  .clip-green .sn-clip-title-pill {{ background: #bbf7d0; }}
+  .sn-clip-text {{
+    margin: 0;
+    font-size: 8pt;
+    line-height: 1.4;
+    color: #1e293b;
+    font-weight: 600;
+    text-align: left;
+  }}
+  .sn-clip-corner-icon {{
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    font-size: 13.5pt;
+    line-height: 1;
+  }}
+
+  /* FLOW STRIP */
+  .sn-flow-wrap {{ display: flex; flex-direction: column; gap: 5px; }}
+  .sn-flow-tag {{
+    align-self: flex-start;
+    background: linear-gradient(135deg, #fbcfe8, #f9a8d4);
+    color: #500724;
+    border: 1.6px solid #db2777;
+    border-radius: 8px 14px 14px 8px;
+    padding: 2.5px 12px;
+    font-size: 8pt;
+    font-weight: 900;
+  }}
+  .sn-flow-row {{ display: flex; align-items: center; gap: 6px; }}
+  .sn-flow-box {{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    border-radius: 13px;
+  }}
+  .sn-flow-box.flow-yellow {{ background: #fff9db; border: 1.8px solid #f59e0b; }}
+  .sn-flow-box.flow-blue   {{ background: #e3f4ff; border: 1.8px solid #38bdf8; }}
+  .sn-flow-box.flow-green  {{ background: #e7fae4; border: 1.8px solid #4ade80; }}
+  .sn-flow-ico {{ font-size: 13pt; flex-shrink: 0; }}
+  .sn-flow-txt {{ display: flex; flex-direction: column; font-size: 7.7pt; line-height: 1.32; color: #1e293b; }}
+  .sn-flow-txt strong {{ color: #0f172a; font-weight: 800; }}
+  .sn-flow-arrow {{ color: #1e1b4b; font-size: 11.5pt; font-weight: 900; flex-shrink: 0; }}
+
+  /* DIVIDER */
+  .sn-divider {{
+    height: 2.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent 0%, #c084fc 15%, #a855f7 50%, #c084fc 85%, transparent 100%);
+  }}
+
+  /* SECTION B */
+  .sn-secb-intro-row {{
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 8px;
+  }}
+  .sn-books-svg {{ width: 54px; height: 52px; flex-shrink: 0; }}
+  .sn-secb-intro-text {{ flex: 1; min-width: 0; }}
+  .sn-secb-intro-text p {{
+    margin: 0 0 5px;
+    font-size: 8.4pt;
+    line-height: 1.4;
+    color: #1e293b;
+    font-weight: 600;
+  }}
+  .sn-sub-lavender-pill {{
+    display: inline-block;
+    background: linear-gradient(135deg, #e9d5ff, #ddd6fe);
+    color: #3b0764;
+    border: 1.6px solid #a855f7;
+    border-radius: 999px;
+    padding: 2.5px 13px;
+    font-size: 8.2pt;
+    font-weight: 900;
+  }}
+
+  /* ARROW ROWS */
+  .sn-arrow-area {{
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }}
+  .sn-arrow-rows {{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6.5px;
+  }}
+  .sn-arrow-row {{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6.5px 11px;
+    border-radius: 14px;
+    border: 1.6px solid;
+  }}
+  .sn-arrow-row.row-purple {{ background: #f3f0ff; border-color: #c4b5fd; }}
+  .sn-arrow-row.row-pink   {{ background: #fff0f6; border-color: #f9a8d4; }}
+  .sn-arrow-row.row-green  {{ background: #f0fdf4; border-color: #86efac; }}
+  .sn-arrow-row.row-sky    {{ background: #f0f9ff; border-color: #7dd3fc; }}
+  .sn-row-ico {{
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.6px solid #4c1d95;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10pt;
+    flex-shrink: 0;
+  }}
+  .sn-row-pill {{
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 8.1pt;
+    font-weight: 900;
+    color: #1e1b4b;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 102px;
+    text-align: center;
+  }}
+  .sn-row-pill.pill-purple {{ background: #ddd6fe; }}
+  .sn-row-pill.pill-pink   {{ background: #fbcfe8; }}
+  .sn-row-pill.pill-green  {{ background: #bbf7d0; }}
+  .sn-row-pill.pill-sky    {{ background: #bae6fd; }}
+  .sn-row-arrow {{ color: #1e1b4b; font-size: 10.5pt; font-weight: 900; flex-shrink: 0; }}
+  .sn-row-desc {{
+    flex: 1;
+    min-width: 0;
+    font-size: 8.1pt;
+    line-height: 1.38;
+    color: #1e293b;
+    font-weight: 600;
+  }}
+  .sn-bulb-wrap {{ flex-shrink: 0; }}
+  .sn-bulb-svg {{ width: 42px; height: 48px; }}
+
+  /* YELLOW STABILO HIGHLIGHTER */
+  .sn-mark {{
+    background: #fde047;
+    color: #0f172a;
+    padding: 0.5px 4px;
+    border-radius: 4px;
+    font-weight: 900;
+  }}
+
+  /* BOTTOM PENTING! BOX */
+  .sn-penting-box {{
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #fff5f9;
+    border: 2px dashed #ec4899;
+    border-radius: 16px;
+    padding: 9px 14px;
+  }}
+  .sn-penting-left {{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }}
+  .sn-warn-svg {{ width: 32px; height: 29px; }}
+  .sn-penting-left strong {{
+    font-size: 10pt;
+    font-weight: 900;
+    color: #1e1038;
+  }}
+  .sn-penting-sep {{
+    width: 2px;
+    align-self: stretch;
+    background: #9d174d;
+    opacity: 0.4;
+    flex-shrink: 0;
+  }}
+  .sn-penting-text {{
+    font-size: 8.2pt;
+    line-height: 1.4;
+    color: #1e1b4b;
+    font-weight: 600;
+  }}
+
+  /* SPIRAL COVER PAGE */
+  .cover-sheet .sn-page-body {{
+    justify-content: space-between;
+    padding: 16px 18px;
+  }}
+  .cover-hero-box {{
+    text-align: center;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ede9fe 0%, #e0f2fe 50%, #fef9c3 100%);
+    border: 2.2px solid #8b5cf6;
+  }}
+  .cover-hero-box h1 {{
+    margin: 8px 0 6px;
+    font-size: 20pt;
+    font-weight: 900;
+    color: #2e1065;
+    line-height: 1.2;
+  }}
+  .cover-hero-box p {{
+    margin: 0;
+    font-size: 9pt;
+    color: #334155;
+    font-weight: 600;
+  }}
+  .toc-grid {{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    margin-top: 8px;
+  }}
+  .toc-chip {{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff;
+    border: 1.4px solid #ddd6fe;
+    border-radius: 9px;
+    padding: 4px 7px;
+    font-size: 7.4pt;
+    color: #1e1b4b;
+    font-weight: 600;
+  }}
+  .toc-hal {{
+    background: #ede9fe;
+    color: #4c1d95;
+    font-weight: 900;
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }}
+  .toc-sub {{
+    font-weight: 900;
+    font-size: 6.8pt;
+    padding: 1.5px 5px;
+    border-radius: 5px;
+    color: #ffffff;
+    flex-shrink: 0;
+  }}
+  .toc-sub.sub-twk {{ background: #e11d48; }}
+  .toc-sub.sub-tiu {{ background: #2563eb; }}
+  .toc-sub.sub-tkp {{ background: #059669; }}
+  .toc-txt {{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }}
+  .cover-foot-strip {{
+    text-align: center;
+    font-size: 8.3pt;
+    font-weight: 800;
+    color: #4c1d95;
+    padding: 7px 12px;
+    background: #f5f3ff;
+    border: 1.6px dashed #a855f7;
+    border-radius: 12px;
+  }}
+</style>
+</head>
+<body>
+  <!-- COVER SPIRAL NOTEBOOK -->
+  <section class="sn-pdf-page">
+    <article class="sn-sheet cover-sheet">
+      <div class="sn-spiral-rail">{spiral_rings}</div>
+      <div class="sn-page-body">
+        <div class="cover-hero-box">
+          <div class="sn-pills-row">
+            <span class="sn-pill-brand">SMART NOTES CPNS 2026/2027</span>
+            <span class="sn-pill-sub sn-pill-twk">TWK</span>
+            <span class="sn-pill-sub sn-pill-tiu">TIU</span>
+            <span class="sn-pill-sub sn-pill-tkp">TKP</span>
+          </div>
+          <h1>✦ Buku Pintar Ringkasan Materi SKD CPNS ✦</h1>
+          <p>Edisi Lengkap <strong>{len(ordered)} Halaman Warna-Warni</strong> • Mencakup 100% Materi, Bank Pasal UUD 1945, Rumus Kilat TIU &amp; Pola Skor 5 TKP untuk Seluruh <strong>{len(pkgs)} Paket Tryout (685 Soal)</strong> + Regulasi <strong>KepmenPAN-RB No. 674/2026</strong>!</p>
+        </div>
+
+        <div>
+          <div class="sn-sec-pill-row" style="margin-bottom:6px;">
+            <span class="sn-sec-pill">📚 Daftar Isi Lengkap ({len(ordered)} Halaman Siap Hafal)</span>
+            <span class="sn-rays">彡</span>
+          </div>
+          <div class="toc-grid">{toc_items}</div>
+        </div>
+
+        <div class="cover-foot-strip">
+          ✨ Akademi Kodi — Studio SKD CPNS 2026/2027 • 1 File PDF Lengkap &amp; Tersinkron Otomatis dengan Aplikasi ✨
+        </div>
+      </div>
+    </article>
+  </section>
+
+  {"".join(pages_html)}
+</body>
+</html>'''
+
+# =========================================================================
+# 2. BUILD CLEAN EDITORIAL TRYOUT PDFs (SOAL+PILIHAN DULU -> PEMBAHASAN!)
+# =========================================================================
+def build_tryout_html(pkg, questions):
+    letters = ["A", "B", "C", "D", "E"]
+    twk_cnt = sum(1 for q in questions if q["subtest"] == "TWK")
+    tiu_cnt = sum(1 for q in questions if q["subtest"] == "TIU")
+    tkp_cnt = sum(1 for q in questions if q["subtest"] == "TKP")
+
+    sub_banners = {
+        "TWK": ("BAGIAN A — TES WAWASAN KEBANGSAAN (TWK)", "#9f1239", "#fff1f2"),
+        "TIU": ("BAGIAN B — TES INTELEGENSI UMUM (TIU)", "#075985", "#f0f9ff"),
+        "TKP": ("BAGIAN C — TES KARAKTERISTIK PRIBADI (TKP)", "#065f46", "#ecfdf5"),
+    }
+
+    q_blocks = []
+    last_sub = None
+    for idx, q in enumerate(questions, 1):
+        sub = q["subtest"]
+        if sub != last_sub:
+            title_s, col_s, bg_s = sub_banners.get(sub, (sub, "#3730a3", "#eef2ff"))
+            q_blocks.append(f'<div class="subtest-heading" style="color:{col_s};border-bottom-color:{col_s};background:{bg_s};">{title_s}</div>')
+            last_sub = sub
+
+        visual_html = render_svg_diagram_for_pdf(q.get("diagramId"))
+        if q.get("tableData"):
+            visual_html += f'<div class="pdf-tables-wrap">{render_pdf_table(q["tableData"])}</div>'
+        elif q.get("tables"):
+            visual_html += f'<div class="pdf-tables-wrap multi">{"".join(render_pdf_table(t) for t in q["tables"])}</div>'
+        if q.get("imageSrc"):
+            uri = img_data_uri(q["imageSrc"])
+            if uri:
+                visual_html += f'<div class="q-visual-box"><img src="{uri}" class="q-img"/></div>'
+
+        opt_imgs = q.get("optionImages")
+        if opt_imgs:
+            opt_items = []
+            for oi, o_path in enumerate(opt_imgs):
+                uri = img_data_uri(o_path)
+                img_tag = f'<img src="{uri}" class="opt-fig-img"/>' if uri else esc(q["options"][oi])
+                opt_items.append(f'<div class="opt-fig-cell"><span class="opt-ltr-fig">{letters[oi]}</span>{img_tag}</div>')
+            opts_html = f'<div class="opts-fig-grid">{"".join(opt_items)}</div>'
+        else:
+            opt_items = [f'<div class="opt-row"><span class="opt-ltr">{letters[oi]}.</span><span class="opt-txt">{esc(o_txt)}</span></div>' for oi, o_txt in enumerate(q["options"])]
+            opts_html = f'<div class="opts-list">{"".join(opt_items)}</div>'
+
+        q_blocks.append(f'''
+          <article class="q-item">
+            <div class="q-meta">
+              <span class="q-num">{idx:02d}</span>
+              <span class="q-sub sub-{sub.lower()}">{sub}</span>
+              <span class="q-topic">{esc(q.get("topic",""))}</span>
+            </div>
+            <div class="q-stem">{esc(q["question"])}</div>
+            {visual_html}
+            {opts_html}
+          </article>
+        ''')
+
+    key_cells = []
+    for idx, q in enumerate(questions, 1):
+        if q["subtest"] == "TKP" and q.get("scores"):
+            sc_sorted = sorted(q["scores"].items(), key=lambda kv: -kv[1])
+            sc_str = "".join(k for k, _ in sc_sorted)
+            key_cells.append(f'<div class="key-cell tkp"><span class="kn">{idx}.</span> <b>{q["answer"]}</b> <small>({sc_str})</small></div>')
+        else:
+            key_cells.append(f'<div class="key-cell"><span class="kn">{idx}.</span> <b>{q["answer"]}</b></div>')
+
+    expl_blocks = []
+    last_sub = None
+    for idx, q in enumerate(questions, 1):
+        sub = q["subtest"]
+        if sub != last_sub:
+            title_s, col_s, bg_s = sub_banners.get(sub, (sub, "#3730a3", "#eef2ff"))
+            expl_blocks.append(f'<div class="subtest-heading" style="color:{col_s};border-bottom-color:{col_s};background:{bg_s};">PEMBAHASAN — {title_s}</div>')
+            last_sub = sub
+
+        ans_badge = f'<span class="ans-tag">Kunci: {q["answer"]}</span>'
+        if sub == "TKP" and q.get("scores"):
+            sc_parts = " · ".join(f'{L}={q["scores"].get(L,"-")}' for L in letters)
+            ans_badge = f'<span class="ans-tag tkp">Skor 5: {q["answer"]}</span><span class="tkp-weights">{sc_parts}</span>'
+
+        expl_img_html = ""
+        if q.get("explanationImageSrc"):
+            uri = img_data_uri(q["explanationImageSrc"])
+            if uri:
+                expl_img_html = f'<div class="q-visual-box expl-img"><img src="{uri}" class="q-img"/></div>'
+
+        expl_blocks.append(f'''
+          <article class="expl-item">
+            <div class="expl-head">
+              <span class="q-num">{idx:02d}</span>
+              <span class="q-sub sub-{sub.lower()}">{sub}</span>
+              {ans_badge}
+            </div>
+            {expl_img_html}
+            <div class="expl-body">{esc(q.get("explanation",""))}</div>
+          </article>
+        ''')
+
+    return f'''<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<title>{esc(pkg["title"])}</title>
+<style>
+  @page {{
+    size: A4;
+    margin: 16mm 15mm 16mm 15mm;
+    @bottom-center {{
+      content: "Studio SKD CPNS 2026/2027  •  Halaman " counter(page) " / " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8.2pt;
+      color: #64748b;
+    }}
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{
+    font-family: 'Segoe UI', 'Calibri', Arial, sans-serif;
+    color: #1e293b;
+    font-size: 10pt;
+    line-height: 1.54;
+    margin: 0;
+    background: #ffffff;
+  }}
+  .cover-page {{
+    page-break-after: always;
+    min-height: 256mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8mm 6mm;
+    border-top: 6px solid #1e3a8a;
+    border-bottom: 2px solid #e2e8f0;
+  }}
+  .cover-kicker {{ font-size: 8.8pt; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: #1e3a8a; margin-bottom: 14px; }}
+  .cover-title {{ font-size: 24pt; font-weight: 800; color: #0f172a; line-height: 1.2; margin: 0 0 10px; }}
+  .cover-sub {{ font-size: 11.2pt; color: #475569; margin: 0 0 26px; max-width: 90%; }}
+  .cover-stats {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }}
+  .stat-box {{ background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3px solid #1e3a8a; border-radius: 8px; padding: 13px 12px; }}
+  .stat-box .big {{ font-size: 15pt; font-weight: 800; color: #0f172a; line-height: 1.2; }}
+  .stat-box .lbl {{ font-size: 8.4pt; color: #64748b; margin-top: 4px; font-weight: 600; }}
+  .cover-guide {{ border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; background: #ffffff; }}
+  .cover-guide h3 {{ margin: 0 0 10px; font-size: 10.6pt; color: #0f172a; font-weight: 800; }}
+  .cover-guide ul {{ margin: 0; padding-left: 18px; color: #334155; font-size: 9.6pt; }}
+  .cover-guide li {{ margin-bottom: 7px; }}
+  .cover-foot {{ font-size: 8.6pt; color: #64748b; display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #e2e8f0; }}
+  .part-header {{ padding: 10px 0; margin-bottom: 14px; border-bottom: 2.5px solid #1e3a8a; }}
+  .part-header.pemb {{ page-break-before: always; border-bottom-color: #065f46; }}
+  .part-header .part-tag {{ font-size: 8pt; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #1e3a8a; }}
+  .part-header.pemb .part-tag {{ color: #065f46; }}
+  .part-header h2 {{ margin: 2px 0 3px; font-size: 14pt; color: #0f172a; }}
+  .part-header p {{ margin: 0; font-size: 8.8pt; color: #64748b; }}
+  .subtest-heading {{ padding: 6px 12px; border-bottom: 1.5px solid; border-radius: 6px 6px 0 0; font-weight: 800; font-size: 9.6pt; margin: 14px 0 10px; page-break-after: avoid; }}
+  .q-item {{ padding: 8px 2px 11px; border-bottom: 1px solid #e2e8f0; page-break-inside: avoid; }}
+  .q-meta, .expl-head {{ display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 5px; }}
+  .q-num {{ font-weight: 800; font-size: 8.6pt; color: #0f172a; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 1px 7px; border-radius: 5px; }}
+  .q-sub {{ font-weight: 700; font-size: 7.8pt; padding: 1.5px 7px; border-radius: 4px; }}
+  .sub-twk {{ background: #ffe4e6; color: #9f1239; }}
+  .sub-tiu {{ background: #e0f2fe; color: #075985; }}
+  .sub-tkp {{ background: #d1fae5; color: #065f46; }}
+  .q-topic {{ font-size: 8pt; color: #64748b; font-weight: 600; }}
+  .q-stem {{ font-size: 9.8pt; color: #0f172a; margin-bottom: 7px; text-align: justify; }}
+  .pdf-tables-wrap {{ margin: 8px 0 10px; display: flex; justify-content: center; }}
+  .pdf-tables-wrap.multi {{ gap: 18px; flex-wrap: wrap; }}
+  .pdf-tbl-box {{ display: inline-block; max-width: 100%; }}
+  .pdf-tbl-cap {{ font-size: 8.4pt; font-weight: 700; color: #334155; text-align: center; margin-bottom: 4px; }}
+  .pdf-tbl {{ border-collapse: collapse; font-size: 9.2pt; min-width: 220px; }}
+  .pdf-tbl-box.compact .pdf-tbl {{ min-width: 130px; }}
+  .pdf-tbl th {{ background: #f1f5f9; color: #0f172a; font-weight: 800; padding: 6px 12px; border: 1px solid #94a3b8; text-align: center; }}
+  .pdf-tbl td {{ padding: 5px 12px; border: 1px solid #cbd5e1; text-align: center; color: #1e293b; }}
+  .pdf-tbl tbody tr:nth-child(even) td {{ background: #f8fafc; }}
+  .pdf-tbl td.unk {{ font-weight: 800; color: #b45309; background: #fefce8; }}
+  .q-visual-box {{ text-align: center; margin: 7px 0 9px; padding: 6px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; }}
+  .q-img {{ max-width: 88%; max-height: 195px; height: auto; display: inline-block; }}
+  .opts-list {{ display: flex; flex-direction: column; gap: 3.5px; padding-left: 6px; }}
+  .opt-row {{ display: flex; align-items: flex-start; gap: 7px; font-size: 9.4pt; color: #1e293b; }}
+  .opt-ltr {{ font-weight: 800; color: #1e3a8a; min-width: 17px; }}
+  .opts-fig-grid {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }}
+  .opt-fig-cell {{ border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 4px; text-align: center; background: #ffffff; }}
+  .opt-ltr-fig {{ display: block; font-weight: 800; font-size: 8.5pt; color: #1e3a8a; margin-bottom: 3px; }}
+  .opt-fig-img {{ max-width: 100%; max-height: 76px; height: auto; }}
+  .key-grid {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 16px; }}
+  .key-cell {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 4px 7px; font-size: 8.5pt; color: #0f172a; }}
+  .key-cell .kn {{ color: #64748b; }}
+  .key-cell.tkp small {{ color: #065f46; font-size: 7.4pt; }}
+  .expl-item {{ padding: 8px 0 10px 12px; border-left: 2.5px solid #059669; border-bottom: 1px solid #f1f5f9; margin-bottom: 7px; page-break-inside: avoid; }}
+  .ans-tag {{ background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-weight: 800; font-size: 8.3pt; padding: 1.5px 8px; border-radius: 5px; }}
+  .tkp-weights {{ font-size: 8pt; color: #475569; font-weight: 600; }}
+  .expl-body {{ font-size: 9.4pt; color: #1e293b; text-align: justify; margin-top: 4px; }}
+  .expl-img .q-img {{ max-height: 175px; }}
+</style>
+</head>
+<body>
+  <section class="cover-page">
+    <div>
+      <div class="cover-kicker">E-BOOK LATIHAN MANDIRI CAT BKN • KEPMENPAN-RB NO. 674 TAHUN 2026</div>
+      <h1 class="cover-title">{esc(pkg["title"])}</h1>
+      <p class="cover-sub">{esc(pkg["subtitle"])}</p>
+      <div class="cover-stats">
+        <div class="stat-box"><div class="big">{len(questions)} Soal</div><div class="lbl">TWK {twk_cnt} · TIU {tiu_cnt} · TKP {tkp_cnt}</div></div>
+        <div class="stat-box"><div class="big">{pkg.get("durationFull",100)} Menit</div><div class="lbl">Umum 100m / Netra 130m</div></div>
+        <div class="stat-box"><div class="big">PG {pkg["passingGrade"]["TWK"]}/{pkg["passingGrade"]["TIU"]}/{pkg["passingGrade"]["TKP"]}</div><div class="lbl">Nilai Ambang Batas SKD</div></div>
+      </div>
+      <div class="cover-guide">
+        <h3>Susunan Buku Latihan Ini</h3>
+        <ul>
+          <li><strong>Bagian I — Naskah Soal Lengkap (No. 1 s.d. {len(questions)})</strong>: Seluruh soal, tabel data rapi, diagram figural, serta pilihan A–E disusun <strong>tanpa kunci jawaban</strong> agar bisa dikerjakan mandiri terlebih dahulu.</li>
+          <li><strong>Bagian II — Kunci Jawaban &amp; Pembahasan Lengkap</strong>: Dimulai pada halaman baru di bagian belakang, dilengkapi Tabel Ringkasan Kunci, Bobot Skor TKP (5–1), dan pembahasan detail setiap nomor.</li>
+          <li><strong>Pembobotan Resmi</strong>: TWK &amp; TIU (Benar = +5, Salah/Kosong = 0), TKP (Skala 1–5, Kosong = 0). Skor Maksimal = {pkg.get("maxScore", 550)}.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cover-foot">
+      <span>Akademi Kodi — Studio SKD CPNS 2026/2027</span>
+      <span>Edisi Bersih • Nyaman Dibaca &amp; Dicetak</span>
+    </div>
+  </section>
+  <header class="part-header">
+    <div class="part-tag">BAGIAN I • NASKAH SOAL MANDIRI</div>
+    <h2>Naskah Soal &amp; Pilihan Jawaban ({len(questions)} Soal)</h2>
+    <p>Kerjakan terlebih dahulu seluruh soal di bawah ini. Kunci jawaban &amp; pembahasan lengkap berada pada Bagian II di halaman belakang.</p>
+  </header>
+  {"".join(q_blocks)}
+  <header class="part-header pemb">
+    <div class="part-tag">BAGIAN II • EVALUASI &amp; PEMBAHASAN</div>
+    <h2>Kunci Jawaban &amp; Pembahasan Lengkap ({len(questions)} Soal)</h2>
+    <p>Cocokkan jawabanmu pada tabel ringkasan berikut, lalu pahami alasan di balik setiap jawaban benar.</p>
+  </header>
+  <div class="key-grid">{"".join(key_cells)}</div>
+  {"".join(expl_blocks)}
+</body>
+</html>'''
+
+class SimpleCDP:
+    def __init__(self, ws_url):
+        host_port, path = ws_url.replace("ws://", "").split("/", 1)
+        host, p = host_port.split(":")
+        self.sock = socket.create_connection((host, int(p)), timeout=120)
+        key = base64.b64encode(b"0123456789abcdef").decode()
+        self.sock.sendall(
+            f"GET /{path} HTTP/1.1\r\nHost: {host_port}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n".encode()
+        )
+        buf = b""
+        while b"\r\n\r\n" not in buf:
+            buf += self.sock.recv(4096)
+        self.buf = buf.split(b"\r\n\r\n", 1)[1]
+        self.msg_id = 0
+
+    def _send_frame(self, text):
+        data = text.encode("utf-8")
+        mask = b"\x12\x34\x56\x78"
+        header = bytearray([0x81])
+        n = len(data)
+        if n < 126: header.append(0x80 | n)
+        elif n < 65536: header.append(0x80 | 126); header.extend(struct.pack("!H", n))
+        else: header.append(0x80 | 127); header.extend(struct.pack("!Q", n))
+        header.extend(mask)
+        self.sock.sendall(bytes(header) + bytes(b ^ mask[i % 4] for i, b in enumerate(data)))
+
+    def _recv_exact(self, n):
+        while len(self.buf) < n:
+            chunk = self.sock.recv(65536)
+            if not chunk: raise RuntimeError("Socket closed")
+            self.buf += chunk
+        out, self.buf = self.buf[:n], self.buf[n:]
+        return out
+
+    def _recv_frame(self):
+        while True:
+            b1, b2 = self._recv_exact(2)
+            opcode, length = b1 & 0x0F, b2 & 0x7F
+            if length == 126: length = struct.unpack("!H", self._recv_exact(2))[0]
+            elif length == 127: length = struct.unpack("!Q", self._recv_exact(8))[0]
+            payload = self._recv_exact(length)
+            if opcode == 0x8: raise RuntimeError("WS closed")
+            if opcode == 0x1: return payload.decode("utf-8")
+
+    def call(self, method, params=None):
+        self.msg_id += 1
+        cid = self.msg_id
+        self._send_frame(json.dumps({"id": cid, "method": method, "params": params or {}}))
+        while True:
+            msg = json.loads(self._recv_frame())
+            if msg.get("id") == cid:
+                if "error" in msg: raise RuntimeError(f"CDP error on {method}: {msg['error']}")
+                return msg.get("result", {})
+
+def main():
+    pkgs, mats, bank = load_cpns_data()
+    print(f"Syncing {len(pkgs)} packages, {len(mats)} Smart Notes, {len(bank)} questions -> PDFs...")
+
+    tmp_dir = Path(tempfile.mkdtemp(prefix="agy_pdfsync_"))
+    prof_dir = Path(tempfile.mkdtemp(prefix="agy_chrome_pdfsync_"))
+    s = socket.socket(); s.bind(("127.0.0.1", 0)); debug_port = s.getsockname()[1]; s.close()
+
+    proc = subprocess.Popen(
+        [CHROME, "--headless=new", f"--remote-debugging-port={debug_port}",
+         "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+         f"--user-data-dir={prof_dir}", "about:blank"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+    )
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    ws_url = None
+    for _ in range(60):
+        try:
+            with opener.open(f"http://127.0.0.1:{debug_port}/json/list", timeout=2) as r:
+                for t in json.loads(r.read().decode()):
+                    if t.get("type") == "page" and t.get("webSocketDebuggerUrl"):
+                        ws_url = t["webSocketDebuggerUrl"]
+                        break
+            if ws_url: break
+        except Exception:
+            time.sleep(0.25)
+    assert ws_url, "Failed to start Chrome"
+
+    try:
+        cdp = SimpleCDP(ws_url)
+        cdp.call("Page.enable")
+
+        def render_html_to_pdf(html_str, out_pdf_path):
+            html_file = tmp_dir / (out_pdf_path.stem + ".html")
+            html_file.write_text(html_str, encoding="utf-8")
+            cdp.call("Page.navigate", {"url": html_file.as_uri()})
+            time.sleep(1.1)
+            res = cdp.call("Page.printToPDF", {
+                "printBackground": True,
+                "preferCSSPageSize": True,
+                "displayHeaderFooter": False,
+            })
+            pdf_bytes = base64.b64decode(res["data"])
+            out_pdf_path.write_bytes(pdf_bytes)
+            print(f"  [OK] {out_pdf_path.name} ({len(pdf_bytes)//1024} KB)")
+
+        # 1. Master Spiral-Notebook Smart Notes PDF (1 file utuh!)
+        render_html_to_pdf(build_smart_notes_html(mats, pkgs), PDF_OUT_DIR / SMART_NOTES_FILENAME)
+
+        # 2. All Tryout PDFs (auto-picks pdfFile basename for any future package!)
+        for pkg in pkgs:
+            pid = pkg["id"]
+            fname = PACKAGE_FILENAMES.get(pid) or (Path(pkg["pdfFile"]).name if pkg.get("pdfFile") else f"{pid}.pdf")
+            qs = sorted([q for q in bank if q.get("packageId") == pid], key=lambda q: q.get("num", 999))
+            if not qs: continue
+            render_html_to_pdf(build_tryout_html(pkg, qs), PDF_OUT_DIR / fname)
+    finally:
+        proc.terminate()
+        try: proc.wait(timeout=5)
+        except Exception: proc.kill()
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+        shutil.rmtree(prof_dir, ignore_errors=True)
+
+if __name__ == "__main__":
+    main()

@@ -2219,6 +2219,240 @@ window.CPNS_STUDY_MATERIALS = {
     ],
     "carcep": "Cari opsi yang menggabungkan DUA hal sekaligus: (1) tindakan mitigasi cepat di tangan sendiri + (2) pelaporan/verifikasi ke jalur resmi atau pemberdayaan berkelanjutan!",
     "penting": "Pada soal rekan kesulitan aplikasi baru (Coretax), mengerjakan seluruh tugas rekan BUKAN skor 5 karena membuatnya ketergantungan; skor 5 adalah mendampingi praktik sampai ia mandiri!"
+  },
+  "Bank Pasal UUD 1945 & Pengamalan Sila (Rekap 7 Tryout)": {
+    "pageNum": 28,
+    "subtest": "TWK",
+    "title": "Bank Pasal UUD 1945 & Pengamalan Sila (Rekap 7 Tryout)",
+    "ribbonTitle": "Bank Pasal UUD 1945 & Sila (7 Tryout)",
+    "icon": "⚖️",
+    "ringkasan": "Kompilasi lengkap seluruh Pasal UUD NRI 1945, batas kewenangan lembaga negara, dan nilai integritas/nasionalisme yang muncul di Paket Tryout 1 s.d. 7 (termasuk SKD 39, 40, dan 41).",
+    "sectionATitle": "A. Peta Kewenangan Lembaga & Pasal Kunci UUD 1945",
+    "sectionAIntro": "Hafalkan pembagian kewenangan MPR, Presiden, DPR, BPK, MA, dan MK agar tidak terkecoh soal studi kasus konstitusi di seluruh paket tryout!",
+    "clipboards": [
+      {
+        "icon": "🏛️",
+        "title": "Eksekutif & Legislatif",
+        "text": "Pasal 3: MPR ubah/tetapkan UUD & lantik Presiden. Pasal 5(2): Presiden tetapkan PP tanpa DPR. Pasal 10 & 12: Presiden pegang kekuasaan tertinggi TNI & nyatakan keadaan bahaya. Pasal 20(1-2): DPR + Presiden bentuk UU."
+      },
+      {
+        "icon": "⚖️",
+        "title": "Yudikatif & BPK",
+        "text": "Pasal 23 & 23E: APBN & BPK periksa pengelolaan keuangan negara (hasil diserahkan ke DPR/DPD/DPRD). Pasal 24A: MA uji peraturan di bawah UU. Pasal 24C(1): MK uji UU terhadap UUD 1945."
+      },
+      {
+        "icon": "🛡️",
+        "title": "HAM, Pendidikan & Ekonomi",
+        "text": "Pasal 27(3) & 30(1): Bela Negara & Hankam. Pasal 28A: Hak hidup. Pasal 28D: Kesamaan hukum. Pasal 28G: Perlindungan diri. Pasal 28H: Jaminan sosial & hidup sejahtera. Pasal 31: Pendidikan (20% APBN). Pasal 33: Ekonomi kerakyatan."
+      }
+    ],
+    "flowLabel": "Cara Jawab Cepat Kasus Konstitusi & Integritas:",
+    "flowSteps": [
+      {
+        "icon": "📜",
+        "label": "Cek Objek Aturan:",
+        "text": "UU diuji MK (24C); Perda/PP diuji MA (24A); PP ditetapkan Presiden (5 ayat 2)."
+      },
+      {
+        "icon": "🤝",
+        "label": "Cek Konflik Kepentingan:",
+        "text": "Pejabat melihat kerabat ikut tender → WAJIB mundur dari tim penilai & objektif!"
+      },
+      {
+        "icon": "🌏",
+        "label": "Cek Nasionalisme Modern:",
+        "text": "Cinta tanah air proporsional: bangga identitas RI + terbuka alih teknologi global."
+      }
+    ],
+    "sectionBTitle": "B. Rangkuman Pengamalan Pancasila & Bhinneka Tunggal Ika",
+    "sectionBIntro": "Pahami kata kunci pembeda tiap sila serta batas sikap nasionalisme sehat yang sering diuji di Paket 1 s.d. 7!",
+    "sectionBSub": "Empat Kunci Anti-Tertukar TWK",
+    "arrowPoints": [
+      {
+        "icon": "⭐",
+        "label": "Sila 1, 2 & 3",
+        "text": "Sila 1 = toleransi ibadah tanpa paksaan; Sila 2 = martabat manusia & kendali manusia atas AI; Sila 3 = persatuan lintas daerah di atas ego kelompok."
+      },
+      {
+        "icon": "🗣️",
+        "label": "Sila 4 & Sila 5",
+        "text": "Sila 4 = musyawarah substantif (BUKAN forum formalitas yang keputusannya sudah dikunci!); Sila 5 = keadilan distributif & jaminan sosial merata."
+      },
+      {
+        "icon": "💎",
+        "label": "Integritas Tender",
+        "text": "Saat kerabat dekat ikut lelang/tender, pejabat WAJIB menyatakan konflik kepentingan dan TIDAK terlibat penilaian agar proses tetap adil."
+      },
+      {
+        "icon": "🕊️",
+        "label": "Bhinneka & Konflik",
+        "text": "Hadapi provokasi tawuran atau beda logat dengan dialog lintas kelompok dan kerja sama sosial, BUKAN membalas provokasi atau eksklusif kedaerahan."
+      }
+    ],
+    "wajibHafal": [
+      "Pasal 1(3) = Negara Hukum; Pasal 5(2) = PP oleh Presiden; Pasal 20(2) = UU bersama DPR & Presiden; Pasal 23E = BPK.",
+      "Pasal 24C(1) = MK uji UU terhadap UUD 1945 (MK TIDAK membentuk UU baru, melainkan hanya membatalkan pasal bertentangan).",
+      "Pasal 28A = Hak untuk hidup; Pasal 28H(3) = Hak atas jaminan sosial; Pasal 28I(1) = Hak asasi yang tidak dapat dikurangi.",
+      "Nasionalisme dalam promosi perbatasan/hubungan internasional: TIDAK menghilangkan identitas lokal demi turis/asing, namun tetap ramah & aktif alih teknologi."
+    ],
+    "carcep": "Bedakan Pasal 28A (hak hidup & mempertahankan kehidupan) vs Pasal 28H (hak hidup sejahtera & jaminan sosial) — lihat kata kunci soalnya apakah 'nyawa/keselamatan' atau 'kesejahteraan/bansos'!",
+    "penting": "MK TIDAK berwenang membuat UU pengganti setelah membatalkan sebuah pasal! Pembentukan atau revisi UU tetap menjadi kewenangan bersama DPR dan Presiden sesuai Pasal 20 UUD 1945."
+  },
+  "Rumus Kilat TIU: Logika Argumen, Operasi Setara & Figural 3x3": {
+    "pageNum": 29,
+    "subtest": "TIU",
+    "title": "Rumus Kilat TIU: Logika Argumen, Operasi Setara & Figural 3x3",
+    "ribbonTitle": "Rumus Kilat TIU Lengkap (7 Tryout)",
+    "icon": "🧮",
+    "ringkasan": "Kumpulan rumus cepat & trik pamungkas untuk semua tipe TIU HOTS di Paket 1 s.d. 7: memperkuat/memperlemah argumen, kesetaraan perkalian/pembagian, persentase perubahan tangki, pola tabel linier/kuadrat, dan matriks figural 3×3.",
+    "sectionATitle": "A. Logika Argumen, Analogi & Berhitung Cepat Tanpa Kalkulator",
+    "sectionAIntro": "Tipe soal TIU SKD terbaru banyak menguji ketelitian logika argumen dan estimasi angka cepat. Jangan menghitung manual panjang jika bisa disederhanakan!",
+    "clipboards": [
+      {
+        "icon": "💬",
+        "title": "Memperkuat / Lemahkan",
+        "text": "MEMPERKUAT = fakta langsung buktikan sebab→akibat argumen. MEMPERLEMAH = temukan contoh tandingan (sebab ada tapi akibat tidak terjadi, atau penyebab lain lebih dominan)!"
+      },
+      {
+        "icon": "➗",
+        "title": "Operasi Setara & Estimasi",
+        "text": "Cek kesetaraan a÷b = c÷d dengan sederhanakan rasio atau digit terakhir (1.350÷30 = 45 & 1.620÷36 = 45). Estimasi (557×66)/31 ≈ 18×66 = 1.188 → 1.200!"
+      },
+      {
+        "icon": "🪣",
+        "title": "Persentase & 3 Keran",
+        "text": "Tangki naik 20%→50% (+30% = 1.500 L) → tiap 10% = 500 L, maka 100% = 5.000 L! Gabungan 3 keran: 1/t = 1/A + 1/B − 1/C."
+      }
+    ],
+    "flowLabel": "Langkah Kilat Pecahkan Semua Soal Tabel & Matriks:",
+    "flowSteps": [
+      {
+        "icon": "➕",
+        "label": "1. Uji Pola Linier:",
+        "text": "Cek an + b dulu! Misal SKD 41 Q38: 4(1)+3=7, 4(3)+3=15 → 4(36)+3=147."
+      },
+      {
+        "icon": "✖️",
+        "label": "2. Uji Kuadrat / Kali:",
+        "text": "Jika lonjakan besar, uji n² ± kn! Misal Q39: A²+3A (10²+30=130); Q40: a²+b=c."
+      },
+      {
+        "icon": "📦",
+        "label": "3. Uji Kotak 2×2 / 3×3:",
+        "text": "Cek operasi baris, kolom, atau diagonal (kali silang / jumlah tetap)."
+      }
+    ],
+    "sectionBTitle": "B. Strategi Penalaran Analitis & Figural Matriks 3×3",
+    "sectionBIntro": "Dengan teknik sketsa 10 detik, soal analitis meja bundar, urutan film/batuan, optimasi biaya paket, dan figural 3×3 bisa dijawab 100% akurat!",
+    "sectionBSub": "Empat Jurus Pamungkas TIU",
+    "arrowPoints": [
+      {
+        "icon": "🔗",
+        "label": "Analogi Hubungan",
+        "text": "Buat kalimat jembatan yang tepat! MEDIASI : KONFLIK = mediasi menyelesaikan konflik. Gelap-terang (berlawanan) ↔ gas-rem (berlawanan fungsi)."
+      },
+      {
+        "icon": "💰",
+        "label": "Optimasi Paket Murah",
+        "text": "Hitung harga per satuan (Rp/kg) tiap paket terlebih dulu, pilih yang termurah lalu cek batas syarat minimal & maksimal kelebihan!"
+      },
+      {
+        "icon": "🧭",
+        "label": "Sketsa Analitis",
+        "text": "Meja bundar = gambar garis berhadapan (kanan/kiri dilihat MENGHADAP TENGAH). Urutan waktu = gambar panah 'lebih dulu → lebih akhir'."
+      },
+      {
+        "icon": "🧩",
+        "label": "Figural 3×3 & Beda",
+        "text": "Cek aturan Latin Square (tiap baris & kolom WAJIB punya 3 bentuk/warna berbeda), jumlah elemen bertambah +1, serta rotasi 45°/90° searah/berlawanan jarum jam."
+      }
+    ],
+    "wajibHafal": [
+      "Estimasi Pecahan: bulatkan pembilang ke kelipatan penyebut terdekat (557÷31 ≈ 558÷31 = 18), baru kalikan sisanya!",
+      "Persentase Bagian: Selisih % = Selisih Nilai → Nilai Total = (100% / Selisih %) × Selisih Nilai.",
+      "Perbandingan Berbalik Nilai (pekerja/mesin/saluran vs waktu): A₁ × t₁ = A₂ × t₂ (syarat WAJIB: beban kerja/kapasitas SAMA!).",
+      "Kecukupan Data: Cek (1) sendiri dulu, lalu (2) sendiri, baru gabung. Jawaban 'PASTI TIDAK' tetap berarti pernyataan CUKUP!"
+    ],
+    "carcep": "Pada soal kesetaraan perkalian (a×b = c×d), cek angka satuannya dulu! Contoh: 25×32 (ujung 0) vs 20×42 (ujung 0), 24×35 (ujung 0) vs 28×32 (ujung 6 → PASTI SALAH, langsung coret!).",
+    "penting": "Jangan terpaku satu pola di soal Tabel/Deret! Urutkan pengecekan dari: (1) selisih tetap/bertingkat, (2) fungsi linier an+b, (3) kuadrat n²+c, lalu (4) operasi antar-kolom/baris."
+  },
+  "Panduan Skor 5 TKP: Konflik Tim, Layanan Inklusif & Etika Digital": {
+    "pageNum": 30,
+    "subtest": "TKP",
+    "title": "Panduan Skor 5 TKP: Konflik Tim, Layanan Inklusif & Etika Digital",
+    "ribbonTitle": "Panduan Lengkap Skor 5 TKP (7 Tryout)",
+    "icon": "🏆",
+    "ringkasan": "Peta tuntas pola jawaban Skor 5 untuk seluruh 6 aspek TKP di Paket Tryout 1 s.d. 7: Anti-Radikalisme digital, Profesionalisme saat jadwal bentrok/error data, Jejaring Kerja & mediasi konflik, Pelayanan Publik inklusif, serta Sosial Budaya.",
+    "sectionATitle": "A. Anti-Radikalisme Digital, Profesionalisme & Mediasi Tim",
+    "sectionAIntro": "Soal TKP SKD modern (terutama Paket 5, 6, dan 7) sering menyajikan dilema nyata di kantor, kampus, dan media sosial. Gunakan 3 prinsip emas ini untuk selalu mengunci Skor 5!",
+    "clipboards": [
+      {
+        "icon": "🛡️",
+        "title": "Anti-Radikalisme & Hoaks",
+        "text": "Grup gim ekstrem, deepfake AI, poster bansos diskriminatif, atau ajakan aksi anarkis: JANGAN sebar ulang! Simpan bukti digital, edukasi tenang dengan sumber resmi, & lapor admin/keamanan."
+      },
+      {
+        "icon": "💼",
+        "title": "Profesionalisme & Integritas",
+        "text": "Bentrok tugas mendesak vs jadwal lain: koordinasi & sepakati solusi (bukan kabur sepihak). Salah angka tabel / kutipan AI / salah nama sertifikat: SEGERA verifikasi, perbaiki, & infokan transparan!"
+      },
+      {
+        "icon": "🤝",
+        "title": "Jejaring & Mediasi Konflik",
+        "text": "Dua anggota berselisih atau anggota baru dipotong di rapat: jadilah mediator netral, beri giliran bicara setara, & selaraskan pembagian tugas secara adil."
+      }
+    ],
+    "flowLabel": "Formula Mengunci Skor 5 di Setiap Soal TKP:",
+    "flowSteps": [
+      {
+        "icon": "⚡",
+        "label": "1. Proaktif + Terukur:",
+        "text": "Ambil langkah solusi konkret sesuai kewenangan, BUKAN pasif menunggu."
+      },
+      {
+        "icon": "⚖️",
+        "label": "2. Objektif + Taat Aturan:",
+        "text": "Tolak tegas permintaan curang (misal loloskan berkas teman) secara sopan!"
+      },
+      {
+        "icon": "🌈",
+        "label": "3. Empati + Inklusif:",
+        "text": "Utamakan layanan setara bagi disabilitas, lansia, & keberagaman budaya/agama."
+      }
+    ],
+    "sectionBTitle": "B. Pelayanan Publik Inklusif & Kepekaan Sosial Budaya",
+    "sectionBIntro": "Pahami beda tipis Skor 5 (solutif + memberdayakan + ramah) dengan Skor 4 (hanya formalitas atau melempar ke pihak lain).",
+    "sectionBSub": "Empat Kunci Skor 5 Layanan & Budaya",
+    "arrowPoints": [
+      {
+        "icon": "🦻",
+        "label": "Disabilitas & Lansia",
+        "text": "Pengunjung Tuli → gunakan komunikasi tertulis ramah & takarir terverifikasi. Lansia kesulitan HP → dampingi sabar langkah demi langkah tanpa mengeluh!"
+      },
+      {
+        "icon": "📋",
+        "label": "Komplain & Prosedur",
+        "text": "Warga/mahasiswa komplain layanan mandek → dengarkan tenang, cek status proses, & berikan kepastian tindak lanjut (BUKAN menyalahkan sistem/rekan!)."
+      },
+      {
+        "icon": "🚫",
+        "label": "Tolak Nepotisme",
+        "text": "Teman dekat minta berkas beasiswa diloloskan tanpa syarat lengkap → TOLAK dengan sopan, jelaskan prosedur objektif, & bantu arahkan kelengkapan resmi."
+      },
+      {
+        "icon": "🌺",
+        "label": "Hormati Adat & Agama",
+        "text": "Perhatikan pantangan makanan peserta kegiatan, hormati batas privasi perekaman upacara adat desa, serta bantu tetangga lintas agama dengan tulus!"
+      }
+    ],
+    "wajibHafal": [
+      "Skor 5 Anti-Radikalisme: TIDAK menyebarkan konten provokatif/deepfake, kumpulkan bukti, klarifikasi lewat kanal resmi (misal BMKG/instansi), & lapor pihak berwenang.",
+      "Skor 5 Profesionalisme Data/AI: WAJIB verifikasi kutipan AI, perbaiki angka keliru/sertifikat salah nama sebelum atau segera sesudah terbit secara jujur.",
+      "Skor 5 Jejaring Kerja: Bangun kolaborasi saling menguntungkan (bertukar info program, libatkan mitra sejak awal, selesaikan miskomunikasi jadwal dengan cepat).",
+      "Skor 5 Pelayanan Publik & Sosial Budaya: Adil tanpa pilih kasih (anti-nepotisme), ramah pada lansia/disabilitas, dan menghormati pantangan/privasi adat."
+    ],
+    "carcep": "Eliminasi cepat opsi TKP: coret opsi yang (1) emosional/menyalahkan, (2) pasif 'diam saja/menunggu', (3) melanggar aturan demi teman, atau (4) mengerjakan tugas orang lain sampai ia tidak mandiri!",
+    "penting": "Kunci membedakan Skor 5 vs Skor 4 di TKP adalah KELENGKAPAN SOLUSI: opsi Skor 5 menyelesaikan masalah saat itu juga SECARA SOPAN sekaligus memperbaiki sistem/koordinasi agar tidak terulang!"
   }
 };
 
@@ -15664,7 +15898,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 1,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Bela Negara",
     "difficulty": "HOTS",
     "question": "Pada Agresi Militer Belanda lltahun1948, Yogyakarta diduduki dan para pemimpin Republik ditangkap. Namun, pemerintahan Indonesia tetap dilanjutkan melalui Pemerintahan Darurat Republik Indonesia(PDRl). Makna peristiwa tersebut dalamkonteks bela negara adalah...",
     "options": [
@@ -15682,7 +15916,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 2,
     "subtest": "TWK",
-    "topic": "Pilar Negara (UUD NRI 1945)",
+    "topic": "Bela Negara",
     "difficulty": "HOTS",
     "question": "Di media sosial beredar informasi provokatif yang menyudutkankelompok masyarakat dari daerah tertentu dan mulai memicu permusuhan antarkelompok. Tindakan yang palingtepat sebagaibentukbela negara untuk menjagakeutuhan NKRI adalah...",
     "options": [
@@ -15718,7 +15952,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 4,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Pilar Negara (Pancasila)",
     "difficulty": "HOTS",
     "question": "Pemerintah daerahmembuka forum warga sebelum menentukan lokasi fasilitas publik. Namun, keputusan tetap mengikutirencana awal tanpa mempertimbangkan masukan warga. Sikaptersebut bertentangan dengan silakeempat karena...",
     "options": [
@@ -15772,7 +16006,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 7,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Pilar Negara (UUD NRI 1945)",
     "difficulty": "HOTS",
     "question": "Mahkamah Konstitusi membatalkan suatu pasal karena bertentangan dengan Uu D 1945. Masyarakat meminta lembaga tersebut sekaligus menetapkanundang-undang penggantinya. Tindak lanjut melalui perubahan undang-undang yang sesuai kewenangan adalah",
     "options": [
@@ -15790,7 +16024,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 8,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Pilar Negara (UUD NRI 1945)",
     "difficulty": "HOTS",
     "question": "Perhatikan tindakan berikut! 1) Memberikan jaminan sosial kepada warga yang membutuhkan. 2) Memberilkanperlindungankepada warga dari ancamanketakutan. 3) Membantu seseorang keluar dari situasi yang langsung membahayakan nyawa nya. 4)Menyediakan pelayanankesehatan yang layak bagi masyarakat. 5) Menyelamatkan korban bencana yang terjebak agar dapat bertahan hidup. 6) Mengevakuasiwarga darikebocoran gas yang mengancamnyawa. Pasal 28 A UUD NRI Tahun 1945 memuat salah satu jaminan HAM yang berkaitan dengan keberlangsungan hidup manusla. Tindakan yang paling langsung mencerminkanjaminan tersebut ditunjukkan oleh nomor...",
     "options": [
@@ -15808,7 +16042,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 9,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Pilar Negara (UUD NRI 1945)",
     "difficulty": "HOTS",
     "question": "Sebuah undang-undang memerlukan aturan teknis untuk pelaksanaannya. DPR mengusulkan agar rancangan Peraturan Pemerintah disetujuibersama sebelum ditetapkan. Berdasarkan Pasal5 ayat(2) UUD NRl Tahun 1945, tindakanyang tepat adalah...",
     "options": [
@@ -15844,7 +16078,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 11,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Integritas & Anti-Korupsi",
     "difficulty": "HOTS",
     "question": "H. Agus Salim dikenal tetap hidup bersahaja meskipun permah menduduki jabatan penting dalam pemerintahan. Keteladanan tersebut paling tepat diterapkanpejabatmasa kini dansesuai dengannilalintegritas dengancara.",
     "options": [
@@ -15862,7 +16096,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 12,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Integritas & Anti-Korupsi",
     "difficulty": "HOTS",
     "question": "Baharuddin Lopa dikenal tegas menolak pemberian yang berkaitan dengan jabatannya. Bahkan, ketikaseseorangmengisi bensinmobil dinasnya, ia meminta agar pemberian tersebut dikembalikan. Dalam menjalankan tugas, seorang pejabat kemudian mendapat fasilitas gratis dari pihak yang memiliki kepentingan dengan instansinya. Sikap yang paling mencerminkan integritas seperti Baharuddin Lopa adalah...",
     "options": [
@@ -15880,7 +16114,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 13,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Integritas & Anti-Korupsi",
     "difficulty": "HOTS",
     "question": "Seorang kepala instansi mengetahui bahwa salah satu peserta tender adalah perusahaan milikkerabat dekatnya. Tindakan yang paling mencerminkanintegritas dalam menghindarikonfik kepentinganadalah...",
     "options": [
@@ -15898,7 +16132,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 14,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
     "difficulty": "HOTS",
     "question": "Sarekat Islam awalnya berkembang dari kepentingan ekonomi pedagang. kemudian memiliki anggota luas dari berbagai lapisan masyarakat dan terlibat dalam persoalan sosial serta kebangsaan. Perubahan tersebut paling tepat menunjukkan bahwa pergerakan nasional mula...",
     "options": [
@@ -15916,7 +16150,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 15,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
     "difficulty": "HOTS",
     "question": "Menjelang Kongres Pemuda llberbagai organisasi pemuda masih memiliki latarbelakang daerah yang berbeda. PPPl mendorongpara pemudauntukmemperkuat persatuan sebagai satubangsa. Sikaptersebut menunjukkanbahwa gerakan pemuda telah...",
     "options": [
@@ -15934,7 +16168,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 16,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
     "difficulty": "HOTS",
     "question": "Menjelang Proklamasi. para tokohmemilihrumah Laksamana Maeda sebagaitempat merumuskan naskah karena relatif aman. Keputusan tersebut menunjukkanbahwa para tokoh...",
     "options": [
@@ -15952,7 +16186,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 17,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
     "difficulty": "HOTS",
     "question": "Sejumlah komunitas pemuda dari berbagai provinsi bergabung dalam program pemulihan daerah terdampak bencana. Ketika muncul usulan agar bantuan lebih dahulu diberikan kepada daerah asal masing-masing. sebagian peserta memilih menyusun prloritas berdasarkan tingkat kebutuhan tanpa membedakan asal wilayah. Sikap tersebut paling tepat mencerminkan nilai Sumpah Pemuda berupa...",
     "options": [
@@ -15970,7 +16204,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 18,
     "subtest": "TWK",
-    "topic": "Pilar Negara (UUD NRI 1945)",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
     "difficulty": "HOTS",
     "question": "Tim promosi wisata perbatasan diminta memakai sebutan negara tetangga untuk beberapa lokasi Indonesia karena lebih dikenal wisatawan. Sikapyangpaling mencerminkannaslonalisme adalah...",
     "options": [
@@ -15988,7 +16222,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 19,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
     "difficulty": "HOTS",
     "question": "Dalam kepanitiaan tingkat nasional, beberapa anggotalebih memilih bekerja dengan teman dari daerah yang sama. Saat menentukan program, mereka juga cenderung mempertahankan usulan kelompoknya sehingga koordinasi antar tim mulaiterganggu. Tindakan yang paling mencerminkan nasionalisme adalah...",
     "options": [
@@ -16006,7 +16240,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 20,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
     "difficulty": "HOTS",
     "question": "Sebuah komunitas pemuda mengadakan kunjungan ke museum perjuangan untuk mengenal perjalanan bangsa Indonesla. Kegiatan tersebut diharapkan tidak hanya menambah wawasan, tetapijuga memperkuat rasa kebangsaan. Makna yang paling tepat dari kegiatan tersebut dalam menumbuhkan nasionalisme adalah...",
     "options": [
@@ -16042,7 +16276,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 22,
     "subtest": "TWK",
-    "topic": "Pilar Negara (UUD NRI 1945)",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
     "difficulty": "HOTS",
     "question": "Rendi berasal dari daerah berbeda dan beberapa kali salah paham denganrekan kerja karena logat serta kebiasaan komunikasinya. Sikap yang paling mencerminkan nasionalisme adalah...",
     "options": [
@@ -16060,7 +16294,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 23,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
     "difficulty": "HOTS",
     "question": "Dua kelompok pemuda dari lingkungan berbeda terlibat tawuran setelah saling membalas provokasi di media sosial. Setelah situasi mereda, berbagai upaya dilakukan untuk mencegah konfik serupa terulang. Tindakan berikut mencerminkan Bhinneka Tunggal Ika sekaligus sila ke-3 Pancasila, kecuali..",
     "options": [
@@ -16078,7 +16312,7 @@ window.CPNS_QUESTION_BANK = [
     "packageId": "paket-skd41",
     "num": 24,
     "subtest": "TWK",
-    "topic": "Bahasa Indonesia",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
     "difficulty": "HOTS",
     "question": "Warga lokal dan relawan dari berbagai daerah bekerja sama menangani kebakaran hutan. Perbedaan kebiasaan dan cara kerja sempat menimbulkan ketidaksepahaman, tetapi mereka tetap menyesuaikan peran untuk menyelesaikan tugas bersama. Makna Bhinneka Tunggallka yang paling tercermin adalah...",
     "options": [

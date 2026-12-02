@@ -2228,7 +2228,7 @@
           <span>🤝 TKP: <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 166" : "Maks 225"}</strong></span>
           <span>⏱️ Durasi: <strong>${formasi.durationFullMin} Menit</strong></span>
           <a class="cpns-sn-pdf-pill" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
-            📥 PDF Ringkasan Materi
+            📥 PDF Ringkasan (${Object.keys(window.CPNS_STUDY_MATERIALS || {}).length} Hal)
           </a>
           <button type="button" class="cpns-mini-link-btn" onclick="cpnsSetHubTab('formasi')">Ganti Formasi ▸</button>
         </div>
@@ -2829,7 +2829,7 @@
         <div class="cpns-sn-pdf-banner">
           <span>📓 <strong>Smart Notes CPNS 2026/2027 Lengkap</strong> — siap dibaca offline &amp; dicetak!</span>
           <a class="cpns-sn-pdf-btn" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
-            📥 Download PDF Ringkasan Materi
+            📥 Download 1 PDF Lengkap (${Object.keys(materials).length} Hal)
           </a>
         </div>
         <div class="cpns-book-flipper-bar">
@@ -3055,7 +3055,7 @@
           <button type="button" class="cpns-nav-btn" onclick="cpnsGoView('hub')">⬅️ Hub CPNS</button>
           <span class="cpns-hero-pill">📓 SMART NOTES CPNS 2027 (${entries.length} Hal)</span>
           <a class="cpns-sn-pdf-btn" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
-            📥 Download PDF Lengkap
+            📥 Download 1 PDF Lengkap (${allEntries.length} Hal)
           </a>
           ${renderFontBar()}
         </div>
