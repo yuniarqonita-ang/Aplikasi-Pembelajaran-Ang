@@ -11743,21 +11743,21 @@ body.light-theme .cpns-mini-score { background: #e0f2fe !important; color: #0369
 .sn-sheet {
   position: relative;
   display: flex;
-  background-color: #fcfbff;
+  background-color: #ffffff;
   background-image:
     repeating-linear-gradient(
       to bottom,
       transparent 0px,
       transparent 28px,
-      rgba(167, 139, 250, 0.22) 28px,
-      rgba(167, 139, 250, 0.22) 29.5px
+      rgba(203, 213, 225, 0.38) 28px,
+      rgba(203, 213, 225, 0.38) 29px
     );
-  border: 2.5px solid #c4b5fd;
-  border-radius: 26px;
+  border: 2.2px solid #cbd5e1;
+  border-radius: 24px;
   box-shadow:
-    0 18px 42px rgba(15, 23, 42, 0.32),
-    0 4px 0 #ddd6fe;
-  color: #1e1b4b;
+    0 14px 36px rgba(15, 23, 42, 0.24),
+    0 4px 0 #e2e8f0;
+  color: #1e293b;
   overflow: visible;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -11772,9 +11772,9 @@ body.light-theme .cpns-mini-score { background: #e0f2fe !important; color: #0369
 .sn-spiral-rail {
   width: 44px;
   flex-shrink: 0;
-  border-right: 2px solid rgba(196, 181, 253, 0.55);
-  background: linear-gradient(90deg, #ede9fe 0%, rgba(245, 243, 255, 0.4) 100%);
-  border-radius: 23px 0 0 23px;
+  border-right: 2px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 21px 0 0 21px;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
@@ -11981,14 +11981,14 @@ body.light-theme .cpns-mini-score { background: #e0f2fe !important; color: #0369
 
 /* Soft Lavender Intro Callout Bubble */
 .sn-intro-bubble {
-  background: rgba(243, 232, 255, 0.82);
-  border: 2px solid #c4b5fd;
-  border-radius: 18px;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
   padding: 10px 18px;
   font-size: 0.93rem;
   font-weight: 700;
   line-height: 1.55;
-  color: #1e1b4b;
+  color: #1e293b;
   margin-bottom: 18px;
 }
 
@@ -12254,16 +12254,53 @@ body.light-theme .cpns-mini-score { background: #e0f2fe !important; color: #0369
   filter: drop-shadow(0 3px 6px rgba(245, 158, 11, 0.35));
 }
 
-/* Bottom Dashed Pink "Penting!" Warning Box */
+/* Full Wajib Hafal & Trik Cepat Box inside Smart Notes Sheet */
+.sn-hafal-full-box {
+  background: #f8fafc;
+  border: 2px solid #86efac;
+  border-left: 5px solid #059669;
+  border-radius: 16px;
+  padding: 12px 16px;
+  color: #0f172a;
+}
+.sn-hafal-head {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #065f46;
+  margin-bottom: 6px;
+}
+.sn-hafal-ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #1e293b;
+  font-weight: 600;
+}
+.sn-hafal-ul li {
+  margin-bottom: 4px;
+}
+.sn-carcep-strip {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #fefce8;
+  border: 1.5px solid #facc15;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #713f12;
+  font-weight: 700;
+}
+
+/* Bottom Dashed "Penting!" Warning Box */
 .sn-penting-box {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #fff5f9;
-  border: 2.5px dashed #ec4899;
-  border-radius: 20px;
+  background: #ffffff;
+  border: 2.2px dashed #f59e0b;
+  border-radius: 18px;
   padding: 12px 18px;
-  box-shadow: inset 0 0 0 3px rgba(251, 207, 232, 0.35);
 }
 .sn-penting-left {
   display: flex;

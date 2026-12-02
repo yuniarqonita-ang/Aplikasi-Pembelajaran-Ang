@@ -1940,6 +1940,23 @@
             </div>
           </div>
 
+          <!-- FULL WAJIB HAFAL & TRIK CEPAT (CARCEP) — TANPA INFORMASI YANG DIPOTONG! -->
+          ${((mat.wajibHafal && mat.wajibHafal.length) || mat.carcep) ? `
+            <div class="sn-hafal-full-box">
+              ${(mat.wajibHafal && mat.wajibHafal.length) ? `
+                <div class="sn-hafal-head">📌 Poin Wajib Hafal &amp; Penjelasan Mendalam:</div>
+                <ul class="sn-hafal-ul">
+                  ${mat.wajibHafal.map(pt => `<li>${highlightCriticalWords(pt)}</li>`).join("")}
+                </ul>
+              ` : ""}
+              ${mat.carcep ? `
+                <div class="sn-carcep-strip">
+                  <strong>⚡ Trik Cepat (Carcep):</strong> ${highlightCriticalWords(mat.carcep)}
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
+
           <!-- BOTTOM DASHED PINK "PENTING!" WARNING BOX -->
           <div class="sn-penting-box">
             <div class="sn-penting-left">

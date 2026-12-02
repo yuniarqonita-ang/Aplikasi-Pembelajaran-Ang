@@ -204,9 +204,9 @@ def load_cpns_data():
 # =========================================================================
 def build_smart_notes_html(mats, pkgs):
     ordered = sorted(mats.items(), key=lambda kv: kv[1].get("pageNum", 99))
-    clip_colors = ["blue", "pink", "green"]
+    clip_colors = ["blue", "amber", "green"]
     flow_colors = ["yellow", "blue", "green"]
-    row_colors = ["purple", "pink", "green", "sky"]
+    row_colors = ["sky", "indigo", "green", "amber"]
     spiral_rings = "".join('<span class="sn-coil-ring"></span>' for _ in range(13))
 
     pages_html = []
@@ -216,14 +216,23 @@ def build_smart_notes_html(mats, pkgs):
         pnum = mat.get("pageNum", 1)
         ribbon_title = mat.get("ribbonTitle") or mat.get("title") or topic_key
         sec_a_title = mat.get("sectionATitle") or "A. Ringkasan Inti & Konsep Kunci"
-        sec_a_intro = mat.get("sectionAIntro") or mat.get("ringkasan") or ""
+        sec_a_intro = mat.get("sectionAIntro") or ""
+        ringkasan = mat.get("ringkasan") or ""
+        # Combine ringkasan + sectionAIntro if both exist and are distinct so ZERO info is dropped!
+        if ringkasan and sec_a_intro and ringkasan[:35].lower() != sec_a_intro[:35].lower():
+            full_intro_a = f"{ringkasan} {sec_a_intro}"
+        else:
+            full_intro_a = sec_a_intro or ringkasan
+
         clips = mat.get("clipboards") or []
         flow_lbl = mat.get("flowLabel") or "Contoh Penerapan:"
         flows = mat.get("flowSteps") or []
         sec_b_title = mat.get("sectionBTitle") or "B. Poin Wajib Hafal & Trik Cepat"
-        sec_b_intro = mat.get("sectionBIntro") or mat.get("carcep") or ""
+        sec_b_intro = mat.get("sectionBIntro") or ""
         sec_b_sub = mat.get("sectionBSub") or "Empat Poin Wajib Hafal"
         arrows = mat.get("arrowPoints") or []
+        hafalan = mat.get("wajibHafal") or []
+        carcep = mat.get("carcep") or ""
         penting_txt = mat.get("penting") or mat.get("jebakan") or ""
 
         clips_html = "".join(
@@ -261,6 +270,16 @@ def build_smart_notes_html(mats, pkgs):
             for i, a in enumerate(arrows[:4])
         )
 
+        hafal_ul = "".join(f'<li>{highlight_critical(h)}</li>' for h in hafalan)
+        hafal_block = ""
+        if hafalan or carcep:
+            hafal_block = f'''
+              <div class="sn-hafal-full-box">
+                {f'<div class="sn-hafal-head">📌 Poin Wajib Hafal &amp; Penjelasan Mendalam:</div><ul class="sn-hafal-ul">{hafal_ul}</ul>' if hafalan else ''}
+                {f'<div class="sn-carcep-strip"><strong>⚡ Trik Cepat (Carcep):</strong> {highlight_critical(carcep)}</div>' if carcep else ''}
+              </div>
+            '''
+
         pages_html.append(f'''
           <section class="sn-pdf-page">
             <article class="sn-sheet sn-sub-{sub_l}">
@@ -292,7 +311,7 @@ def build_smart_notes_html(mats, pkgs):
                     <span class="sn-sec-pill">{esc(sec_a_title)}</span>
                     <span class="sn-rays">彡</span>
                   </div>
-                  <div class="sn-intro-bubble">{esc(sec_a_intro)}</div>
+                  <div class="sn-intro-bubble">{esc(full_intro_a)}</div>
                   <div class="sn-clipboards-grid">{clips_html}</div>
                   {f'<div class="sn-flow-wrap"><div class="sn-flow-tag">{esc(flow_lbl)}</div><div class="sn-flow-row">{flow_html}</div></div>' if flow_html else ''}
                 </div>
@@ -319,6 +338,9 @@ def build_smart_notes_html(mats, pkgs):
                   </div>
                 </div>
 
+                <!-- FULL WAJIB HAFAL & CARCEP (100% MATERI LENGKAP!) -->
+                {hafal_block}
+
                 <!-- BOTTOM PENTING! BOX -->
                 <div class="sn-penting-box">
                   <div class="sn-penting-left">
@@ -333,7 +355,6 @@ def build_smart_notes_html(mats, pkgs):
           </section>
         ''')
 
-    # Build cute spiral cover page matching the exact same Smart Notes aesthetic!
     toc_items = "".join(
         f'<div class="toc-chip"><span class="toc-hal">Hal. {m.get("pageNum",i+1)}</span><span class="toc-sub sub-{m["subtest"].lower()}">{m["subtest"]}</span><span class="toc-txt">{esc(m.get("ribbonTitle") or k)}</span></div>'
         for i, (k, m) in enumerate(ordered)
@@ -347,24 +368,24 @@ def build_smart_notes_html(mats, pkgs):
 <style>
   @page {{
     size: A4;
-    margin: 7mm 7mm 7mm 9mm;
+    margin: 6mm 7mm 6mm 8mm;
   }}
   * {{ box-sizing: border-box; }}
   body {{
     font-family: 'Segoe UI', 'Trebuchet MS', Arial, sans-serif;
-    color: #1e1b4b;
+    color: #0f172a;
     margin: 0;
     background: #ffffff;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }}
 
-  /* SPIRAL NOTEBOOK PAGE WRAPPER (EXACT 1 A4 PAGE PER SHEET!) */
+  /* PURE WHITE SPIRAL NOTEBOOK PAGE — SNUG, DENSE, ZERO AWKWARD EMPTY GAPS! */
   .sn-pdf-page {{
     page-break-after: always;
-    height: 282mm;
-    max-height: 282mm;
-    padding-left: 4mm;
+    height: 284mm;
+    max-height: 284mm;
+    padding-left: 3.5mm;
     display: flex;
     align-items: stretch;
   }}
@@ -375,63 +396,62 @@ def build_smart_notes_html(mats, pkgs):
     display: flex;
     width: 100%;
     height: 100%;
-    background-color: #fcfbff;
+    background-color: #ffffff;
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0px,
-      transparent 23px,
-      rgba(167, 139, 250, 0.20) 23px,
-      rgba(167, 139, 250, 0.20) 24px
+      transparent 22px,
+      rgba(203, 213, 225, 0.36) 22px,
+      rgba(203, 213, 225, 0.36) 23px
     );
-    border: 2.2px solid #c4b5fd;
-    border-radius: 22px;
-    box-shadow: 0 3px 0 #ddd6fe;
-    color: #1e1b4b;
+    border: 1.8px solid #cbd5e1;
+    border-radius: 20px;
+    color: #0f172a;
     overflow: visible;
   }}
 
-  /* LEFT SPIRAL BINDER COIL RAIL */
+  /* LEFT SPIRAL BINDER COIL RAIL (CRISP NEUTRAL WHITE-SLATE + PURPLE RINGS!) */
   .sn-spiral-rail {{
-    width: 34px;
+    width: 30px;
     flex-shrink: 0;
-    border-right: 1.8px solid rgba(196, 181, 253, 0.55);
-    background: linear-gradient(90deg, #ede9fe 0%, rgba(245, 243, 255, 0.4) 100%);
-    border-radius: 19px 0 0 19px;
+    border-right: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 18px 0 0 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
     align-items: center;
-    padding: 14px 0;
+    padding: 12px 0;
     position: relative;
   }}
   .sn-coil-ring {{
     position: relative;
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
-    background: #ddd6fe;
-    border: 1.8px solid #8b5cf6;
+    background: #e2e8f0;
+    border: 1.6px solid #6366f1;
   }}
   .sn-coil-ring::before {{
     content: "";
     position: absolute;
-    left: -14px;
+    left: -13px;
     top: 1.5px;
-    width: 20px;
-    height: 7.5px;
+    width: 19px;
+    height: 7px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #ffffff 0%, #c4b5fd 55%, #7c3aed 100%);
-    border: 1.4px solid #4c1d95;
+    background: linear-gradient(180deg, #ffffff 0%, #c7d2fe 55%, #4f46e5 100%);
+    border: 1.3px solid #312e81;
   }}
 
   .sn-page-body {{
     flex: 1;
     min-width: 0;
-    padding: 12px 16px 13px 14px;
+    padding: 12px 15px 12px 13px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    gap: 9px;
   }}
 
   /* TOP BAR */
@@ -439,18 +459,18 @@ def build_smart_notes_html(mats, pkgs):
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 8px;
+    gap: 7px;
   }}
   .sn-top-left, .sn-top-right {{
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
     flex-shrink: 0;
   }}
   .sn-emblem-svg, .sn-flag-svg {{
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
   }}
   .sn-top-center {{
     flex: 1;
@@ -458,170 +478,167 @@ def build_smart_notes_html(mats, pkgs):
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 7px;
+    gap: 5px;
   }}
   .sn-pills-row {{
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
   }}
   .sn-pill-brand {{
-    background: linear-gradient(135deg, #6d28d9, #7c3aed);
+    background: linear-gradient(135deg, #4338ca, #6d28d9);
     color: #ffffff;
     font-weight: 900;
-    font-size: 8.5pt;
+    font-size: 7.8pt;
     letter-spacing: 0.4px;
-    padding: 3.5px 13px;
+    padding: 2.5px 11px;
     border-radius: 999px;
-    border: 1.8px solid #4c1d95;
-    box-shadow: 0 2px 0 #4c1d95;
+    border: 1.5px solid #312e81;
   }}
   .sn-pill-sub {{
     color: #ffffff;
     font-weight: 900;
-    font-size: 8.5pt;
+    font-size: 7.8pt;
     letter-spacing: 0.4px;
-    padding: 3.5px 13px;
+    padding: 2.5px 11px;
     border-radius: 999px;
-    border: 1.8px solid #1e1b4b;
-    box-shadow: 0 2px 0 rgba(30, 27, 75, 0.35);
+    border: 1.5px solid #0f172a;
   }}
-  .sn-pill-twk {{ background: linear-gradient(135deg, #e11d48, #be123c); }}
+  .sn-pill-twk {{ background: linear-gradient(135deg, #dc2626, #be123c); }}
   .sn-pill-tiu {{ background: linear-gradient(135deg, #2563eb, #0284c7); }}
   .sn-pill-tkp {{ background: linear-gradient(135deg, #059669, #047857); }}
   .sn-page-tag {{
     background: #ffffff;
-    color: #4c1d95;
-    border: 1.8px solid #8b5cf6;
+    color: #312e81;
+    border: 1.6px solid #6366f1;
     border-radius: 999px;
-    padding: 2px 10px;
-    font-size: 8pt;
+    padding: 1.5px 9px;
+    font-size: 7.6pt;
     font-weight: 900;
-    box-shadow: 0 1.5px 0 #ddd6fe;
     white-space: nowrap;
   }}
 
-  /* LAVENDER RIBBON BANNER */
+  /* CRISP INDIGO-LAVENDER RIBBON BANNER */
   .sn-ribbon-wrap {{
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 6px;
     width: 100%;
   }}
   .sn-sparkle {{
     color: #eab308;
-    font-size: 13pt;
+    font-size: 11.5pt;
     line-height: 1;
     flex-shrink: 0;
   }}
   .sn-ribbon-banner {{
     margin: 0;
-    background: linear-gradient(180deg, #e8dbff 0%, #d4baff 100%);
-    color: #1e1038;
-    border: 2.2px solid #4c1d95;
-    border-radius: 16px;
-    padding: 6px 20px;
-    font-size: 13.5pt;
+    background: linear-gradient(180deg, #e0e7ff 0%, #c7d2fe 100%);
+    color: #1e1b4b;
+    border: 2px solid #4338ca;
+    border-radius: 14px;
+    padding: 4.5px 16px;
+    font-size: 12pt;
     font-weight: 900;
     text-align: center;
-    box-shadow: 0 3px 0 #a78bfa;
-    line-height: 1.2;
+    box-shadow: 0 2.5px 0 #a5b4fc;
+    line-height: 1.18;
   }}
 
   /* SECTION PILLS */
   .sn-sec-pill-row {{
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 6px;
+    gap: 5px;
+    margin-bottom: 4px;
   }}
   .sn-sec-pill-row.center {{ justify-content: center; }}
   .sn-sec-pill {{
     display: inline-block;
     background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
-    color: #1e1038;
-    border: 2px solid #2e1065;
+    color: #1e1b4b;
+    border: 1.7px solid #1e1b4b;
     border-radius: 999px;
-    padding: 4px 16px;
-    font-size: 9.8pt;
+    padding: 2.5px 13px;
+    font-size: 8.8pt;
     font-weight: 900;
-    box-shadow: 0 2px 0 rgba(245, 158, 11, 0.45);
+    box-shadow: 0 1.5px 0 rgba(245, 158, 11, 0.45);
   }}
   .sn-rays {{
-    color: #1e1038;
-    font-size: 11pt;
+    color: #334155;
+    font-size: 9.5pt;
     font-weight: 900;
     line-height: 1;
   }}
   .sn-rays.left {{ transform: scaleX(-1); }}
 
-  /* INTRO BUBBLE */
+  /* INTRO BUBBLE (CRISP SOFT SKY-WHITE — ZERO PINKY!) */
   .sn-intro-bubble {{
-    background: rgba(243, 232, 255, 0.86);
-    border: 1.6px solid #c4b5fd;
-    border-radius: 14px;
-    padding: 7px 13px;
-    font-size: 8.6pt;
+    background: #f8fafc;
+    border: 1.4px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 6.5px 11px;
+    font-size: 8.2pt;
     font-weight: 600;
-    line-height: 1.42;
-    color: #1e1b4b;
-    margin-bottom: 13px;
+    line-height: 1.4;
+    color: #1e293b;
+    margin-bottom: 11px;
   }}
 
-  /* 3 CLIPBOARD CARDS */
+  /* 3 PASTEL CLIPBOARD CARDS (BLUE / AMBER / GREEN — CLEAN WHITE HARMONY!) */
   .sn-clipboards-grid {{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 9px;
+    margin-bottom: 8px;
   }}
   .sn-clip-card {{
     position: relative;
-    border-radius: 16px;
-    padding: 15px 10px 26px;
+    border-radius: 13px;
+    padding: 13px 9px 22px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
   }}
-  .sn-clip-card.clip-blue  {{ background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%); border: 2px solid #60a5fa; }}
-  .sn-clip-card.clip-pink  {{ background: linear-gradient(180deg, #fce7f3 0%, #fff1f7 100%); border: 2px solid #f472b6; }}
-  .sn-clip-card.clip-green {{ background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 100%); border: 2px solid #4ade80; }}
+  .sn-clip-card.clip-blue  {{ background: #f0f9ff; border: 1.8px solid #38bdf8; }}
+  .sn-clip-card.clip-amber {{ background: #fffbeb; border: 1.8px solid #fbbf24; }}
+  .sn-clip-card.clip-green {{ background: #f0fdf4; border: 1.8px solid #4ade80; }}
   .sn-clip-top {{
     position: absolute;
-    top: -11px;
+    top: -10px;
     left: 50%;
     transform: translateX(-50%);
   }}
-  .sn-clip-svg {{ width: 46px; height: 18px; }}
+  .sn-clip-svg {{ width: 42px; height: 16px; }}
   .sn-clip-title-pill {{
     display: inline-block;
     font-weight: 900;
-    font-size: 8.8pt;
-    color: #1e1b4b;
+    font-size: 8.4pt;
+    color: #0f172a;
     padding: 2.5px 9px;
-    border-radius: 9px;
+    border-radius: 8px;
     margin-bottom: 5px;
     line-height: 1.2;
   }}
   .clip-blue .sn-clip-title-pill  {{ background: #bae6fd; }}
-  .clip-pink .sn-clip-title-pill  {{ background: #fbcfe8; }}
+  .clip-amber .sn-clip-title-pill {{ background: #fde68a; }}
   .clip-green .sn-clip-title-pill {{ background: #bbf7d0; }}
   .sn-clip-text {{
     margin: 0;
-    font-size: 8pt;
-    line-height: 1.4;
+    font-size: 7.75pt;
+    line-height: 1.38;
     color: #1e293b;
     font-weight: 600;
     text-align: left;
   }}
   .sn-clip-corner-icon {{
     position: absolute;
-    right: 8px;
-    bottom: 6px;
-    font-size: 13.5pt;
+    right: 7px;
+    bottom: 5px;
+    font-size: 12pt;
     line-height: 1;
   }}
 
@@ -629,12 +646,12 @@ def build_smart_notes_html(mats, pkgs):
   .sn-flow-wrap {{ display: flex; flex-direction: column; gap: 5px; }}
   .sn-flow-tag {{
     align-self: flex-start;
-    background: linear-gradient(135deg, #fbcfe8, #f9a8d4);
-    color: #500724;
-    border: 1.6px solid #db2777;
-    border-radius: 8px 14px 14px 8px;
-    padding: 2.5px 12px;
-    font-size: 8pt;
+    background: #e0f2fe;
+    color: #0c4a6e;
+    border: 1.5px solid #0284c7;
+    border-radius: 7px 12px 12px 7px;
+    padding: 2.5px 11px;
+    font-size: 7.8pt;
     font-weight: 900;
   }}
   .sn-flow-row {{ display: flex; align-items: center; gap: 6px; }}
@@ -643,223 +660,279 @@ def build_smart_notes_html(mats, pkgs):
     min-width: 0;
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 7px 9px;
-    border-radius: 13px;
+    gap: 6px;
+    padding: 6.5px 8.5px;
+    border-radius: 10px;
   }}
-  .sn-flow-box.flow-yellow {{ background: #fff9db; border: 1.8px solid #f59e0b; }}
-  .sn-flow-box.flow-blue   {{ background: #e3f4ff; border: 1.8px solid #38bdf8; }}
-  .sn-flow-box.flow-green  {{ background: #e7fae4; border: 1.8px solid #4ade80; }}
-  .sn-flow-ico {{ font-size: 13pt; flex-shrink: 0; }}
-  .sn-flow-txt {{ display: flex; flex-direction: column; font-size: 7.7pt; line-height: 1.32; color: #1e293b; }}
+  .sn-flow-box.flow-yellow {{ background: #fefce8; border: 1.5px solid #eab308; }}
+  .sn-flow-box.flow-blue   {{ background: #f0f9ff; border: 1.5px solid #38bdf8; }}
+  .sn-flow-box.flow-green  {{ background: #f0fdf4; border: 1.5px solid #4ade80; }}
+  .sn-flow-ico {{ font-size: 12pt; flex-shrink: 0; }}
+  .sn-flow-txt {{ display: flex; flex-direction: column; font-size: 7.55pt; line-height: 1.32; color: #1e293b; }}
   .sn-flow-txt strong {{ color: #0f172a; font-weight: 800; }}
-  .sn-flow-arrow {{ color: #1e1b4b; font-size: 11.5pt; font-weight: 900; flex-shrink: 0; }}
+  .sn-flow-arrow {{ color: #334155; font-size: 10.5pt; font-weight: 900; flex-shrink: 0; }}
 
   /* DIVIDER */
   .sn-divider {{
-    height: 2.5px;
+    height: 2px;
     border-radius: 999px;
-    background: linear-gradient(90deg, transparent 0%, #c084fc 15%, #a855f7 50%, #c084fc 85%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, #94a3b8 15%, #6366f1 50%, #94a3b8 85%, transparent 100%);
+    margin: 1px 0;
   }}
 
   /* SECTION B */
   .sn-secb-intro-row {{
     display: flex;
     align-items: center;
-    gap: 11px;
-    margin-bottom: 8px;
+    gap: 10px;
+    margin-bottom: 6px;
   }}
-  .sn-books-svg {{ width: 54px; height: 52px; flex-shrink: 0; }}
+  .sn-books-svg {{ width: 46px; height: 44px; flex-shrink: 0; }}
   .sn-secb-intro-text {{ flex: 1; min-width: 0; }}
   .sn-secb-intro-text p {{
-    margin: 0 0 5px;
-    font-size: 8.4pt;
-    line-height: 1.4;
+    margin: 0 0 4px;
+    font-size: 8.05pt;
+    line-height: 1.38;
     color: #1e293b;
     font-weight: 600;
   }}
   .sn-sub-lavender-pill {{
     display: inline-block;
-    background: linear-gradient(135deg, #e9d5ff, #ddd6fe);
-    color: #3b0764;
-    border: 1.6px solid #a855f7;
+    background: #eef2ff;
+    color: #312e81;
+    border: 1.4px solid #6366f1;
     border-radius: 999px;
-    padding: 2.5px 13px;
-    font-size: 8.2pt;
+    padding: 2px 12px;
+    font-size: 7.8pt;
     font-weight: 900;
   }}
 
-  /* ARROW ROWS */
+  /* ARROW ROWS (CLEAN CRISP WHITE-FRIENDLY PASTELS!) */
   .sn-arrow-area {{
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
   }}
   .sn-arrow-rows {{
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 6.5px;
+    gap: 5.5px;
   }}
   .sn-arrow-row {{
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6.5px 11px;
-    border-radius: 14px;
-    border: 1.6px solid;
+    gap: 7px;
+    padding: 5.5px 10px;
+    border-radius: 11px;
+    border: 1.4px solid;
   }}
-  .sn-arrow-row.row-purple {{ background: #f3f0ff; border-color: #c4b5fd; }}
-  .sn-arrow-row.row-pink   {{ background: #fff0f6; border-color: #f9a8d4; }}
-  .sn-arrow-row.row-green  {{ background: #f0fdf4; border-color: #86efac; }}
   .sn-arrow-row.row-sky    {{ background: #f0f9ff; border-color: #7dd3fc; }}
+  .sn-arrow-row.row-indigo {{ background: #eef2ff; border-color: #a5b4fc; }}
+  .sn-arrow-row.row-green  {{ background: #f0fdf4; border-color: #86efac; }}
+  .sn-arrow-row.row-amber  {{ background: #fffbeb; border-color: #fcd34d; }}
   .sn-row-ico {{
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: #ffffff;
-    border: 1.6px solid #4c1d95;
+    border: 1.4px solid #312e81;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 10pt;
+    font-size: 9.2pt;
     flex-shrink: 0;
   }}
   .sn-row-pill {{
     display: inline-block;
-    padding: 3px 10px;
+    padding: 2.5px 9px;
     border-radius: 999px;
-    font-size: 8.1pt;
+    font-size: 7.75pt;
     font-weight: 900;
-    color: #1e1b4b;
+    color: #0f172a;
     white-space: nowrap;
     flex-shrink: 0;
-    min-width: 102px;
+    min-width: 100px;
     text-align: center;
   }}
-  .sn-row-pill.pill-purple {{ background: #ddd6fe; }}
-  .sn-row-pill.pill-pink   {{ background: #fbcfe8; }}
-  .sn-row-pill.pill-green  {{ background: #bbf7d0; }}
   .sn-row-pill.pill-sky    {{ background: #bae6fd; }}
-  .sn-row-arrow {{ color: #1e1b4b; font-size: 10.5pt; font-weight: 900; flex-shrink: 0; }}
+  .sn-row-pill.pill-indigo {{ background: #c7d2fe; }}
+  .sn-row-pill.pill-green  {{ background: #bbf7d0; }}
+  .sn-row-pill.pill-amber  {{ background: #fde68a; }}
+  .sn-row-arrow {{ color: #334155; font-size: 9.5pt; font-weight: 900; flex-shrink: 0; }}
   .sn-row-desc {{
     flex: 1;
     min-width: 0;
-    font-size: 8.1pt;
-    line-height: 1.38;
+    font-size: 7.8pt;
+    line-height: 1.35;
     color: #1e293b;
     font-weight: 600;
   }}
   .sn-bulb-wrap {{ flex-shrink: 0; }}
-  .sn-bulb-svg {{ width: 42px; height: 48px; }}
+  .sn-bulb-svg {{ width: 38px; height: 43px; }}
+
+  /* FULL WAJIB HAFAL + CARCEP BOX (100% MATERI UTUH — TIDAK ADA YANG DIKURANGI!) */
+  .sn-hafal-full-box {{
+    background: #f8fafc;
+    border: 1.5px solid #86efac;
+    border-left: 4px solid #059669;
+    border-radius: 11px;
+    padding: 7.5px 11px;
+  }}
+  .sn-hafal-head {{
+    font-size: 8.3pt;
+    font-weight: 900;
+    color: #065f46;
+    margin-bottom: 4px;
+  }}
+  .sn-hafal-ul {{
+    margin: 0;
+    padding-left: 15px;
+    font-size: 7.75pt;
+    line-height: 1.38;
+    color: #0f172a;
+    font-weight: 600;
+  }}
+  .sn-hafal-ul li {{ margin-bottom: 2.5px; }}
+  .sn-carcep-strip {{
+    margin-top: 5px;
+    padding: 5px 9px;
+    background: #fefce8;
+    border: 1.2px solid #facc15;
+    border-radius: 7px;
+    font-size: 7.65pt;
+    line-height: 1.35;
+    color: #713f12;
+    font-weight: 700;
+  }}
 
   /* YELLOW STABILO HIGHLIGHTER */
   .sn-mark {{
     background: #fde047;
     color: #0f172a;
-    padding: 0.5px 4px;
-    border-radius: 4px;
+    padding: 0 3px;
+    border-radius: 3px;
     font-weight: 900;
   }}
 
-  /* BOTTOM PENTING! BOX */
+  /* BOTTOM PENTING! BOX (SNUG RIGHT UNDER HAFALAN — ZERO AWKWARD GAP!) */
   .sn-penting-box {{
+    margin-top: 2px;
     display: flex;
     align-items: center;
-    gap: 11px;
-    background: #fff5f9;
-    border: 2px dashed #ec4899;
-    border-radius: 16px;
-    padding: 9px 14px;
+    gap: 10px;
+    background: #ffffff;
+    border: 2px dashed #f59e0b;
+    border-radius: 13px;
+    padding: 7.5px 12px;
   }}
   .sn-penting-left {{
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
   }}
-  .sn-warn-svg {{ width: 32px; height: 29px; }}
+  .sn-warn-svg {{ width: 28px; height: 26px; }}
   .sn-penting-left strong {{
-    font-size: 10pt;
+    font-size: 9.4pt;
     font-weight: 900;
-    color: #1e1038;
+    color: #0f172a;
   }}
   .sn-penting-sep {{
-    width: 2px;
+    width: 1.8px;
     align-self: stretch;
-    background: #9d174d;
-    opacity: 0.4;
+    background: #cbd5e1;
     flex-shrink: 0;
   }}
   .sn-penting-text {{
-    font-size: 8.2pt;
-    line-height: 1.4;
-    color: #1e1b4b;
+    font-size: 7.85pt;
+    line-height: 1.38;
+    color: #1e293b;
     font-weight: 600;
   }}
 
-  /* SPIRAL COVER PAGE */
+  /* SPIRAL COVER PAGE (CRISP PURE WHITE, DENSE, ZERO BLANK GAP!) */
   .cover-sheet .sn-page-body {{
-    justify-content: space-between;
-    padding: 16px 18px;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 16px 17px;
   }}
   .cover-hero-box {{
     text-align: center;
-    padding: 14px 16px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #ede9fe 0%, #e0f2fe 50%, #fef9c3 100%);
-    border: 2.2px solid #8b5cf6;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 52%, #fefce8 100%);
+    border: 2px solid #6366f1;
   }}
   .cover-hero-box h1 {{
-    margin: 8px 0 6px;
+    margin: 7px 0 6px;
     font-size: 20pt;
     font-weight: 900;
-    color: #2e1065;
+    color: #1e1b4b;
     line-height: 1.2;
   }}
   .cover-hero-box p {{
     margin: 0;
-    font-size: 9pt;
+    font-size: 9.2pt;
     color: #334155;
     font-weight: 600;
+    line-height: 1.45;
   }}
+  .cover-pg-grid {{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }}
+  .cover-pg-card {{
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-top: 3.5px solid #4338ca;
+    border-radius: 10px;
+    padding: 10px 10px;
+    text-align: center;
+  }}
+  .cover-pg-card.twk {{ border-top-color: #dc2626; }}
+  .cover-pg-card.tiu {{ border-top-color: #0284c7; }}
+  .cover-pg-card.tkp {{ border-top-color: #059669; }}
+  .cover-pg-card strong {{ display: block; font-size: 11pt; color: #0f172a; margin-bottom: 2px; }}
+  .cover-pg-card span {{ font-size: 8pt; color: #475569; font-weight: 600; }}
   .toc-grid {{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 5px;
-    margin-top: 8px;
+    gap: 6.5px;
+    margin-top: 6px;
   }}
   .toc-chip {{
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     background: #ffffff;
-    border: 1.4px solid #ddd6fe;
-    border-radius: 9px;
-    padding: 4px 7px;
-    font-size: 7.4pt;
-    color: #1e1b4b;
+    border: 1.3px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6.5px 8px;
+    font-size: 8.1pt;
+    color: #0f172a;
     font-weight: 600;
   }}
   .toc-hal {{
-    background: #ede9fe;
-    color: #4c1d95;
+    background: #eef2ff;
+    color: #312e81;
     font-weight: 900;
-    padding: 1.5px 6px;
+    padding: 2px 7px;
     border-radius: 6px;
     white-space: nowrap;
   }}
   .toc-sub {{
     font-weight: 900;
-    font-size: 6.8pt;
-    padding: 1.5px 5px;
+    font-size: 7.2pt;
+    padding: 2px 6px;
     border-radius: 5px;
     color: #ffffff;
     flex-shrink: 0;
   }}
-  .toc-sub.sub-twk {{ background: #e11d48; }}
-  .toc-sub.sub-tiu {{ background: #2563eb; }}
+  .toc-sub.sub-twk {{ background: #dc2626; }}
+  .toc-sub.sub-tiu {{ background: #0284c7; }}
   .toc-sub.sub-tkp {{ background: #059669; }}
   .toc-txt {{
     overflow: hidden;
@@ -867,19 +940,20 @@ def build_smart_notes_html(mats, pkgs):
     white-space: nowrap;
   }}
   .cover-foot-strip {{
+    margin-top: 6px;
     text-align: center;
-    font-size: 8.3pt;
+    font-size: 8.6pt;
     font-weight: 800;
-    color: #4c1d95;
-    padding: 7px 12px;
-    background: #f5f3ff;
-    border: 1.6px dashed #a855f7;
-    border-radius: 12px;
+    color: #312e81;
+    padding: 9px 12px;
+    background: #f8fafc;
+    border: 1.5px dashed #6366f1;
+    border-radius: 10px;
   }}
 </style>
 </head>
 <body>
-  <!-- COVER SPIRAL NOTEBOOK -->
+  <!-- COVER SPIRAL NOTEBOOK (PUTIH BERSIH, PADAT & INFORMATIF!) -->
   <section class="sn-pdf-page">
     <article class="sn-sheet cover-sheet">
       <div class="sn-spiral-rail">{spiral_rings}</div>
@@ -892,19 +966,25 @@ def build_smart_notes_html(mats, pkgs):
             <span class="sn-pill-sub sn-pill-tkp">TKP</span>
           </div>
           <h1>✦ Buku Pintar Ringkasan Materi SKD CPNS ✦</h1>
-          <p>Edisi Lengkap <strong>{len(ordered)} Halaman Warna-Warni</strong> • Mencakup 100% Materi, Bank Pasal UUD 1945, Rumus Kilat TIU &amp; Pola Skor 5 TKP untuk Seluruh <strong>{len(pkgs)} Paket Tryout (685 Soal)</strong> + Regulasi <strong>KepmenPAN-RB No. 674/2026</strong>!</p>
+          <p>Edisi Lengkap <strong>{len(ordered)} Halaman Utuh (Tanpa Pemotongan Materi!)</strong> • Mencakup 100% Konsep, Bank Pasal UUD 1945, Rumus Kilat TIU, Poin Wajib Hafal, Trik Carcep &amp; Pola Skor 5 TKP untuk Seluruh <strong>{len(pkgs)} Paket Tryout (685 Soal)</strong>!</p>
+        </div>
+
+        <div class="cover-pg-grid">
+          <div class="cover-pg-card twk"><strong>🇮🇩 TWK — 30 Soal</strong><span>PG Umum ≥ 65 • Benar +5, Salah 0</span></div>
+          <div class="cover-pg-card tiu"><strong>🧠 TIU — 35 Soal</strong><span>PG Umum ≥ 80 (Cum Laude ≥ 85)</span></div>
+          <div class="cover-pg-card tkp"><strong>🤝 TKP — 45 Soal</strong><span>PG Umum ≥ 166 • Skala Bobot 1–5</span></div>
         </div>
 
         <div>
-          <div class="sn-sec-pill-row" style="margin-bottom:6px;">
-            <span class="sn-sec-pill">📚 Daftar Isi Lengkap ({len(ordered)} Halaman Siap Hafal)</span>
+          <div class="sn-sec-pill-row" style="margin-bottom:5px;">
+            <span class="sn-sec-pill">📚 Daftar Isi Lengkap ({len(ordered)} Halaman Materi &amp; Hafalan)</span>
             <span class="sn-rays">彡</span>
           </div>
           <div class="toc-grid">{toc_items}</div>
         </div>
 
         <div class="cover-foot-strip">
-          ✨ Akademi Kodi — Studio SKD CPNS 2026/2027 • 1 File PDF Lengkap &amp; Tersinkron Otomatis dengan Aplikasi ✨
+          ✨ Akademi Kodi — Studio SKD CPNS 2026/2027 • Durasi SKD 100 Menit (130 Menit Disabilitas Netra) • KepmenPAN-RB No. 674/2026 ✨
         </div>
       </div>
     </article>
