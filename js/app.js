@@ -29,7 +29,7 @@ window.formatMathFractions = function(text) {
 };
 
 // ===================================================================
-// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v28.0)
+// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v29.0)
 // ===================================================================
 window.forceAppUpdate = async function() {
   if (window.sfx && typeof window.sfx.playSuccess === "function") {
@@ -69,14 +69,14 @@ window.forceAppUpdate = async function() {
       const regs = await navigator.serviceWorker.getRegistrations();
       await Promise.all(regs.map(r => r.unregister()));
     }
-    localStorage.setItem('kodi_app_cache_version', 'v28.0');
+    localStorage.setItem('kodi_app_cache_version', 'v29.0');
     sessionStorage.clear();
   } catch (err) {
     console.warn("Purge cache warning:", err);
   }
 
   setTimeout(() => {
-    window.location.href = window.location.pathname + '?v=20261202-v28.0&t=' + Date.now();
+    window.location.href = window.location.pathname + '?v=20261202-v29.0&t=' + Date.now();
   }, 900);
 };
 
@@ -6138,16 +6138,16 @@ window.addEventListener("DOMContentLoaded", () => {
     if (typeof window.renderPdfStudio === "function") window.renderPdfStudio();
   }, 100);
 
-  // Auto-purge old caches if version is not v28.0
+  // Auto-purge old caches if version is not v29.0
   const lastVer = localStorage.getItem('kodi_app_cache_version');
-  if (lastVer !== 'v28.0') {
-    localStorage.setItem('kodi_app_cache_version', 'v28.0');
+  if (lastVer !== 'v29.0') {
+    localStorage.setItem('kodi_app_cache_version', 'v29.0');
     if ('caches' in window) {
       caches.keys().then(keys => {
-        const oldKeys = keys.filter(k => k !== 'kodi-it-academy-v28.0');
+        const oldKeys = keys.filter(k => k !== 'kodi-it-academy-v29.0');
         if (oldKeys.length > 0) {
           Promise.all(oldKeys.map(k => caches.delete(k))).then(() => {
-            console.log('Old caches purged automatically on startup for v28.0!');
+            console.log('Old caches purged automatically on startup for v29.0!');
           });
         }
       });

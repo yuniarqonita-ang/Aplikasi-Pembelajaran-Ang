@@ -1713,7 +1713,7 @@
             ⚙️ Formasi &amp; Aturan (${formasi.durationFullMin}m)
           </button>
           <button type="button" class="cpns-subtab-btn" onclick="cpnsGoView('materials')">
-            📓 Smart Notes (21 Hal)
+            📓 Smart Notes (${Object.keys(window.CPNS_STUDY_MATERIALS || {}).length} Hal)
           </button>
           <button type="button" class="cpns-subtab-btn ${activeHub === 'history' ? 'active' : ''}" onclick="cpnsSetHubTab('history')">
             📈 Riwayat (${history.length})
@@ -1727,12 +1727,15 @@
       </div>
 
       ${activeHub === "tryout" ? `
-        <!-- PASSING GRADE QUICK STRIP -->
+        <!-- PASSING GRADE & QUICK SMART NOTES PDF STRIP -->
         <div class="cpns-pg-mini-bar">
           <span>🇮🇩 TWK: <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 65" : "Maks 150"}</strong></span>
           <span>🧠 TIU: <strong>${formasi.pgTIU > 0 ? `PG ≥ ${formasi.pgTIU}` : "Kompetitif"}</strong></span>
           <span>🤝 TKP: <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 166" : "Maks 225"}</strong></span>
           <span>⏱️ Durasi: <strong>${formasi.durationFullMin} Menit</strong></span>
+          <a class="cpns-sn-pdf-pill" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
+            📥 PDF Ringkasan Materi
+          </a>
           <button type="button" class="cpns-mini-link-btn" onclick="cpnsSetHubTab('formasi')">Ganti Formasi ▸</button>
         </div>
 
@@ -1775,6 +1778,17 @@
                       <button type="button" class="cpns-sub-pill tiu" onclick="cpnsStartPackage('${pkg.id}', 'TIU')">🧠 TIU (35)</button>
                       <button type="button" class="cpns-sub-pill tkp" onclick="cpnsStartPackage('${pkg.id}', 'TKP')">🤝 TKP (45)</button>
                     </div>
+                  ` : ""}
+
+                  ${pkg.pdfFile ? `
+                    <a class="cpns-pdf-dl-btn" href="${escapeHtml(pkg.pdfFile)}" download>
+                      <span class="cpns-pdf-dl-ico">📥</span>
+                      <span class="cpns-pdf-dl-txt">
+                        <strong>Download PDF Paket Ini</strong>
+                        <small>Soal &amp; Pilihan A–E dulu ➔ Pembahasan Lengkap di Belakang</small>
+                      </span>
+                      <span class="cpns-pdf-dl-tag">PDF</span>
+                    </a>
                   ` : ""}
                 </div>
               </div>
@@ -2267,6 +2281,12 @@
         </div>
       ` : activeTab === "notes" ? `
         <!-- SUB-HALAMAN 2: SMART NOTES PAGE-FLIPPER (1 HALAMAN PER LAYAR — ZERO SCROLL PANJANG!) -->
+        <div class="cpns-sn-pdf-banner">
+          <span>📓 <strong>Smart Notes CPNS 2026/2027 Lengkap</strong> — siap dibaca offline &amp; dicetak!</span>
+          <a class="cpns-sn-pdf-btn" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
+            📥 Download PDF Ringkasan Materi
+          </a>
+        </div>
         <div class="cpns-book-flipper-bar">
           <button type="button" class="cpns-nav-btn" onclick="cpnsSetResultNoteIdx(${noteIdx - 1})" ${noteIdx <= 0 ? 'disabled' : ''}>
             ◀ Materi Sebelumnya
@@ -2413,6 +2433,11 @@
 
                   <div class="rev-explanation">
                     <strong>💡 Pembahasan:</strong> ${escapeHtml(q.explanation)}
+                    ${q.explanationImageSrc ? `
+                      <div class="cpns-diagram-stage cpns-img-stage" style="margin-top: 10px;">
+                        <img src="${escapeHtml(q.explanationImageSrc)}" alt="Ilustrasi Pembahasan" class="cpns-question-img" loading="lazy" />
+                      </div>
+                    ` : ""}
                   </div>
                 </div>
               `;
@@ -2455,21 +2480,29 @@
     const curIdx = Math.max(0, Math.min(entries.length - 1, cpnsState.materialPageIdx || 0));
     const currentEntry = entries[curIdx];
 
+    const allEntries = Object.entries(materials);
+    const cntTWK = allEntries.filter(([, m]) => m.subtest === "TWK").length;
+    const cntTIU = allEntries.filter(([, m]) => m.subtest === "TIU").length;
+    const cntTKP = allEntries.filter(([, m]) => m.subtest === "TKP").length;
+
     return `
       <div class="cpns-app-top-card">
         <div class="cpns-result-topbar" style="margin-bottom: 10px;">
           <button type="button" class="cpns-nav-btn" onclick="cpnsGoView('hub')">⬅️ Hub CPNS</button>
           <span class="cpns-hero-pill">📓 SMART NOTES CPNS 2027 (${entries.length} Hal)</span>
+          <a class="cpns-sn-pdf-btn" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
+            📥 Download PDF Lengkap
+          </a>
           ${renderFontBar()}
         </div>
 
         <div class="cpns-mat-toolbar">
           <div class="cpns-mat-filter-pills">
             ${[
-              { k: "all", lbl: "🌈 Semua (21)" },
-              { k: "TWK", lbl: "🇮🇩 TWK (8)" },
-              { k: "TIU", lbl: "🧠 TIU (7)" },
-              { k: "TKP", lbl: "🤝 TKP (6)" }
+              { k: "all", lbl: `🌈 Semua (${allEntries.length})` },
+              { k: "TWK", lbl: `🇮🇩 TWK (${cntTWK})` },
+              { k: "TIU", lbl: `🧠 TIU (${cntTIU})` },
+              { k: "TKP", lbl: `🤝 TKP (${cntTKP})` }
             ].map(p => `
               <button type="button" class="cpns-rev-pill ${subF === p.k ? 'active' : ''}" onclick="cpnsSetMaterialFilter('${p.k}')">
                 ${p.lbl}

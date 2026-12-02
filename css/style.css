@@ -14359,6 +14359,124 @@ body.light-theme .pdf-tool-tab.active small {
   }
 }
 
+/* ===================================================================
+   SECTION 16: CPNS DOWNLOADABLE PDF BUTTONS (TRYOUT + SMART NOTES)
+   =================================================================== */
+.cpns-pdf-dl-btn {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  background: linear-gradient(135deg, rgba(4, 120, 87, 0.28), rgba(15, 118, 110, 0.35));
+  border: 1.5px solid #34d399;
+  color: #ecfdf5 !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.cpns-pdf-dl-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+}
+.cpns-pdf-dl-ico {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+.cpns-pdf-dl-txt {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.cpns-pdf-dl-txt strong {
+  font-size: 0.86rem;
+  color: #ffffff !important;
+}
+.cpns-pdf-dl-txt small {
+  font-size: 0.72rem;
+  color: #d1fae5 !important;
+  margin-top: 2px;
+}
+.cpns-pdf-dl-tag {
+  background: #047857;
+  color: #ffffff !important;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 8px;
+  letter-spacing: 0.4px;
+  flex-shrink: 0;
+}
+
+.cpns-sn-pdf-btn,
+.cpns-sn-pdf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  background: linear-gradient(135deg, #047857, #0f766e) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #065f46 !important;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+  transition: transform 0.15s ease;
+}
+.cpns-sn-pdf-pill {
+  padding: 5px 11px;
+  font-size: 0.78rem;
+}
+.cpns-sn-pdf-btn:hover,
+.cpns-sn-pdf-pill:hover {
+  transform: translateY(-1px);
+  color: #ffffff !important;
+}
+
+.cpns-sn-pdf-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  color: #f8fafc;
+  font-size: 0.86rem;
+}
+
+/* Light Mode High-Contrast Overrides for CPNS PDF Download Controls */
+body.light-theme .cpns-pdf-dl-btn {
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5) !important;
+  border: 1.5px solid #059669 !important;
+  color: #064e3b !important;
+}
+body.light-theme .cpns-pdf-dl-txt strong {
+  color: #064e3b !important;
+}
+body.light-theme .cpns-pdf-dl-txt small {
+  color: #065f46 !important;
+}
+body.light-theme .cpns-pdf-dl-tag {
+  background: #047857 !important;
+  color: #ffffff !important;
+}
+body.light-theme .cpns-sn-pdf-banner {
+  background: linear-gradient(135deg, #ecfdf5, #e0f2fe) !important;
+  border-color: #10b981 !important;
+  color: #0f172a !important;
+}
+body.light-theme .cpns-sn-pdf-banner strong {
+  color: #065f46 !important;
+}
+
+
 
 
 

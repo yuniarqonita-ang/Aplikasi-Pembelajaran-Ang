@@ -2,8 +2,9 @@
    CPNS_DATA.JS - Bank Soal & Pustaka Materi SKD CPNS 2026/2027
    Sumber: 28_29_30 Arsip Latihan Soal CPNS 2026 (330 Soal) +
            Sukses CPNS 2026/2027 JadiASN (25 Soal + Rangkuman & Carcep) +
-           Try Out SKD 39 Terurut 1-110 (110 Soal + Tabel & Figural)
-   Total: 465 Soal HOTS Tervalidasi + 21 Modul Materi Warna-Warni
+           Try Out SKD 39 Terurut 1-110 (110 Soal + Tabel & Figural) +
+           Try Out SKD 40 Lengkap 1-110 (110 Soal + Tabel, Figural & BerAKHLAK)
+   Total: 575 Soal HOTS Tervalidasi + 24 Modul Smart Notes Warna-Warni
    =================================================================== */
 
 window.CPNS_PACKAGES = [
@@ -21,7 +22,8 @@ window.CPNS_PACKAGES = [
       "TIU": 80,
       "TKP": 166
     },
-    "maxScore": 550
+    "maxScore": 550,
+    "pdfFile": "downloads/cpns/Tryout_1_SKD_CPNS_Bab_28_110_Soal.pdf"
   },
   {
     "id": "paket-29",
@@ -37,7 +39,8 @@ window.CPNS_PACKAGES = [
       "TIU": 80,
       "TKP": 166
     },
-    "maxScore": 550
+    "maxScore": 550,
+    "pdfFile": "downloads/cpns/Tryout_2_SKD_CPNS_Bab_29_110_Soal.pdf"
   },
   {
     "id": "paket-30",
@@ -53,7 +56,8 @@ window.CPNS_PACKAGES = [
       "TIU": 80,
       "TKP": 166
     },
-    "maxScore": 550
+    "maxScore": 550,
+    "pdfFile": "downloads/cpns/Tryout_3_SKD_CPNS_Bab_30_110_Soal.pdf"
   },
   {
     "id": "paket-jadasn",
@@ -69,7 +73,8 @@ window.CPNS_PACKAGES = [
       "TIU": 20,
       "TKP": 36
     },
-    "maxScore": 125
+    "maxScore": 125,
+    "pdfFile": "downloads/cpns/Tryout_4_Sukses_CPNS_2026_2027_25_Soal.pdf"
   },
   {
     "id": "paket-skd39",
@@ -85,7 +90,25 @@ window.CPNS_PACKAGES = [
       "TIU": 80,
       "TKP": 166
     },
-    "maxScore": 550
+    "maxScore": 550,
+    "pdfFile": "downloads/cpns/Tryout_5_Try_Out_SKD_39_110_Soal.pdf"
+  },
+  {
+    "id": "paket-skd40",
+    "title": "Paket Tryout 6 — Try Out SKD 40 (Urut 1–110)",
+    "subtitle": "110 Soal HOTS Terbaru TWK, TIU (Kecukupan Data & Figural), TKP BerAKHLAK",
+    "badge": "110 Soal Terbaru 🔥",
+    "color": "linear-gradient(135deg, #be123c, #7c3aed)",
+    "icon": "🔥",
+    "durationFull": 100,
+    "durationMini": 30,
+    "passingGrade": {
+      "TWK": 65,
+      "TIU": 80,
+      "TKP": 166
+    },
+    "maxScore": 550,
+    "pdfFile": "downloads/cpns/Tryout_6_Try_Out_SKD_40_110_Soal.pdf"
   }
 ];
 
@@ -1717,6 +1740,234 @@ window.CPNS_STUDY_MATERIALS = {
       }
     ],
     "penting": "JANGAN membiarkan narasi ekstrem atas nama 'kebebasan berpendapat', dan TIDAK boleh pula main hakim sendiri (sebar screenshot ke medsos publik atau memboikot rekan di depan umum)!"
+  },
+  "Bedah Poin Emas SKD 39–40 (TWK & EYD V)": {
+    "subtest": "TWK",
+    "icon": "📜",
+    "colorTheme": "coral",
+    "title": "Bedah Poin Emas SKD 39–40: Pasal Kunci, Pilar & EYD V",
+    "ringkasan": "Rangkuman intensif materi paling sering keluar di Try Out SKD 39 & SKD 40: pembedaan pasal kewenangan Presiden & BPK, penerapan Pancasila berbasis kasus nyata, keteladanan tokoh integritas, serta jebakan EYD V (kata baku, koma konjungsi, huruf kapital geografi).",
+    "wajibHafal": [
+      "Pasal 12 UUD 1945: Presiden menyatakan KEADAAN BAHAYA (syarat & akibat ditetapkan UU). Bedakan dgn Pasal 10 (kekuasaan tertinggi TNI), Pasal 11(1) (perang/perdamaian dgn persetujuan DPR), Pasal 22(1) (Perppu), & Pasal 30(2) (Sishankamrata)!",
+      "Pasal 23E UUD 1945: BPK bertugas MEMERIKSA pengelolaan & tanggung jawab keuangan negara secara bebas & mandiri, lalu MELAPORKAN hasil ke DPR/DPD/DPRD (bukan mengambil alih anggaran atau menjatuhkan pidana!).",
+      "Pasal 1 ayat (3) (Negara Hukum) & Pasal 27 ayat (3) (Bela Negara): Partisipasi warga aktif mengawasi & MELAPORKAN ke aparat berwenang — dilarang main hakim sendiri atau menyidangkan terduga di forum warga!",
+      "Keteladanan Integritas: I Gusti Ngurah Rai (Puputan Margarana = rela berkorban), Dewi Sartika (Sakola Istri = adil & kesetaraan pendidikan), Sultan HB IX (terima tilang tanpa memanfaatkan jabatan), Ki Hadjar Dewantara + Pasal 31(1) (pendidikan = hak seluruh warga).",
+      "EYD V Wajib Hafal: Kata baku = ANALISIS (bukan analisa), MEREK, MILIAR, SURVEI, FONDASI. Wajib KOMA (,) sebelum konjungsi pertentangan 'melainkan, tetapi, sedangkan'. Geografi penunjuk JENIS ditulis huruf kecil: jeruk bali, kacang bogor, bika ambon!"
+    ],
+    "carcep": "Soal Paragraf: Deduktif = gagasan utama di kalimat (1); Ineratif = gagasan utama/solusi inti di TENGAH (kalimat 3). Soal Nasionalisme Global: pilih opsi TERBUKA pada kerja sama/investasi sambil tetap menjaga KENDALI TEKNOLOGI & SDM dalam negeri!",
+    "jebakan": "Jangan tertukar Pasal 10 (panglima tertinggi TNI) dengan Pasal 12 (penetapan keadaan bahaya), dan jangan tertipu mengira 'analisa' atau 'jeruk Bali' itu baku menurut KBBI & EYD V!",
+    "pageNum": 22,
+    "ribbonTitle": "Bedah Poin Emas SKD 39–40 (TWK & EYD V)",
+    "sectionATitle": "A. Pasal Kunci & Kasus Konstitusi SKD 40",
+    "sectionAIntro": "Hafalkan perbedaan tipis antar-pasal UUD NRI 1945 yang sering dijadikan pengecoh dalam soal HOTS terbaru.",
+    "clipboards": [
+      {
+        "title": "Pasal 12 vs 10/11/22",
+        "icon": "⚖️",
+        "text": "Pasal 12 = Presiden nyatakan KEADAAN BAHAYA. Pasal 10 = TNI. Pasal 11(1) = Perang/Perjanjian (+DPR). Pasal 22 = Perppu."
+      },
+      {
+        "title": "Pasal 23E & 1(3)",
+        "icon": "🏛️",
+        "text": "BPK (23E) memeriksa keuangan & lapor ke lembaga perwakilan. Negara Hukum 1(3) = lapor aparat, dilarang sidang warga!"
+      },
+      {
+        "title": "Pancasila & Bela Negara",
+        "icon": "🇮🇩",
+        "text": "Sila 2 = lindungi korban perundungan; Sila 3 = klarifikasi cegah perpecahan; Sila 4 = hormati voting sah; 27(3) = bela negara sesuai profesi."
+      }
+    ],
+    "flowLabel": "Cek Cepat EYD V (Pasti Keluar!):",
+    "flowSteps": [
+      {
+        "icon": "📖",
+        "label": "Kata Baku KBBI:",
+        "text": "analisis, merek, miliar, survei, fondasi."
+      },
+      {
+        "icon": "✒️",
+        "label": "Tanda Koma (,):",
+        "text": "Wajib sebelum 'melainkan, tetapi, sedangkan'."
+      },
+      {
+        "icon": "🍊",
+        "label": "Huruf Kapital:",
+        "text": "Nama jenis = huruf kecil (jeruk bali, bika ambon)."
+      }
+    ],
+    "sectionBTitle": "B. Pola Paragraf & Nasionalisme Progresif",
+    "sectionBIntro": "Pahami cara membedah teks panjang dalam 20 detik serta sikap nasionalisme yang proporsional di era global.",
+    "sectionBSub": "Tiga Kunci Jawab Cepat",
+    "arrowPoints": [
+      {
+        "icon": "🔎",
+        "label": "Deduktif vs Ineratif",
+        "text": "Deduktif = ide pokok di kalimat (1). Ineratif = kalimat (1–2) masalah, kalimat (3) SOLUSI INTI sebagai gagasan utama!"
+      },
+      {
+        "icon": "🤝",
+        "label": "Nasionalisme Global",
+        "text": "Negosiasi investasi asing sambil menjaga hak teknologi, SDM, dan manfaat strategis tetap di Indonesia — bukan menutup diri!"
+      },
+      {
+        "icon": "🏅",
+        "label": "Integritas Pejabat",
+        "text": "Pelanggaran tetap diproses lewat mekanisme resmi meski uang sudah dikembalikan (tidak boleh ditutup secara kekeluargaan)."
+      }
+    ],
+    "penting": "Waspadai opsi 'menyelesaikan secara internal/kekeluargaan' pada soal manipulasi anggaran atau 'meminta polisi mengesahkan hukuman warga' — KEDUANYA SALAH karena melanggar integritas & prosedur negara hukum!"
+  },
+  "Bedah Poin Emas SKD 39–40 (TIU Kecukupan Data & Figural)": {
+    "subtest": "TIU",
+    "icon": "🧮",
+    "colorTheme": "sky",
+    "title": "Bedah Poin Emas SKD 39–40: Kecukupan Data, Tabel & Figural",
+    "ringkasan": "Panduan kilat menaklukkan tipe soal TIU HOTS terbaru di SKD 39 & 40: Kecukupan Data (Pernyataan 1 & 2), aproksimasi pecahan, deret tabel/matriks diagonal, rute graf node, serta 4 pola utama Figural & Spasial.",
+    "wajibHafal": [
+      "Aturan Emas Kecukupan Data: Uji Pernyataan (1) SENDIRIAN dulu, lalu RESET otak dan uji Pernyataan (2) SENDIRIAN! Hanya gabung (1)+(2) jika keduanya gagal berdiri sendiri.",
+      "Jebakan Akar Kuadrat: Jika x² = 49, maka x punya DUA nilai (+7 atau -7) ➔ TIDAK CUKUP! Tapi jika ditambah 'faktor prima dari 21 yang > 5', pasti x = 7 ➔ CUKUP!",
+      "Perbandingan Berbalik Nilai (Mesin/Pekerja): Wajib ada 2 info = jumlah mesin/pekerja baru DAN target pekerjaan SAMA! Rumus cepat: t₂ = (n₁ × t₁) / n₂.",
+      "Deret Tabel & Kotak Diagonal: Cek beda tetap Uₙ = a + (n-1)b. Untuk kotak 2×2 (misal 5,9 / 36,20), cek pola DIAGONAL (9×4=36, 5×4=20)!",
+      "4 Pola Figural BKN: (1) Serial = cek rotasi 90°/180° & perpindahan elemen atas/bawah; (2) Analogi = cek pencerminan vertikal/horizontal; (3) Ketidaksamaan = cari 1 gambar yang beda posisi simbol/ujung garis; (4) Matriks 3×3 = cek pola per BARIS atau per KOLOM!"
+    ],
+    "carcep": "Pada soal Kecukupan Data persamaan linear (misal ax + by = c), kamu TIDAK perlu menghitung sampai tuntas! Begitu melihat ada 2 persamaan independen untuk 2 variabel (bukan kelipatan satu sama lain), langsung kunci: DUA PERNYATAAN BERSAMA-SAMA CUKUP!",
+    "jebakan": "Hati-hati persamaan kelipatan! Contoh: 2x + 3y = 12 dan (1) 4x + 6y = 24 adalah persamaan YANG SAMA (hanya dikali 2), sehingga Pernyataan (1) TIDAK menambah informasi apa pun!",
+    "pageNum": 23,
+    "ribbonTitle": "Bedah Poin Emas SKD 39–40 (TIU & Figural)",
+    "sectionATitle": "A. Trik Kilat Soal Kecukupan Data (8 Soal/Paket!)",
+    "sectionAIntro": "Tipe soal Kecukupan Data mendominasi numerik SKD 39 & 40. Kuasai 3 langkah anti-terkecoh berikut:",
+    "clipboards": [
+      {
+        "title": "1. Uji Terpisah",
+        "icon": "🧪",
+        "text": "Tutup (2) saat menguji (1). Lalu LUPAKAN (1) saat menguji (2)! Jangan pernah mencampur info lebih awal."
+      },
+      {
+        "title": "2. Satu Nilai Pasti",
+        "icon": "🎯",
+        "text": "Disebut CUKUP hanya jika menghasilkan SATU jawaban pasti (YA saja, TIDAK saja, atau 1 angka tunggal)."
+      },
+      {
+        "title": "3. Cek Syarat Tersembunyi",
+        "icon": "🔍",
+        "text": "Soal proyek/mesin butuh syarat 'target/luas SAMA'. Soal A > B cukup dari A - B = 60 (>0), tak perlu tahu nilai A & B!"
+      }
+    ],
+    "flowLabel": "Peta Cepat 5 Opsi Kecukupan Data:",
+    "flowSteps": [
+      {
+        "icon": "🅰️",
+        "label": "(1) Ya, (2) Tidak:",
+        "text": "Pilih Opsi A ((1) SAJA cukup)."
+      },
+      {
+        "icon": "🅱️",
+        "label": "(1) Tidak, (2) Ya:",
+        "text": "Pilih Opsi B ((2) SAJA cukup)."
+      },
+      {
+        "icon": "🅲",
+        "label": "Gabung Baru Bisa:",
+        "text": "Pilih Opsi C (BERSAMA-SAMA) atau D jika masing-masing cukup."
+      }
+    ],
+    "sectionBTitle": "B. Strategi Analitis, Graf & Figural 3×3",
+    "sectionBIntro": "Pola verbal memperlemah argumen, graf rute jaringan, dan matriks figural dapat diselesaikan dalam < 40 detik.",
+    "sectionBSub": "Tiga Rumus Anti-Bingung",
+    "arrowPoints": [
+      {
+        "icon": "⚡",
+        "label": "Memperlemah Argumen",
+        "text": "Cari fakta lapangan yang BANTAH hubungan sebab-akibat premis (misal jadwal angkutan tak menentu ➔ warga tetap pakai kendaraan pribadi)."
+      },
+      {
+        "icon": "🗺️",
+        "label": "Rute Graf Node",
+        "text": "Gambar panah sederhana dari S ke Z lalu hitung node PERANTARA (tidak termasuk S dan Z!)."
+      },
+      {
+        "icon": "🧩",
+        "label": "Figural 3×3 & Serial",
+        "text": "Fokus SATU elemen kecil dulu (misal panah/lingkaran hitam), lacak arah rotasi 45°/90°/180° atau cermin untuk langsung eliminasi 3 opsi!"
+      }
+    ],
+    "penting": "Pada soal aproksimasi seperti (287/31) × 73, langsung bulatkan 287/31 ≈ 9 (karena 31×9=279), lalu 9×73 = 657 (aslinya ~675) ➔ langsung tembak jawaban terdekat 700 tanpa menghitung desimal panjang!"
+  },
+  "Bedah Poin Emas SKD 39–40 (TKP BerAKHLAK & Etika AI)": {
+    "subtest": "TKP",
+    "icon": "🌟",
+    "colorTheme": "mint",
+    "title": "Bedah Poin Emas SKD 39–40: TKP BerAKHLAK, AI & Digital",
+    "ringkasan": "Kunci meraih skor 5 (maksimal 225) pada 45 soal TKP terbaru SKD 39 & 40 yang fokus pada pelayanan responsif berbasis data, jejaring kolaboratif lintas unit, inklusivitas budaya, anti-radikalisme digital, dan keamanan penggunaan AI/TIK di kantor.",
+    "wajibHafal": [
+      "Pelayanan Publik Skor 5: (1) Keluhan viral ➔ KLARIFIKASI berbasis hasil pemeriksaan terverifikasi (bukan defensif/hapus komentar!); (2) Warga bingung istilah resmi ➔ jelaskan dgn BAHASA SEDERHANA; (3) Dugaan salah antrean/nama ➔ PERIKSA KEMBALI data/sistem sebelum menjelaskan!",
+      "Jejaring Kerja Skor 5: Jangan bergantung pada 1 pegawai (buat sistem pencatatan kontak & riwayat mitra bersama); jika mitra kecewa saat ganti vendor ➔ jelaskan terbuka + apresiasi + buka peluang kolaborasi masa depan; jika ada kendala format/jadwal ➔ BAHAS & SEPAKATI BERSAMA!",
+      "Sosial Budaya Skor 5: Jaga adat/bahasa daerah SEMBARI tetap inklusif (video bahasa daerah + terjemahan/subtitle Indonesia; rumah adat pascakebakaran = pertemukan warga & perencana agar aman + tetap beradat; forum didominasi senior = buat diskusi kelompok kecil!).",
+      "Anti-Radikalisme Digital Skor 5: Hentikan paparan + DOKUMENTASI BUKTI + EDUKASI + LAPOR KANAL RESMI (jangan bergabung menyelidiki sendiri!). Untuk mantan ekstremis yg ikut pembinaan resmi ➔ VERIFIKASI status pembinaan lewat jalur tepat lalu beri kesempatan sesuai ketentuan!",
+      "TIK & Etika AI Kantor Skor 5: JANGAN masukkan data internal/terbatas ke AI sebelum paham kebijakan keamanan! Gunakan AI hanya untuk bagian non-rahasia sambil pelajari kebijakan; jangan instal aplikasi tak resmi yang minta akses seluruh folder; simpan & cadangkan pekerjaan sebelum update keamanan!"
+    ],
+    "carcep": "Rumus 3 Kata Kunci Skor 5 TKP 2026/2027: VERIFIKASI DULU (cek arsip/sistem/kebijakan) + KOLABORASI TERBUKA (ajak diskusi/sepakati bersama) + SOLUSI NYATA & AMAN (dampingi langsung, lindungi privasi data, patuhi prosedur)!",
+    "jebakan": "Hindari 3 jebakan klasik skor 1–2: (1) Langsung menghapus komentar keluhan/menunda update sistem; (2) Memasukkan laporan rahasia ke AI walau nama instansi dihapus; (3) Bergabung ke grup ekstremis untuk 'memantau sendiri'!",
+    "pageNum": 24,
+    "ribbonTitle": "Bedah Poin Emas SKD 39–40 (TKP & AI)",
+    "sectionATitle": "A. Formula Skor 5 Pelayanan & Jejaring Kerja",
+    "sectionAIntro": "TKP terbaru menekankan ASN yang sigap memverifikasi fakta, ramah menjelaskan, dan kolaboratif lintas unit.",
+    "clipboards": [
+      {
+        "title": "Verifikasi Sebelum Jawab",
+        "icon": "🔎",
+        "text": "Salah ketik nama, antrean disela, atau sertifikat hilang banjir ➔ CEK ARSIP/SISTEM dulu, lalu beri solusi resmi!"
+      },
+      {
+        "title": "Kolaborasi Lintas Unit",
+        "icon": "🤝",
+        "text": "Kendala format data, vendor terhambat, atau pegawai pindah cabang ➔ bahas bersama & susun alur koordinasi baru."
+      },
+      {
+        "title": "Inklusif Lintas Budaya",
+        "icon": "🌏",
+        "text": "Lansia berbahasa daerah, pegawai senior gagap aplikasi, atau ritual adat tertutup ➔ beri alternatif ramah & hormati batas adat!"
+      }
+    ],
+    "flowLabel": "Alur Wajib Hadapi Keluhan Viral / Medsos:",
+    "flowSteps": [
+      {
+        "icon": "💬",
+        "label": "1. Respons Cepat:",
+        "text": "Tanggapi sopan bahwa masukan ditindaklanjuti."
+      },
+      {
+        "icon": "📋",
+        "label": "2. Verifikasi Fakta:",
+        "text": "Periksa kronologi & data pemeriksaan awal."
+      },
+      {
+        "icon": "📢",
+        "label": "3. Klarifikasi Terbuka:",
+        "text": "Sampaikan fakta akurat tanpa bersikap defensif!"
+      }
+    ],
+    "sectionBTitle": "B. Keamanan AI, Siber & Anti-Radikalisme Digital",
+    "sectionBIntro": "Topik TIK AI dan keamanan digital kini muncul 5–10 soal per paket tryout! Pastikan hafal standar skor 5:",
+    "sectionBSub": "Tiga Prinsip Aman Skor 5",
+    "arrowPoints": [
+      {
+        "icon": "🤖",
+        "label": "Etika AI Kantor",
+        "text": "Periksa kebijakan keamanan dulu; pakai AI hanya pada bagian umum yang TIDAK memuat data terbatas/rahasia!"
+      },
+      {
+        "icon": "🔐",
+        "label": "Aplikasi & Rekaman",
+        "text": "Tolak akses aplikasi tak resmi ke folder kantor; tinjau isi rekaman rapat sebelum dibagikan ke pihak berwenang saja."
+      },
+      {
+        "icon": "🛡️",
+        "label": "Anti-Radikalisme",
+        "text": "Putus interaksi ekstrem, simpan bukti, edukasi kritis, dan laporkan lewat kanal resmi — verifikasi reintegrasi lewat jalur resmi."
+      }
+    ],
+    "penting": "Saat ada tugas mendesak dari pimpinan di tengah pekerjaan rutin yang menumpuk, skor 5 adalah MENILAI URGENSI, mengatur ulang prioritas, dan MENGOMUNIKASIKAN jadwal penyesuaian — bukan menunda semua pekerjaan rutin tanpa koordinasi!"
   }
 };
 
@@ -12286,6 +12537,2497 @@ window.CPNS_QUESTION_BANK = [
     ],
     "answer": "E",
     "explanation": "Situasi ini menguji kemampuan Anda dalam membangun jejaring kerja lintas unit secara berkelanjutan. Pilihan E paling tepat karena Anda tidak hanya memperbaiki komunikasi sesaat. tetapi membangun pola koordinasi rutin dengan pihak yang bertanggung jawab sehingga arus informasi menjadi lebih konsisten dan layak mendapat skor 5. Pilihan C mendapat skor 4 karena menyediakan sarana komunikasi bersama dapat mempercepat pertukaran informasi, tetapi belum tentu menjamin koordinasi berjalan teratur. Pilihan B bernilai 3 karena pengingat dapat membantu, namun masih bersifat reaktif. Pilihan A mendapat skor 2 karena langsung meminta aturan dari atasan tanpa mencoba membangun koordinasi terlebih dahulu. Sementara itu, pilihan D menjadi yang terendah karena hanya menyampaikan masalah tanpa menawarkan mekanisme hubungan kerja yang lebih efektif.",
+    "scores": {
+      "A": 2,
+      "B": 3,
+      "C": 4,
+      "D": 1,
+      "E": 5
+    }
+  },
+  {
+    "id": "cpns-skd40-q1",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 1,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Dalam suatukondisiyang dinilai memenuhi syarat untuk ditetapkan sebagai keadaan bahaya, pemerintah mempertimbangkan langkah konstitusional yang harus ditempuh. Sebagian pihak berpendapat bahwa Presiden cukup menggunakan kedudukannya sebagai pemegang kekuasaan tertinggi atas TNI untuk menetapkan keadaan tersebut. Analisis konstitusional yang palingtepat adalah...",
+    "options": [
+      "Pasal 10, karena Presiden sebagai pemegang kekuasaan tertinggi atas Angkatan Darat, Angkatan Laut, dan Angkatan Udara sekaligus berwenang menetapkan keadaan bahaya.",
+      "Pasal 12, karena Presiden menyatakan keadaan bahaya, sedangkan syarat-syarat dan akibatnya ditetapkan dengan undang- undang.",
+      "Pasal 11 ayat (1), karena keadaan bahaya berkaitan dengan penggunaan kekuatan negara sehingga penetapannya memerlukan persetujuan DPR.",
+      "Pasal 22 ayat(1), karena keadaan bahaya merupakan bentuk kegentingan yang memaksa sehingga harus terlebih dahulu ditangani melalui Perppu.",
+      "Pasal 3 Oayat(2), karena ancaman terhadapkeamanan nasional harus ditangani melalui sistem pertahanan dan keamanan rakyat semesta sebelum keadaan bahaya ditetapkan."
+    ],
+    "answer": "B",
+    "explanation": "UUD NRl Tahun 1945 membedakan kewenangan Presiden sebagai pemegang kekuasaan tertinggi atas TNIl dengan kewenangan Presiden dalam menyatakan keadaan bahaya. Opsi B paling tepat karena Pasal 12 secara khusus mengatur bahwa Presiden menyatakan keadaan bahaya, sedangkan syarat-syarat dan akibat keadaan bahaya ditetapkan dengan undang-undang. Opsi Amenjebakkarena Pasal 10 memang menempatkan Presiden sebagai pemegang kekuasaan tertinggi atas Angkatan Darat, Angkatan Laut, dan Angkatan Udara, tetapi pasal tersebut tidak menjadi dasar penetapan keadaan bahaya. Opsi Ckurangtepatkarena Pasal ll ayat(1)mengaturkewenangan Presiden dalam menyatakan perang, membuat perdamaian, dan perjanjian dengan negara lain dengan persetujuan DPR. Opsi D juga kurang tepat karena Pasal 22 ayat (1) berkaitan dengan kewenangan Presiden menetapkan Perppu dalam hal ihwal kegentingan yang memaksa, sedangkan konsep tersebut tidak otomatis sama dengan keadaan bahaya. Opsi Ememangberkaitandenganpertahanandan keamanan negara, tetapi Pasal 30 ayat (2) mengatur sistem pertahanan dan keamanan rakyat semesta, bukan dasar kewenangan Presiden untuk menyatakan keadaan bahaya. Oleh karena itu, dasar konstitusional yang paling tepat adalah Pasal 12 Uu D NRl Tahun 1945. Jawaban:B."
+  },
+  {
+    "id": "cpns-skd40-q2",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 2,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Masyarakat meminta Badan Pemeriksa Keuangan mengambil alih pengelolaan anggaran kementerian yang diduga menyimpang. Tindakan yang sesuai kewenanganlembaga tersebut adalah...",
+    "options": [
+      "IMemeriksakebutuhankementeriandanmenetapkankembalialokasianggarannya.",
+      "Memeriksa penyimpangan anggaran dan menetapkan hukuman pidana bagi pelaku nya.",
+      "Menguji kelengkapan laporan dan mengesahkan pertanggungjawaban anggaran kementerian.",
+      "Memeriksa pengelolaan anggaran dan melaporkan hasilnya kepada lembaga perwakilan.",
+      "Mengkaji pelaksanaan program dan mengendalikan pencairan anggaran berikutnya."
+    ],
+    "answer": "D",
+    "explanation": "Badan Pemeriksa Keuangan bertugas memeriksa pengelolaan dan tanggung jawab keuangan negara secara bebas dan mandiri Berdasarkan Pasal 23 EUndang-Undang Dasar Negara Republik Indonesia Tahun1945, hasil pemeriksaannya disampaikan kepada lembaga perwakilan sesuai kewenangannya. Opsi D paling tepat karena memuat kegiatan pemeriksaan dan pelaporan yang sesuai dengan tugas tersebut. Permintaan masyarakat tidak memberikan kewenangan untuk mengambil alih pengelolaan anggaran kementerian. Opsi A kelirukarena menetapkankembali alokasi anggaran bukankewenangan lembaga pemeriksa. Opsi B mengecoh karena kegiatan pemeriksaannya sesuai, tetapi penjatuhan hukuman pidana merupakan kewenangan pengadilan. Opsi C keliru karena pemeriksaan laporan keuangan menghasilkan opini mengenai kewajaran penyajiannya, bukan pengesahan pertanggungjawaban anggaran. Opsi E tidak tepat karena mengendalikan pencairan anggaran merupakan bagian dari pelaksanaan anggaran oleh pihak pengelola. Dengan demikian, D merupakan satu-satunya opsi yang seluruh tindakannya sesuai dengan kewenangan Badan Pemeriksa Keuangan Jawaban: D."
+  },
+  {
+    "id": "cpns-skd40-q3",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 3,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Setelah mendengar keterangan saksi, warga menyepakati hukuman bagi seseorang yang diduga mencuri. Tindakan warga yang sesuai dengan prinsip Indonesia sebagai negara hukum adalah...",
+    "options": [
+      "Melaporkan dugaan pencurian beserta informasi yang diketahui untuk diproses oleh kepolisian.",
+      "Meminta kepolisian mengesahkan hukumanhasil musyawarah agar memiliki kekuatan hukum.",
+      "Menyidangkan terduga pencuri dalam forumwarga dengan memberikankesempatan membela diri.",
+      "Mengajukan terduga pencuri langsung ke pengadilan dengan membawa saksiuntukdisidangkan.",
+      "Menunggu pengakuan terduga pencuri sebagai syarat untuk melaporkan perkara kepada kepolisian."
+    ],
+    "answer": "A",
+    "explanation": "Prinsip negara hukum dalam Pasal 1 ayat (3) Uu D 1945 menuntut penanganan perkara berdasarkan hukum, termasuk ketepatan kewenangan dan prosedur nya. Kesepakatan warga serta adanya keterangan saksi tidak memberikan kewenangan kepada masyarakat untuk menentukankesalahan dan menjatuhkanhukuman pidana. Opsi Apalingtepat karena warga menyampaikan dugaan pencurian dan informasi yang diketahui kepada kepolisian untuk ditindaklanjuti melalui proses hukum. Opsi B tampak melibatkan lembaga berwenang, tetapi kepolisianbukan lembagapengesah hukumanhasil musyawarah warga. Opsi C tampak adil karena memberikankesempatan membela diri, tetapi forumwarga tidakmemiliki kewenanganmengadili perkarapidana. Opsi D tampak tepat karenamelibatkan pengadilan, tetapi warga tidakdapatlangsungmembawaseseoranguntukdisidangkandenganmelewati tahapan penanganan perkara pidana. Opsi E tampak berhati-hati, tetapi pengakuan orang yang dilaporkan bukan syarat pelaporan dugaan tindak pidana. Jadi, penerapan negara hukum tidakcukup dengan menghadirkan saksi，bermusyawarah, atau melibatkan aparat:kewenangan dan prosedur nya juga harus tepat. Jawaban:A."
+  },
+  {
+    "id": "cpns-skd40-q4",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 4,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan tindakan berikut! 1) Memprioritaskan produk nasional yang setara mutudanfungsi. 2)Mengutamakan produk lokal sebagai bentuk dukungan meskipun belum sesuai kebutuhan. 3) Memberikan kritik berbasis mutu agar produk nasional semakin kompetitif. 4) Memilih produk nasional terutama karena menawarkan harga yang paling menguntungkan. 5) Mempromosikan karya nasional yang unggul tanpa merendahkan produk luar. 6) Memilih produk yang paling sesuai kebutuhan agar penggunaan sumber daya tetap ehisien. Sikapyangpaling mencerminkan cinta tanahair secara proporsional ditunjukkan oleh nomor..",
+    "options": [
+      "1,2, dan 4.",
+      "1,3, dan5.",
+      "2,3, dan6.",
+      "1, 4, dan5.",
+      "3,5, dan6."
+    ],
+    "answer": "B",
+    "explanation": "Cinta tanah air dapat diwujudkanmelalui rasa bangga, kepedulian, dan dukunganterhadap hasil karya bangsa secara rasional. Karena itu, pernyataan 1, 3, dan 5 paling tepat. Pernyataan I menunjukkan keberpihakan terhadap produk nasional yang memiliki mutu dan fungsi setara. Pernyataan 3 mencerminkan kepedulian terhadap peningkatan kualitas dan daya saing produk dalam negeri melalui kritik yang membangun. Pernyataan5menunjukkan kebanggaan terhadap karya bangsa dengan tetap menghargai produk negara lain. Pernyataan 2 kurang tepat karena dukungan terhadap produk lokal tetap perlu mempertimbangkan kesesuaian dengan kebutuhan. Pernyataan 4 memang menghasilkan pilihan terhadap produk nasional, tetapi alasan utamanya adalah keuntungan harga sehingga lebih mencerminkan pertimbangan ekonomi. Pernyataan 6 juga merupakan sikap yang baik karena menekankan ehsiensi dan kesesuaian kebutuhan, tetapi belum menunjukkan unsur kebanggaan atau dukungankhusus terhadap hasilkaryabangsa. Olehkarena itu, sikapyangpaling mencerminkan cinta tanah air secara proporsional ditunjukkan oleh1, 3, dan 5. Jawaban:B."
+  },
+  {
+    "id": "cpns-skd40-q5",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 5,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "HOTS SKD 40",
+    "question": "Modernisasi industri membuka pekerjaan baru, tetapi keterampilanpemuda setempat belum sesuai dengankebutuhan industri. Program organisasi kepemudaanyang paling mencerminkanbela negara adalah...",
+    "options": [
+      "Memperluas jenis pelatihan agar pemuda memiliki keterampilan di berbagai bidang.",
+      "Menggunakan tuntutan pekerjaan sebagai dasar penentuan keterampilan yang akan dilatih.",
+      "Mem per dalam keterampilan yangtelah dikuasai agar pemuda memiliki keunggulan khusus.",
+      "Menentukan materi pelatihan berdasarkan minat pemuda agar partisipasi belajar meningkat.",
+      "Memusatkan pelatihan pada proses seleksi agar peluang diterima kerja meningkat."
+    ],
+    "answer": "B",
+    "explanation": "Bela negara dalam menghadapi modernisasi dapat diwujudkan melalui peningkatan kemampuan generasi muda untuk memperkuat daya saing dan ketahanan ekonomi bangsa. Persoalan utama dalam soal adalahketidaksesuaian keterampilan pemuda dengan kebutuhan industri. Opsi B paling tepat karena menjadikan tuntutan pekerjaan sebagai dasar pelatihan sehingga kemampuan yang dikembangkan relevan dengan kebutuhan tersebut. Opsi A menekankan keluasan keterampilan, tetapi banyaknya bidang yang dipelajari belum menjamin kesesuaian dengan pekerjaan. Opsi C memperkuat kemampuan yang sudah dimiliki, padahal keterampilan tersebut belum sesuai dengan kebutuhan industri. Opsi D dapat meningkatkan motivasi belajar, tetapi minat peserta tetap perlu dihubungkan dengan keterampilan yang dibutuhkan. Opsi E meningkatkan kesiapan menghadapi seleksi, tetapi belum menjawab kemampuan menjalankan pekerjaan setelah diterima. Dengan demikian, kontribusi yang paling sesuai adalah mempersiapkan kemampuan pemuda berdasarkan tuntutan nyata dunia kerja. Jawaban: B."
+  },
+  {
+    "id": "cpns-skd40-q6",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 6,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "HOTS SKD 40",
+    "question": "Warga di sekitar fasilitas listrik yang menunjang layanan publik beberapa kali melihat aktivitas mencurigakan pada malam hari. Sebagian Warga ingin bertindak langsung agar potensi gangguan dapat segera dicegah. Tindakan yang paling sesuai dengan Pasal 27 ayat (3) Uu D NRl Tahun1945 adalah..",
+    "options": [
+      "Mem per ketat penjaga an lingkungan dengan membatasi akses pihak luar untuk sementara.",
+      "Memeriksa identitas pihak yang dicurigai agarinformasiyang diperolehlebihlengkap.",
+      "Menyampaikan temuan kepada warga sekitar agar kewaspadaan bersama semakin meningkat.",
+      "Membentuk patroli warga secara teratursambil menunggu arahan penanganan dari aparat.",
+      "Meningkatkan pengawasan lingkungan lalu melaporkan temuan kepada aparat yang berwenang."
+    ],
+    "answer": "E",
+    "explanation": "Pasal 27 ayat (3) Uu D NRl Tahun 1945 menegaskan bahwa setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara. Artinya, warga perlu berperan aktif ketika menemukan potensi ancaman terhadap kepentingan negara, tetapi tindakantersebut tetap harus dilakukan sesuai peran dan kewenangannya. Opsi E paling tepat karena warga menunjukkan partisipasi aktif melalui pengawasan lingkungan sekaligus memastikan temuan diteruskan kepada aparat yang memiliki kewenangan untuk menindaklanjutinya. Opsi Amenunjukkankepedulian terhadapkeamanan, tetapi pembatasan akses oleh warga dapat melampaui perannya. Opsi B terlihat aktif, tetapi pemeriksaan langsung terhadap pihak yang baru dicurigai bukan kewenangan masyarakat. Opsi C dapat meningkatkan kewaspadaan bersama, tetapi belum memastikan adanya tindak lanjut yang tepat. Opsi D juga positif karena patroli warga merupakan bentukpartisipasi dalammenjagalingkungan, tetapimasih berhenti pada peningkatan penjaga an dan menunggu arahan. Karena dalam stimulus sudah terdapat temuan konkret, langkah yang lebih tepat adalah melaporkannya kepada pihak berwenang. Oleh karena itu, opsi E paling sesuai karena mencerminkan bela negara yang aktif, bertanggungjawab, dantetap sesuaikewenangan. Jawaban:E."
+  },
+  {
+    "id": "cpns-skd40-q7",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 7,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "HOTS SKD 40",
+    "question": "Seorang penulis menemukan buku digital populer yang memuat narasi sejarah secara menyesatkan hingga memicu prasangka antarkelompok.la kemudian menyusun karya berbasis sumbertepercaya dan mengadakan diskusi literasi agarmasyarakatmemahami sejarah secara lebih utuh. Sikap penulis tersebut palingtepat menunjukkan...",
+    "options": [
+      "Patriotisme, karenamencurahkanwaktudankemampuannyauntukkepentinganmasyarakat.",
+      "Nasionalisme, karena menjaga pemahaman masyarakat terhadap sejarah dan identitas kebangsaan.",
+      "Bela negara, karena menggunakan keahlian literasinya untuk menghadapi ancaman informasi yang dapat mengganggu persatuan bangsa.",
+      "Cinta tanahair, karena menunjukkan kepedulian terhadap sejarah sebagai bagian darikekayaanbangsa.",
+      "Integritas, karena menyampaikan informasi berdasarkan sumber yang dapat dipertanggungjawabkan."
+    ],
+    "answer": "C",
+    "explanation": "Bela negara dapat diwujudkan melalui tindakan sesuai profesi dan kemampuan untuk menjaga kepentingan serta keutuhan bangsa dari berbagaiancaman, termasuk ancaman nonmiliter berupa informasi menyesatkan yang dapatmemicuperpecahan. Dalamkasustersebut, penulis tidak hanya menunjukkan kepedulian terhadap sejarah, tetapi menggunakan keahlian literasinya untuk meluruskan narasi yang menimbulkan prasangka antarkelompok. Oleh karena itu, opsi C paling tepat karena menunjukkan bentuk bela negara melalui kompetensi yang dimiliki untuk menjaga persatuan bangsa. Opsi A berkaitan dengan patriotisme karena menunjukkan pengabdian, tetapi stimulus tidak menonjolkan pengorbanan pribadi. Opsi B mencerminkan nasionalisme karena berkaitan dengan identitas kebangsaan, tetapi belum sekuat unsur menghadapi ancaman informasi. Opsi D menunjukkan cinta tanah air melalui kepedulian terhadap sejarah bangsa, namunfokusnyalebih padapenghargaan terhadapkekayaanbangsa. Opsi E mencerminkan integritas karenapenulis menggunakan sumbertepercaya, tetapi hal tersebut merupakan cara bertindak, bukan inti sikap yang paling dominan. Dengan demikian. sikap penulis palingtepat menunjukkan bela negara. Jawaban:C."
+  },
+  {
+    "id": "cpns-skd40-q8",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 8,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Di sebuah sekolah, video seorang siswa yang melakukan kesalahan saat presentasi menjadi viral dan dijadikan bahan lelucon. Komentar yang merendahkan membuat siswa tersebut menarik diri dan tidak masuk sekolah. Tindakan yang paling mencerminkan sila kedua Pancasila dalam menjaga martabat manusia adalah...",
+    "options": [
+      "IMengadakanedukasietikabermediasosialagarsiswalebihberhati-hati dalam mengunggah konten.",
+      "Mempertemukan siswa yang terlibat agarpersoalandapat diselesaikan melalui komunikasi yang baik.",
+      "Menghentikan penyebaran konten sambil melindungi danmendampingi korban serta menindaklanjuti pelaku secara beradab.",
+      "Meminta penyebar video menghapus unggahan dan mengajak siswa lain tidak memperpanjang persoalan",
+      "Membuat kampanye penggunaan media sosial yang santun agar kejadian serupa tidak terulang."
+    ],
+    "answer": "C",
+    "explanation": "Silakedua menekankan penghormatan terhadap harkat dan martabat manusia, perlakuan yang manusiawi, serta perlindungan terhadap seseorang yang mengalami tindakan merendahkan. Dalam kasus tersebut, persoalannya bukan hanya penggunaan media sosial yang kurang bijak, tetapi sudahterjadi perendahan yang berdampak pada kondisi sosial dan psikologis. Opsi C paling tepat karena menangani masalah secara utuh: menghentikan tindakan yang merendahkan, melindungi dan mendampingi korban, sekaligus menindaklanjuti pelaku secara beradab melalui mekanisme sekolah. Opsi A merupakan tindakan preventif yang baik, tetapi belum secara langsung memulihkan martabatdanmelindungi korban. Opsi Bbaik, dengan dialog dapat membantu penyelesaiankonflik, tetapi kasus telah menimbulkan perendahan dan dampak serius terhadap korban sehingga tidak cukup hanya diselesaikan melalui komunikasi. Opsi D belum tepat karena menghapus unggahan merupakan langkah penting, tetapi *agar tidak memperpanjang persoalan* lebih berorientasi pada penghentian masalah daripada perlindungan. Opsi E tidak menyelesaikan masalah utama yang membutuhkan tindakan langsung terhadap korban dan tindakan yang sedang berlangsung. Jawaban: C."
+  },
+  {
+    "id": "cpns-skd40-q9",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 9,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Sebuah video keributan viral disertai narasi yang menyudutkan kelompok tertentu. Akibatnya, muncul prasangka dan komentar saling menyalahkan antarkelompok. Tindakan yang paling sesuai dengan sila ketiga Pancasila untuk mencegah berkembangnya perpecahan adalah ....",
+    "options": [
+      "Mengajak masyarakat menahan komentar yang dapat memperkeruh keadaan sampai informasi lebih jelas.",
+      "Menghapus konten-konten provokatif agarketegangan antarkelompok tidak semakin berkembang.",
+      "Melakukan klarifikasi informasi bersama perwakilan kelompok agar prasangka tidak berkembang menjadi perpecahan.",
+      "Mengadakan dialog antarkelompok setelah ketegangan muncul untuk memulihkan hubungan yangterganggu.",
+      "Menyelenggarakan kegiatanbersama untuk memperkuat kebersamaan setelah situasi mulai terkendali."
+    ],
+    "answer": "C",
+    "explanation": "Sila ketiga Pancasila menekankan pentingnya menjaga persatuan Indonesia dengan menghindari sikap yang dapat memperbesar prasangka, konfik, dan perpecahan antarkelompok. Dalamkasus tersebut, masalah utamabukanhanya adanyavideoviral, tetapijuga narasi yang menyudutkan kelompok tertentu hingga memicu saling menyalahkan. Karena itu, tindakan yang paling tepat adalah langkah yang mampu meluruskan sumber kesalahpahaman sekaligus mencegah ketegangan berkembang lebih jauh. Opsi C paling tepat karena klarifikasibersamaperwakilankelompokdapatmemastikaninformasiyangberedardiperiksasecaralebihobjektifdantidakditafsirkan sepihak. Langkah ini juga melibatkan pihak-pihak terkait sehingga kesalahpahaman dapat diluruskan sebelum berkembang menjadi konflikyanglebihbesar. Opsi A kurang tepat karena menahan komentar memang dapat membantu meredakan suasana untuk sementara. Namun, langkah ini belum menyelesaikan informasi yang sudah memicu prasangka antarkelompok. Opsi B kurang tepat karena menghapus konten provokatif dapat membatasi penyebaran informasi yang memperkeruh keadaan. Akan tetapi, tindakan ini belum tentu menghilangkan kecurigaan yang sudah muncul di antara kelompok yang terlibat. Opsi D juga positif karena dialog antarkelompok memang dapat memperbaiki hubungan yang terganggu. Namun, pilihan ini lebih bersifat pemulihan setelah ketegangan terjadi, bukan pencegahan sejak sumber masalah mulai berkembang. Opsi E kurang tepat karena kegiatanbersama dapat memperkuat kebersamaan dan hubungan antarkelompok. Namun, langkah ini lebih efektif dilakukan setelah sumber konflik dan kesalahpahaman sudah lebih dahulu diselesaikan. Oleh karena itu, opsi C paling sesuai dengan sila Persatuan Indonesia karena berupaya mencegah perpecahan denganmeluruskan sumberkesalahpahaman dan menjaga hubungan antarkelompoktetap harmonis. Jawaban: C."
+  },
+  {
+    "id": "cpns-skd40-q10",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 10,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Karena mufakat belum tercapai, pengurus sebuah organisasi sepakat memilih satu program melalui pemungutan suara. Kelompok yang kalahmenerima hasilnya meski tetap berbeda pendapat. Penilaian sesuai sila keempat Pancasila adalah....",
+    "options": [
+      "Keputusandiambil secara mufakat karena kedua kelompok menerima hasilnya.",
+      "Keputusan tetap berlaku meskipun pandangan pengurus terhadap program berbeda.",
+      "Dukungan terbanyak membuktikan bahwa alasan program terpilih paling benar.",
+      "Keputusan berlaku setelah kelompok yang kalah menyetujui alasan pemenang.",
+      "Kedua program perlu dijalankan agarsetiap kelompok tetap terwakili."
+    ],
+    "answer": "B",
+    "explanation": "Sila keempat Pancasila menekankan musyawarah, penghargaan terhadap pendapat, dantanggung jawab dalam menjalankan keputusan bersama. Apabila musyawarah telah diupayakan tetapi mufakat belum tercapai, pemungutan suara dapat digunakan melalui prosedur yang demokratis. Dalam soal, pengurus telah menyepakati cara tersebut sehingga hasilnya menjadi keputusan bersama yang perlu dihormati. Opsi B paling tepat karena perbedaan pandangan tidak dengan sendirinya membatalkankeputusan yang diambil secara sah. Kelompok yang kalah tetap dapat menyampaikan kritik dan mengikuti evaluasi, sambil menjalankan keputusan yang telah ditetapkan. Opsi A keliru karena mencampuradukkan cara pengambilan keputusan dengan sikap terhadap hasilnya. Kesediaan kedua kelompok menerimahasil tidak mengubah pemungutan suara menjadi pengambilan keputusan secara mufakat. Opsi Ckelirukarenabanyaknya dukungan menunjukkan pilihan mayoritas, bukan membuktikan bahwa alasan program tersebut paling benar. Opsi D kurang tepat karena menyetujui alasan pemenang bukan syarat tambahan untuk memberlakukan hasil pemungutan suara yang telah disepakati. Pengurus dapat menghormati keputusan sambil mempertahankan penilaiannya sendiri. Opsi E keliru karena keterwakilan diwujudkan melalui kesempatan berpartisipasi dalam pengambilan keputusan, bukan keharusan menjalankan setiap usulan. Terlebih, pengurus telah sepakat memilih satu program. Jawaban:B."
+  },
+  {
+    "id": "cpns-skd40-q11",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 11,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Dalam program pertukaranpelajar diluar negeri, mahasiswa Indonesia yang berasal dari berbagai daerah diminta menampikan sesuatu yang menggambarkan identitas Indonesla. Tindakan yang paling mencerminkan nasionalisme dalam mempertahankan identitas nasional adalah...",
+    "options": [
+      "Menampilkan budaya daerah yang paling dlkenal masyarakat internaslonal agar Indonesla memlliki Identitas yang mudah dikenall.",
+      "Mengemas pertunjukan mengikuti budaya populer dunla kemudlan menambahkan beberapa slmbol Indonesla agarleblh mudah diterima penonton.",
+      "Menampilkankeberagaman budaya daerah sebagal baglan darl Identitas naslonal serta memperkenalkannya dengan bangga sebagal kekayaan bangsa Indonesla.",
+      "Memllih budaya daerahsecara bergantian agarsetiap anggota memperoleh kesempatan yang sama dalam memperkenalkan daerah asalnya.",
+      "Memusatkan penampllan pada berbagal prestasl Indonesla agar masyarakat Internaslonal mengetahul perkembangan bangsa Indonesla saat Inl."
+    ],
+    "answer": "C",
+    "explanation": "Nasionalisme merupakan sikap cinta dan bangga terhadap bangsa yang diwujudkan melalui upaya menjaga identitas nasional. menempatkan kepentingan bangsa diatas kepentingan kelompok.sertatetapterbuka terhadap pergaulan global tanpa kehilangan jati diri. Dalam konteks soal. mahasiswa Indonesia berada di lingkungan intermasional dan diminta menampilkan sosuatu yang menggambarkan identitas Indonesia. Opsi C paling tepat karena menampilkan keberagaman budaya daerah sebagai satu kesatuan identitas naslonal. Budaya daerah tidak dlposisikan secara terpisah, tetapi diperkenalkan sebagai bagian dari kekayaan bangsa Indonesia. Sikap tersebut menunjukkan kebanggaan terhadap identitas nasional sekaligus memperlihatkan bahwa keberagaman merupakan kekuatan bangsa. Opsi A memang memperkenalkan budaya Indonesia, tetapi hanya menonjolkan budaya yang paling dikenal sehingga belum merepresentasikan keberagaman identitas nasional secara utuh. Opsi B terlihat adaptif terhadap budaya global. tetapi justru menjadikan unsur Indonesia sebagai pelengkap sehinggaidentitas nasional dapat kehilanganposisi utama. Opsi D mencerminkan pemerataan kesempatan antaranggota, tetapifokusnya lebihpada representasi daerah masing-masing daripada memperkuatidentitas Indonesia sebagai satu bangsa. Opsi E menunjukkan kebanggaan terhadap pencapalan bangsa, tetapi prestasi naslonal tidak secara langsung menjawabkonteks mempertahankan identitasbudaya Indonesia ditengah lingkungan global. Olehkarena itu, opsi C paling mencerminkan nasionalisme karena mampu mempertahankan identitas nasional dengan memperkenalkan keberagaman budaya daerah secara banggasebagaibagian darikekayaanbangsa Indonesia. Jawaban:C."
+  },
+  {
+    "id": "cpns-skd40-q12",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 12,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "HOTS SKD 40",
+    "question": "Dalam Puputan Margarana tahun 1946, I Gusti Ngurah Ral memlmpin perlawanan terhadap Belanda hingga gugur bersama pasukannya. Nilairela berkorbandemi bangsa paling jelas tercermin dalam...",
+    "options": [
+      "Keberanlannyatetapmemlmplnperlawanandalamsltuaslyangsulit.",
+      "Kesedlaannya menghadapl risiko besar de ml mempertahankan kemerdekaan.",
+      "Keteguhannya menjalankantugas sebagal pemimpln dalam pertempuran.",
+      "Kecakapan nya mengarahkan pasukan menghadapl tekanan pihak Belanda.",
+      "Kemampuannya mempertahankan semangat pasukan selama perlawanan."
+    ],
+    "answer": "B",
+    "explanation": "Jawaban yang paling tepat adalah B. Nilai rela berkorban ditunjukkan ketika seseorang bersedia menghadapi risiko. kehilangan kepentingan pribadi, bahkan keselamatan dirinya demi kepentingan bangsa dan negara. Dalam Puputan Margarana, I Gusti Ngurah Ral tetap memimpln perlawanan terhadap Belanda meskipun menyadari besarmya risiko yang dihadapi. Sikap tersebut menunjukkan bahwa mempertahankan kemerdekaan menjadi kepentingan yang lebih utama daripadakeselamatan pribadi. Opsi A kurang tepat karena lebih menonjolkan nilai keberanian. Seseorang dapat disebutberaniketika tetap menghadapi ancaman atau keadaan sulit. Namun, keberanian belum tentu disertai kesediaan mengorbankan kepentingan pribadi untuk tujuan yang lebih besar. Opsi C lebih menunjukkan tanggung jawab. Seorang pemimpin memang harus tetap menjalankan kewajlbannya dalam keadaan sulit. Namun, nilai yang ditekankan adalah keteguhan dalam melaksanakan tugas, bukan pengorbanan kepentingan pribadi demi bangsa. Opsi D berkaitan dengan kemampuan memimpin dan menyusun strategl. Mengatur pasukan merupakan bagian dari kecakapan seorang pemimpin dalam menghadapl pertempuran, sehingga tidak secara khusus menggambarkan nllai rela berkorban. Opsi E menunjukkan kemampuan membangun semangat juang pasukan. Sikap ini penting dalam kepemimpinan karena dapat menjaga keteguhan anggota dalam perjuangan, tetapi fokusnya berada pada pengaruh terhadap pasukan, bukan pada pengorbanan diri demikepentinganbangsa. Jawaban:B"
+  },
+  {
+    "id": "cpns-skd40-q13",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 13,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS SKD 40",
+    "question": "Saat mengikuti pertukaranpelajar, Raka mendengartemannya menilai bahwa gotong royong menunjukkan masyarakat Indoneslakurang mandiril. Tanggapan yang paling mencerminkan cinta tanah alr dalam meluruskan penilaiantersebut adalah...",
+    "options": [
+      "Menjelaskan gotong royong sebagal tahap menuju kemandirlan sepertl masyarakat negara temannya.",
+      "Menunjukkan gotongroyong sebagal bukti kepedullan soslal yanglebih tlnggi darlpadabangsa laln.",
+      "Menjelaskan gotong royong sebagal warlisan leluhur yang patut dlhargal dan dipertahankan.",
+      "Menjelaskan gotong royong sebagal kerja sama yang tetap menjaga tanggung Jawab prlbadl.",
+      "Menjelaskan gotongroyong sebagal kemandirlan kelompok yang menggantikan kemandirian prlbadl."
+    ],
+    "answer": "D",
+    "explanation": "Cinta tanah alr tercermin melalui kebanggaan dan penghargaan terhadap budaya bangsa yang disertal pemahaman terhadap nllal- nllainya. Dalam pergaulan internaslonal, sikap tersebut dapat ditunjukkan dengan meluruskan pandangan yang keliru mengenal budaya Indonesla secara beralasan dan tetap menghargai bangsa lain. Opsi D paling tepat karena menjelaskan bahwa gotong royong dapat berjalan bersama kemandirian. Setiap orang tetap menyumbangkan kemampuan dan bertanggung jawab atas perannya, sementara pekerjaan dilakukanbersama untuk mencapaitujuan bersama. Karena itu, kesediaan bekerja sama tidak dengan sendirinya menunjukkan ketidakmampuan sescorang untuk mandiri. Opsi A kurang tepat karena menempatkan gotong royong sebagal tahap menuju pola kemandirian negara lain, sehingga masih menerima anggapan bahwa masyarakat yang bergotong royong belum mandiri. Opsi B kurang tepat karena membela budaya Indonesia melalui klaim keunggulan atas bangsa lain yang tidak didukung informasi dalam kasus. Opsi C menunjukkan penghargaan terhadap warisan budaya. tetapl alasan bahwa tradisi diwariskan belum menjawab persoalan hubungan gotong royong dengan kemandirian. Opsl E kurang tepat karena menganggap kemandirian kelompok menggantikan kemandirian pribadi. padahal kerja sama tetap memerlukan kontribusi dan tanggung jawab setiap orang. Jawaban: D."
+  },
+  {
+    "id": "cpns-skd40-q14",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 14,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perusahaan Indonesia mengembangkan teknologi baterai strategis. Investor asing menawarkanmodal besar.tetapi meminta hak pengembangan teknologi dipindahkan ke luar negeri. Keputusan yang paling mencerminkan nasionalisme dengan tetap terbuka terhadap kerja sama internasional danmengutamakan kepentingan naslonal adalah...",
+    "options": [
+      "Men egoslaslkanlnvestasl sambll menjaga pengembangan teknologl, SDM, danmanfaat strategistetapdl Indonesla.",
+      "Menerlma Investasl karena akses pasar intermaslonal dapat meningkatkan nama Indonesla.",
+      "Mengutamakan pendanaan dalam negerlagarteknologi tetap dikelola sepenuhnya olehlndonesla.",
+      "Memberikanhak pengembangankepada Investorasingselamasebaglanproduksltetapdilakukan dilndonesla.",
+      "Memllih investor dengan modal terbesarlalumenggunakansebaglankeuntunganuntuk Inovaslnaslonal."
+    ],
+    "answer": "A",
+    "explanation": "Nasionalisme di era globalisasi tidak berarti menolak kerja sama dengan plhak asing. tetapi memastikan kerja sama tersebut tetap menjaga kepentingan strategis bangsa. Opsi A paling tepat karena Indonesia tetap memperoleh modal dan akses pasarintermasional tanpa kehilangan pengembangan teknologi. peningkatan kemampuan tenaga kerja. dan manfaat jangka panjang bagi negara. Opsi B lebih menekankan pengakuan intemasional daripada perlindungan kepentingan naslonal. Opsi C menunjukkan kemandirian, tetapi terlalu membatasi peluang kerja sama yang sebenarnya dapat memberi manfaat. Opsi D masih berisiko membuat Indonesia kehilangan kendali atas pengembangan teknologi. Opsi Elebihberorientasi pada besarmya investasi dankeuntungan, bukanpadapenguasaan teknologi dan kepentingan strategis bangsa. Jawaban:A."
+  },
+  {
+    "id": "cpns-skd40-q15",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 15,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS SKD 40",
+    "question": "Pemuda masa kini hidup di tengah perbedaan pandangan, budaya. dan kepentingan daerah. Dalam sebuah forum pemuda nasional. perbedaan pendapat mulai membuat peserta terbagi berdasarkan kelompok asalnya. Tindakan yang paling mencerminkan semangat Sumpah Pemuda adalah...",
+    "options": [
+      "IMengurangl pembahasan yang berpotensl menimbulkan perbedaan agar hubungan antarpemuda tetap terjaga.",
+      "Memberikan ruang kepada setiap kelompok untuk memperjuangkan kepentingan daerahnya sebelum menentukan tujuan bersama.",
+      "Mengikutipandanganyang dldukung mayorltas agarkeputusan dapatsegera dlterlma oleh sebaglanbesarpeserta.",
+      "Menyatukan berbagal pandangan dalam kerja samalintasdaerahuntukmencapaltujuanbersamasebagalbangsa Indonesla.",
+      "Memperbanyakkeglatankebersamaanagarsetiapkelompoksemakinmemahamlbudaya dan karakter daerah laln nya."
+    ],
+    "answer": "D",
+    "explanation": "Semangat Sumpah Pemuda menegaskan nilal persatuanbangsadi tengahperbedaan latarbelakangdaerah, budaya.dan kelompok. Intinya bukan menghapus perbedaan, tetapi menempatkan identitas sebagal bangsa Indonesla dan kepentingan bersama di atas kepentingan kedaerahan. Opsi D paling tepat karenaberbagai pandangan tetap diakomodasi, kemudian diarahkan dalam kerja sama lintas daerah untuk mencapai tujuan bersama. Opsi A hanya menghindari pembahasan yang berbeda sehingga tidak benar-benar menyelesaikan perpecahan. Opsi B masih menempatkan kepentingan daerah sebagal prioritas awal. Opsl C menekankan suara mayoritas.bukan persatuan berdasarkan kebersamaan. Opsi E dapat memperkuat saling pengertian, tetapi belumlangsung menyatukan perbedaanuntuk mencapai tujuannaslonalbersama. Jawaban: D."
+  },
+  {
+    "id": "cpns-skd40-q16",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 16,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Dalam sebuah keglatan pemuda nasional. peserta berasal dari berbagal daerah dengan kebiasaan dan cara berkomunikasi yang berbeda. Beberapa perbedaan mulai menimbulkan salah paham antarpeserta. Tindakan yang paling mencerminkan nilai toleransi dalam Bhinneka Tunggallka adalah...",
+    "options": [
+      "Menetapkan satu aturan komunlkasl yang sama agar seluruh peserta dapat menyesualkan diri selama keglatan.",
+      "Memblarkan setlap kelompok menggunakan keblasaan nya masing-masing selama tldak mengganggukelompok laln.",
+      "Meng urangllinteraksl antarkelompok yang seringmengalamlsalahpahamagarkeglatantetapberjalantertib.",
+      "Memberlkan kesempatankepada setiapkelompokuntuk mempertahankan keblasaan nya tanpa perlu menyesualkan dengan peserta laln.",
+      "Mendorongpeserta sallngmemahaml perbedaan keblasaan dan menyesualkan caraberlnteraksl agar kerja sama tetap terjaga."
+    ],
+    "answer": "E",
+    "explanation": "Toleransi dalam Bhinneka Tunggal Ika tidak hanya berkaitan dengan perbedaan agama, tetapijuga mencakuppenghormatan terhadap budaya, kebiasaan, cara berkomunikasi, dan latar belakang yang berbeda. Toleransi berarti menerima perbedaan secara wajar tanpa menjadikannya penghalang untuk tetapbekerja sama. Opsi E paling tepat karenapeserta tidak hanya diminta menerima perbedaan. tetapi juga berusaha saling memahami dan menyesuaikan cara berinteraksi agar kebersamaan tetap terpelihara. Opsi A cenderung menyeragamkanperbedaan. Opsi B menghargai kebiasaan masing-masing, tetapi masihminim interaksi danpenyesualanbersama. Opsi C justru menghindari perbedaan. sedangkan opsi D terlalu menekankan kebebasan kelompok tanpa membangun sikap saling menyesuaikan. Karena itu, E paling mencerminkan toleransi yang aktif sekaligus menjaga persatuan dalam keberagaman. Jawaban:E."
+  },
+  {
+    "id": "cpns-skd40-q17",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 17,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Sebuah organisasi kampus yang beranggotakan mahasiswa dari berbagai daerah akan memilih perwakilan untuk ke forum naslonal., muncul usulan agar calon dari daerah dengan anggota terbanyak diprioritaskan. Keputusan yang paling mencerminkan nilai kesetaraan dalam Bhinneka Tunggallka adalah...",
+    "options": [
+      "Memllih perwakilan dari setlap kelompok secara bergantian agar seluruh latarbelakang mendapat kesempatan yang sama.",
+      "Menentukanperwakllanberdasarkankemampuandankrlterlayangtelahdlsepakatltanpamembedakanasaldaerahmaupun latarbelakang nya.",
+      "Memllih anggota dari kelompok terbesar dengan tetap memberlkan kesempatan kelompok laln menyampalkan masukan.",
+      "Mengutamakan anggota darikelompokyang selama Inl Jarang terwakilliagarterclpta ke sel mbangandalamorganlsasl.",
+      "Menentukan beberapa calon dari latarbelakang yang berbeda kemudlan memllih berdasarkan dukungan terbanyak."
+    ],
+    "answer": "B",
+    "explanation": "Kesetaraan dalam Bhinneka Tunggal Ika berarti setiap orang memiliki kedudukan dan kesempatan yang sama tanpa dibedakan berdasarkansuku, daerah.maupun latarbelakang sosial. Perbedaanidentitas tidakboleh menjadi dasar pemberian ke istimewa an atau pembatasan kesempatan. Opsi B paling tepat karena perwakilan dipilih berdasarkan kemampuan dan kriteria objektif yang telah disepakati, sehinggasetiap anggota memilikipeluangyang sama tanpa dipengaruhiasal kelompoknya. Opsi A terlihat adil.tetapisistem bergiliran tetap menjadikan identitas kelompok sebagai dasar pemilihan. Opsi C masih memberikan keutamaan kepada kelompok mayoritas. Opsi D justrumemberi perlakuan khusus berdasarkan latarbelakang kelompok.opsi Ememberi kesempatankepada calon yang beragam, tetapi penentuan akhinya lebih bertumpu pada jumlah dukungan daripada kriteria kemampuan yang objektif. Karena itu. B paling mencerminkan kesetaraan tanpa diskriminasi dalamkeberagaman. Jawaban:B."
+  },
+  {
+    "id": "cpns-skd40-q18",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 18,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perjuangan Indonesia pada awal abad ke-20 mulai beralih dari perlawanan daerah menjadi gerakan naslonal. Makna paling mendasar dari perubahan tersebut adalah..",
+    "options": [
+      "Tumbuhnya kesadaran berjuang untuk kepentingan bersama sebagal satu bangsa.",
+      "Berkembangnya organlsasl moderm sebagal sarana perjuanganbersama.",
+      "Meningkat nya perankaum terpelajar dalamgerakankebangsaan.",
+      "Meluasnya hubungan antardaerah dalam mendukung perjuanganbersama.",
+      "Berubah nya perjuangan menjadi leblh terencana danterorganlsasl."
+    ],
+    "answer": "A",
+    "explanation": "Peralihan dari perjuangan kedaerahan menuju gerakan naslonal menunjukkan perubahan penting dalam cara pandang perjuanganbangsa Indonesia. Jika sebelumnya perlawanan lebih banyak dilakukan untuk kepentingan daerah masing-masing. pada masa pergerakan nasional mulal tumbuh kesadaran bahwa penjajahan merupakan persoalan bersama yang harus dihadapi sebagal satu bangsa. Opsi A paling tepat karena menunjukkan perubahan yang paling mendasar, yaitu tumbuhnya kesadaran kebangsaan. Perjuangan tidak lagi di pandang sebagai kepentingan daerah tertentu, tetapi sebagai perjuanganbersama untuk kepentingan bangsa Indonesia. Opsi B benar bahwa organisasi modemberkembang sebagai saranaperjuangan, tetapi organisasi merupakanwadahatau alatperjuangan, bukan makna utama dari perubahan tersebut. Opsi C juga sesuai dengan perkembangan masa itukarena kaum terpelajar memiliki peran penting, tetapi lebih menunjukkan pelaku yang mendorong pergerakan. Opsi D menggambarkan semakin luasnya hubungan dan kerja sama antardaerah. tetapi hal tersebut merupakan dampak dari tumbuhnya kesadaran sebagai satu bangsa. Opsi E menunjukkan perubahan strategi perjuangan menjadilebih terencana dan terorganisasi, tetapi masih berfokus pada cara perjuangan, bukan perubahan kesadaranyang menjadi dasarnya. Jawaban: A"
+  },
+  {
+    "id": "cpns-skd40-q19",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 19,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan tindakan berikut! 1) Membangunkerja sama lintas kelompok untuk menyelesaikan persoalanbersama. 2) Mengutamakan kepentingan daerah agarsetiap kelompok mampu berkembang secara mandiri. 3)Menempatkan kepentingan bangsa diatas perbedaan suku dan golongan. 4) Memberikanruang yang sama kepada setiap kelompoktanpa mendorong tujuankebangsaan bersama. 5)Mengembangkan kesadaran bahwa kemajuan bangsa memerlukan partisipasi seluruh masyarakat. 6) Memperkuatidentitas kelompok agar dapat bersaing dengan kelompok lain dalam kehidupan nasional. Sikap yang paling mencerminkan semangat perjuangan Indische Partij ditunjukkan oleh nomor...",
+    "options": [
+      "1,2, dan5.",
+      "1,3, dan5.",
+      "2,3, dan4.",
+      "3,4, dan6.",
+      "1,5.dan6."
+    ],
+    "answer": "B",
+    "explanation": "Indische Partij menekankan persatuan lintas golongan, kepentingan bangsa. dan tumbuhnya kesadaran kebangsaan serta memperjuangkan persatuan penduduk Hindia tanpa membedakan asal keturunan serta menumbuhkan kesadaran untuk menentukan masa depan bangsa sendiri. Karena itu, pernyataan 1, 3. dan 5 paling sesual. Pemyataan 1 tepat karena mencerminkan kerja sama tanpa membedakan latar belakang. Pemyataan 3 menegaskan bahwa kepentingan bangsa ditempatkan di atas kepentingan kelompok. Pernyataan 5 menunjukkan kesadaran bahwa kemajuan bangsa memerlukan keterlibatan seluruh masyarakat. Pernyataan 2 kurang tepat karena masih mengutamakan kepentingan daerah dan kelompok. Pernyataan 4 memang menunjukkan kesetaraan, tetapi belum mengarah pada tujuankebangsaan bersama. Pernyataan6lebih menekankanpersaingan antarkelompoksehingga tidak sesuai dengan semangat persatuan yang diperjuangkan Indische Partijl. Jawaban:B."
+  },
+  {
+    "id": "cpns-skd40-q20",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 20,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Setelah Proklamasi. PPKl menetapkan UUD 1945 serta memilih presiden dan wakill presiden. Arti penting keputusan tersebut bagi Indonesia adalah...",
+    "options": [
+      "Memberlkan dasarhukum dan kepemlmplnan bagl negara baru.",
+      "Menyatukan berbagal kelompok perjuangan dalam pemerintahan.",
+      "Memperkuat strategiuntuk mempertahankan kemerdekaan.",
+      "Menegaskan kemerdekaan kepada masyarakatintemaslonal.",
+      "Melanjutkanagendaperslapanyangtelahdlsusunsebelumnya."
+    ],
+    "answer": "A",
+    "explanation": "Jawaban yang paling tepat adalah A. Setelah Proklamasi17 Agustus 1945. Indonesla telah menyatakan diri sebagal negara merdeka, tetapi negara yang baru berdiri tetap membutuhkan aturan dasar dan pemimpin pemerintahan. Penetapan Uu D 1945 memberikan dasarhukum bagi penyelenggaraan negara, sedangkan pemilihan presiden dan wakil presiden memberikan kepemimpinan yang menjalankan pemerintahan. Oleh karena itu, keputusan PPKl penting untuk membuat kemerdekaan yang telah diproklamasikan dapat diwujudkan dalam kehidupan bemegara. Opsi B kurang tepat karena persatuan berbagal kelompok memang dlperlukan dalam perjuangan kemerdekaan, tetapi keputusan tersebut tidak terutama ditujukan untuk menyatukan kelompok perjuangan. Fokusnya adalah membentuk perangkat dasar negara. Opsl C kurang tepat karena keberadaan pemerintahan memang membantu Indonesla mempertahankan kemerdekaan. Namun, keputusan PPKI tidak terbatas pada kepentingan pertahanan, melainkan menjadi dasar bagi penyelenggaraan negara secara keseluruhan. Opsi D kurang tepat karena keputusan PPKl dapat menunjukkan bahwa Indonesia telah memiiki pemerintahan. Namun, keputusan tersebut terutama ditujukan untuk menata negara dari dalam, bukan sebagai langkah utama untuk memperoleh pengakuan internaslonal. Opsi E kurang tepat karena PPKl memang melanjutkan proses yang telah dipersiapkan sebelum Proklamasi. Akan tetapi, pilihan ini hanya menjelaskan prosesnya dan belum menunjukkan arti penting hasil keputusan tersebut bagi berdirinya negara Indonesia. Jawaban:A."
+  },
+  {
+    "id": "cpns-skd40-q21",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 21,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Pada awal abad ke-2o. Dewi Sartika mendirikan Sakola Istri untuk memperluas kesempatan pendidikan bagi perempuan yang saat itu masihterbatas. Jika dikaitkan dengan nilai integritas, penerapan keteladanan tersebut dalampendidikansaat ini paling tepat ditunjukkan oleh...",
+    "options": [
+      "Memperluas kesempatan pendld ikan secara setara serta membekallpesertadldik dengan kecakapan yang bermanfaat.",
+      "Mengembangkanprogramkhususbagikelompoktertentuagarkebutuhanbelajarnyadapatditanganlsecaraleblhterarah",
+      "Meningkatkan keglatan akademlk agarpeserta didik memliki ruang yang lebih luas untuk menunjukkan kemampuan.",
+      "Memperbanyak pelatihanketerampllan agarpeserta dldikleblh slapmemenuhikebutuhan dunla kerja.",
+      "Memberlkan dukungan leblh besar kepada peserta dldikberprestasl agarpotenslnyadapat berkembangsecara optimal."
+    ],
+    "answer": "A",
+    "explanation": "Integritas tidak hanya berkaitan dengan kejujuran, tetapl juga mencakup nilai adil, peduli, tanggung jawab, mandiri. disiplin, kerja keras. sederhana, danberani. Dalam perjuangan Dewi Sartika, nilai yang paling kuat terlihat adalah adil.karenaiaberupaya membuka kesempatan pendidikanbagi perempuanyang pada masa itu masih menghadapi keterbatasan akses. Opsi A palingtepat karena mencerminkan perlakuan yang setara dalam memperoleh pendidikan sekaligus memberikan bekal kecakapan yang bermanfaat bagi kehidupan. Opsi B memang memperhatikan kebutuhan kelompoktertentu, tetapifokusnya lebihpada pengelompokan layanan. Opsi C mendorong pengembangan kemampuan akademik, namun belum menekankan kesetaraan kesempatan. Opsi D menunjukkan upaya meningkatkan keterampilan, tetapi lebih berorientasi pada kesiapan kerja. Opsi Ejugapositif karena mendukungpeserta didik berprestasi.tetapi pemberian perhatian berdasarkan prestasi belum menggambarkansemangat memperluas kesempatan pendidikan secara setara. Oleh karena itu, opsi A paling mencerminkan penerapan nilai adil dalam integritas yang dapat diteladani dari perjuangan Dewi Sartika. Jawaban: A."
+  },
+  {
+    "id": "cpns-skd40-q22",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 22,
+    "subtest": "TWK",
+    "topic": "Integritas & Anti-Korupsi",
+    "difficulty": "HOTS SKD 40",
+    "question": "Sri Sultan Sri Sultan Hamengku Buwono IX pemah ditilang karena melanggarlalu lintas. Meski berkedudukan tinggl. la menerima kesalahan tanpa meminta perlakuankhusus. Keteladanan tersebut paling tepat diterapkan pejabat dengan...",
+    "options": [
+      "Menjelaskan kedudukannya agar proses dllakukansecara tepat.",
+      "Menerima proses hukum tanpa memanfaatkan kedudukannya.",
+      "Memastikan prosedur berjalan benar sebelum menerima sanksl.",
+      "Menyampalkan pelanggaran sebagal bentuk tanggung Jawab publik.",
+      "Meminta petugas laln menanganl agar proses tetap objektif."
+    ],
+    "answer": "B",
+    "explanation": "Jawaban yang paling tepat adalah B. Keteladanan Sri Sultan Hamengku Buwono IX dalam peristiwa tersebut terlihat dari sikapnya yang tetap menerima proses hukum meskipun memiliki kedudukan tinggi. la tidak menggunakan jabatan untuk memperoleh keringanan atau perlakuan khusus. Sikap ini mencerminkan integritas. yaitu bertindak sesuai aturan dan berani menerima konsekuensi atas kesalahan tanpa memanfaatkan kekuasaan. Opsi A kurang tepat karena menjelaskan kedudukan bukan inti dari keteladanan tersebut. Justru nilai yang ditekankan adalah bahwa jabatan tidak boleh memengaruhi proses penegakan aturan. Opsi C kurang tepat karena memastikan prosedur memang penting. tetapi fokusnya bergeser pada pemeriksaan proses. Dalam konteks soal, nilai utama yang diuji adalah kesediaan menerima aturan tanpa memanfaatkan jabatan. Opsi D kurang tepat karena keterbukaan kepada masyarakat merupakan bentuk akuntabilitas, tetapi tidak menjadi inti peristiwa tersebut. Keteladanan Sultan lebih menekankan sikap menerima konsekuensi secarajujur dan adil. Opsi E kurang tepat karena mengganti petugas bukan langkahyang diperlukan selama proses sudah berjalan sesuai aturan. Objektivitasjustru ditunjukkan dengan membiarkan petugas menjalankan tugas tanpaintervensi daripejabat. Jawaban: B."
+  },
+  {
+    "id": "cpns-skd40-q23",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 23,
+    "subtest": "TWK",
+    "topic": "Integritas & Anti-Korupsi",
+    "difficulty": "HOTS SKD 40",
+    "question": "Seorang pegawai mengakui memanipulasi kehadiran dan mengembalikan kelebihan tunjangannya. la meminta rekannya menganggap masalah selesai. Sikap yang palingtepatadalah..",
+    "options": [
+      "Memastlkanpengemballan dana telah tercatat denganbenar.",
+      "Memintarekanmembuatkomltmenagartldakmengulanginya.",
+      "Mendorong penyelesalan secara lnternal dengan plhak terkalt.",
+      "Meneruskan temuan tersebut melalulmekanlsme yangberlaku.",
+      "三 Memastikan keruglan telah dlpulihkansebelummasalahdtutup."
+    ],
+    "answer": "D",
+    "explanation": "Integritas tidak hanya ditunjukkan dengan mengakui kesalahan atau mengembalikan kerugian, tetapl juga dengan bertanggung jawab atas tindakanyang telah dilakukan dan mengikuti aturan yangberlaku. Dalamkasus ini. pegawaimemang telah mengembalikan kelebihan tunjangan, tetapi tindakan memanipulasi kehadiran tetap merupakan pelanggaranyang perlu dipertanggungjawabkan. Pengembalian dana memperbaiki kerugian yang timbul. tetapi tidak otomatis membuat pelanggaran dianggap selesai. Opsi D paling tepat karena meneruskan temuan melalui mekanisme yang berlaku memungkinkan kejadian tersebut ditelaah dan ditindak secara objektif oleh pihak yang berwenang. Sikap ini menunjukkan bahwa penyelesaian tidak ditentukan berdasarkan hubungan pribadi, tetapi berdasarkan aturan danpertanggungjawaban yangberlaku. Opsi A menunjukkanketelitian dalam memastikanpengembalian dana tercatat denganbenar. Namun, tindakan ini hanya menyelesaikan bagian administratif dan belum menangani pelanggaran berupa manipulasi kehadiran. Opsi B menunjukkan upaya memperbaiki perilaku rekan agar kesalahan tidak terulang. Akan tetapi, komitmen pribadi tidak menggantikan pertanggungjawaban atas pelanggaran yang sudah terjadi. Opsi C terlihat baik karena melibatkan pihak terkait dalam penyelesaian. Namun, penyelesaian secara intemal belum tentu menggunakan mekanisme resmi sehingga berisiko membuat pelanggaran dianggap selesai berdasarkan kesepakatan tertentu. Opsi E menekankan pemulihan kerugian, tetapi pengembalian tunjangan hanya memperbaiki akibatfinansial. Tindakanmanipulasi kehadiran tetap perlu ditangani sesuaiketentuan yangberlaku. Jawaban: D."
+  },
+  {
+    "id": "cpns-skd40-q24",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 24,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "HOTS SKD 40",
+    "question": "Dahulu, Ki Hadjar Dewantara memperluas kesempatan belajarrakyat melalui Taman Siswa. Kini, Pasal 31 ayat (1) UUD 1945 menjamin hak setiap warga negara untuk mendapat pendidikan. Makna utama pendidikan dalam kedua konteks tersebut adalah ...",
+    "options": [
+      "Menylapkan tenaga terampll untuk memenuhi kebutuhan pembangunan dan pertumbuhan ekonoml.",
+      "Membentuk kelompok berprestasl untuk menjadi peng gerak kemajuan dalamkehldupan masyarakat.",
+      "Mewarlskankebudayaan naslonal untuk mempertahankan jati dirlbangsa ditengahperubahan.",
+      "Memperkuat kesamaan pandangan warga untuk membangun persatuan dalam kehidupan berbangsa.",
+      "Membuka kesempatan seluruh warga untukmengembangkandiri danturut memajukanbangsa"
+    ],
+    "answer": "E",
+    "explanation": "Perjuangan Ki Hadjar Dewantara melalui Taman Siswa menunjukkanpentingnya membuka kesempatan pendidikanbagi rakyat. Semangat tersebut sejalan dengan Pasal 3 layat (1) Uu D 1945 yang menyatakan bahwa setiap warga negara berhak mendapat pendidikan. Titik temu keduanya adalah pendidikan sebagai hak yang memungkinkanmasyarakat mengembangkankemampuan dan berperan dalam kemajuan bangsa. Opsi E paling tepat karena mencakup keterbukaan kesempatan bagi seluruh warga sekaligus manfaat pendidikan bagl individu dan kehidupan berbangsa. Opsi A menunjukkan manfaat pendidikan dalam bidang ekonomi, tetapi belum mencakup prinsip kesempatan pendidikan bagi setiap warga. Opsi B menekankan pembentukankelompok berprestasi, sedangkan hak pendidikanjuga melekat pada warga dengan beragam kemampuan akademik. Opsi C menunjukkan fungsi pendidikan dalampelestarianbudaya, tetapi bukan makna utama yang menghubungkan kedua konteks dalam soal. Opsi D menekankan kesamaan pandangan, padahal hak pendidikan bertujuan membuka kesempatan belajar dan berkembang, bukan menjadikan pandangan warga seragam. Dengan demikian, pendidikan memiliki makna mendasar sebagai sarana pengembangan diri yang terbuka bagi setiap warga untuk mendukung kemajuan bangsa. Jawaban: E."
+  },
+  {
+    "id": "cpns-skd40-q25",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 25,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS SKD 40",
+    "question": "(1) Transisi menuju model kerja hibrida menuntut perusahaan untuk mendefinisikan ulang indikator produktivitas karyawan secara lebih komprehensif. (2) Selama ini, sebagian besar manajer mengukur kinerja tim semata-mata berdasarkan tingkat kehadiranfisik dan pemenuhan jamkerja di kantor. (3) Padahal, dalam ekosistem kerja yang mengutamakan fleksibilitas. parameter kuantitatif tersebut tidak lagirelevan untuk menilai kualitas outputyang dihasilkan secara objektif. (4) Oleh karena itu, pengintegrasian perangkat lunak manajemen proyek berbasis komputasi awan mulai masif dilakukan guna melacak pencapaian target spesifik tiap individu secara real-time. (5) Pergeseranparadigmaevaluasi ini pada akhimyamendorongtercip tanya budaya kerja yang lebih berorientasi pada hasil nyata dibandingkan sekadar unjuk kehadiran. Manakah kalimat di bawahini yang merupakan gagasanutama paragraf tersebut...",
+    "options": [
+      "Pengintegraslan perangkat lunak manajemen proyek guna melacak pencapalan target karyawan secara real-tlme.",
+      "Pergeseran budaya kerja perusahaan yang leblhberorlentasl pada hasll nyata dbandingkansekadarunjukkehadlran fislk.",
+      "Urgenslredefinlsl Indlkator produktivitas karyawan oleh perusahaan akibat translsl menuju model kerja hlbrlda.",
+      "Ke tldakrelevan an parameter Jamkerja dalam mengevaluasl kualtas outputkaryawanpada ekosistemkerja yangflekslbel.",
+      "Tuntutanbagimanaleruntuk mengukurkinerja timberdasarkanperpaduan tingkatkehadlran dankualltas outputharlan."
+    ],
+    "answer": "C",
+    "explanation": "Paragraf tersebut dikembangkan dengan pola deduktif di mana gagasan utamanya terletak di awal teks (kalimat l) yang menyoroti keharusan merumuskan ulang cara menilai produktivitas. Kalimat-kalimat berikutnya secara hierarkis berfungsi mumi sebagai penjelas; kalimat (2) dan (3) menjabarkan alasan mengapa indikator lama (kehadiran fisik) sudah usang, kalimat (4) memaparkan solusi teknis yang diambil (perangkat lunak komputasi awan), dan kalimat (5) memaparkan dampak lanjutan atau efek positif dari gagasan utama tersebut. Jawaban: C"
+  },
+  {
+    "id": "cpns-skd40-q26",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 26,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS SKD 40",
+    "question": "(1)Ribuangigabita data interaksi pelanggansetiap harinya terus mengalirmembanjiri peladenutama berbagai perusahaan ritel digital.(2) Sayangnya, tumpukan informasi mentah yang sangat masif ini sering kali hanya berujung menjadi beban kapasitas penyimpanan karena mustahil untukdiprosessecara manualoleh timriset pasar.(3) Untukmengatasi kebuntuan tersebut.pemanfaatan kecerdasan buatan berbasis analitik mahadata (big data) kini menjadi instrumen paling esensial dalam menerjemahkan jejak digital konsumen menjadi strategi bisnis. (4) Algoritma pada sistem ini mampu menelusuri pola belanja yang tersembunyi. memprediksi tren permintaan, hingga mengelompokkan target audiens secara otomatis dalam hitungan detik. (5) Keakuratan proyeksi yang dihasilkan dari proses otomatisasi Inilah yang pada akhirnya terbukti ampuh menekan raslo keruglanakibat kampanye pemasaranyang salah sasaran. Kalimat utama paragraf tersebut ditunjukkan pada nomor...",
+    "options": [
+      "(4)",
+      "()",
+      "(5)",
+      "(2)",
+      "(3)"
+    ],
+    "answer": "E",
+    "explanation": "Paragraf tersebut dikembangkan dengan pola ineratif. yakni paragraf yang meletakkan kalimat utama atau gagasan pokoknya di bagian tengah teks. Kalimat (1) dan (2) murni berfungsi sebagai kalimat pengantar (orientasi) yang memaparkan latar belakang masalah, yakni melimpahnya data yang tidak bisa diproses manual. Kalimat (4) dan (5) merupakan kalimat penjelas yang menjabarkan bagaimana cara kerja solusi tersebut (algoritma memprediksi tren) beserta dampak positifnya (menekan kerugian). Di antara pengantar dan penjelas tersebut, kalimat (3) hadir sebagai satu-satunya kalimat yang memuat solusl inti sekaligus payung informasi yang menaungi seluruh teks. yaitu pentingnya pemanfaatan kecerdasan buatan untuk mengolah data. Jawaban: E"
+  },
+  {
+    "id": "cpns-skd40-q27",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 27,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS SKD 40",
+    "question": "(1) Peningkatan literasikeuangan digital dikalangan generasi muda sering kali digadang-gadang sebagai pendorong utama pertumbuhan Inklusi finansial naslonal. (2) Akses instan terhadap berbagal platform investasi mikro dan layanan pinjaman daring memang terbukti membuat partisipasi kelompok usla ini dalam sektor keuangan meroket tajam. (3) lronisnya. kemudahan akses tersebut nyatanya tidak dliimbangi dengan pemahaman komprehensif mengenai manajemen risiko dan konsekuensi hukum darijeratan utang berbunga tinggi. (4) Laporan pengaduan konsumenterbaru menunjukkanlonjakan tajam kasus gagal bayaryang didominasi oleh kelompok usia di bawah dua puluh lima tahun akibat perilaku konsumtif impulsif. (5) Tingginya tingkat partisipasi pada instrumen keuangan modem tersebut pada akhirnya justru menciptakan kerentanan ekonomi baru bagi demografi usia produktif. Kesimpulanyang paling tepat untuk paragraf tersebut adalah...",
+    "options": [
+      "Generasl muda mendominasl kasus gagal bayar pinjaman daring akibat kurangnya literasl keuangan dan perilaku konsumtif Impulslf.",
+      "Peningkatan inklusl keuangan melalui kemudahan akses platform digital justru menjadi ancaman fatal bagl stabil litas ekonoml naslonal.",
+      "Akses layanankeuangan dlgltal yangtidak dlbarengl kecakapanmanajemen rlsiko memlcu kerentanan ekonomlpada generasl muda.",
+      "Literasl keuangan dligltal yang rendah menyebabkan generasl produktif terjebakdalam utang berbunga tinggl di platform pinjaman daring.",
+      "Pertumbuhan Inklusl finanslal sangat bergantung pada ketegasan otorltas terkalt dalam mengawasl ekoslstem layanan pinjaman daring."
+    ],
+    "answer": "C",
+    "explanation": "Paragraf tersebut secara utuh memaparkan sebuah paradoks yaitu adanya kemudahan akses yang meningkatkan inklusi keuangan (kalimat 1 dan 2). tetapi menjadi bumerang berupa kerentanan ekonomi karena minimnya pemahaman risiko (kalimat 3, 4, dan 5). Pilihan C socara sempuma menggabungkan premis positif dannegatif tersebutmenjadi sebuah simpulanmutlak. Jawaban: C"
+  },
+  {
+    "id": "cpns-skd40-q28",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 28,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS SKD 40",
+    "question": "(1)Keberhasilan peluncuran merek eksklusif terbaru berdampak sangat positif pada profitabilitas perusahaan secara keseluruhan. (2) Padakuartalketiga tahunini. nilai valuasi pasaranak perusahaan ditargetkan mampu menembus angka belasanmlliarrupiah.(3) Meskipun demikian, tim risettetap diwajibkan untuk melakukan anallsa pasar secara berkala guna memantau pergerakan taktis kompetitor. (4) Hasil pemantauan tersebut nantinya akan disajikan dalam bentuk laporan survel yang komprehensif kepada jajaran direksi. (5) Langkah preventif ini dinilai sangat krusial agarfondaslbisnis tetapkokoh ditengah ancaman resesi ekonomi global. Manakahkata bercetaktebal padateks diatas yangmerupakankata tidak baku ...",
+    "options": [
+      "Millar (kallmat 2)",
+      "Merek (kallmatl)",
+      "Survel (kallmat 4)",
+      "Anallsa (kallmat3)",
+      "Fondasl (kallmat 5)"
+    ],
+    "answer": "D",
+    "explanation": "Jawaban yang paling tepat adalah analisa. Walaupun kata ini hampir selalu digunakan dalam percakapan akademik, judul skripsi. hingga rapat direksi, bentuk ejaan tersebut berstatus tidak baku menurut KBBl; bentuk serapan resmi yang diakui adalah analisis (berakhiran -is. selaras dengan bentuk serapanlain yang bermakna sama seperti sintesis danhipotesis). Jawaban:D"
+  },
+  {
+    "id": "cpns-skd40-q29",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 29,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS SKD 40",
+    "question": "(1)Menghadapi dinamikapasaryang semakin tidak terprediksi.jajaran manajemen dituntut untuk merumuskan ulang strategi mitigasi risiko secara komprehensif.(2) Ekspansi bisnis ke kawasan timur Indonesia pada awalnya dinilai sangat prospektif karena ketersediaan infrastruktur pendukung yang memadai. (3) Rencana tersobut tidak dibatalkan secara sepihak oleh dewan direksi melainkan ditunda pelaksanaannya hingga kondisi ekonomi global kembali stabil. (4) Meskipun desakan dari para pemegang saham terus berdatangan, perusahaan tetap teguh pada prinsip kehati-hatian finansial. (5) Keputusan strategis ini tidak hanya melindungi aset utama perusahaan, tetapijuga memastikan kesejahteraan ribuankaryawan di lapangan. Kesalahan penggunaantanda baca koma terdapat pada kalimat nomor..",
+    "options": [
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)"
+    ],
+    "answer": "C",
+    "explanation": "Kesalahan mekanis pada kalimat tersebut terletak pada hilangnya tanda koma (.) sebelum konjungsl melainkan. Berdasarkan pedoman EYD V. tanda koma wajilb diletakkan sebelum konjungsi koordinatif yang menyatakan hubungan pertentangan, yaitu kata tetapi melainkan, dansedangkan. Agarkalimat(3) menjadibaku secara struktur, seharusnyaberbunyi:\"..dibatalkan secara sepihak oleh dewan direksi, melainkan ditunda pelaksanaannya.... Jawaban:C"
+  },
+  {
+    "id": "cpns-skd40-q30",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 30,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS SKD 40",
+    "question": "(1) Menjelang bulan Ramadan, jajaran manajemen Alfaiz tengah merampungkan persiapan acara silaturahmi akbar guna memperkuat jaringan mitra afiliasi pemasaran.(2) Sebagai agenda utama, direkturoperasional perusahaan akan menyampaikan pidato sambutanyang memuat cetak biru strategi ekspansi kuartal ini. (3) Untuk memberikan kesan eksklusif, panitia juga menyiapkan ratusan bingkisan yang berisi aneka penganan premium dan manisan jeruk Bali bagi para agen berprestasi. (4) Selain itu, acara ini akan menghadirkan konsultan manajemen risiko yang didatangkan langsung dari Provinsi Jawa Barat. (5) Momentum konsolidasi jaringan ini diyakini mampu mendongkrak loyalitas para mitra sebelum libur hari raya ldulfitri tiba. Kesalahan penggunaan huruf kapitalterdapat pada kalimat nomor..",
+    "options": [
+      "(3)",
+      "(1)",
+      "(4)",
+      "(2)",
+      "(5)"
+    ],
+    "answer": "A",
+    "explanation": "Jawaban yang paling tepat adalah opsi A karena penulisan jeruk Bali pada kalimat tersebut salah dan seharusnya ditulis menggunakan huruf kecil sepenuhnya menjadi jeruk bali. Berdasarkan kaidah EYD V. nama geograf yang difungsikan sebagai penunjuk nama jenis blologi/makanan (sepertijeruk bali, kacang bogor, bika ambon) tidak boleh ditulis denganawalan kapital pada unsur geografinya. Jawaban:A"
+  },
+  {
+    "id": "cpns-skd40-q31",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 31,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "HOTS SKD 40",
+    "question": "Tampllkan V Penggunaan transportasi umum dapat mengurangi kemacetan karena mampu mengangkut banyak orang dalam satu kendaraan. Oleh karenaitu, semakin banyak masyarakat beralih ke transportasi umum, semakin berkurang kemacetan di kota. Manakah pemyataan berikut yang MEMPERLEMAH pernyataan diatas?",
+    "options": [
+      "Transportasl umummemillikikapasltas penumpang yanglebihbesar daripada kendaraan pribadl",
+      "Banyak transportasl umum memllkl Jadwal keberangkatan yang tldak menentu sehingga masyarakat tetap memllh kendaraan prlbadl",
+      "Sebaglanbesarmasyarakat menggunakan transportasl umumuntukperglbekerja",
+      "Pemerintah terus menambah jumlah armada transportasl umumdlperkotaan",
+      "Penggunaan transportasi umum dapat mengurangi jumlah kendaraan pribadi di jalan"
+    ],
+    "answer": "B",
+    "explanation": "Pernyataan pada soal menyatakan bahwa semakin banyak masyarakat beralih ke transportasi umum, maka kemacetan akan semakin berkurang. Pilihan B jelas memperlemah pernyataan tersebut karena menunjukkan adanya kendala pada transportasi umum yang membuat masyarakat tetap menggunakan kendaraan pribadi. Akibatnya. peralihan ke transportasi umum tidak terjadi secara optimal sehingga kemacetan belum tentu berkurang. Sementara itu. pilihan A, C. D. dan E cenderung memperkuat pernyataan bahwa penggunaan transportasi umum dapat mengurangikemacetan. Jawaban:B"
+  },
+  {
+    "id": "cpns-skd40-q32",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 32,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "HOTS SKD 40",
+    "question": "Argumen l:upaya meningkatkan prestasi belajar siswa dapat dilakukan dengan menambah durasi belajar. Argumen 2: upaya meningkatkan prestasi belajar siswa harus disertai dengan penggunaan metode pembelajaran yang efektif. Fakta di lapangan: siswa yang memiliki durasi belajar lebih lama tidak selalu memperoleh nilai yang lebih tinggi karena sebagian siswa justrumengalami kelelahan dan kesulitan berkonsentrasi. Simpulan mengenai fakta tersebut adalah...",
+    "options": [
+      "Memperkuat argumenl",
+      "Memperkuatargumen 2",
+      "Memperlemah argumen1",
+      "Memperlemah argumen2",
+      "Argumen tldakrelevan dengan argumenl atau2"
+    ],
+    "answer": "C",
+    "explanation": "Fakta bahwa siswa yang memiliki durasibelajarlebihlama tidak selalu memperoleh nilai yang lebih tinggi menunjukkan bahwa menambah durasi belajar tidak selalu meningkatkan prestasi belajar. Bahkan, durasi belajar yang terlalu lama dapat menyebabkan kelelahan dan menurunkan konsentrasi. Hal tersebut bertentangan dengan argumen 1 yang menyatakan bahwa peningkatan durasi belajar dapat dilakukan untuk meningkatkan prestasi siswa. Olehkarena itu, fakta tersebut memperlemah argumen1. Jawaban: C"
+  },
+  {
+    "id": "cpns-skd40-q33",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 33,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "HOTS SKD 40",
+    "question": "Dalam program pelatihan digital sekolah, semua guru yang mengikuti pelatihan pemanfaatan teknologi pembelajaran merupakan guru yang telah memiliki akun platform pembelajaran sekolah. Semua guru yang memiiki akun platform pembelajaran sekolah merupakan guru yang telah mendapatkan akses ke jaringan intemet sekolah. Kesimpulan: 1. Semua guru yang mendapatkan akses ke jaringan intermet sekolah merupakan guru yang mengikuti pelatihan pemanfaatan teknologi pembelajaran. 2. Semua guru yang mengikuti pelatihan pemanfaatan teknologi pembelajaran tidak mendapatkan akses ke jaringan internet sekolah.",
+    "options": [
+      "Hanya kesimpulan(1)yangtepat",
+      "Hanya keslmpulan(2)yangtepat",
+      "Keslmpulan (1) dan (2) tldakrelevan",
+      "Keslmpulan (1) atau (2) tepat",
+      "Balkkeslmpulan(1)maupun(2) tldakadayang tepat"
+    ],
+    "answer": "E",
+    "explanation": "Premis menyatakan bahwa guru yang mengikuti pelatihan memlliki akun platform pembelajaran dan guru yang memliki akun tersebut mendapatkan akses ke jaringan intermet sekolah. Jadi.hubungan yang dapat disimpulkan adalah guru yang mengikuti pelatihan pemanfaatan teknologi pembelajaran mendapatkan akses ke jaringan internet sekolah. Kesimpulan (1) tidak tepat karena membalik hubungan tersebut. yaitu menganggap semua guru yang mendapatkan akses internet pasti mengikuti pelatihan. Kesimpulan (2) juga tidak tepat karena justru bertentangan dengan hubungan yang terdapat dalam premis. Dengan demikian, baik kesimpulan (1) maupun (2) tidak ada yang tepat. Jawaban: E"
+  },
+  {
+    "id": "cpns-skd40-q34",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 34,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "HOTS SKD 40",
+    "question": "DIVERSIFIKASI:KERUGIAN= ..",
+    "options": [
+      "Spekulasl : Keuntungan",
+      "Rebolsasl : Hutan",
+      "Konservasl : Kepunahan",
+      "Investigasl: Tersangka",
+      "Klarlfkasl : Fakta"
+    ],
+    "answer": "C",
+    "explanation": "Diversifkasi adalah tindakan menyebar jenis investasi atau unit usaha untuk mencegah kerugian (agar terhindar dari kebangkrutan total saat satu sektor gagal). Hal yang sama yaitu konservasi merupakan tindakan melindungi kawasan atau satwa alam untuk mencegah kepunahan (agarterhindar dari hilangnya spesles di masa depan). Jawaban: C"
+  },
+  {
+    "id": "cpns-skd40-q35",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 35,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "HOTS SKD 40",
+    "question": "AKREDITASI: KUALITAS = .",
+    "options": [
+      "Regulasl: Pelanggaran",
+      "Lisensl : Izin",
+      "Evaluasl : Keputusan",
+      "Nomlnasl:Penghargaan",
+      "Valldasl: Kebenaran"
+    ],
+    "answer": "E",
+    "explanation": "Akreditasi adalah proses penilaian kelayakan suatu lembaga untuk menjamin standar kualitas (agar layak dan terpercaya untuk beroperasl). Hal yang sama yaitu validasi merupakan proses pengujian kelayakan suatu instrumen atau data untuk menjamin kebenaran (agar hasil penelitian akurat dan tidak blas). Jawaban: E"
+  },
+  {
+    "id": "cpns-skd40-q36",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 36,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "HOTS SKD 40",
+    "question": "Komputer memilikiprosesor dan memoriintemaluntuk memproses data. Hubungan ini sama dengan...",
+    "options": [
+      "Klpas angln memlikl baling-baling dan kerangka besl untuk menghasilkan angin.",
+      "Televlsl tabung menggunakan antena luar dan kabelllstrlk untuk menangkap slnyal.",
+      "Ponselplntarmemllkl motherboard danbateral tanam untuk menjalankan apllkasl.",
+      "Sepeda gunung memlliki pedal kayuh dan rantal besl untuk menggerakkan roda.",
+      "Mesln tik memliki tombolhuruf danplta tinta untukmencetak tulisan."
+    ],
+    "answer": "C",
+    "explanation": "Prosesor dan memori internal merupakan komponen di dalam perangkat yang dibutuhkan komputer untuk memproses data. Hal yang sama terdapat pada motherboard dan baterai tanam merupakan komponen di dalam perangkat yang dibutuhkan ponsel pintar untuk menjalankan aplikasi. Jawaban: C"
+  },
+  {
+    "id": "cpns-skd40-q37",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 37,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "HOTS SKD 40",
+    "question": "Kokimencampur tepung terigu dan ragi. Hubungan ini sama dengan...",
+    "options": [
+      "Penjahit memotong kain sutra dan benang.",
+      "Pekerjabangunan mencampur semendanpaslr.",
+      "Tukang kayu memaku papanjati dan trlplek tebal.",
+      "Petanl menaburkan pupuk kompos dan biblt unggul.",
+      "Montirmemasangbusibaru dankampasrem."
+    ],
+    "answer": "B",
+    "explanation": "Tepungterigu danragi merupakan bahan dasaryang dicampur koki untuk membuat adonan roti. Halyang sama terdapat pada semen dan pasir merupakan bahan dasaryang dicampur pekerja bangunan untuk membuat adonan beton. Jawaban: B"
+  },
+  {
+    "id": "cpns-skd40-q38",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 38,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS SKD 40",
+    "question": "Nilai (287 / 31) × 73 paling mendekati ....",
+    "options": [
+      "600",
+      "700",
+      "00",
+      "900",
+      "1000"
+    ],
+    "answer": "B",
+    "explanation": "287 ×73= 31 Pakai pendekatan Karena:31x9=279 maka: 287 ≈9 31 Sehingga: 9×73=657 Nilai sebenarnya: 287 ×73≈675 31 Nilai yang paling mendekati adalah 700 Jawaban:B"
+  },
+  {
+    "id": "cpns-skd40-q39",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 39,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS SKD 40",
+    "question": "Sebuah gudang akan membagikan barang secara merata ke dalam sejumlah kotak. Kombinasl pembaglan yang menghasllkan jumlah barang perkotak yang sama adalah...",
+    "options": [
+      "740÷20sama dengan840÷21",
+      "1.080÷30sama denganl.260÷35",
+      "980÷28sama dengan1.200÷30",
+      "920÷23sama dengan1.100÷25",
+      "1.240÷40sama denganl.400÷35"
+    ],
+    "answer": "B",
+    "explanation": "Hitungjumlah barang per kotak pada setiap opsi. A:740÷20=37 dan 840÷21=40 (tidak sama) B:1.080÷30=36dan1.260÷35=36（sama） C:980 ÷28=35 dan1.200 ÷ 30= 40 (tidak sama) D:920÷23=40 dan1.100 ÷25 =44(tidaksama) E:1.240÷40=31dan1.400÷35=40(tidaksama) Jawaban:B"
+  },
+  {
+    "id": "cpns-skd40-q40",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 40,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS SKD 40",
+    "question": "Panitia lomba berhitung menyiapkan kartu tantangan yang masing-masing memuat operasi perkalian atau pembagian. Pasangan kartu yang menghasilkan nilai yang sama adalah...",
+    "options": [
+      "18 x 40 sama dengan 20 x 35",
+      "900 ÷ 25 sama dengan1.080 ÷ 24",
+      "24 x35 sama dengan21 x40",
+      "1.050 ÷30 sama denganl.260÷ 35",
+      "8x5sama dengan1.200 + 25"
+    ],
+    "answer": "C",
+    "explanation": "Hitung pasangan kartu yang menghasilkan nilai yang sama pada setiap opsi. A:18x40 = 720 dan 20 x 35=700 (hasiltidak sama). B: 900 ÷ 25 = 36 dan1.080 + 24= 45 (hasiltidak sama). C:24 x 35 = 840 dan 21x 40 = 840 (hasll sama). D:1.050 ÷ 30 = 35 dan1.260 ÷ 35 = 36 (hasiltldak sama). E: 8 x 5= 40 dan1.200 ÷ 25 = 48 (hasiltidak sama). Jawaban: C"
+  },
+  {
+    "id": "cpns-skd40-q41",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 41,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS SKD 40",
+    "question": "Tentukan operasibllangan dengan hasllyang sama dari 28 x 125 = ..",
+    "options": [
+      "20 x160",
+      "24×150",
+      "25x140",
+      "0x130",
+      "5×110"
+    ],
+    "answer": "C",
+    "explanation": "28 ×125=3.500 Selanjutnya. periksa setiap pilihan: A.20 x 160 = 3.200 (tidak sama) B.24x150 =3.600 (tidak sama) C.25 x140 = 3.500 (sama) D.30 x 130 = 3.900 (tidak sama) E.35 x110 =3.850 (tidak sama) Jawaban: C"
+  },
+  {
+    "id": "cpns-skd40-q42",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 42,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS SKD 40",
+    "question": "Berapakah nilai x? (1) x² = 49 (2) x merupakan faktor prima dari 21 yang lebih besar dari 5",
+    "options": [
+      "Pernyataan (1) SAJA cukup, pemyataan (2) saja tldak cukup.",
+      "Pemyataan (2) SAJA cukup. pernyataan (1) saja tidak cukup.",
+      "Dua pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapl SATU pernyataan SAJA tldak cukup.",
+      "Pernyataan (1) SAJA cukup untuk men Jawab pertanyaan dan pernyataan (2) SAJA cukup.",
+      "Pernyataan (1) dan permyataan (2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "B",
+    "explanation": "Pemyataan (1): =49 =7atau = -7 Terdapat dua kemungkinan nilai , sehingga permyataan (1) saja tidak cukup. Pemyataan (2): Faktor prima dari 21 adalah: 3 dan7 Karena merupakan faktor prima yang lebihbesardari 5. maka= 7 Nilal dapat diketahui secara pasti, sehingga pemyataan (2) saja cukup. Jawaban: B"
+  },
+  {
+    "id": "cpns-skd40-q43",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 43,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS SKD 40",
+    "question": "Tmpluny Pematkantabclberhut. Hclompokmcsn A dan kclompok mcsin B d gunakan untuk menyclesakan target pesanan mhsing-masing. Pertanyaan Utama Ika lajupmduksl setlap mesin sama, apalnhkclompokmesn B dapat mcnyclcsakantarget pesanannya dalam waktumnksimal 9jam? Plhlah intormasl yang dhpat digunakan untuk menjawab pertanyannterscbut! Pemyataan (1) Kclompok mcsin Bterdirdan I2 mesin Pemyatasn (2) Hdlompokmcsn B terd n dan t2 mes n dan target pesanannya sama dcngan kclompoh mes n A",
+    "options": [
+      "1 Pemyetnan(1) SAl A cukup. pomyataan (2lsajatidhkcukup.",
+      "Pemyataan(2) SAu A cukup, pemyataan () sajatidak cukup.",
+      "Dua pemyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, totapl SATU pomyataan SAIA tidak cukup.",
+      "Pomyetaan (ll SAIA cukup untuk manjawab pertanyaan dhn pcmyataan (2j SAl A cukup.",
+      "Pemyataan jl) dan pemyataan(2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "B",
+    "explanation": "Q Video Pambahasen Pembahasn Sonl Pemyataan (1): Kelompok mesin B terdin dar l2 mesin, tetapl jumah pesanan tidhk dhetahul. Oleh kearena iu, wakiu yang dlperukan uniuk mcnyclesalkmnpc sana nbclum dapat ditcntuhnn. Ihdl, pcinyamnnjlj saja tldak cukup. Pemyataan (2): Hdlompokmcsn Bterdid dad l mesin dhn target pesanannya sama dergan kelompok mcsin A Dhetahul: Kelompok Jumlah Waktu Mesin Mesin Produksi 6 mesin Kelompok 18 jam Mesin A Kelompok x = 12 mesin t jam Mesin B Karcna targct pcsnnansmma, maka dapntdlsclesakan dcngan cam per bandlnganberbalknlal. t=9 Karcna 9s 9.maka kclompok mesin B dapat mcnyclemkan pcsnandhamwaktumaksmal 9jam. Ihdl, pemyatnnn() saja cuhup. Jawaban: B",
+    "imageSrc": "assets/cpns_skd40/q43_table.png"
+  },
+  {
+    "id": "cpns-skd40-q44",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 44,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS SKD 40",
+    "question": "Tampllkany Diketahui dua bilanganposistif A dan B. Tentukan apakah A lebih besar daripada B! Permyataan(1): A+B= 420 Permyataan(2):A-B=60",
+    "options": [
+      "4 Pernyataan(1) SAJA cukup, pernyataan (2) saja tidak cukup.",
+      "Pemyataan (2) SAJA cukup, pernyataan (1) saja tidak cukup.",
+      "Dua pernyataan BERSAMA-SAMA cukup untukmenjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+      "Pemyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAl A cukup.",
+      "Pernyataan (1) danpernyataan (2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "B",
+    "explanation": "Diketahui A dan B merupakan bilangan positif. Pernyataan (1): A+B=420 Informasi tersebut belum dapat menentukan hubungan A dan B. Misalnya: A = 220, B= 200, maka A> B. Namun, bisajuga: A = 200, B = 220, maka A < B. Jadi, pemyataan(1) sajatidak cukup. Pernyataan (2): A-B=60 Karena: 60 > 0, maka A-BO A>B Hubungan A dan B dapat diketahui secara pasti. Jadi, pemyataan (2) saja cukup. Jawaban:B"
+  },
+  {
+    "id": "cpns-skd40-q45",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 45,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS SKD 40",
+    "question": "Sebuah pusat percetakan menyediakan duajenis layanan cetak, yaitu Cetak Reguler dan Cetak Premium. Berapakah totalpendapatan pusat percetakan dari kedua jenis layanan tersebut? Informasi: Pusat percetakan hanya menerima pesanan Cetak Reguler dan Cetak Premium. PERNYATAAN (I): Jumlah seluruh pesanan yang diterima adalah2o0pesanan. PERNYATAAN (2): Jumlah pesanan Cetak Reguler adalah40pesananlebih banyak daripada jumlah pesanan Cetak Premium. Pilihan Jawaban",
+    "options": [
+      "Pernyataan (1) SAJA cukup, pernyataan (2) saja tidak cukup.",
+      "Pernyataan (2) SAJA cukup, pernyataan (1) saja tidak cukup.",
+      "Dua pernyataan BERSAMA-SAMA cukupuntukmenjawab pertanyaan, tetapi SATU pernyataan SAJA tidakcukup.",
+      "Pernyataan(1) SAJA cukupuntukmenjawab pertanyaan danpernyataan(2) SAJA cukup.",
+      "Pernyataan (1) dan pernyataan(2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "C",
+    "explanation": "Misalkan: Jumlah Cetak Reguler = Jumlah Cetak Premium = y Total pendapatan: 15.000:r +25.000y Pernyataan (1): Jumlah seluruh pesanan adalah 2o0 pesanan. +y=200 Jika hanya diketahui: 2+y=200 maka terdapat banyak kemungkinannilai.cdany. Jumlah masing-masing cetak belum diketahui. Karena harga kedua layanan berbeda, total pendapatan belum dapat ditentukan. Pernyataan (1) SAJA tidak cukup. Pernyataan (2): Jumlah Cetak Reguler 40 pesananlebih banyak daripada Cetak Premium. c=y+40 Jika hanya diketahui: T=y+40 maka nilai c dan y masih belum diketahui secara pasti. Informasi ini hanya menunjukkan hubungan antara jumlah Cetak Reguler dan Cetak Premium, tetapijumlahmasing-masing layanan belum dapat ditentukan. Oleh karena itu, total pendapatan juga belum dapat diketahui. Jadi, pernyataan (2) SAJA tidak cukup. Pernyataan(1l) dan (2) bersama-sama: Diketahui: +y=200 =y+40 Substitusi: (y+40)+y=200 2y+40=200 2y=160 y=80 Sehingga: c= 80+ 40=120 Maka total pendapatan: = 15.000(120) +25.000(80) =1.800.000+2.000.000 =3.800.000 Jadi, dua pernyataan bersama-sama cukup, tetapimasing-masing pernyataan saja tidak cukup. Jawaban: C",
+    "imageSrc": "assets/cpns_skd40/q45_table.png"
+  },
+  {
+    "id": "cpns-skd40-q46",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 46,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS SKD 40",
+    "question": "Tampllan'V Sebuah pusat workshop menyediakan duajens layanan, yaitu Workshop Offine dan Akses Streaming. Setiap tiket hanya beraku untuk. Satu peserta. Perhatikan tabel berikut. PERTANYAAN: Berapakah total pendapatanyang diperoleh dari pendaftaran seluruh peserta workshop? Plihlahinformasi yang dapat digunakanuntuk menjawab pertanyaantersabut! (1) Jumlah peserta workshop offine danakses streamingadalah 180 peserta. (2) Jumlah pererla akses streaming 60 peserta lebih banyak darpadapeserta workshop offline.",
+    "options": [
+      "Pemyataan(1) SAl A cukup untuk menjawab pertanyaan, tetapi pemyataan (2) SAl A tidak cukup.",
+      "Pernyataan (2) SAIA cukup untuk menjawab pertanyaan, tetaplpenyataan (1) SAl A tidak cukup.",
+      "DUA pemyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapl SATU pemyataan SAJA tidak cukup",
+      "Pernyataan(1) SAl A cukupuntuk menjawab pertanyaandan pemyataan(2) SAl A cukup",
+      "Permyataan (1) dan pernyataan(2)tidak cukup unlukmenjawab pertanyaan."
+    ],
+    "answer": "C",
+    "explanation": "Dikelahui: Totalpendapatan: 150.000m +75.000n Pemyataan(1): Jumlah peserta workshop offline dan akses streaming adalah 180 peserta. m+n-180 Pemyataanini belumcukup karena terdapat banyak kemungkinan nilai mdann. Pemyataan(1) SAl A tidak cukup. Pemyataan(2): Jumlah peserta akses streaming d O peserta lebih banyak daripads peserta workshop offine. n-m+60 Pemyataaninijuga belum cukup karenn nilaimdann belum diketahuisecara pasti Pemyataan(2) SAJA tidak cukup. Pemyataan(1) dan (2) bersama-sama: Dikelahui: m+n-180 n-m+60 Substilust. m+(m+ 60)-180 2m+60-180 2m= 120 m-00 Maka: n-m+60 n-60+60-120 Pendapatan total: -(150.000)(40)+(75.000)020) -9.000.000+9.000.000 -18.000.000 Jadi, kedua pemyataan bersama sama cukup untuk menentukantotal pendapatan. Jawaban: C",
+    "imageSrc": "assets/cpns_skd40/q46_table.png"
+  },
+  {
+    "id": "cpns-skd40-q47",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 47,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS SKD 40",
+    "question": "Sebuah aula berbentuk persegi akan di pasangikeramik. Berapakahluas lantai aula tersebut? (1) Panjang salahsatu sisi aula adalah15 meter (2)Lebar aula tersebut adalah15meter Pilihlah informasi yang dapat digunakan untuk menjawabpertanyaan",
+    "options": [
+      "Pemyataan (1)SAJA cukupuntuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+      "Pemyataan(2)SAJA cukup untuk menjawab pertanyaan, tetapi pemyataan (1) SAJA tidak cukup.",
+      "DUA pernyataan BERSAMA-SAMA cukup untukmenjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup",
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pemyataan (2) SAJA cukup",
+      "Pemyataan (1) dan pernyataan(2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "D",
+    "explanation": "Diketahuiaula berbentuk persegi. Luas persegi dapat dihitung denganrumus L=SXS dengan s adalah panjang sisi persegi Pernyataan (1): Panjang salah satu sisi aula adalah 15 meter s=15 Maka luas aula: L=sxs L =15 ×15 L =225m² Pernyataan (1) SAJA cukup. Pernyataan(2): Lebaraulatersebutadalahl5meter Pada bangun persegi, seluruh sisinya memiliki panjang yang sama, sehingga 8=15 Maka luas aula: L=sxs L =15x15 L =225m2 Pernyataan(2) SAJA cukup. Jawaban: D"
+  },
+  {
+    "id": "cpns-skd40-q48",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 48,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan tabel berikut! Berapa jarak yang ditempuh oleh Mobil Y? Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan (1) Mobil Y menempuhjarak yang sama dengan Mobil X (2) Mobil Y menempuh perjalanan selama5jam",
+    "options": [
+      "Pemyataan(1) SAJA cukupuntuk menjawab, tetapipernyataan(2) saja tidak cukup",
+      "Pernyataan(2)SAJA cukupuntukmenjawab, tetapl pernyataan(1)saja tldak cukup",
+      "DUA pernyataan BERSAMA-SAMA cukupuntuk menjawabpertanyaan, tetapi SATU pertanyaan SAJA tidak cukup",
+      "Penyataan(1)SAJA cukupuntukmenjawab pertanyaan danpernyataan(2)SAJAcukup",
+      "Pemyataan(1)danpernyataan(2)tidak cukupuntukmenjawab pertanyaan"
+    ],
+    "answer": "B",
+    "explanation": "Jarak tempuh diperoleh dengan meng al ikan kecepatan dan waktu: s=uxt Pemyataan (1): Mobil Y menempuhjarak yang sama dengan Mobil X. sx =70 × p Karena p tidak diketahui. jarak Mobil Xjuga belum dapat diketahui secara numerik. Maka, pernyataan (1) SAJA tidak cukup untuk menjawab pertanyaan. Pemyataan (2): Mobil Y menempuh perjalanan selama 5jam. sy =50 x5=250 km Jadi, pemyalaan (2) SAJA cukup Jawaban:B",
+    "imageSrc": "assets/cpns_skd40/q48_table.png"
+  },
+  {
+    "id": "cpns-skd40-q49",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 49,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS SKD 40",
+    "question": "Berapa militer sirup yang diperlukan? Piihlah informasi yang dapat digunakanuntuk menjawab pertanyaan (1) Air yang digunakanuntuk membuat minumansebanyak 3o0 ml. (2) Air yang digunakan sebanyak 300 m L, sedangkan sirup yang digunakan 30% lebih banyak daripada banyak air.",
+    "options": [
+      "Cukup (1)",
+      "Cukup (2)",
+      "Informasi (1) dan (2)",
+      "Menggunakan(1)saja atau(2) saja",
+      "Keduainformasi tidak cukup"
+    ],
+    "answer": "B",
+    "explanation": "Pemyataan (1): Airyang digunakan = 300 m L Informasi ini hanya memberi tahu banyak air yang digunakan, tetapi belum menunjukkan hubungan antara banyak airdan sirup. Jadi, Pernyataan (1) saja tidak cukup. Pemyalaan (2): Air yang digunakan = 300 m L. Sirupyang digunakan30% lebih banyak daripada banyak air Sehingga, banyak sirupyang diperlukan adalah 390 m L. Jadi, Pemyataan (2) saja cukup. Jawaban:B"
+  },
+  {
+    "id": "cpns-skd40-q50",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 50,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan tabel berikut! Jika pola bilangan tersebut berlanjut dengan aturan yang sama, nilai pada urutan ke-41 adalah ...",
+    "options": [
+      "-88",
+      "-99",
+      "-110",
+      "-121",
+      "-132"
+    ],
+    "answer": "C",
+    "explanation": "Amati nilai-nilai pada tabel. Setiap kenaikan satu urutan, nilainya berkurang ll, yaitu: 88 - 99 = -11. 77 - 88 = -11. 66-77 = -11 Karena selisih antarsuku tetap. barisantersebut merupakan barisan aritmetika dengan beda b= -1l. Rumus suku ke-nadalah: Un = a + (n - 1)b Tentukan suku pertama: U22=0 +(21)b 99 = α + 21(-1) 99=0-231 0 = 99 + 231 α =330 Selanjutnya. tentukan suku ke-4ll: U41 =α+ (40)b =330+40(-11) =330- 440 = -110 Jawaban: C",
+    "imageSrc": "assets/cpns_skd40/q50_table.png"
+  },
+  {
+    "id": "cpns-skd40-q51",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 51,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan tabel berikut. Selisih nilai pada suku ke-6 dan suku ke-4 adalah...",
+    "options": [
+      "3",
+      "6",
+      "9",
+      "12",
+      "18"
+    ],
+    "answer": "D",
+    "explanation": "Perhatikan pola bilangan nya:15.21,27.?.39.?.51 Beda antarsuku:21-15=6.berarti polanya bertambah6setiap suku. Maka: U4=27+6=33 U=39+6=45 U6-U4= 45-33=12 Jawaban:D",
+    "imageSrc": "assets/cpns_skd40/q51_table.png"
+  },
+  {
+    "id": "cpns-skd40-q52",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 52,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan dua kotak bilangan pada gambar berikut! Tentukan bilangan yang tepat untuk menggantikan tanda tanya (?).",
+    "options": [
+      "20",
+      "28",
+      "0",
+      "8",
+      "40"
+    ],
+    "answer": "B",
+    "explanation": "Perhatikan kotak pertama: Nilai yang dillingkari biru diperoleh dari bilanganyang terletak didiagonal bilangan tersebut yang dikalikan4. 36=9x4dan20=5x4. Pola yang sama berlaku padakotak soal: 48 = 12 x 4. Maka, bilangan yang tepat untuk melengkapikota soal adalah. ? = 7 x 4 = 28. Jawaban:B",
+    "imageSrc": "assets/cpns_skd40/q52_table.png"
+  },
+  {
+    "id": "cpns-skd40-q53",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 53,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "HOTS SKD 40",
+    "question": "Dalam sebuah acara terdapat limapeserta, yaitu Radit, Lili, Ayu, Raden, dan Dodi yang akan tampil secara berurutan. Radittampilsetelah Lilidansebelum Ayu. Selainitu, Dodi tampil sebelum Raden, sedangkan Radentampil sebelum Ayu. Siapakah peserta yang tampil terakhir?",
+    "options": [
+      "Radit",
+      "Lili",
+      "Raden",
+      "Ayu",
+      "Dodi"
+    ],
+    "answer": "D",
+    "explanation": "Susun urutan penampilan berdasarkaninformasi yang diketahui. Lili<Radit <Ayu dan Dodi<Raden<Ayu Karena Ayu harusberada setelah Radit dan Raden, maka Ayu dapat ditempatkanpada posisi terakhir. Contoh susunan: Lili- Radit - Dodi - Raden - Ayu Sehingga, peserta yang tampilpaling akhir adalah Ayu. Jawaban:D"
+  },
+  {
+    "id": "cpns-skd40-q54",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 54,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "HOTS SKD 40",
+    "question": "Sebuah toko buah akan menyusun 7 buah ke dalam tiga keranjang berbeda. Keranjang 1 dan 2 berisi maksimal 2 buah, sedangkan keranjang 3 berisimaksimal 3 buah. Buahyang tersedia terdiriatas 2 mangga (M),. 2 apel (A). 1jeruk (J). 1pisang (P), danl melon (L). Penyusunan buah memenuhi ketentuan: (1) Dua buahmangga harus berada pada keranjang yang berbeda. (2) Buah yang ditempatkan bersama melon tidakboleh memiiki jenis yangsama dengan buah pada keranjang lain. Pasanganbuahyangmungkinberadadalamkeranjangladalah...",
+    "options": [
+      "dan J",
+      "Mdan A",
+      "M dan M",
+      "Adan A",
+      "Jdan P"
+    ],
+    "answer": "B",
+    "explanation": "Penyusunan buah memenuhi ketentuan: (1) Dua buahmangga harus berada pada keranjang yang berbeda. (2)Buahyang ditempatkan bersama melon di keranjang3tidakboleh memiliki jenis yang sama dengan buah pada keranjang lain. Keranjang 3 :Melon, Jeruk dan Pisang Keranjang 2:Mangga dan Apel Keranjang l: Mangga dan Apel Jawaban:B"
+  },
+  {
+    "id": "cpns-skd40-q55",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 55,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "HOTS SKD 40",
+    "question": "Sebuah paket data dikirim dari Server Smenuju Server Zmelalui beberapanode. Dari S.paket dapat menujunode Aatau B. Darinode A, paket dapat diteruskan ke node C atau D, sedangkan dari node B dapat diteruskan ke node E atau D. Selanjutnya, node C meneruskan paket ke F, node D dapat meneruskan paket ke F alau langsung ke Z, sedangkannode E dan Fmeneruskan paket langsung ke Z. Jika paket harus melewati minimal 3 node perantara, berapa banyak rute yang dapat digunakan?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "B",
+    "explanation": "Jalur rutenya: S Rute yang memiliki minimal 3node perantara adalah: ·S-A-C-F-Z ·S→A-D-F-Z S→B-D-F-Z Sementara rute S-A→D-Z, S→B →D-Z. dan S -+ B→ E→ Zhanya melewati 2node perantara sehingga tidak memenuhi syarat. Jadi, banyakrute yang dapat digunakan adalah3rute. Jawaban:B",
+    "explanationImageSrc": "assets/cpns_skd40/q55_expl.png"
+  },
+  {
+    "id": "cpns-skd40-q56",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 56,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "HOTS SKD 40",
+    "question": "Enam peserta mengikuti dua tahap simulasi kendali lalu lintas udara. Nilai mereka ditunjukkan pada tabel berikut. Peserta dapat mengikuti tahap berikutnya apabila nilai Tahap ll minimal 8O dan mengalami peningkatan nilai minimal 5 poin dari Tahap I. Peserta yang lolos kemudian diprioritaskan berdasarkan besar peningkatan nilainya, dari yang tertinggi hingga terendah. Tiga peserta dengan prioritas tertinggiadalah...",
+    "options": [
+      "Dito - Adit- Elma",
+      "Adit -Elma -Bima",
+      "Dito - Elma - Adit",
+      "Elma-Bima-Faris",
+      "Adit -Dito -Bima"
+    ],
+    "answer": "A",
+    "explanation": "Syarat kelolosan: - Tahap Il≥80 - Peningkatan ≥5 poin Peserta Tahap I Tahap II Peningkatan Lolos/Tidak Lolos Adit 72 82 +10 Lolos Bima 78 84 +6 Lolos Celine 80 83 +3 Peningkatan<5, Tidak Lolos Dito 69 81 +12 Lolos Elma 76 85 +9 Lolos Faris 74 80 +6 Lolos Urutkan peserta yang lolos berdasarkan peningkatan terbesar: 1. Dito → +12 2. Adit→ +10 3. Elma →→+9 4. Bima →+6 5. Faris →+6 Jaditiga peserta dengan prioritas tertinggi adalah Dito, Adit, dan Elma. Jawaban:A",
+    "imageSrc": "assets/cpns_skd40/q56_table.png"
+  },
+  {
+    "id": "cpns-skd40-q57",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 57,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "B",
+    "explanation": "Objek kecilyang berada dibagian atas berpindah posisi berlawanan arahjarum jam. Selama perpindahan tersebut, objek yang dilingkari merah tetap mempertahankanarahnya, sedangkan objekyang dilingkari birumengubah arah denganberputar 90° searahjarum jam. XOX Objek kecil yang berada di bagian bawah berpindah posisi searah arah jarum jam. Selama perpindahan tersebut, objek yang dilingkari hijau tetap mempertahankan arahnya, sedangkan objek yang diingkari kuning mengubah arah dengan berputar 9o° berlawanan arah jarumjam. Berdasarkan pola di atas maka gambar yang tepat untumengisiposisi selanjutnya adalah opsi B. Jawaban: B",
+    "imageSrc": "assets/cpns_skd40/q57_stem.png",
+    "optionImages": [
+      "assets/cpns_skd40/q57_A.png",
+      "assets/cpns_skd40/q57_B.png",
+      "assets/cpns_skd40/q57_C.png",
+      "assets/cpns_skd40/q57_D.png",
+      "assets/cpns_skd40/q57_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd40/q57_expl.png"
+  },
+  {
+    "id": "cpns-skd40-q58",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 58,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "A",
+    "explanation": "1. Objekyangdilingkarimerahberputarl Boo 2. Objekyangdilingkari kuning berputar180a 3. Objekyang diingkari hijau tidak mengalami perubahan posisi maupun arah 4. Objekyangdilingkari biru tidak mengalami perubahan posisi maupun arah 5. Objekyang dilingkari coklat dan berada ditengah berputar9o°searahjarumjam. Dengan melanjutkan pola berdasarkan aturandi atas maka gambaryangtepat untuk mengisi posisi nomor(2) adalah opsi A Jawaban:A",
+    "imageSrc": "assets/cpns_skd40/q58_stem.png",
+    "optionImages": [
+      "assets/cpns_skd40/q58_A.png",
+      "assets/cpns_skd40/q58_B.png",
+      "assets/cpns_skd40/q58_C.png",
+      "assets/cpns_skd40/q58_D.png",
+      "assets/cpns_skd40/q58_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd40/q58_expl.png"
+  },
+  {
+    "id": "cpns-skd40-q59",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 59,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "C",
+    "explanation": "Pembahiasan Soal Video Pembahas:an Polagambar(1) ke(2)mengikutipolagambar(3) dan(4). (3) (4) Pola dari gambar (3) dan (4). untuk objek besarnya yang dilingkari kuning mengalami pencerminan secara vertikal serta segitiga yang dilingkari merah arahnya berubah denganberputar180°. Sehingga gambaryangtepat untuk mengisi posisi no(2)adalah opsi C. Jawaban: C",
+    "imageSrc": "assets/cpns_skd40/q59_stem.png",
+    "optionImages": [
+      "assets/cpns_skd40/q59_A.png",
+      "assets/cpns_skd40/q59_B.png",
+      "assets/cpns_skd40/q59_C.png",
+      "assets/cpns_skd40/q59_D.png",
+      "assets/cpns_skd40/q59_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd40/q59_expl.png"
+  },
+  {
+    "id": "cpns-skd40-q60",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 60,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "E",
+    "explanation": "Perhatikan pola dari gambar(1) ke gambar (2). gambar(1) dicerminakan secara horizontal sehingga menghasilkan gambar (2). Sehingga. untuk gambaryangtepat untuk mengisi gambar(3)adalah: Jawaban:E",
+    "imageSrc": "assets/cpns_skd40/q60_stem.png",
+    "optionImages": [
+      "assets/cpns_skd40/q60_A.png",
+      "assets/cpns_skd40/q60_B.png",
+      "assets/cpns_skd40/q60_C.png",
+      "assets/cpns_skd40/q60_D.png",
+      "assets/cpns_skd40/q60_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd40/q60_expl.png"
+  },
+  {
+    "id": "cpns-skd40-q61",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 61,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan kelima gambar berikut! Pilihlah satu gambar yang paling berbeda (ketidaksamaan pola figural)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "D",
+    "explanation": "Gambar pada opsi A, B. C, Ememilikipola yang sama, terdapat1 segitiga hitam dan 1 segitiga dengan arsiranyang saling berseberangan. Selain itu. lingkaran hitam berada di depan segitiga putih dan lingkaran putih berada di depan segitiga hitam. Sehingga, hanya gambar padaopsi Dyangmemilikipolaberbeda. Iawaban:D",
+    "optionImages": [
+      "assets/cpns_skd40/q61_A.png",
+      "assets/cpns_skd40/q61_B.png",
+      "assets/cpns_skd40/q61_C.png",
+      "assets/cpns_skd40/q61_D.png",
+      "assets/cpns_skd40/q61_E.png"
+    ]
+  },
+  {
+    "id": "cpns-skd40-q62",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 62,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan kelima gambar berikut! Pilihlah satu gambar yang paling berbeda (ketidaksamaan pola figural)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "C",
+    "explanation": "Gambar pada opsi A, B, D, E memiliki pola yang sama, terdapat gambar yang sama di setiap ujung garis. Hanya gambar pada opsi C yang memiliki gambar berbeda di setiap ujung garis. Jawaban:C",
+    "optionImages": [
+      "assets/cpns_skd40/q62_A.png",
+      "assets/cpns_skd40/q62_B.png",
+      "assets/cpns_skd40/q62_C.png",
+      "assets/cpns_skd40/q62_D.png",
+      "assets/cpns_skd40/q62_E.png"
+    ]
+  },
+  {
+    "id": "cpns-skd40-q63",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 63,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "B",
+    "explanation": "Gambartersebut memiliki pola per baris, dimulai dari paling kiri ke kanan. Geser 45° searah Jarum Jam, 3 Untuk gambar pada kolom objek di ujung garis geser ketiga merupakan hasil kanan, sedangkan 2 objek pencerminan horizontal dari lainrya bertukar tempat. gambar kedlua Sehingga. gambaryang tepat untuk melengkapi adalah Jawaban:B",
+    "imageSrc": "assets/cpns_skd40/q63_stem.png",
+    "optionImages": [
+      "assets/cpns_skd40/q63_A.png",
+      "assets/cpns_skd40/q63_B.png",
+      "assets/cpns_skd40/q63_C.png",
+      "assets/cpns_skd40/q63_D.png",
+      "assets/cpns_skd40/q63_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd40/q63_expl.png"
+  },
+  {
+    "id": "cpns-skd40-q64",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 64,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "C",
+    "explanation": "Gambar tersebut memiliki pola per kolom. di mana setiap kolom memiliki 2 gambar sama yang terletak di baris pertama dan ketiga. Sehingga.gambaryangtepat untuk melengkapiadalah Jawaban: C",
+    "imageSrc": "assets/cpns_skd40/q64_stem.png",
+    "optionImages": [
+      "assets/cpns_skd40/q64_A.png",
+      "assets/cpns_skd40/q64_B.png",
+      "assets/cpns_skd40/q64_C.png",
+      "assets/cpns_skd40/q64_D.png",
+      "assets/cpns_skd40/q64_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd40/q64_expl.png"
+  },
+  {
+    "id": "cpns-skd40-q65",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 65,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS SKD 40",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "C",
+    "explanation": "Gambar diatas memiliki pola per kolom, dimulai dari baris bawah ke atas. Sehingga. gambaryang tepat untuk melengkapiadalah Jawaban:C",
+    "imageSrc": "assets/cpns_skd40/q65_stem.png",
+    "optionImages": [
+      "assets/cpns_skd40/q65_A.png",
+      "assets/cpns_skd40/q65_B.png",
+      "assets/cpns_skd40/q65_C.png",
+      "assets/cpns_skd40/q65_D.png",
+      "assets/cpns_skd40/q65_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd40/q65_expl.png"
+  },
+  {
+    "id": "cpns-skd40-q66",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 66,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan Video keluhan pelayanan instansi Anda viral. Pemeriksaan awal menunjukkan sebagian informasi benar. tetapi kronologinya kurang lengkap. Sebagai koordinator pelayanan, sikap Anda dalam menanggapi pertanyaan masyarakat adalah.....",
+    "options": [
+      "Menyampaikan klarifkasi berdasarkan hasilpemeriksaanyang telah dilakukan.",
+      "Meminta petugas yang terlibatmemberikan penjelasan mengenai kronologi pelayanan.",
+      "Menunggu hasil pemeriksaan lebihlengkap sebelum memberikan tanggapan kepada masyarakat.",
+      "Menyampaikan bahwa informasi dalam video tidak sepenuhnya menggambarkan kondisi pelayanan yang sebenarnya.",
+      "Mengusulkan evaluasiterhadap prosedurpelayananyang menjadibagian dari keluhan warga."
+    ],
+    "answer": "A",
+    "explanation": "Dalam menghadapi keluhan yang viral, pelayanan publik tetap harus mengutamakan akurasi informasi, transparansi, dan tanggung jawab terhadap masyarakat, tanpa terburu-buru membela instansi ataupun menyalahkan warga. Pilihan A paling tepat karena menyampaikan klarifkasi berdasarkan hasil pemeriksaan yang telah dilakukan menunjukkan bahwa instansi merespons persoalansecara terbuka dengan menggunakan informasiyang telahdiverifkasi, sehingga mendapat skor 5. Pilihan Cjuga tepat karena menunggu pemeriksaanyang lebih lengkap dapat mencegah penyampaian informasi yang belum akurat. tetapi terlalu lama menunda tanggapan dapat membuat masyarakat memperoleh informasi hanya dari narasi yang beredar, sehingga mendapat skor 4. Piihan B cukup tepat karena meminta penjelasan dari petugas dapat membantu memperoleh informasi mengenai kronologi dari sisi intemal. tetapi tindakan tersebut masih berfokus pada pengumpulan informasi dan belum menunjukkan respons kepada masyarakat. sehingga mendapat skor 3. Pilihan D menunjukkan upaya meluruskan informasi yang beredar. tetapi penyataan tersebut belum memberikan penjelasan mengenai bagian informasi yang benar maupun kronologi sebenainya sehingga berpotensi terkesan defensif. sehingga mendapat skor 2. Pilihan E mendapat skor paling rendah karena evaluasi terhadap prosedur memang dapat dilakukan, tetapi tindakan tersebut belum secara langsung menangani persoalan utama berupa informasi yang telah terlanjur beredar dan menimbulkan pertanyaan masyarakat, sehingga mendapat skorl.",
+    "scores": {
+      "A": 5,
+      "B": 3,
+      "C": 4,
+      "D": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q67",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 67,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan v Anda bertugas di bagian pelayanan administrasi. Beberapa warga masih salah memahami persyaratan karena penjelasan menggunakan istilah resmi sehingga berulang kali membawa dokumen yang tidak sesuai. Tindakan yang paling tepat adalah...",
+    "options": [
+      "Mempertahankan penggunaanistilahresmi dalam setiap penjelasan kepada masyarakat.",
+      "Menjelaskan persyaratandengan bahasa yang lebih sederhanakepada masyarakat.",
+      "Mengusulkan penyederhanaanistilah pada dokumen persyaratan resmi.",
+      "Meminta masyarakat membaca kembalipetunjuk yang telahtersedia.",
+      "Menanyakan bagianpersyaratanyang masih belum dipahami olehmasyarakat."
+    ],
+    "answer": "B",
+    "explanation": "Dalam pelayanan publik. informasi yang diberikan tidak cukup hanya benar secara administratif. tetapi juga harus mudah dipahami oleh masyarakat. Pilihan B paling tepat karena menyederhanakan bahasa tanpa mengubah substansi persyaratan sehingga masyarakat lebih mudah memahami ketentuan dan kesalahan dokumen dapat dikurangi, sehingga mendapat skor 5. Pilihan C juga sangat baik karena mengarah pada perbaikan sistem secara lebih luas melalui penyederhanaan istilah resmi, tetapi proses tersebut membutuhkan kewenangan dan waktu sehingga mendapat skor 4. Pilihan E cukup baik karena membantu menemukan bagian yang masih membingungkan masyarakat, tetapi masih bersifat identinkasi dan belum langsung menyelesaikan masalah komunikasi sehingga mendapat skor 3. Pilihan A kurang tepat karena tetap menggunakan istilah yang terbukti sulit dipahami masyarakat sehingga mendapat skor 2. Pilihan D paling tidak tepat karena hanya meminta masyarakat membaca ulang petunjuk yang sama tanpa membantu mengatasi sumber kesalahpahaman sehingga mendapat skorl.",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "D": 1,
+      "E": 3,
+      "A": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q68",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 68,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkan Anda bertugas di bagian pelayanan akademik. Seorang mahasiswa tidak dapat melampirkan sertifkat orientasi mahasiswa baru sebagai syarat wisuda karena hilang saat rumahnya terdampak banjir, meski ia telahmengikuti kegiatan tersebut. Sikap Anda adalah...",
+    "options": [
+      "Meminta mahasiswa mengikuti kembali kegiatan orientasi mahasiswa agar dapat memperoleh sertifkat baru sebagai persyaratan wisuda.",
+      "Memeriksa data kepesertaan orientasi pada arsip kampus lalu membantu mahasiswa memperoleh bukti pengganti sesuai prosedur yangberlaku.",
+      "Menerima pendaftaran wisuda terlebih dahulu lalu meminta mahasiswa melengkapi sertifkat setelah proses wisuda selesai.",
+      "Meminta mahasiswa membuat surat pernyataan kehilangan sertifnkat sebagai pengganti bukti kepesertaan orientasi.",
+      "Mengarahkan mahasiswa meminta dispensasi kepada pimpinan agar persyaratan sertifkat orientasi dapat ditiadakan."
+    ],
+    "answer": "B",
+    "explanation": "Pelayanan publik yang baik perlumemberikan solusiterhadapkondisi khusus tanpa mengabaikanketentuan dan keabsahan administrasi. Pilihan B paling tepat karena petugas terlebih dahulu memverifkasi kepesertaan mahasiswa melalui arsip kampus lalu membantu memperoleh bukti pengganti sesuai prosedur sehingga hak mahasiswa tetap terlayani dan persyaratan administrasi tetap terpenuhi sehingga mendapat skor 5. Pilihan Djuga baik karena surat pernyataan kehilangan dapat menjadi dokumen pendukung. tetapitetap perlu dibuktikan dengan data kepesertaan yang dimiliki kampus sehingga mendapat skor 4. Pilihan E cukup baik karena berupaya mencari solusi melalui pihak yang berwenang. tetapi penghapusan persyaratan belum diperlukan apabila kepesertaan masih dapat diverifkasi sehingga mendapat skor 3. Pilihan C kurang tepat karena proses wisuda djalankan sebelum persyaratan diverifkasi secara lengkap sehingga mendapat skor 2. Pilihan A paling tidak tepat karena meminta mahasiswa mengulang kegiatan orientasi padahal ia telah mengikutinya dan kehilangan sertifkat terjadikarena keadaan di luar kendalinya sehingga mendapat skorl.",
+    "scores": {
+      "A": 1,
+      "B": 5,
+      "C": 2,
+      "D": 4,
+      "E": 3
+    }
+  },
+  {
+    "id": "cpns-skd40-q69",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 69,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkanv Anda bertugas di loket pelayanan administrasi. Seorang pemohon datang bersama anggota keluarga yang mendominasi pembicaraan dan beberapa kali menentukan pilihan atas nama pemohontersebut.. Sikap Anda adalah...",
+    "options": [
+      "Tetap melanjutkan pelayanan melalui anggota keluarga karena komunikasi menjadi lebih cepat dan informasi yang dibutuhkantetap dapatdiperoleh.",
+      "Meminta anggota keluarga menunggu diluar agar pemohon dapat menyampaikan kebutuhannya secara mandiri.",
+      "Mengarahkan pertanyaan utama kepada pemohon sambil tetap memberi ruang kepada anggota keluarga untuk membantu jika memangdiperlukan.",
+      "Menanyakan kepada anggota keluarga apakah ia memiliki kewenangan untuk mewakili pemohon dalam seluruh proses pelayanan.",
+      "Menjelaskan prosedur kepada keduanya lalu meminta mereka menentukan sendiri siapa yang akan lebih banyak berkomunikasidengan petugas."
+    ],
+    "answer": "C",
+    "explanation": "Pelayanan publik yang baik perlu memastikan bahwa kebutuhan dan keputusan tetap berasal dari pemohon yang bersangkutan, tanpa mengabaikan peran pendamping apabila memang diperlukan. Pilihan C paling tepat karena petugas tetap menempatkan pemohon sebagai pihak utama dalam pelayanan sambil memberi ruang bagi anggota keluarga untuk membantu secara proporsional sehingga mendapat skor 5. Pilihan D juga sangat baik karena memastikan kejelasan kewenangan pendamping. tetapi langkah ini lebih berfokus pada aspek representasi dan belum langsung mengembalikan komunikasikepada pemohon sehingga mendapat skor 4. Pilihan B cukup baik karena memberi ruang kepada pemohon untuk berbicara sendiri, tetapi meminta pendamping keluar bisa terlalu kaku apabila sebenarnya keberadaannya dibutuhkan sehingga mendapat skor 3. Piihan A kurang tepat karena membiarkan pendamping mengambil alih komunikasi dapat membuat kebutuhan pemohon tidak tergalisecara langsung sehingga mendapat skor 2. Pilihan E paling tidak tepat karena menyerahkan sepenuhnya kepada keduanya siapa yang akan berbicara dapat membuat posisi pemohon tetap terabaikan dalam proses pelayanan sehingga mendapat skor l.",
+    "scores": {
+      "A": 2,
+      "B": 3,
+      "C": 5,
+      "D": 4,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q70",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 70,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "Skor 1-5",
+    "question": "Anda bertugas di layanan administrasi kependudukan. Seorang pemohon mengeluhkan perbedaan satu huruf pada nama di dokumen baru, meskipun datanya sudah sesuai dengan sistem. Sikap Anda adalah...",
+    "options": [
+      "Menjelaskan bahwa data pada dokumenmengikuti data yang tercatat pada sistem",
+      "Meminta pemohon mengajukanpermohonan perubahan data",
+      "Memeriksa kembaliriwayat perubahan data sebelum memberikan penjelasan",
+      "Mengarahkan pemohon ke petugas yang menangani perubahan data",
+      "Membantu pemohonmemahami sumber perbedaan data berdasarkan proseduryang berlaku"
+    ],
+    "answer": "C",
+    "explanation": "Pilihan C paling tepat karena petugas perlu memastikan terlebih dahulu sumber perbedaan data sebelum memberikan keputusan atau arahan kepada pemohon, sehingga mendapat skor 5. Pilihan E juga baik karena membantu pemohon memahamipersoalan berdasarkan prosedur. tetapi dilakukan setelah sumber masalah diketahui secara lebih jelas, sehingga mendapat skor 4. Pilihan B cukup tepat karena perubahan data memang dapat menjadi salah satu jalan penyelesaian, tetapi belum memastikan penyebab perbedaannya, sehingga mendapat skor 3. Pilihan A hanya menjelaskan kondisi sistem sehingga mendapat skor 2 karena belum membantu menyelesaikan kebingungan pemohon. Pilihan D mendapat skor 1 karena langsung mengarahkan kep ada petugas lain tanpa terlebih dahulu memahami persoalanyang dihadapi.",
+    "scores": {
+      "A": 2,
+      "B": 3,
+      "C": 5,
+      "D": 1,
+      "E": 4
+    }
+  },
+  {
+    "id": "cpns-skd40-q71",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 71,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "Skor 1-5",
+    "question": "Anda adalah kepala layanan masyarakat. Sebagian warga tetap datang langsung meski keperluannya dapat diselesaikan secara daring karena merasalebih mudah mendapat penjelasan. Sikap Anda adalah ...",
+    "options": [
+      "Mengarahkan masyarakat untuk menggunakanlayanan daring.",
+      "Menyediakan penjelasanlangsung bagi masyarakat yang datang.",
+      "Mengidentinkasikendala masyarakat dalam menggunakanlayanan daring.",
+      "Mengevaluasi kemudahan penggunaan layanan daring bagi masyarakat.",
+      "Menyesuaikan layanan daring berdasarkan kebutuhan masyarakat."
+    ],
+    "answer": "D",
+    "explanation": "Sebagai kepala layanan masyarakat. pelayanan publik yang baik perlu memastikan layanan daring benar-benar mudah digunakan dan sesuai dengan kemampuan masyarakat. Piihan D paling tepat karena mengevaluasi kemudahan penggunaan layanan daring dapat membantu menemukan bagian layanan yang masih menyulitkan masyarakat sehingga perbaikan dapat dilakukan secara menyeluruh dan mendapat skor 5. Pilihan C juga sangat baik karena berusaha mengetahuikendalayang dialamimasyarakat secaralangsung.tetapimasih berada padatahap identinkasi sehingga mendapat skor 4. Pilihan E cukup baik karena menunjukkan upaya menyesuaikan layanan dengan kebutuhan masyarakat, tetapi penyesuaian sebaiknya dilakukan setelah kendala dan kemudahan layanan terlebih dahulu dievaluasi secara jelas sehingga mendapat skor 3. Pilihan B kurang tepat karena hanya memberikan penjelasan kepada masyarakat yang datang tanpa memperbaiki penyebab mereka kesulitan menggunakan layanan daring sehingga mendapat skor 2. Pilihan A paling tidak tepat karena hanya mengarahkan masyarakat menggunakan layanan daring tanpa memastikan apakah mereka memahami dan mampu mengakses layanan tersebut sehingga mendapat skorl.",
+    "scores": {
+      "A": 1,
+      "B": 2,
+      "C": 4,
+      "D": 5,
+      "E": 3
+    }
+  },
+  {
+    "id": "cpns-skd40-q72",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 72,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "Skor 1-5",
+    "question": "Anda bertugas di pendaftaran poli rumah sakit. Seorang pasien menduga antrean tidak adil karena meski mendapat nomor pertama. pasien lain dipanggil lebih dahulu. Langkah pertama Anda adalah...",
+    "options": [
+      "Menjelaskan bahwa urutan pemanggilan pasien dapat menyesuaikankondisi pelayanan",
+      "Meminta pasien menunggu hingga nomor antreannya dipanggil",
+      "Memeriksa kembali urutan pemanggilan pasien pada sistem antrean",
+      "Menjelaskan alasan pemanggilan pasien berdasarkaninformasi yang tersedia",
+      "Menyampaikan dugaan pasienkepada petugasyang menanganiruang kontrol"
+    ],
+    "answer": "C",
+    "explanation": "Pilihan C mendapat skor 5 karena petugas perlu memeriksa kembali data dan urutan pemanggilan pada sistem sebelum memberikan penjelasan, sehinggainformasiyang disampaikan kepada pasien berdasarkankondisi yang sebenarnya. Pilihan D mendapat skor 4 karena memberikan penjelasan mengenaialasan pemanggilandapat membantu meredakankekhawatiran pasien, tetapi akanlebihtepat setelah informasi mengenai urutan pemanggilan dipastikan. Pilihan A mendapat skor 3 karena memberikan pemahaman bahwa urutan pelayanan dapat dipengaruhi kondisi tertentu, tetapi belum memastikan penyebab pasien lain dipanggil lebih dahulu. Pilihan E mendapat skor 2 karena menyampaikan dugaan pasien kepada petugas lain dapat membantu memperoleh klarihkasi, tetapi belum menunjukkan upaya awal untuk memeriksa informasi yang tersedia. Pilihan B mendapat skor 1 karena hanya meminta pasien menunggu dan belum memberikan kejelasan atas dugaanadanya ketidaksesuaian antrean.",
+    "scores": {
+      "A": 3,
+      "B": 1,
+      "C": 5,
+      "D": 4,
+      "E": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q73",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 73,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "Skor 1-5",
+    "question": "Anda adalah admin media sosial sebuah puskesmas. Suatu hari, Anda menemukan komentar dari ma syarakat yang mengatakan bahwa petugas pendaftaran bersikap ketus dan kurang memberikan informasi. Sikap Anda adalah...",
+    "options": [
+      "Membalas komentar dengan meminta masyarakat menyampaikankronologi",
+      "Meneruskan keluhantersebut kepada penanggungjawab pelayanan",
+      "Menghapus komentarkarena berisikeluhan terhadap petugas",
+      "Menanggapi komentar dengan menyampaikan bahwa masukan akan ditindaklanjuti",
+      "Menelusuri keluhan tersebut kepada petugas pendaftaran terkait"
+    ],
+    "answer": "D",
+    "explanation": "Sebagai admin media sosial puskesmas. pelayanan publik yang baik menuntut respons yang cepat, sopan. dan menunjukkan bahwa keluhan masyarakat benar-benar diperhatikan. Pilihan D paling tepat karena memberikan respons awal kepada masyarakat sekaligus menyampaikan kepastian bahwa masukan akan ditindaklanjuti sehingga mendapat skor 5. Pilihan Ejuga sangat baik karena menelusuri keluhan kepada petugas terkait dapat membantu mengetahui kondisi sebenarnya, tetapi langkah tersebut lebih bersifat intemal dan belum memberikan tanggapan langsung kepada masyarakat sehingga mendapat skor 4. Pilihan A cukup baik karena meminta kronologi dapat membantu memperoleh informasi yang lebih lengkap, tetapi sebaiknya tetap disertai kepastian bahwa keluhan akan ditangani sehingga mendapat skor 3. Pilihan B kurang tepat karena hanya meneruskan keluhan kepada penanggung jawab tanpa menunjukkan respons awal kepada masyarakat sehingga mendapat skor 2. Piihan C paling tidak tepat karena menghapus komentar dapat memberi kesan bahwa instansi mengabaikan kritik dan berpotensimenurunkan kepercayaan masyarakat terhadap pelayanan sehingga mendapat skor l.",
+    "scores": {
+      "A": 3,
+      "B": 2,
+      "C": 1,
+      "D": 5,
+      "E": 4
+    }
+  },
+  {
+    "id": "cpns-skd40-q74",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 74,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan y Anda adalah koordinator tim bakti sosial. Seorang staf sering tidak dapat ikut karena menjalani pemeriksaan rutin terkait kondisi kronis sehingga anggota lainmerasa pembagian tugas kurang seimbang. Sikap Anda adalah..",
+    "options": [
+      "Mengajak tim mengevaluasi pembagiantugas lalumenyesuaikan peran staf tersebut pada pekerjaan yang dapat dilakukandi luarwaktu kegiatan.",
+      "Meminta staf tersebut mengganti ketidakhadirannya dengan mengambil bagianlebih besar pada kegiatan bulan berikutnya.",
+      "Menjelaskan kepada anggota tim bahwa ketidakhadiran staf tersebut dapat dimaklumi karena berkaitan dengan pemeriksaan kesehatan.",
+      "Mengatur pembagian tugas secara bergilir agar anggota lain tidak terus menerima tambahan pekerjaan ketika staf tersebut berhalangan.",
+      "Meminta staf tersebut menyampaikanjadwal pemeriksaannya lebih awal agar pembagian tugas dapat direncanakan dengan lebih baik."
+    ],
+    "answer": "A",
+    "explanation": "Dalam jejaring kerja, koordinator perlu menjaga hubungan tim dengan tetap memperhatikan kebutuhan setiap anggota dan memastikan pembagian tanggung jawab berlangsung adil. Pilihan A paling tepat karena tidak hanya memahami kondisi staf, tetapi juga mencari bentuk kontribusi altermatif agaria tetap terlibat dan beban anggota lain tidak menjadi tidak seimbang sehingga mendapat skor 5. Pilihan D juga sangat baik karena berusaha membagi tambahan pekerjaan secara lebih adil, tetapi belum memberi solusi agar staf yang sering berhalangan tetap dapat berkontribusi sehingga mendapat skor 4. Pilihan C cukup baik karena membantu tim memahami alasan ketidakhadiran staf, tetapi hanya meredakan keluhan tanpa memperbaiki pembagian tanggung jawab sehingga mendapat skor 3. Pilihan B kurang tepat karena memberi beban pengganti yang lebih besar dapat terasa seperti kompensasi terhadap kondisi yang tidak sepenuhnya dapat dikendalikan staf sehingga mendapat skor 2. Pilihan E paling rendah karena mengetahui jadwal lebih awal memang membantu perencanaan, tetapibelum menyelesaikan persoalanketimpangan kontribusi danjugatidak selalu memungkinkan bila jadwal pemeriksaanberubah sehinggamendapatskorl.",
+    "scores": {
+      "A": 5,
+      "B": 2,
+      "C": 3,
+      "D": 4,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q75",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 75,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan v Anda menjadi panitia kegiatan yang melibatkan beberapa unit. Salah satu unit mengubah format data sehingga tidak dapat langsung digunakan unit lain, sementara tenggat pengumpulan semakin dekat. Sikap Anda adalah ..",
+    "options": [
+      "Meminta unit tersebut mengembalikanformat data seperti sebelumnya",
+      "Menyesuaikan data yang diterima agar dapat digunakan oleh tim",
+      "Menyampaikan kendalaformat data kepada koordinatorkegiatan",
+      "Membahasformat data denganunit terkait agar dapat digunakan bersama",
+      "Menyepakatiformat datayang dapat digunakan oleh seluruhunit"
+    ],
+    "answer": "D",
+    "explanation": "Pilihan D mendapat skor 5 karena membahas persoalan langsung dengan unit terkait dapat menghasilkan solusi yang mempertimbangkan kebutuhan kedua pihak dan menjaga kelancaran koordinasi. Pilihan C mendapat skor 4 karena menyampaikan kendala kepada koordinator merupakan langkah koordinatif, tetapi penyelesaian masih bergantung pada pihak lain. Pilihan B mendapat skor 3 karena menunjukkan inisiatif agar pekerjaan tetap berjalan, tetapi berpotensi menambah pekerjaan dan tidak menyelesaikan perbedaan format pada sumbernya. Pilihan A mendapat skor 2 karena berupaya mengembalikan kondisi sebelumnya, tetapi belum membukaruanguntuk mencari fonmat yang lebih sesuai. Pilihan Emendapat skor 1.",
+    "scores": {
+      "B": 3,
+      "C": 4,
+      "D": 5,
+      "E": 1,
+      "A": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q76",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 76,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan? Anda mengoordinasikan pelatihan bersama lembaga sertifkasi dan asosiasi industri. Menjelang pelaksanaan, lembaga sertifkasi mengubah cara ujian sesuai standarbaru, tetapi perubahan itu berpotensi membingungkan peserta. Sikap Anda adalah...(Jlejaring Kerja)",
+    "options": [
+      "Menolak perubahan agar rencana pelatihan tetap berjalanseperti semula.",
+      "Menerima perubahan karena dianggap dapat meningkatkan kualitas hasil.",
+      "Memintalembaga sertifikasimenunda perubahan sampai pelatihan berikutnya.",
+      "Mengajak semua pihak berdiskusiuntuk menilaidampak perubahan tersebut.",
+      "Menyampaikan usulan perubahankepada pimpinan dan menunggukeputusan."
+    ],
+    "answer": "D",
+    "explanation": "Dalam kerja sama dengan berbagai pihak. keputusan yang diambil sebaiknya mempertimbangkan kepentingan semua pihak yang terlibat. Nilai Ber AKHLAK yang paling relevan adalah Kolaboratif, yaitu membangun kerja sama untuk mencari solusi terbaik secara bersama. Pilihan D merupakan jawaban paling tepat karena mengajak semua pihak berdiskusi untuk menilai dampak perubahan sehingga keputusanyang diambil dapat dipahami dan disepakatibersama, sehingga memperolehskor 5. Pilihan Ememperoleh skor 4 karena tetap melibatkan pimpinan sebagai pengambil keputusan, tetapi belum menunjukkan upaya untuk mengoordinasikan pihak lain yang terlibat. Pilihan A memperoleh skor 3 karena berusaha menjaga rencana awal agar tidak menimbulkan kebingungan, namun kurang terbuka terhadap perubahan yang mungkin membawa perbaikan. Pilihan C memperoleh skor 2 karena langsung menunda perubahan tanpa mempertimbangkan kemungkinan penyesuaian yang bisa dilakukan saat ini. Sementara itu. pilihan B paling tidak tepat karena menerima perubahan tanpa mempertimbangkan dampaknya bagi peserta pelatihan yang sudah menyiapkan dii berdasarkan panduan sebelumnya, sehingga memperoleh skorl.",
+    "scores": {
+      "A": 3,
+      "B": 1,
+      "C": 2,
+      "D": 5,
+      "E": 4
+    }
+  },
+  {
+    "id": "cpns-skd40-q77",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 77,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan y Anda mengoordinasikan tim yang bekerja sama dengan komunitas lokal. Setelah program selesai, komunitas menilai komunikasi selama kegiatan kurangjelas sehingga beberapa informasiterlambat diterima. Sikap Anda adalah... (Jlejaring Kerja)",
+    "options": [
+      "Menyampaikan permintaanmaaf atas keterlambataninformasi",
+      "Meminta komunitas mengikuti saluran komunikasi yang telah ditentukan",
+      "Membahas kendala komunikasi dengan perwakilan komunitas",
+      "Menyampaikan kendala tersebut kepada koordinator program",
+      "Menyusun mekanisme komunikasibaru untuk kegiatan berikutnya"
+    ],
+    "answer": "C",
+    "explanation": "Pilihan C mendapat skor 5 karena membahas kendala secara langsung dengan perwakilan komunitas dapat membantu mengetahui bagian komunikasi yang bermasalah sekaligus menjaga hubungan kerja untuk program berikutnya. Pilihan E mendapat skor 4 karena menyusun mekanisme komunikasi baru menunjukkan orientasi perbaikan dan keberlanjutan kerja sama, tetapi sebaiknya didasarkan pada pemahaman mengenai kendala yang benar-benar dialami mitra. Pilihan A mendapat skor 3 karena permintaan maaf menunjukkan sikap menghargai mitra, tetapi belum memberikan solusi terhadap persoalan komunikasi. Pilihan D mendapat skor 2 karena menyampaikan persoalan kepada koordinator merupakan bentuk pelaporan, tetapi belum melibatkan mitra dalam mencari penyelesaian. Pilihan B mendapat skor 1 karena hanya menekankan kepatuhan terhadap saluran yang sudah ada dan kurang menunjukkan upaya memahami mengapa komunikasi dengan mitra belum berjalan efektif.",
+    "scores": {
+      "A": 3,
+      "B": 1,
+      "C": 5,
+      "D": 2,
+      "E": 4
+    }
+  },
+  {
+    "id": "cpns-skd40-q78",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 78,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan y Anda bekerja dalam tim yang berkoordinasi dengan pegawai dari divisi lain. Pegawai tersebut dipindahkan ke cabang berbeda kota saat pekerjaan masihberlangsung dan banyak informasisebelumnya melalui dirinya. Sikap Anda adalah..",
+    "options": [
+      "Melanjutkan komunikasidengan pegawaitersebut selama pekerjaan masih berlangsung",
+      "Meminta divisi terkait menunjuk pegawai yang melanjutkan koordinasi",
+      "Menyampaikanperubahan kondisitersebut kepada anggotatim",
+      "Menghubungi pegawai pengganti untuk meneruskan koordinasipekerjaan",
+      "Menyusun kembali alurkoordinasi bersama pihakr yang menangani pekerjaan selanjutnya"
+    ],
+    "answer": "E",
+    "explanation": "Dalam jejaring kerja. perubahan personel tidak boleh membuat koordinasi terputus atau tetap bergantung pada orang yang sudah tidak menangani pekerjaan tersebut. Pilihan E paling tepat karena menyusun kembali alur koordinasi bersama pihak yang kini bertanggung jawab dapat menjaga kesinambungan informasi. memperjelas peran, dan mencegah ketergantungan pada individu tertentu sehingga mendapat skor 5. Pilihan Djuga sangat baik karena langsung membangun komunikasi dengan pegawai pengganti. tetapimasih berfokus pada pergantian kontak dan belum memastikan alur koordinasi secara menyeluruh sehingga mendapat skor 4. Pilihan B cukup baik karena meminta divisi terkait menunjuk penerus koordinasi dapat menjaga kelanjutan pekerjaan, tetapi masih menunggu pihak lain menentukan langkah sehingga mendapat skor 3. Pilihan C kurang tepat karena hanya menyampaikan perubahan kepada tim tanpa memastikan siapa yang akan melanjutkan koordinasi sehingga mendapat skor 2. Pilihan A paling tidak tepat karena tetap bergantung pada pegawai yang sudah dipindahkan dan berpotensi menimbulkan ketidakjelasan kewenangan serta alur informasi sehingga mendapat skor 1.",
+    "scores": {
+      "A": 1,
+      "B": 3,
+      "C": 2,
+      "D": 4,
+      "E": 5
+    }
+  },
+  {
+    "id": "cpns-skd40-q79",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 79,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan y Anda melihatrekankerja memasukkan data yang belum diverifkasi ke dalam laporan bersama karena ingin menyelesaikan pekerjaan lebih cepat. Laporan tersebut akan digunakan olehtim pada hariyang sama. Sikap Anda adalah ...",
+    "options": [
+      "mengingatkanrekan mengenai pentingnya verifkasi data",
+      "menanyakan alasan rekan menggunakan data tersebut",
+      "menyampaikan kekhawatiran mengenai data tersebut kepada rekan",
+      "mengajak rekan memastikan data sebelum laporan digunakan",
+      "menyampaikan kondisitersebut kepada atasan apabila kebiasaan tersebut kembaliterjadi"
+    ],
+    "answer": "D",
+    "explanation": "Pilihan D mendapat skor 5 karena mengajak rekan memastikan data sebelum laporan digunakan menunjukkan upaya menjaga kualitas pekerjaan sekaligus menyelesaikan persoalan secara langsung melalui kerja sama dengan rekan. Pilihan C mendapat skor 4 karena menyampaikan kekhawatiran kepada rekan merupakan bentuk komunikasi yang baik, tetapi belum secara spesifk mengarahkan pada langkah untuk memastikan data yang digunakan. Pilihan A mendapat skor 3 karena mengingatkan pentingnya verinkasi merupakan langkah yang tepat, tetapi masih bersifat umum dan belum membahas kondisi data yang sedang digunakan. Pilihan B mendapat skor 2 karena memahami alasan rekan dapat membantu mengetahui situasi yang terjadi. tetapi belum secara langsung mendorong penyelesaian persoalan. Pilihan E mendapat skor 1 karena kondisi dalam soal baru terjadi dan belum menunjukkan bahwa kesalahan tersebut telah berulang, sehingga pelaporan kepada atasan belum menjadilangkah yang proporsional padatahap inil.",
+    "scores": {
+      "A": 3,
+      "B": 2,
+      "C": 4,
+      "D": 5,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q80",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 80,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Instansi Anda beralih ke mitra baru setelah evaluasi kebutuhan. Mitra lama kemudian menyampaikan kekecewaan karena merasa hubungan kerja yang telah lama dibangun tidak lagi dihargai. Sikap Anda adalah..",
+    "options": [
+      "Menjelaskan bahwa pemilihan mitra baru dilakukan berdasarkan kebutuhan program dan keputusan tersebut tidak berkaitan dengan kualitas hubungan kerja sebelumnya.",
+      "Menghubungi mitra lama yntuk menjelaskan dasar perubahan kerja sama sekaligus menyampaikan apresiasi atas kontribusinya dantetap membuka peluang kolaborasi lainyang sesuai.",
+      "Menyampaikan bahwa kerja sama dapat dipertimbangkan kembali pada program berikutnya apabila mitra lama mampu menyesuaikanlayanannya dengan kebutuhaninstansi.",
+      "Mengajak mitra lama tetap terlibat pada bagian tertentu dari program agar hubungan kerja yang sudah terbentuk tidak terputus sepenuhnya.",
+      "Meminta pimpinan memberikan penjelasan resmi kepada mitra lama agar keputusan perubahan kerja sama dapat diterima denganlebih baik."
+    ],
+    "answer": "B",
+    "explanation": "Dalam jejaring kerja, perubahan mitra tidak seharusnya langsung memutus hubungan profesional yang sudah dibangun. Piihan B paling tepat karena menjelaskan perubahan secara terbuka, tetap menghargai kontribusi mitra lama, dan menjaga peluang kolaborasi lain di masa depan sehingga mendapat skor 5. Pilihan Ajuga sangat baik karena memberikan penjelasan objektif mengenai dasar keputusan. tetapi belum secara kuat menunjukkan upaya menjaga hubunganjangka panjang sehingga mendapat skor 4. Pilihan C cukup baik karena masih membuka peluang kerja sama berikutnya. tetapi pendekatannya lebih bersyarat dan belum sepenuhnya menunjukkan penghargaan terhadap hubungan yang telah terbangun sehingga mendapat skor 3. Pilihan D kurang tepat karena mempertahankan keterlibatan hanya demi menjaga hubungan dapat membuat pembagian peran kurang sesuai dengan kebutuhan program sehingga mendapat skor 2. Pilihan E paling tidak tepat karena terlalu bergantung pada pimpinan dan tidak menunjukkan inisiatif langsung dalam menjaga hubungan dengan mitralama sehingga mendapat skorl.",
+    "scores": {
+      "A": 4,
+      "B": 5,
+      "C": 3,
+      "D": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q81",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 81,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkan Anda akan mengembangkan program literasi digital yang membutuhkan dukungan sekolah, komunitas lokal. dan tenaga profesional teknologi. Anda diminta membantu membangunjejaring pendukung. Tindakan Anda adalah...",
+    "options": [
+      "4Mengajak sekolahyang sudah dikenal untuk membantu mencari dukungan dari pihaklain.",
+      "Menghubungi ketiga pihak untuk membahas bentuk dukungan sesuai kemampuan dan kebutuhan program.",
+      "Menawarkan peran kepada ketiga pihak berdasarkan pengalaman mereka dalam ke giatan serupa sebelumnya.",
+      "Mengirim proposal kepada ketiga pihak untuk memperoleh tanggapan mengenai kesediaan mendukung program.",
+      "Memulaikegiatan dengan anggotatim agarcalon pendukung dapat melihat hasilnya dahulu."
+    ],
+    "answer": "B",
+    "explanation": "Situasi ini menguji kemampuan membangun jejaring sesuai kebutuhan program. B mendapat skor 5 karena mengajak ketiga pihak membahas dukungan yang dibutuhkan dan sanggup mereka berikan. C mendapat skor 4 karena menawarkan peran berdasarkan pengalaman, tetapi belum memastikan kesesuaiannya dengan kemampuan dan kesediaan mereka saat ini. D mendapat skor 3 karena membuka komunikasi melalui proposal, tetapi bentuk keterlibatan belum dibahas bersama. A mendapat skor 2 karena memanfaatkan hubungan yang sudah ada, tetapi pencarian dukungan masih bergantung pada sekolah. E mendapat skor 1 karena berfokus memulai kegiatan sendini, sedangkan tugas membangun jejaring belum dilakukan.",
+    "scores": {
+      "A": 2,
+      "B": 5,
+      "C": 4,
+      "D": 3,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q82",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 82,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkan v Anda mengetahui bahwa salah satu mitra kerja merasa komunikasi dengan unit Anda semakin lambat sehingga mulaimempertimbangkan bekerja sama dengan pihak lain. Padahal kerja sama tersebut cukup penting bagi program unit Anda. Sikap Anda adalah ... (lejaring Kerja)",
+    "options": [
+      "Menghubungi mitra untuk memahami kendala komunikasi lalu menyepakati mekanisme koordinasi yang lebih jelas ke depannya.",
+      "Menjelaskan bahwa keterlambatan terjadi karena beban pekerjaan unit sedang meningkat sehingga mitra dapat memakluminya.",
+      "Meningkatkan kecepatan respons terhadap mitratersebut agar hubungan kerja dapat kembali seperti sebelumnya.",
+      "Menyampaikan kondisi tersebut kepada pimpinan agar kebijakan komunik asi denganmitra dapat segera diperbaiki.",
+      "Menunggu mitra menyampaikan keluhan secara resmi sebelum melakukan perubahan terhadap pola komunikasi yang berjalan."
+    ],
+    "answer": "A",
+    "explanation": "Dalam jejaring kerja. kepercayaan mitra perlu dijaga melalui komunikasi yang responsif dan perbaikan hubungan secara aktif. Pilihan A paling tepat karena tidak hanya merespons keluhan, tetapi juga mencari penyebab masalah dan menyepakati mekanisme koordinasi yang lebih baik untuk mencegah persoalan terulang sehingga mendapat skor 5. Pilihan C juga sangat baik karena menunjukkan perbaikan respons secara langsung. tetapi belum memastikan penyebab masalah dan pola koordinasi jangka panjang sehingga mendapat skor 4. Pilihan D cukup baik karena melibatkan pimpinan dalam perbaikan komunikasi, tetapi tindak an ini belum langsung membangun kembali hubungan dengan mitra sehingga mendapat skor 3. Pilihan B kurang tepat karena lebih menekankan penjelasan mengenai alasan keterlambatan daripada memperbaiki kualitas komunikasi sehingga mendapat skor 2. Pilihan E paling tidak tepat karena bersikap pasif dan menunggu keluhan resmi sehingga berisiko membuat hubungan dengan mitra semakin memburuk dan mendapat skorl.",
+    "scores": {
+      "A": 5,
+      "C": 4,
+      "D": 3,
+      "E": 1,
+      "B": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q83",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 83,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan? Dalam program lintas instansi, informasi mengenai mitra hanya dikuasai pegawai tertentu sehingga tim kesulitan berkoordinasi saat ia tidak hadir. Sikap Anda adalah...",
+    "options": [
+      "Mengusulkan pencatatan kontak, peran, dan riwayat kerja sama mitra dalam sistem yang dapatdiakses olehtimterkait.",
+      "Meminta setiap pegawai menyimpan kontak mitra masing-masing agar hubungan profesional tetap dikelola oleh orang yang mengenalnya.",
+      "Mengumpulkan nomor kontak mitra utama lalu membagikannya kepada seluruh anggota tim yang membutuhkan.",
+      "Menunjuk satu orang sebagaipusatinformasi yang bertugas menjelaskan hubungan kerja sama kepada anggota timlain.",
+      "Meminta pegawai yang mengenal mitra membuat catatan singkatjika sewaktu-waktu tidak dapat menjalankantugas."
+    ],
+    "answer": "A",
+    "explanation": "Jejaring kerja yang baik tidak hanya bergantung pada hubungan personal. tetapi juga perlu dikelola agar dapat dimanfaatkan secara berkelanjutan oleh organisasi. Pilihan A paling tepat karena membangun sistem informasijejaring yang memuat kontak, peran, dan riwayat kerja sama sehingga hubungan dengan mitra tidak bergantung pada individu tertentu dan mendapat skor 5. Pilihan C juga baik karena memperluas akses anggota tim terhadap kontak mitra, tetapiinfonmasi yang dibagikan belum mencakup konteks dan riwayat kerja sama sehingga mendapat skor 4. Pilihan E cukup baik karena mulai mendokumentasikan informasi penting. tetapi sifatnya masih bergantung pada kondisitertentu sehingga mendapat skor 3. Pilihan D kurang tepat karena kembalimemusatkan informasi pada satu orang sehingga ketergantungan tetap terjadi dan mendapat skor 2. Pilihan B paling tidak. tepat karena mempertahankan jejaring sebagai hubungan personal dan menyulitkan keberlanjutan kerja sama organisasisehingga mendapat skorl.",
+    "scores": {
+      "A": 5,
+      "B": 1,
+      "C": 4,
+      "D": 2,
+      "E": 3
+    }
+  },
+  {
+    "id": "cpns-skd40-q84",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 84,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Anda berkenalan dengan seorang ahli yang memilikipengetahuan relevan dengan program unit Anda dan bersedia berbagi pengalaman jika tujuannyajelas. Sikap Anda adalah...",
+    "options": [
+      "Menyimpan kontak ahlitersebut untuk digunakan apabila suatu saat unit Anda benar-benar membutuhkan bantuan.",
+      "Menyampaikan kepada pimpinan mengenai keahlian orang tersebut lalu mengusulkan bentuk kolaborasi yang relevan dengankebutuhan unit.",
+      "Mengirimkan berbagai informasi mengenai program unit agar ahli tersebut dapat menentukan sendiri kemungkinan kerja sama.",
+      "Mengajak ahli tersebut langsung bergabung dalam kegiatan unit berikutnya agar hubungan profesional dapat segera berkembang.",
+      "Meminta beberapa rekan ikut menghubunginya agar peluang membangun hubungan kerja sama menjadi semakin besar."
+    ],
+    "answer": "B",
+    "explanation": "Jejaring kerja perlu dikembangkan secara relevan. profesional, dan sesuai kebutuhan organisasi. Pilihan B paling tepat karena tidak sekadar mengumpulkan kontak, tetapi menghubungkan potensi keahlian dengan kebutuhan unit serta tetap melalui koordinasi yang tepat sehingga mendapat skor 5. Pilihan C juga baik karena membuka peluang kolab orasi dengan memberikan informasi yang cukup. tetapi belum menunjukkan arah kerja sama yang konkret sehingga mendapat skor 4. Pilihan A cukup baik karena menjaga kontak profesional untuk kebutuhan mendatang. tetapi masih pasif dan belum memanfaatkan peluang jejaring yang tersedia sehingga mendapat skor 3. Pilihan D kurang tepat karena terlalu cepat melibatkan seseorang tanpa terlebih dahulu menyelaraskan kebutuhan dan bentuk kerja sama sehingga mendapat skor 2. Pilihan E paling tidak tepat karena banyak pihak menghubungi orang yang sama dapat membuat komunikasitidak terkoordinasi danmengurangi profesionalitas sehingga mendapat skorl.",
+    "scores": {
+      "A": 3,
+      "B": 5,
+      "C": 4,
+      "D": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q85",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 85,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tim Anda bekerja sama dengan kelompok. masyarakat dalam sebuah program. Perwakilan kelompok merasa hanya dilibatkan saat pelaksanaan, padahal dukungan mereka penting bagi keberlanjutan program. Sikap Anda adalah..(lejaring Kerja)",
+    "options": [
+      "Menjelaskan bahwa perencanaan memang menjadi kewenangan instansi sedangkan kelompok masyarakat berperan membantu pelaksanaan.",
+      "Menyampaikan masukan tersebut kepada pimpinan agar pada kegiatan berikutnya masyarakat dapat dilibatkan lebih banyak.",
+      "Mengundang perwakilan kelompok untuk memberikanmasukan pada evaluasi programyang telah berjalan.",
+      "Melibatkan perwakilan kelompok dalam pembahasankegiatan berikutnya sesuaiperan dan pengalaman yang merekamiliki.",
+      "Memberikan kesempatan kepada kelompok masyarakat menentukan salah satu kegiatan secara mandiri agar mereka merasalebih dilibatkan."
+    ],
+    "answer": "D",
+    "explanation": "Situasiini menguji kemampuan membangun kemitraan dengan melibatkan masyarakat secara bermakna agar kerja sama berkelanjutan. Pilihan D mendapat skor 5 karena melibatkan perwakilan kelompok dalam pembahasan kegiatan berikutnya sesuai kemampuan dan pengalaman mereka sehingga masyarakat turut berkontribusi sejak perencanaan. Pilihan C mendapat skor 4 karena membuka ruang masukan melalui evaluasi. tetapi belum memastikan keterlibatan masyarakat dalam menyusun kegiatan berikutnya. Pilihan B mendapat skor 3 karena meneruskan aspirasi kepada pimpinan, tetapi masih berupa usulan yang belum diwujudkan dalam keterlibatan langsung. Pilihan E mendapat skor 2 karena memberikan ruang kemandirian, tetapi penentuan satu kegiatan secara terpisah belum membangun pembahasan bersama untuk mencapai tujuan program. Pilihan A mendapat skor 1 karena mempertahankan pembatasan peran masyarakat pada pelaksanaan sehingga belum menanggapi kebutuhan mereka untuk terlibat lebih bermakna dalam kemitraan.",
+    "scores": {
+      "A": 1,
+      "B": 3,
+      "C": 4,
+      "D": 5,
+      "E": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q86",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 86,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Anda bekerja dengan beberapa kantor daerah yang memiliki jadwal dan pola komunikasi berbeda sehingga rapat daring sulit dilakukan daninfoimasi seringterlambat diterima. Sikap Anda adalah...",
+    "options": [
+      "Menetapkan satu wakturapat berdasarkan jadwal kantor pusat agar pola koordinasi menjadilebih konsisten.",
+      "Mengirimkan hasilrapat kepada anggota yang tidak hadir agar mereka tetap mengetahuiperkembangan pekerjaan.",
+      "Mengusulkan pola koordinasi yang memadukan jadwal pertemuan yang disepakati dengan pembaryan informasi melalui media bersama.",
+      "Membagi anggota menjadi beberapa kelompok kecil berdasarkan kesamaan waktu kerja agar koordinasi lebih mudah dilakukan.",
+      "Meminta setiap kantor menye suaikanjadwal apabila ada pembahasan yang dianggap sangat penting bagi seluruhtim."
+    ],
+    "answer": "C",
+    "explanation": "Dalam jejaring kerja lintas lokasi. koordinasi perlu dirancang agar setiap pihak tetap memperoleh akses infoimasi tanpa mengabaikan perbedaan kondisi kerja. Pilihan C paling tepat karena mengombinasikan pertemuan yang disepakati bersama dengan pembaruan melalui media bersama sehingga komunikasi tetap berlangsung meskipunjadwal anggota berbeda danmendapat skor 5. Pilihan B juga baik karena memastikan anggota yang tidak hadir tetap menerima infoimasi. tetapi sifatnya lebih sebagai solusi setelah rapat daripada memperbaiki pola koordinasi secara menyeluruh sehingga mendapat skor 4. Pilfihan D cukup baik karena membuat komunikasi lebih mudah, tetapi pembagian kelompok dapat menimbulkan infonmasi yang terpisah apabila tidak dikelola dengan baik sehingga mendapat skor 3. Pilihan A kurang tepat karena lebih mengutamakan kenyamanan satu pihak dan belum mempertimbangkan kondisi anggota lain sehingga mendapat skor 2. Pilihan E paling tidak tepat karena membebankan penyesuaian kepada masing-masing kantor tanpa memperbaiki mekanisme komunikasi timsecarakeseluruhan sehingga mendapatskorl.",
+    "scores": {
+      "A": 2,
+      "B": 4,
+      "C": 5,
+      "D": 3,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q87",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 87,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkany Salah satu Mitra eksteinal mengunggah informasi program bersama yang kurang tepat sehingga dapat menimbulkan salah paham tentang peran instansi Anda. Padahal hubungankerja selama inisangat bailk. Sikap Anda adalah ...",
+    "options": [
+      "Menghubungi mitra secara langsung untuk mengklarifkasi bagian yang kurang tepat lalu menyepakati perbaikan informasi yang akan disampaikan.",
+      "Membuat unggahan resmi dari instansi Anda untuk menjelaskan informasi yang benar tanpa menyinggung kesalahan pihak mitra.",
+      "Menyampaikan kepada pimpinanmengenai kekeliruan tersebut agarinstansi menentukanlangkah yang perlu dilakukan.",
+      "Meminta mitra segera menghapus unggahan agarinformasiyang kurang tepat tidak menyebarlebih luas.",
+      "Menunggu tanggapan masyarakat terlebih dahulu karena informasi tersebut mungkin tidak menimbulkan dampak yang berarti."
+    ],
+    "answer": "A",
+    "explanation": "Menjaga jejaring kerja juga berarti mampu menyelesaikan kesalahan mitra secara profesional tanpa merusak kepercayaan yang telah dibangun. Pilihan A palingtepat karena melakukan klanifkasilangsung, menjaga komunikasi antarpihak, serta mencari perbaikan informasi secara bersama sehingga mendapat skor 5. Pilihan B juga sangat baik karena berupaya meluruskan informasi tanpa menyalahkan mitra, tetapibelum menyelesaikan persoalan komunikasi langsung dengan pihak yang melakukan kekeliruan sehingga mendapat skor 4. Piihan C cukup baik karena melibatkan pimpinan dalam persoalan yang menyangkut nama instansi, tetapi masih sebatas meneruskan masalah dan belum memperbaiki hubungan dengan mitra sehingga mendapat skor 3. Pilihan D kurang tepat karena langsung meminta penghapusan dapat membuat mitra merasa disalahkan dan belum memberikanruang untuk klarifkasi bersama sehingga mendapat skor 2. Pilihan E paling tidak tepat karena menunda penyelesaian dapat membuat informasi yang keliru semakin luas dan memengaruhi kepercayaan dalamhubungankerja sehingga mendapat skorl.",
+    "scores": {
+      "A": 5,
+      "B": 4,
+      "C": 3,
+      "D": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q88",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 88,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "Skor 1-5",
+    "question": "Unit Anda bekerja sama dengan vendor untuk sebuah kegiatan. Menjelang pelaksanaan, vendor mengalami kendala teknis sehingga sebagian kebutuhan tidak dapat dipenuhi sesuairencana. Sikap Anda adalah ....(lejaring Kerja)",
+    "options": [
+      "Meminta vendor mencari penyedia lain yang dapat memenuhi kekurangan agar tanggung jawab tetap berada pada pihak mereka.",
+      "Menghubungi penyedia lain sebagai cadangan sambil tetap meminta vendor menyelesaikan bagian yang masih mampu mereka tangani.",
+      "Mengajak vendor membahas kendala yang terjadi lalumenyusun altematif pemenuhankebutuhan yang tetap memungkinkan kegiatanberjalan baik.",
+      "Melaporkan kondisitersebut kepada pimpinan lalumenunggu keputusan mengenai kelanjutan kerja sama dengan vendor.",
+      "Mengurangi kebutuhan ke giatan agartidak perlu melakukan perubahan besar terhadap rencana yang telah disusun."
+    ],
+    "answer": "C",
+    "explanation": "Dalam jejaring kerja. hubungan dengan mitra perlu dijaga melalui komunikasi terbuka, koordinasi. dan penyelesaian masalah secara kolaboratif. Piihan C paling tepat karena mengajak vendor membahas kendala sekaligus mencari altermatif pemenuhan kebutuhan bersama sehingga kegiatan tetap berjalan dan hubungan kerja tetap terjaga, sehingga mendapat skor 5. Pilihan Bjuga sangat baik karena menunjukkan langkah antisipatif dengan mencari penyedia cadangan sambil tetap melibatkan vendor, tetapi belum mengutamakan pembahasan bersama untuk menemukan solusi yang disepakati sehingga mendapat skor 4. Piihan A cukup baik karena tetap mendorong vendor bertanggung jawab atas kendala yang terjadi, tetapi penyelesaiannya lebih dibebankan kepada vendor dan kurang menunjukkan kolaborasi sehingga mendapat skor 3. Pilihan D kurang tepat karena hanya melaporkan masalah dan menunggu keputusan pimpinan tanpa terlebih dahulu berupaya mencari solusi bersama mitra sehingga mendapat skor 2. Pilihan E paling tidak tepat karena mengurangi kebutuhan kegiatan hanya untuk menyesuaikan kendala vendor tanpa berusaha mencari solusi yang menjaga kualitas kegiatan dankerja sama sehingga mendapat skorl.",
+    "scores": {
+      "A": 3,
+      "B": 4,
+      "C": 5,
+      "D": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q89",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 89,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Anda mengoordinasikan relawan acara keagamaan. Panitia meragukan relawan berbeda agama yang ingin membantu pengaturan parkir. Sikap Anda adalah....",
+    "options": [
+      "Mengusulkan relawan membantu persiapan acara agar panitialebihmudah menerima keterlibatannya.",
+      "Mengajak panitia menilai kesiapanrelawan berdasarkan kemampuan menjalankan tugas pengaturan parkir.",
+      "：Meminta persetujuan sebagian besar panitia sebelum menentukan keterlibatanrelawan dalam ke giatan.",
+      "Meminta ketua panitia menjelaskan keterbukaan kegiatan bagirelawan dariberbagai agama.",
+      "Menawarkan relawan kesempatan membantu kegiatan sosial lain yang melibatkan berbagai agama."
+    ],
+    "answer": "B",
+    "explanation": "Situasi ini menguji sikap menghargai perbedaan agama dalam kerja sama sosial. Pengaturan parkir merupakan tugas pendukung acara sehingga kesiapan relawan perlu dinilai berdasarkan kemampuannya. Pilihan B mendapat skor 5 karena mengajak panitia menilai relawan secara adil berdasarkan kemampuan menjalankan tugas, bukan agamanya. Pilihan D mendapat skor 4 karena melibatkan ketua panitia untuk menjelaskan keterbukaan kegiatan, tetapibelum langsung mengarahkan penilaian terhadap kesiapanrelawan. Pilihan A mendapat skor 3 karena tetap membuka kesempatan membantu. tetapi pengalihan tugas belum menyelesaikan keraguan panitia terhadap perbedaan agama. Pilihan C mendapat skor 2 karena mengupayakan kesepakatan, tetapi penerimaan relawan menjadi bergantung pada suara mayoritas yang belum tentu didasarkan pada pertimbangan adil. Pilihan E mendapat skor l karena menawarkan kesempatan di kegiatanlain.tetapi tidak menyelesaikan persoalan penerimaan relawan dalam acarayang sedang dikoordinasikan.",
+    "scores": {
+      "A": 3,
+      "B": 5,
+      "D": 4,
+      "E": 1,
+      "C": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q90",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 90,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan y Saat memberikan pelayanan. Anda menghadapi seorang warga lanjut usia yang menggunakan istilah daerah yang kurang Anda pahami. Warga tersebut terlihat kesulitan menjelaskan kebutuhannya denganbahasa Indonesia. Sikap Anda adalah...",
+    "options": [
+      "Meminta warga menjelaskan kembalidengan bahasa Indonesia yang lebih sederhana agar pelayanan dapat diproses.",
+      "Menggunakan pertanyaan sederhana dan bila peru meminta bantuan petugas yang memahami bahasa daerah tersebut agar kebutuhan warga dapat dipahami dengan tepat.",
+      "Meminta anggota keluarga warga membantu menjelaskan maksudnya pada kesempatan berikutnya agar pelayanan tidak salah.",
+      "Menjelaskan prosedur pelayanan secara perlahan sambil meminta warga menunjukkan dokumen yang berkaitan dengan kebutuhannya.",
+      "Memberikan formulir pelayanan terlebih dahulu agar warga dapat menunjukkan bagianyang berkaitan dengan keperluannya."
+    ],
+    "answer": "B",
+    "explanation": "Kepekaan sosial budaya dalam pelayanan berarti menyesuaikankomunikasi agar setiap warga memperoleh layanan yang setara. Pilihan B paling tepat karena berusaha memahami kebutuhan warga melalui komunikasi sederhana dan memanfaatkan bantuan petugas yang memahami bahasa setempatjika diperlukan sehingga mendapat skor 5. Pilihan Djuga sangat baik karena menyesuaikan cara komunikasi dan menggunakan dokumen sebagaibantuan, tetapi masih berpotensi menyisakan kesalahpahaman bahasa sehingga mendapat skor 4. Pilihan A cukup baik karena berusaha menjaga komunikasitetap berjalan, tetapi beban penyesuaian lebih banyak diberikan kepada warga sehingga mendapat skor 3. Pilihan E kurang tepat karena formulir belumtentu membantu warga mengungkapkan kebutuhan secara jelas sehingga mendapat skor 2. Pilihan C paling tidak tepat karena menunda pelayanan hanya karena hambatan bahasa yang sebenarnya masih dapat diatasisaatitu sehinggamendapat skorl.",
+    "scores": {
+      "A": 3,
+      "B": 5,
+      "C": 1,
+      "D": 4,
+      "E": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q91",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 91,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkanv Anda mendampingi pemulihan kampung adat pascakebakaran. Rancangan rumah yang lebih aman mengubah bentuk tradisional sehingga warga keberatan. Sikap Anda adalah...",
+    "options": [
+      "Mengusulkan penambahanonamendaerah padarancangan baruagarciri budayatetapterlihat.",
+      "Menjelaskan alasan keamanan dalamrancangan baru agar warga memahami pertimbangantim pembangunan.",
+      "Mempertemukan warga dan perencana untuk menyepakatirancangan yang aman serta menjaga ciri adat.",
+      "Mendukung penggunaan rancangan lama agar warga merasa bentuk rumahadatnya tetap dihargai.",
+      "Meneruskan keberatan warga kepada tim perencana untuk meninjau kembali bentuk rumah."
+    ],
+    "answer": "C",
+    "explanation": "Situasi ini menguji kepekaan terhadap budaya masyarakat sekaligus kemampuan mempertimbangkan keselamatan dalam pemulihan kampung adat. Pilihan C mendapat skor 5 karena mempertemukan warga dan perencana untuk mencari kesepakatan yang mengakomodasi keamanan serta ciri adat. Pilihan E mendapat skor 4 karena menyampaikan keberatan warga agar rancangan ditinjau kembali, tetapi belum melibatkan warga secara langsung dalam pembahasan solusi. Pilihan A mendapat skor 3 karena berusaha mempertahankan identitas budaya, tetapi ornamen belum tentu mewakili makna bentuk rumah tradisional yang dipertahankan warga. Pilihan B mendapat skor 2 karena membantu warga memahami pertimbangan keamanan, tetapi belum menanggapi kebutuhan mereka untuk menjaga bentuk rumah adat. Pilihan D mendapat skor 1 karena menghargai keinginan warga, tetapi mendukung rancangan lama tanpa membahas penyesuaian keamananbelum menjawab kebutuhan pemulihan pascakebakaran.",
+    "scores": {
+      "A": 3,
+      "B": 2,
+      "C": 5,
+      "D": 1,
+      "E": 4
+    }
+  },
+  {
+    "id": "cpns-skd40-q92",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 92,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkan ? Anda mendampingi pembuat konten dalam festival budaya. la ingin merekam bagian ritual yang dinyatakan tertutup untuk dokumentasi oleh tokoh adat. Sikap Anda adalah...",
+    "options": [
+      "Menyarankan perekaman darikejauhan agar pelaksanaan ritual tetap berlangsung dengankhidmat.",
+      "Menghentikanperekaman dan meminta pembuat konten mengikuti penjelasan tokoh adat setempat.",
+      "Menjelaskan batas dokumentasi danmengarahkan pengambilan gambar pada bagian yang dizinkan.",
+      "Mengajak pembuat konten meliput kerajinan agartetap memperoleh bahan promosi budaya.",
+      "Meminta tokoh adat memberikan pengecualian karena rekaman dapat membantu promosi budaya."
+    ],
+    "answer": "C",
+    "explanation": "Situasi ini menguji penghormatan terhadap ketentuan adat saat memperkenalkan budaya kepada masyarakat luas. Pilihan C mendapat skor 5 karena menjelaskan batas dokumentasi sekaligus memberikan altematif pengambilan gambar yang dizinkan sehingga adat dihormatidan peliputantetap berjalan. Pilihan B mendapat skor 4 karena menegakkan larangan dokumentasi dan mengarahkanpembuat konten memahami penjelasan tokoh adat, tetapi belum menawarkan alternatif peliputan. Pilihan D mendapat skor 3 karena mengalihkan peliputan ke kerajinan, tetapi belum menjelaskan batas dokumentasi yang perlu dipahami pembuat konten. Pilihan E mendapat skor 2 karena masih meminta izin, tetapi mengupayakan penge cualian atas ketentuan yang sudah ditegaskan dengan alasan promosi. Pilihan A mendapat skor 1 karena perekaman dari kejauhan tetap melanggar larangan dokumentasi; persoalannya adalah izin merekam, bukan sekadar menjaga kekhidmatan ritual.",
+    "scores": {
+      "A": 1,
+      "B": 4,
+      "C": 5,
+      "D": 3,
+      "E": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q93",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 93,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkany Dalam kegiatan pelayanan masyarakat, sebagian warga merasa kurang nyaman karena contoh dan materi sosialisasi hanya menggunakan situasiperkotaan, sedangkan sebagian besarpeserta berasal dariwilayah pedesaan. Sikap Anda adalah...",
+    "options": [
+      "Menjelaskan bahwa isi materi tetap berlaku meskipun contoh yang digunakan berbeda dengan kondisi masyarakat setempat.",
+      "Melanjutkan materi yang tersedia kemudian mencatat masukan warga untuk perbaikan pada kegiatan berikutnya.",
+      "Menyesuaikan contoh saat menjelaskan dengan kondisikehidupan masyarakat setempat tanpa mengubah substansimateri.",
+      "Mengurangi bagian materiyang kurang sesuailalu fokus pada topik yang paling mudah dipahami peserta.",
+      "Meminta tokoh masyarakat membantu menjelaskan materimenggunakan contoh yang lebih dekat dengan kehidupan warga."
+    ],
+    "answer": "C",
+    "explanation": "Kepekaan sosial budaya juga terlihat dari kemampuan menyesuaikan cara penyampaian dengan latar belakang masyarakat. Piihan C paling tepat karena substansi materi tetap terjaga tetapi contoh disesuaikan agar lebih dekat dengan pengalaman peserta sehingga mendapat skor 5. Pilihan Ejuga baik karena melibatkan tokoh masyarakat yang memahami konteks lokal. tetapi masih bergantung pada pihak lain dalam proses penyampaian sehingga mendapat skor 4. Piihan B cukup baik karena menerima masukan, tetapi belum menyelesaikan kebutuhan peserta saat kegiatan berlangsung sehingga mendapat skor 3. Pilihan A kurang tepat karena kurang adaptif terhadap kondisi sosial peserta sehingga mendapat skor 2. Pilihan D paling tidak tepat karena mengurangimateri dapat menyebabkan informasipenting tidaktersampaikan sehingga mendapat skorl.",
+    "scores": {
+      "A": 2,
+      "B": 3,
+      "C": 5,
+      "D": 1,
+      "E": 4
+    }
+  },
+  {
+    "id": "cpns-skd40-q94",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 94,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan v Anda menjadi panitia kegiatan kantor lintas usia. Pegawai muda mengusulkan seluruh informasi melalui aplikasi, tetapibeberapa pegawai senior kurang terbiasa menggunakannya. Sikap Anda adalah...",
+    "options": [
+      "Menggunakan aplikasi karena sebagian besar pegawai sudah terbiasa dan lebih mudahuntuk mengelola informasi.",
+      "Memberikan panduan penggunaan aplikasi kepada pegawai senior lalu tetap menggunakan satu saluran komunikasi tersebut.",
+      "Menunjuk beberapa pegawai untuk membanturekan seniormembaca setiap informasiyang disampaikan melalui aplikasi.",
+      "Menggunakan aplikasi sebagai saluran utama sambil menyediakan altematif infommasi sederhana bagi pegawai yang masih membutuhkan.",
+      "Menggunakancara manualuntuk seluruhpegawai agar tidak ada pihak yang mengalami kesulitan."
+    ],
+    "answer": "D",
+    "explanation": "Dalam kehidupan sosial yang beragam, penggunaan teknologi perlu mempertimbangkan perbedaan kemampuan setiap kelompok. Pilihan D paling tepat karena tetap memanfaatkan teknologi secara efektif sambil memastikan pegawai yang belum terbiasa tetap memperoleh akses informasi sehingga mendapat skor 5. Pilihan B juga sangat baik karena membantu meningkatkan kemampuan pegawai senior, tetapi proses adaptasi mungkin belum dapat berlangsung secara langsung sehingga mendapat skor 4. Pilihan C cukup baik karena memberikan bantuan, tetapi dapat membuat pe gawai senior bergantung pada rekan lain sehingga mendapat skor 3. Pilihan A kurang tepat karena lebih berorientasi pada mayoritas tanpa cukup mempertimbangkan kelompok yang mengalami hambatan sehingga mendapat skor 2. Pilihan E paling tidak tepat karena mengabaikan kemudahan teknologi dan membuat sistem kurang ehsien sehingga mendapat skorl.",
+    "scores": {
+      "A": 2,
+      "B": 4,
+      "C": 3,
+      "D": 5,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q95",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 95,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Kegiatan masyarakat yang disiapkan instansi Anda sudah memasuki tahap lanjut. Setelah jadwal diumumkan, temyata waktunya bertepatan dengan kegiatan adat tahunan penting yang dikuti sebagian besar warga. Sikap Anda adalah...",
+    "options": [
+      "Tetap melaksanakan kegiatan sesuaijadwalkarena persiapan sudah dilakukan dan warga dapat menentukan sendirikegiatan yang akan dikuti.",
+      "Mengurangi durasikegiataninstansi agar warga masih memiliki kesempatan mengikuti kegiatan adat setelahnya.",
+      "Meminta tokoh masyarakat menentukan kelompok warga yang dapat mengikuti kegiatan instansi dan kelompok yang mengikuti kegiatan adat.",
+      "Berkoordinasi dengan tokoh masyarakat untuk menyesuaikan waktu pelaksanaan agar kedua kegiatan tetap dapat berlangsung denganbaik.",
+      "Membatalkan kegiataninstansi kemudian menjadwalkannya kembali setelah seluruh kegiatan masyarakat selesai."
+    ],
+    "answer": "D",
+    "explanation": "Dalam aspek sosial budaya, kegiatan pemerintahan perlu dilaksanakan dengan tetap menghormati kehidupan sosial dan tradisi masyarakat setempat. Pilihan D paling tepat karena melakukan koordinasi untuk menemukan penyesuaian yang memungkinkan kepentingan instansi dan kegiatan adat tetap berjalan sehingga mendapat skor 5. Pilihan B juga sangat baik karena berusaha mengakomodasi kebutuhan warga, tetapi penyesuaian dilakukan sepihak dan belum memastikan ke sesuaiannya dengan waktu kegiatan adat sehingga mendapat skor 4. Pilihan E cukup baik karena menunjukkan penghargaan terhadap kegiatan masyarakat, tetapi pembatalan langsung kurang mempertimbangkan persiapan yang telah dilakukan sehingga mendapat skor 3. Pilihan C kurang tepat karena membagi warga ke dalam kelompok tertentu belum menyelesaikan benturanjadwal secara menyeluruh sehingga mendapat skor 2. Pilihan A paling tidak tepat karena kurang mempertimbangkan kondisi sosial masyarakat sehingga mendapat skorl.",
+    "scores": {
+      "A": 1,
+      "B": 4,
+      "C": 2,
+      "D": 5,
+      "E": 3
+    }
+  },
+  {
+    "id": "cpns-skd40-q96",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 96,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Dalam forum warga yang didominasi tokoh senior. peserta muda enggan menyampaikan usulan. Panitia ingin memperoleh masukan dari seluruhkelompok masyarakat. Sikap Anda adalah..",
+    "options": [
+      "Meminta peserta muda lebih berani menyampaikan pendapat ketika kesempatan berbicara diberikan.",
+      "Membuat sesi diskusi kelompok kecil agar setiap peserta memiliki ruang yang lebih nyaman untuk menyampaikan pandangan.",
+      "Memberikan waktu khusus kepada peserta muda setelah tokoh senior selesaimenyampaikan seluruh pendapatnya.",
+      "Mengumpulkan usulan tertulis dari peserta muda kemudian menyampaikannya kepada forum tanpa menyebutkan pengusul nya.",
+      "Membatasi waktu berbicara tokoh senior agar peserta lain memperoleh ke sempatan yang lebihbanyak."
+    ],
+    "answer": "B",
+    "explanation": "Kepekaan sosial budaya mencakup kemampuan menciptakan ruang partisipasi yang nyaman bagi kelompok dengan pola komunikasi berbeda. Pilihan B paling tepat karena memberikan kesempatan yang lebih setara tanpa memperhadapkan peserta muda dengan tokoh senior secara langsung sehingga mendapat skor 5. Pilihan C juga baik karena secara khusus membuka kesempatan bagi peserta muda. tetapi mereka masih harus berbicara dalam forum besar yang mungkin membuat mereka kurang nyaman sehingga mendapat skor 4. Pilihan D cukup baik karena tetap menampung aspirasi mereka, tetapi tidak sepenuhnya mendorong interaksi dan partisipasi langsung sehingga mendapat skor 3. Pilihan A kurang tepat karena membebankan penyelesaian masalah pada peserta muda sendiri sehingga mendapat skor 2. Pilihan E paling tidak tepat karena pembatasan secara langsung dapat menimbulkan kesan kurang menghargai kelompoktertentu sehingga mendapat skorl.",
+    "scores": {
+      "A": 2,
+      "B": 5,
+      "C": 4,
+      "D": 3,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q97",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 97,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan y Anda membuat video pelestarian bahasa daerah. Rekan mengusulkan dialog berbahasa Indonesia agar penonton dari daerah lain memahaminya. Sikap Anda adalah....",
+    "options": [
+      "Mempertahankan dialog bahasa daerah denganmenambahkan teks terjemahan berbahasa Indonesia pada video.",
+      "Menggunakan bahasa Indonesia dengan menonjolkanpakaian daerahagaridentitas budaya tetap terasa.",
+      "Mempertahankan dialogbahasa daerah denganmenyertakan ringkasan cerita berbahasa Indonesia pada deskripsi.",
+      "Menggunakan dialog bahasa Indonesia sambil menyisipkan ungkapan daerah agarpenontontetap mengenalnya.",
+      "Mengawali video dengan pengantarberbahasa Indonesia agar penontonmengenal latarbudaya ceritanya."
+    ],
+    "answer": "A",
+    "explanation": "Situasi ini menguji kemampuan melestarikan bahasa daerah sekaligus membantu penonton dari daerah lain memahami video. Pilihan A mendapat skor 5 karena mempertahankan penggunaan bahasa daerah dan menyediakan terjemahan yang dapat dikuti sepanjang dialog. Pilihan C mendapat skor 4 karena bahasa daerah tetap digunakan dan ringkasan membantu memahami cerita, tetapi belum menjelaskan setiap dialog. Pilihan E mendapat skor 3 karena pengantar berbahasa Indonesia membantu penonton mengenal konteks budaya, tetapi belum mengatasi kesulitan memahami percakapan. Pilihan D mendapat skor 2 karena masih mengenalkan ungkapan daerah. tetapi penggunaan bahasa daerah menjadi terbatas sehingga tujuan pelestariannya kurang optimal. Pilihan B mendapat skor 1 karena pakaian daerah tetap menampilkan identitas budaya, tetapi tidak mendukung tujuan utama video berupa pelestarian bahasa daerah.",
+    "scores": {
+      "A": 5,
+      "B": 1,
+      "C": 4,
+      "D": 2,
+      "E": 3
+    }
+  },
+  {
+    "id": "cpns-skd40-q98",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 98,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Anda menjadi relawan di pengungsian warga dari berbagai wilayah. Kebiasaan sebagian penghuni berbincang hingga malam mengg anggu warga lainyang ingin beristirahat lebih awal sehingga munculkeluhan. Sikap Anda adalah..",
+    "options": [
+      "4 Meminta kelompok yang suka berkumpul menghentikan kegiatan lebih awal agar suasana pengungsian tetap tenang.",
+      "Memisahkan tempat tinggal kedua kelompok agar kebiasaan masing-masing tidak saling mengganggu.",
+      "Mengajak perwakilan penghuni menyepakati waktu dan area bersama sehingga kebutuhan bersosialisasi dan beristirahat dapat sama-samaterakomodasi.",
+      "Menentukanjam tenang berdasarkankebiasaan kelompok yang jumlah anggotanya paling banyak.",
+      "Membiarkan penghuni menyelesaikan perbedaan tersebut sendiri selama belum terjadi per tengkaran."
+    ],
+    "answer": "C",
+    "explanation": "Sosialbudaya menuntutkemampuan mengelola perbedaan kebiasaan melaluikesepakatanyang menghargai kebutuhanberbagaipihak. Pilihan C paling tepat karena melibatkan penghuni dalam menentukan aturan bersama sehingga kebutuhan untuk bersosialisasi dan beristirahat dapat berjalan seimbang dan mendapat skor 5. Pilihan B juga cukup baik karena dapat mengurangi gangguan secara langsung. tetapi pemisahan kelompok kurang mendukung interaksi dan kebersamaan penghuni sehingga mendapat skor 4. Pilihan A cukup baik karena berusaha menjaga kenyamanan, tetapi penyesuaian hanya dibebankan kepada satu kelompok sehingga mendapat skor 3. Piihan D kurang tepat karena kepentingan kelompok minoritas dapat terabaikan jika keputusan hanya berdasarkan jumlah sehingga mendapat skor 2. Pilihan E paling tidak tepat karena bersifat pasif dan berisiko membuat ketegangan semakin berkembang sehinggamendapat skorl.",
+    "scores": {
+      "A": 3,
+      "B": 4,
+      "C": 5,
+      "D": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q99",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 99,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "Skor 1-5",
+    "question": "Anda bertugas dalam kegiatan pemberdayaan masyarakat untuk membangun kerja sama antarwarga. Peserta cenderung duduk bersama kelompok asal daerahnya sehinggainteraksi antarkelompok terbatas. Sikap Anda adalah...",
+    "options": [
+      "Mengingatkan peserta bahwa mereka perlu berbaur dengankelompok lain agar tujuan kegiatan dapattercapai.",
+      "Membiarkan peserta memilih kelompok masing-masing karena kenyamanan dapat membantu mereka lebih aktif dalam kegiatan.",
+      "Menempatkan peserta secara acak dalam kelompok baru agar setiap orang terpaksa berinteraksi dengan peserta dari kelompok lain.",
+      "Menyusun aktivitas kolaboratif dengan anggota kelompok yang beragam sehingga interaksi terjadi secara alami melalui tujuan bersama.",
+      "Meminta tokoh dari setiap kelompok memperkenalkan anggotanya kepada peserta lain sebelum kegiatan dimulai."
+    ],
+    "answer": "D",
+    "explanation": "Kemampuan sosial budaya tidak hanya menghargai perbedaan, tetapi juga mendorong terbentuknya interaksi yang positif di antara kelompok yang beragam. Pilihan D paling tepat karena menciptakan kerja sama melalui aktivitas bersama sehingga interaksi antarkelompok berkembang secara alami dan mendapat skor 5. Pilihan C juga sangat baik karena mempertemukan peserta dari latar belakang berbeda. tetapi pengelompokan secara acak dapat terasa dipaksakan jika tidak disertai aktivitas yang mendukung kerja sama sehingga mendapat skor 4. Pilihan A cukup baik karena mendorong peserta untuk berbaur, tetapi masih sebatas imbauan tanpa menciptakan kondisi yang memudahkan interaksi sehingga mendapat skor 3. Pilihan E kurang tepat karena perkenalan hanya menjadi langkah awal dan belum menjamin terbentuknya kolaborasi sehingga mendapat skor 2. Piihan B paling tidak tepat karena mempertahankan pengelompokan yang dapat menghambat tercapainya tujuan membangun interaksi antarwarga sehingga mendapat skorl.",
+    "scores": {
+      "A": 3,
+      "B": 1,
+      "C": 4,
+      "D": 5,
+      "E": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q100",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 100,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkan Pimpinan memberikan Anda tugas yntuk mengolah data menggunakan aplikasi yang belum pemah Anda gunakan sebelumnya. Tugas tersebut penting danharus selesai dalam beberapa hari. Sikap Anda adalah ...",
+    "options": [
+      "Mempelajari aplikasi melalui panduan yang tersedia dan meminta arahandari rekanyang menguasainya agardapat menyelesaikan tugas denganbenar.",
+      "Meminta tugas dialihkan kepada rekan yang sudah menguasai aplikasi agar hasil pekerjaan lebihterjamin.",
+      "Mengerjakan menggunakan aplikasi yang biasa Anda gunakan lalu menyesuaikan hasilnya denganformat yang diminta.",
+      "Mencoba mempelajari aplikasi secara mandiri terlebih dahulu dan meminta bantuan hanya apabila menemukan kendala yang tidak dapat diselesaikan.",
+      "Memintarekan yang menguasai aplikasi mengerjakan bagianteknis sementara Anda mempelajarihasil pekerjaannya."
+    ],
+    "answer": "A",
+    "explanation": "Profesionalisme juga ditunjukkan melalui kemauan meningkatkan kompetensi ketika menghadapi tuntutan pekerjaan baru. Pilihan A paling tepat karena berinisiatif belajar sekaligus menggunakan sumber daya yang tersedia untuk memastikan tugas dapat diselesaikan dengan benar sehingga mendapat skor 5. Pilihan D juga sangat baik karena menunjukkan kemandirian dan kemauan belajar, tetapi bantuan baru dicarisetelah mengalami kesulitan sehingga prosesnya berpotensi kurang efsien dan mendapat skor 4. Pilihan E cukup baik karena tetap berusaha memahamipekerjaan, tetapi sebagian tanggung jawab teknis masih dialihkan kepada rekan sehingga mendapat skor 3. Pilihan C kurang tepat karena menggunakan cara lama belum tentu memenuhi kebutuhan tugas yang diberikan sehingga mendapat skor 2. Pilihan B paling tidak tepat karena langsung mengalihkan pekerjaan dan kehilangan kesempatan untuk meningkatkan kompetensisehingga mendapat skorl.",
+    "scores": {
+      "A": 5,
+      "B": 1,
+      "C": 2,
+      "D": 4,
+      "E": 3
+    }
+  },
+  {
+    "id": "cpns-skd40-q101",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 101,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan v Saat pekerjaan rutin Anda masih menumpuk, pimpinan memberikan tugas tambahan yang harus selesai hari itu untuk rapat penting. Semua pekerjaan tetap menjaditanggungjawab Anda. Sikap Anda adalah...",
+    "options": [
+      "Mendahulukanseluruh pekerjaanrutin karena sudah menjadijadwal kerja Anda sejak awal.",
+      "Langsung mengerjakan tugas dari pimpinan dan menunda seluruh pekerjaanrutin sampaitugas tambahan selesai.",
+      "Meminta rekan mengambil sebagianpekerjaanrutin agar Anda dapatfokus menyelesaikantugas tambahan.",
+      "Menilai tingkat urgensi setiap pekerjaan lalu mengatur ulang prioritas dan mengomunikasikan pekerjaan yang perlu disesuaikan waktunya.",
+      "Menyelesaikan pekerjaan yang paling mudahterlebih dahulu agarjumlahtugas yang tersisa semakin sedikit."
+    ],
+    "answer": "D",
+    "explanation": "Profesionalisme menuntut kemampuanmengelola prioritas berdasarkan urgensi dan kepentingan pekerjaan, bukan sekadar urutan tugas yang diterima. Pilihan D paling tepat karena menilai prioritas secara objektif sekaligus mengomunikasikan penyesuaian pekerjaan sehingga seluruhtanggungjawab tetap terkendali danmendapat skor 5. Pilihan B juga baik karena mengutamakan tugas yang mendes ak. tetapi menunda seluruh pekerjaan rutin tanpa pengaturan lebih lanjut dapat menimbulkan pekerjaan baru sehingga mendapat skor 4. Pilihan C cukup bailk karena berupaya membagi beban kerja, tetapi pelimpahan tugas kepada rekan perlu mempertimbangkan kewenangan dan beban kerja mereka sehingga mendapat skor 3. Pilihan A kurang tepat karena tidak menyesuaikan prioritas terhadap kebutuhan yang lebih mendesak sehingga mendapat skor 2. Pilihan E paling tidak tepat karena menentukan prioritas berdasarkan kemudahan pekerjaan dan bukan tingkat kepentingannya sehinggamendapat skorl.",
+    "scores": {
+      "A": 2,
+      "B": 4,
+      "C": 3,
+      "D": 5,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q102",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 102,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "Skor 1-5",
+    "question": "Atasan menilai hasil kerja Anda baik, tetapi penyajian laporan sulit dipahami pengguna. Anda merasa formatnya sudah lengkap dan selama ini tidak beimasalah. Sikap Anda adalah....",
+    "options": [
+      "Mempertahankan format yang digunakankarena informasi lengkap lebih penting daripada tampilan yang sederhana.",
+      "Mengurangi sebagian informasi agarlaporan berikutnya menjadijauhlebih singkat dan mudah dibaca.",
+      "Meminta contohformat yang dinginkan atasanlalu mengikuti seluruh bentuk tersebut pada pekerjaan berikutnya.",
+      "Mempelajari kembali kebutuhan pengguna laporan dan memperbaiki penyajian tanpa mengurangi informasi penting yang dibutuhkan.",
+      "Berdiskusi dengan rekan mengenai format yang biasa mereka gunakan sebelum menentukan perubahan pada laporan berikutnya."
+    ],
+    "answer": "D",
+    "explanation": "Profesionalisme mencakup keterbukaan terhadap evaluasi dan kemauan memperbaiki kualitas hasil kerja sesuai kebutuhan pengguna. Pilihan D paling tepat karena menerima masukan secara objektif dan melakukan perbaikan berdasarkan kebutuhan tanpa mengorbankan substansi laporan sehingga mendapat skor 5. Pilihan C juga sangat baik karena aktif mencari standar yang diharapkan atasan, tetapi sekadar mengikuti contoh belum tentu sepenuhnya sesuai dengan kebutuhan setiap laporan sehingga mendapat skor 4. Piihan E cukup baik karena mencani referensi untuk memperbaiki pekerjaan, tetapi belum langsung menilai kebutuhan pengguna laporan sehingga mendapat skor 3. Pilihan B kurang tepat karena menyederhanakan laporan dengan mengurangi informasi belum tentu menyelesaikan masalah penyajian sehingga mendapat skor 2. Pilihan A paling tidak tepat karena menolak masukan dan tidak menunjukkan kemauan meningkatkan kualitas pekerjaan sehinggamendapat skorl.",
+    "scores": {
+      "A": 1,
+      "B": 2,
+      "C": 4,
+      "D": 5,
+      "E": 3
+    }
+  },
+  {
+    "id": "cpns-skd40-q103",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 103,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "Skor 1-5",
+    "question": "Anda mendampingi kegiatan literasidigital remaja. Seorang peserta bercerita sering diajak pemain lain melaluifturpercakapan gim untuk masuk komunitas tertutup yang mulai menyebarkan pandangan ekstrem. Sikap Anda adalah...",
+    "options": [
+      "A. Mengingatkan peserta agar lebihselektif berinteraksi dengan orang yang baru dikenal melalui gim daring.",
+      "Membantu peserta mengenalipola pendekatan yang mencurigakan dan menyarankannya menghentikan komunikasi dengan akun tersebut.",
+      "G Meminta pesertatetap berada dikomunitas tersebut untuk mengetahui lebih jauh isi pembicaraan yang disampaikan.",
+      "Membantu peserta menghentikan interaksi, menyimpan bukti seperlunya, dan melaporkan indikasi tersebut melalui kanal yangtepat.",
+      "Menyarankan peserta berhenti menggunakan gim daring untuk sementara agartidak kembali berinteraksi dengan komunitas tersebut."
+    ],
+    "answer": "D",
+    "explanation": "Anti radikalisme diruang digital membutuhkan kewaspadaan sekaligus penanganan yang aman dan proporsional. Pilihan D paling tepat karena tidak hanya menghentikan paparan, tetapijuga menjaga bukti dan menggunakan jalur pelaporan yang tepat sehingga mendapat skor 5. Piihan B juga sangat baik karena membantu peserta mengenali modus dan memutus komunikasi, tetapi belum memastikan indikasi tersebut ditindaklanjuti sehingga mendapat skor 4. Pilihan A cukup baik karena meningkatkan kewaspadaan, tetapimasih bersifat pencegahan umum dan belum menangani kasus yang telah terjadi sehingga mendapat skor 3. Pilihan E kurang tepat karena berhenti bermain sementara hanya menghindari media paparan tanpa menangani sumber masalah sehingga mendapat skor 2. Pilihan C paling tidak tepat karena tetap berada dalam komunitas tersebut dapat memperbesar risiko paparan dan bukan langkah penyelidikan yang seharusnya dilakukan sendiri sehinggamendapat skorl.",
+    "scores": {
+      "A": 3,
+      "B": 4,
+      "C": 1,
+      "D": 5,
+      "E": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q104",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 104,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "Skor 1-5",
+    "question": "Anda menjadi panitia kegiatan pemberdayaan masyarakat. Seorang mantan anggota kelompok ekstremis yang telah mengikuti pembinaan resmi ingin terlibat. tetapi beberapa panitia menolaknya karena latar belakang masa lalu. Sikap Anda adalah ..",
+    "options": [
+      "4 Meminta yang bersangkutan mengikuti kegiatan sebagaipeserta terlebih dahulu sebelum diberi peran dalam kepanitiaan.",
+      "Menyerahkan keputusan kepada pimpinan kegiatan agartidak menimbulkan perbedaan pendapat di antara panitia.",
+      "Menyarankan yang bersangkutan mengikuti kegiatanlain agar kekhawatiran panitia tidak berkembang menjadi konflik.",
+      "Mengajak panitia mempertimbangkan keterlibatannya berdasarkan sikap dan ketentuan kegiatan saat ini, bukan semata latarbelakang masalalu.",
+      "Memastikan status pembinaannya melalui jalur yang tepat lalu memberinya kesempatan berpartisipasi sesuai ketentuan yang berlaku."
+    ],
+    "answer": "E",
+    "explanation": "E Anti radikalisme tidak hanya berkaitan dengan pencegahan paham ekstrem, tetapi juga mendorong reintegrasi secara objektif tanpa mengabaikan aspek kehati-hatian. Pilihan E paling tepat karena memastikan status pembinaan melaluijalur yang benar sekaligus tetap memberikan ke sempatan berpartisipasi sesuai ketentuan sehingga mendapat skor 5. Pilihan D juga sangat baik karena mengajak panitia menilai keterlibatan berdasarkan sikap dan kondisi saat ini, bukan semata-mata masa lalu, tetapi belum mencakup langkah verifkasi sehingga mendapat skor 4. Pilihan A cukup baik karena tetap membuka ruang keterlibatan secara bertahap. tetapi masih membatasi peran berdasarkan latar belakang sebelumnya sehingga mendapat skor 3. Piihan B kurang tepat karena hanya menyerahkan keputusan kepada pimpinan tanpa ikut membantu membangun penyelesaian yang objektif sehingga mendapat skor 2. Pilihan C paling tidak tepat. karena mengarahkan yang bersangkutan ke kegiatan lain justru dapat mempertahankan stigma dan menghambat proses reintegrasi sehinggamendapat skorl.",
+    "scores": {
+      "A": 3,
+      "B": 2,
+      "C": 1,
+      "D": 4,
+      "E": 5
+    }
+  },
+  {
+    "id": "cpns-skd40-q105",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 105,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "Skor 1-5",
+    "question": "Tamplkan ? Anda membantu pro gram literasi digital bagi pemuda. Sebuah akun bantuan sosial mulai mengarahkan penerimanya ke grup tertutup berisiajakan menolak aturanbersama danmembatasi pergaulan. Sikap Anda adalah...",
+    "options": [
+      "Mengingatkan peserta agar tidak mengikuti ajakan tersebut sambil menjelaskan ciri pendekatan digital yang perlu di waspadai.",
+      "Mengajak peserta memeriksa kembali sumber dan tujuan akun sebelum mengikuti kegiatan yang ditawarkan.",
+      "Memantau aktivitas akunterlebih dahulu untuk mengetahui seberapajauh pengaruhnya terhadap peserta.",
+      "Mendokumentasikan indikasi yang ditemukan, mengedukasi peserta, dan melaporkannya melalyi kanal resmi yang berwenang untukditindaklanjuti.",
+      "Bergabung ke grup tertutup tersebut agar dapat mengetahui seluruh aktivitasnya secara langsung."
+    ],
+    "answer": "D",
+    "explanation": "Anti radikalisme di ruang digital menuntut kewaspadaan tanpa terburu-buru memberi stigma serta tindakan yang sesuai mekanisme. Pilihan D paling tepat karena menggabungkan dokumentasi. edukasi pencegahan, dan pelaporan kepada pihak yang berwenang sehingga risiko dapat ditangani secara tepat dan mendapat skor 5. Pilihan Ajuga sangat baik karena langsung melindungi peserta melalui edukasi, tetapi belummemastikan indikasi tersebut ditindaklanjuti melaluijalur yang tepat sehingga mendapat skor 4. Pilihan B cukup baik karena mendorong sikap kritis terhadap sumberinformasi, tetapi masih terbatas pada tahap verifkasi sehingga mendapat skor 3. Pilihan C kurang tepat karena hanya memantau sementara pengaruh terhadap peserta dapat terus berkembang sehingga mendapat skor 2. Pilihan E paling tidak tepat karena bergabung ke ruang tertutup untuk menyelidiki sendiri dapat meningkatkan risiko paparan dan bukan langkah penanganan yang sesuai sehingga mendapat skor l.",
+    "scores": {
+      "A": 4,
+      "B": 3,
+      "C": 2,
+      "D": 5,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q106",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 106,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkan y Kantor menyediakan aplikasi AI untuk merangkum dokumen. Rekan menyarankan memasukkan laporan internal yang memuat data terbatas, sementara Anda belum memahami ketentuan penggunaannya. Sikap Anda adalah....(Teknologilnformasi dan Komunikasi)",
+    "options": [
+      "Menggunakan aplikasi hanya untuk bagian dokumen yang tidak memuat informasi terbatas sambil mempelajari kebijakan keamanan dan penggunaannya.",
+      "Mengikuti saran rekan karena aplikasi tersebut telah tersedia dilingkungan kantor.",
+      "Menghapus identitas pegawai darilaporan kemudian memasukkan seluruhisi lainnya ke dalam aplikasi.",
+      "Memintarekanyang sudah terbiasa menggunakan aplikasitersebut mengolah dokumenuntuk Anda.",
+      "Tidak menggunakan aplikasi sama sekali karena teknologi baru berpotensi menimbulkan risiko keamanan."
+    ],
+    "answer": "A",
+    "explanation": "Profe sional dalam menggunakan Tik berarti mampu memanfaatkan teknologi baru dengan tetap memperhatikan keamanan informasi. Pilihan A paling tepat karena tetap memanfaatkan teknologi secara bertanggung jawab sambil memastikan data terbatas tidak. dimasukkan sebelum memahami kebjakan yang berlaku sehingga mendapat skor 5. Pilihan C juga cukup baik karena berupaya mengurangi risiko melalui penghilangan identitas, tetapi mungkin masih terdapat informasi sensitif lain di dalam dokumen sehingga mendapat skor 4. Pilihan E cukup aman, tetapi terlalu menghindari teknologi dan tidak menunjukkan upaya mempelajari pemanfaatannya sehingga mendapat skor 3. Pilihan D kurang tepat karena mengalihkan tanggung jawab penggunaan teknologi kepada rekan tanpa memastikan keamanan data sehingga mendapat skor 2. Pilihan B paling tidak tepat karena ketersediaan aplikasi tidak otomatis berarti seluruhjenis data aman dimasukkan sehingga mendapat skorl.",
+    "scores": {
+      "A": 5,
+      "B": 1,
+      "C": 4,
+      "D": 2,
+      "E": 3
+    }
+  },
+  {
+    "id": "cpns-skd40-q107",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 107,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "Skor 1-5",
+    "question": "Anda bertugas menjadi moderator seminar daring yang dikuti banyak peserta. Beberapa menit sebelum acara dimulai. koneksi intemet utama di kantor menjadi tidak stabil sehingga Suara dan gambar sering terputus. Sikap Anda adalah ..",
+    "options": [
+      "Tetap memulai acara menggunakan jaringanyang tersedia sambil berharap koneksi segera membaik.",
+      "Menghubungi bagianteknis dan menunda acara sampaijaringan utama kembalinormal.",
+      "Meminta moderator cadangan mengambil alihseluruh kegiatan dari tempat lainyang memilikijaringanlebih stabil.",
+      "Beralihkekoneksi cadangan yangtelah diuji lalu berkoordinasi dengantimteknis sambiltetap memantau kestabilan acara.",
+      "Mematikan kamera selama acara agar penggunaanjaringan lebihringan dan kegiatan tetap dapat berlangsung."
+    ],
+    "answer": "D",
+    "explanation": "Kemampuan Tik tidak hanya berkaitan dengan penggunaan perangkat, tetapi juga kemampuan menangani kendala teknologi secara cepat dan terencana. Pilihan D paling tepat karena memanfaatkan koneksi cadangan sekaligus tetap berkoordinasi dengan tim teknis sehingga kegiatan dapat berjalan dengan risiko gangguan yang lebih kecil dan mendapat skor 5. Pilihan C juga sangat baik karena menjaga keberlangsungan acara melalui moderator cadangan, tetapi pergantian penuh dapat mengganggu koordinasi jika sebenarnya tersedia solusi teknis yang lebih sederhana sehingga mendapat skor 4. Pilihan B cukup baik karena meminta bantuan teknis, tetapi menunda kegiatanbelum tentu diperlukan jika tersedia alternatif jaringan sehingga mendapat skor 3. Pilihan E dapat mengurangi beban jaringan, tetapibelum tentu cukup mengatasikoneksi yang tidak stabil sehingga mendapat skor 2. Pilihan A paling tidak tepat karena tidak melakukan langkah antisipatif terhadap gangguan yang sudah diketahuisehingga mendapat skorl.",
+    "scores": {
+      "A": 1,
+      "B": 3,
+      "C": 4,
+      "D": 5,
+      "E": 2
+    }
+  },
+  {
+    "id": "cpns-skd40-q108",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 108,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkan y Saat akan menyelesaikan pekerjaan penting. perangkat kantor menampilkan pemberitahuan bahwa sistem perlu diperbarui untuk memperbaiki masalah keamanan. Pembaruan membutuhkan waktu dan perangkat harus dimulai ulang. Tenggat pekerjaan Anda masih beberapajam lagi. Sikap Anda adalah...",
+    "options": [
+      "Mengabaikan pembaruan sampai seluruh pekerjaan minggutersebut selesai agar tidak mengganggu aktivitas.",
+      "Menyimpanpekerjaan dan memastikan cadangannya lalumelakukan pembaruan pada waktu yang masih memungkinkan pekerjaan selesai sesuai tenggat.",
+      "Menunda pembaruan sampai perangkat mengalami masalah karena sistem saat ini masih dapat digunakan.",
+      "Menyerahkan perangkat kepada bagian teknis danmenghentikan pekerjaan sampai pembaruan selesai dilakukan.",
+      "Mematikan pemberitahuan pembaruan agar tidak muncul kembaliketika sedang bekerja."
+    ],
+    "answer": "B",
+    "explanation": "Pembaruan sistem penting untuk menjaga keamanan dan kestabilan perangkat, tetapi tetap perlu dikelola agar tidak mengganggu pekerjaan. Pilihan B paling tepat karena mengamankan pekerjaan terlebih dahulu lalu memilih waktu pembaruan yang tetap memungkinkantarget selesai sehingga mendapat skor 5. Pilihan D juga baik karena melibatkan pihak teknis, tetapimenghentikan seluruh pekerjaan mungkin tidak diperlukan apabila pembaruan dapat dilakukan secara mandiri sesuai prosedur sehingga mendapat skor 4. Pilihan A cukup baik karena mempertimbangkan kelancaran pekerjaan, tetapi menunda terlalu lama dapat mempertahankan kerentanan keamanan sehingga mendapat skor 3. Pilihan C kurang tepat karena menunggu munculnya masalah berarti mengabaikan langkah pencegahan sehingga mendapat skor 2. Pilihan E paling tidak tepat karena menonaktifkan pemberitahuan tidak menyelesaikan kebutuhan pembaruan dan dapat meningkatkan risiko keamanan sehingga mendapat skorl.",
+    "scores": {
+      "A": 3,
+      "B": 5,
+      "C": 4,
+      "D": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd40-q109",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 109,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkan y Anda menyelenggarakan rapat daring evaluasi intermal. Seorang peserta meminta rekamannya dibagikan ke grup besar. padahal sebagian isihanya relevanbagitim tertentu. Sikap Anda adalah...(Teknologilnformasi dan Komunikasi)",
+    "options": [
+      "Membagikan seluruh rekaman karenarapat tersebut merupakan kegiatan kantor dan pesertalain mungkin membutuhkan nya.",
+      "Mengirimkan rekaman hanya kepada pegawai yang meminta karena mereka memiliki kepentingan terhadap hasil rapat.",
+      "Mengunggahrekaman kefolderbersama dengan tautan yang dapat diakses seluruhpegawai agarlebih praktis.",
+      "Meninjauisirekaman danmembagikan hanya kepada pihak yang berwenang atau menyediakan ringkasaninformasiyang sesuai untuk audiens yang lebih luas.",
+      "Menghapus rekamansetelahrapat selesaiagartidakada risiko informasi tersebar."
+    ],
+    "answer": "D",
+    "explanation": "Penggunaan Ti K juga membutuhkan kemampuan mengelola distribusi informasi sesuai tingkat kebutuhan dan kewenangan. Pilihan D paling tepat karena mempertimbangkan isirekaman sebelum menentukan siapa yang boleh mengaksesnya serta menyediakanalternatif berupa ringkasan jika diperlukan sehingga mendapat skor 5. Pilihan Ejuga sangat aman dari sisi kerahasiaan. tetapimenghapus rekaman dapat menghilangkan dokumentasi yang masih mungkin dibutuhkan sehingga mendapat skor 4. Pilihan B cukup baik karena membatasi penerima, tetapi permintaan seseorang belum otomatis menentukan bahwa seluruh isi rekaman boleh dibagikan kepadanya sehingga mendapat skor 3. Pilihan A kurang tepat karena mengabaikan adanya infonmasi terbatas sehingga mendapat skor 2. Pilihan C paling tidak. tepat karena memberikanakses luasterhadap infonmasi yang tidak semuanya ditujukan bagiseluruh pegawaisehingga mendapat skorl.",
+    "scores": {
+      "A": 2,
+      "B": 3,
+      "C": 1,
+      "E": 4,
+      "D": 5
+    }
+  },
+  {
+    "id": "cpns-skd40-q110",
+    "packageId": "paket-skd40",
+    "bab": 40,
+    "num": 110,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "Skor 1-5",
+    "question": "Tampllkan y Anda menemukan aplikasi gratis yang dapat mempercepat pengolahan dokumen pekerjaan. Aplikasi tersebut tidak termasuk dalam daftar perangkat lunak resmi kantor dan meminta izin mengakses seluruh folder pada komputer. Rekan Anda mengatakan aplikasi itu sering digunakan dansangat membantu. Sikap Anda adalah.. (Teknologi lnformasi dan Komunikasi)",
+    "options": [
+      "Menginstalnya karena banyak orang telah menggunakan aplikasi tersebut tanpa mengalamimasalah.",
+      "Menginstalnya pada perangkat pribaditerlebih dahululalu memindahkan hasilpekerjaanke komputer kantor.",
+      "Menggunakan versi daring aplikasi tersebut agar tidak perlu melakukan instalasi pada perangkat kantor.",
+      "门 Meminta rekan yang sudah menggunakannya mengolah dokumen Anda melalui aplikasitersebut.",
+      "Tidak memberikan akses sebelummemeriksa keamanan dan ketentuan penggunaannya serta menggunakan perangkat lunak yangtelahdisetujui organisasi."
+    ],
+    "answer": "E",
+    "explanation": "Pemanfaatan teknologi harus mempertimbangkan keamanan perangkat dan informasi, bukan hanya kemudahan yang ditawarkan aplikasi. Pilihan E paling tepat karena memastikan keamanan serta kepatuhan terhadap kebijakan organisasi sebelum memberikan akses kepada perangkat lunak sehingga mendapat skor 5. Pilihan C cukup baik karena tidak memasang aplikasi secara langsung. tetapi penggunaan versidaring tetap dapat menimbulkan risiko apabila dokumen pekerjaan diunggah ke layanan yang belum disetujuisehingga mendapat skor 4. Pilihan B cukup baik karena mencoba memisahkan aplikasi dari perangkat kantor, tetapi memindahkan dokumen pekerjaan ke perangkat pribadi dapat menimbulkan risiko baru sehingga mendapat skor 3. Pilihan A kurang tepat karena pengalaman pengguna lain tidak menjamin keamanan aplikasi sehingga mendapat skor 2. Pilihan D paling tidak tepat karena tetap menyerahkan dokumen kepada aplikasiyang belum terverifkasi dan sekaligus mengalihkan kontrolkepada pihaklain sehingga mendapat skor 1.",
     "scores": {
       "A": 2,
       "B": 3,
