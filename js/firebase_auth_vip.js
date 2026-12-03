@@ -95,7 +95,7 @@
       freePackageIds: ["paket-28", "paket-jadasn"],
       freeSmartNotesLimit: 10,
       whatsappNumber: "",
-      proPriceLabel: "Akses VIP Penuh (9 Paket CAT • 905 Soal • 10 PDF)",
+      proPriceLabel: "Akses VIP Penuh (10 Paket CAT • 1.015 Soal • 11 PDF)",
       promoNote: "Punya kode voucher dari teman/admin? Tukarkan langsung agar akunmu berubah jadi 👑 VIP Gratis!"
     };
     const ov = loadJson(LOCAL_SETTINGS_OVERRIDE_KEY, {});
@@ -267,10 +267,16 @@
       state.mode = "firebase";
       state.sdkReady = true;
 
-      // Load global appConfig from Firestore if present
+      // Load global appConfig & paymentConfig from Firestore if present
       state.db.collection("settings").doc("appConfig").get().then(doc => {
         if (doc.exists) {
           saveJson(LOCAL_SETTINGS_OVERRIDE_KEY, doc.data());
+          refreshAppViews();
+        }
+      }).catch(() => {});
+      state.db.collection("settings").doc("paymentConfig").get().then(doc => {
+        if (doc.exists) {
+          saveJson(LOCAL_PAYMENT_OVERRIDE_KEY, doc.data());
           refreshAppViews();
         }
       }).catch(() => {});
@@ -344,7 +350,20 @@
         });
       }
       if (isCurrentUserAdmin()) {
-        loadCloudAdminData();
+        // Auto-seed default vouchers (TEMAN-ANG-2026, VIP-CPNS-2027) once into Firestore if missing
+        (async () => {
+          try {
+            const defaults = window.KODI_DEFAULT_VOUCHERS || [];
+            for (const dv of defaults) {
+              const ref = state.db.collection("vouchers").doc(dv.code);
+              const snap = await ref.get();
+              if (!snap.exists) {
+                await ref.set({ ...dv, usedBy: Array.isArray(dv.usedBy) ? dv.usedBy : [] });
+              }
+            }
+          } catch (_) {}
+          loadCloudAdminData();
+        })();
       }
     } catch (err) {
       console.warn("Firestore profile read warning:", err);
@@ -597,7 +616,7 @@
         state.user.plan = "vip";
         state.user.voucherUsed = rawCode;
         if (window.sfx) sfx.playSuccess();
-        state.statusMsg = { type: "ok", text: `🎉 SELAMAT! Kode ${rawCode} berhasil ditukar! Seluruh 9 Paket CAT (905 Soal) & 10 PDF sekarang TERBUKA PENUH!` };
+        state.statusMsg = { type: "ok", text: `🎉 SELAMAT! Kode ${rawCode} berhasil ditukar! Seluruh 10 Paket CAT (1.015 Soal), 39 Hal Smart Notes & 11 PDF sekarang TERBUKA PENUH!` };
         refreshAppViews();
       } catch (err) {
         state.statusMsg = { type: "err", text: "❌ " + (err.message || "Gagal menukar kode voucher.") };

@@ -8,13 +8,13 @@
    ============================================================================ */
 
 window.KODI_FIREBASE_CONFIG = {
-  // Tempel kredensial proyek Firebase gratis Anda di sini (kosongkan untuk Mode Lokal otomatis):
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  // Kredensial proyek Firebase Spark Plan GRATIS (aplikasi-pembelajaran-ang • Asia-Southeast2 Jakarta):
+  apiKey: "AIzaSyBUrXZ_bSsMVIMBzPCOEF2JEQOXCUe6aMA",
+  authDomain: "aplikasi-pembelajaran-ang.firebaseapp.com",
+  projectId: "aplikasi-pembelajaran-ang",
+  storageBucket: "aplikasi-pembelajaran-ang.firebasestorage.app",
+  messagingSenderId: "1052836693173",
+  appId: "1:1052836693173:web:ea3493a8c29a74f918eafc"
 };
 
 window.KODI_VIP_SETTINGS = {
@@ -36,7 +36,7 @@ window.KODI_VIP_SETTINGS = {
   freeSmartNotesLimit: 10,
 
   // Nomor WhatsApp Admin untuk konfirmasi bukti transfer & kirim kode voucher (format 628xxx):
-  whatsappNumber: "",
+  whatsappNumber: "6289526734638",
   proPriceLabel: "Akses VIP Penuh (10 Paket CAT • 1.015 Soal • 11 PDF)",
   promoNote: "Punya kode voucher dari teman/admin? Tukarkan langsung agar akunmu berubah jadi 👑 VIP Gratis!"
 };
@@ -47,12 +47,12 @@ window.KODI_PAYMENT_CONFIG = {
   vipNormalPrice: 99000,     // Harga coret pembanding
   pdfSinglePrice: 10000,     // Harga eceran 1 PDF Tryout (110 Soal + Pembahasan Rumus Cepat)
   smartNotesPdfPrice: 15000, // Harga eceran 1 Master PDF Ringkasan Smart Notes (39 Halaman Utuh)
-  bankName: "",              // Contoh: "BCA" / "BRI" / "Mandiri" / "BNI" / "SeaBank"
-  bankAccount: "",           // Contoh: "1234567890"
-  bankHolder: "",            // Contoh: "Yuniar Qonita"
-  ewalletInfo: "",           // Contoh: "DANA / GoPay / OVO / ShopeePay: 0812-xxxx-xxxx"
-  qrisImageSrc: "",          // Contoh: "assets/qris_admin.png" (atau upload langsung dari Admin Panel Tab 5!)
-  paymentNote: "Sekali bayar TANPA langganan bulanan! Bisa bayar lewat QRIS (GoPay, DANA, OVO, ShopeePay, M-Banking) atau transfer rekening. Setelah transfer, kirim bukti ke WhatsApp Admin agar langsung dikirim Kode Voucher VIP!"
+  bankName: "SeaBank",       // Bank penerima resmi
+  bankAccount: "901442864654",
+  bankHolder: "YUNIAR QONITA",
+  ewalletInfo: "",           // Opsional: DANA / GoPay / OVO / ShopeePay
+  qrisImageSrc: "",          // Opsional: upload gambar QRIS dari Admin Panel Tab 5 atau simpan di assets/qris_admin.png
+  paymentNote: "Sekali bayar TANPA langganan bulanan! Bisa transfer ke SeaBank dari semua bank (BCA, BRI, Mandiri, BNI, BSI via BI-FAST) maupun e-wallet (DANA, GoPay, OVO, ShopeePay). Setelah transfer, kirim bukti ke WhatsApp Admin agar langsung dikirim Kode Voucher VIP!"
 };
 
 // Kode Voucher VIP Bawaan (otomatis bisa dipakai di Mode Lokal & bisa di-sync 1-klik ke Firestore!)
