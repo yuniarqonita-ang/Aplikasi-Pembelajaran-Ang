@@ -23,6 +23,7 @@ PACKAGE_FILENAMES = {
     "paket-skd40": "Tryout_6_Try_Out_SKD_40_110_Soal.pdf",
     "paket-skd41": "Tryout_7_Try_Out_SKD_41_110_Soal.pdf",
     "paket-skd42": "Tryout_8_Try_Out_SKD_42_110_Soal.pdf",
+    "paket-skd43": "Tryout_9_Try_Out_SKD_43_110_Soal.pdf",
 }
 
 SMART_NOTES_FILENAME = "Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf"
@@ -310,8 +311,19 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
               </div>
             '''
 
+        char_vol = (
+            len(full_intro_a)
+            + sum(len(str(c.get("text", ""))) for c in clips[:3])
+            + sum(len(str(f.get("text", ""))) for f in flows[:3])
+            + sum(len(str(a.get("text", ""))) for a in arrows[:4])
+            + sum(len(str(h)) for h in hafalan)
+            + len(carcep)
+            + len(str(mat.get("penting") or ""))
+        )
+        dense_cls = " dense-page" if char_vol > 2200 else ""
+
         pages_html.append(f'''
-          <section class="sn-pdf-page">
+          <section class="sn-pdf-page{dense_cls}">
             <article class="sn-sheet sn-sub-{sub_l}">
               <div class="sn-spiral-rail">{spiral_rings}</div>
               <div class="sn-page-body">
@@ -421,6 +433,24 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
   }}
   .sn-pdf-page:last-child {{ page-break-after: auto; }}
 
+  /* Auto-fit rule for extra-comprehensive Smart Notes pages (>2200 chars) — zero spillover, zero info cut! */
+  .sn-pdf-page.dense-page .sn-page-body {{ gap: 5.2px; padding: 8px 13px 8px 11px; }}
+  .sn-pdf-page.dense-page .sn-intro-bubble {{ font-size: 7.45pt; line-height: 1.28; padding: 4.5px 9px; margin-bottom: 6px; }}
+  .sn-pdf-page.dense-page .sn-clip-card {{ padding: 9.5px 7.5px 12px; }}
+  .sn-pdf-page.dense-page .sn-clip-text {{ font-size: 7.2pt; line-height: 1.27; }}
+  .sn-pdf-page.dense-page .sn-flow-box {{ padding: 4.5px 7px; }}
+  .sn-pdf-page.dense-page .sn-flow-txt {{ font-size: 7.15pt; line-height: 1.25; }}
+  .sn-pdf-page.dense-page .sn-secb-intro-row {{ margin-bottom: 4px; }}
+  .sn-pdf-page.dense-page .sn-secb-intro-text p {{ font-size: 7.45pt; line-height: 1.28; margin-bottom: 3px; }}
+  .sn-pdf-page.dense-page .sn-arrow-rows {{ gap: 3.2px; }}
+  .sn-pdf-page.dense-page .sn-arrow-row {{ padding: 3.6px 8px; }}
+  .sn-pdf-page.dense-page .sn-row-desc {{ font-size: 7.25pt; line-height: 1.26; }}
+  .sn-pdf-page.dense-page .sn-hafal-full-box {{ padding: 5px 9px; }}
+  .sn-pdf-page.dense-page .sn-hafal-ul {{ font-size: 7.15pt; line-height: 1.26; }}
+  .sn-pdf-page.dense-page .sn-carcep-strip {{ font-size: 7.1pt; line-height: 1.25; padding: 3.8px 8px; margin-top: 3px; }}
+  .sn-pdf-page.dense-page .sn-penting-box {{ padding: 5px 9px; }}
+  .sn-pdf-page.dense-page .sn-penting-text {{ font-size: 7.3pt; line-height: 1.28; }}
+
   .sn-sheet {{
     position: relative;
     display: flex;
@@ -477,11 +507,11 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
   .sn-page-body {{
     flex: 1;
     min-width: 0;
-    padding: 12px 15px 12px 13px;
+    padding: 10px 14px 10px 12px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 9px;
+    gap: 7.2px;
   }}
 
   /* TOP BAR */
@@ -609,12 +639,12 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
     background: #f8fafc;
     border: 1.4px solid #cbd5e1;
     border-radius: 11px;
-    padding: 6.5px 11px;
-    font-size: 8.2pt;
+    padding: 5.5px 10px;
+    font-size: 8.0pt;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.36;
     color: #1e293b;
-    margin-bottom: 11px;
+    margin-bottom: 8px;
   }}
 
   /* 3 PASTEL CLIPBOARD CARDS (BLUE / AMBER / GREEN — CLEAN WHITE HARMONY!) */
@@ -627,7 +657,7 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
   .sn-clip-card {{
     position: relative;
     border-radius: 13px;
-    padding: 13px 9px 22px;
+    padding: 11px 8.5px 15px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -658,8 +688,8 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
   .clip-green .sn-clip-title-pill {{ background: #bbf7d0; }}
   .sn-clip-text {{
     margin: 0;
-    font-size: 7.75pt;
-    line-height: 1.38;
+    font-size: 7.55pt;
+    line-height: 1.33;
     color: #1e293b;
     font-weight: 600;
     text-align: left;
@@ -690,8 +720,8 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
     min-width: 0;
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 6.5px 8.5px;
+    gap: 5.5px;
+    padding: 5.5px 7.5px;
     border-radius: 10px;
   }}
   .sn-flow-box.flow-yellow {{ background: #fefce8; border: 1.5px solid #eab308; }}
@@ -748,14 +778,14 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 5.5px;
+    gap: 4.2px;
   }}
   .sn-arrow-row {{
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 5.5px 10px;
-    border-radius: 11px;
+    gap: 6.5px;
+    padding: 4.5px 9px;
+    border-radius: 10px;
     border: 1.4px solid;
   }}
   .sn-arrow-row.row-sky    {{ background: #f0f9ff; border-color: #7dd3fc; }}
@@ -808,31 +838,31 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
     border: 1.5px solid #86efac;
     border-left: 4px solid #059669;
     border-radius: 11px;
-    padding: 7.5px 11px;
+    padding: 6.5px 10px;
   }}
   .sn-hafal-head {{
-    font-size: 8.3pt;
+    font-size: 8.1pt;
     font-weight: 900;
     color: #065f46;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }}
   .sn-hafal-ul {{
     margin: 0;
     padding-left: 15px;
-    font-size: 7.75pt;
-    line-height: 1.38;
+    font-size: 7.55pt;
+    line-height: 1.34;
     color: #0f172a;
     font-weight: 600;
   }}
-  .sn-hafal-ul li {{ margin-bottom: 2.5px; }}
+  .sn-hafal-ul li {{ margin-bottom: 2px; }}
   .sn-carcep-strip {{
-    margin-top: 5px;
-    padding: 5px 9px;
+    margin-top: 4px;
+    padding: 4.5px 8.5px;
     background: #fefce8;
     border: 1.2px solid #facc15;
     border-radius: 7px;
-    font-size: 7.65pt;
-    line-height: 1.35;
+    font-size: 7.5pt;
+    line-height: 1.32;
     color: #713f12;
     font-weight: 700;
   }}
@@ -851,11 +881,11 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
     margin-top: 2px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     background: #ffffff;
     border: 2px dashed #f59e0b;
-    border-radius: 13px;
-    padding: 7.5px 12px;
+    border-radius: 12px;
+    padding: 6px 10px;
   }}
   .sn-penting-left {{
     display: flex;
@@ -882,68 +912,69 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
     font-weight: 600;
   }}
 
-  /* SPIRAL COVER PAGE (CRISP PURE WHITE, DENSE, ZERO BLANK GAP!) */
+  /* SPIRAL COVER PAGE (CRISP PURE WHITE, DENSE, ZERO BLANK GAP — FITS 36 TOC ITEMS ON PAGE 1!) */
   .cover-sheet .sn-page-body {{
     justify-content: flex-start;
-    gap: 8px;
-    padding: 13px 16px;
+    gap: 6.5px;
+    padding: 10px 15px;
   }}
   .cover-hero-box {{
     text-align: center;
-    padding: 12px 16px;
+    padding: 9px 14px;
     border-radius: 14px;
     background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 52%, #fefce8 100%);
     border: 2px solid #6366f1;
   }}
   .cover-hero-box h1 {{
-    margin: 5px 0 4px;
-    font-size: 18.5pt;
+    margin: 4px 0 3px;
+    font-size: 17.5pt;
     font-weight: 900;
     color: #1e1b4b;
-    line-height: 1.18;
+    line-height: 1.15;
   }}
   .cover-hero-box p {{
     margin: 0;
-    font-size: 8.7pt;
+    font-size: 8.3pt;
     color: #334155;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.35;
   }}
   .cover-pg-grid {{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 7px;
   }}
   .cover-pg-card {{
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
     border-top: 3.5px solid #4338ca;
     border-radius: 10px;
-    padding: 7px 9px;
+    padding: 5.5px 8px;
     text-align: center;
   }}
   .cover-pg-card.twk {{ border-top-color: #dc2626; }}
   .cover-pg-card.tiu {{ border-top-color: #0284c7; }}
   .cover-pg-card.tkp {{ border-top-color: #059669; }}
-  .cover-pg-card strong {{ display: block; font-size: 10.2pt; color: #0f172a; margin-bottom: 1.5px; }}
-  .cover-pg-card span {{ font-size: 7.7pt; color: #475569; font-weight: 600; }}
+  .cover-pg-card strong {{ display: block; font-size: 9.8pt; color: #0f172a; margin-bottom: 1px; }}
+  .cover-pg-card span {{ font-size: 7.4pt; color: #475569; font-weight: 600; }}
   .toc-grid {{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 4.5px 6px;
-    margin-top: 4px;
+    gap: 3.6px 5.5px;
+    margin-top: 3px;
   }}
   .toc-chip {{
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4.5px;
     background: #ffffff;
     border: 1.2px solid #cbd5e1;
-    border-radius: 7px;
-    padding: 4.5px 7px;
-    font-size: 7.7pt;
+    border-radius: 6.5px;
+    padding: 3.4px 6.5px;
+    font-size: 7.25pt;
     color: #0f172a;
     font-weight: 600;
+    line-height: 1.22;
   }}
   .toc-hal {{
     background: #eef2ff;
@@ -1372,6 +1403,9 @@ def main():
 
         # 1. Master Spiral-Notebook Smart Notes PDF (1 file utuh!)
         render_html_to_pdf(build_smart_notes_html(mats, pkgs, total_questions=len(bank)), PDF_OUT_DIR / SMART_NOTES_FILENAME)
+
+        if "--smart-notes-only" in os.sys.argv:
+            return
 
         # 2. All Tryout PDFs (auto-picks pdfFile basename for any future package!)
         for pkg in pkgs:

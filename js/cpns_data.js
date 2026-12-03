@@ -131,8 +131,7 @@ window.CPNS_PACKAGES = [
     "id": "paket-skd42",
     "title": "Paket Tryout 8 — Try Out SKD 42 (Urut 1–110)",
     "subtitle": "Koleksi Terbaru 110 Soal Resmi Urut #1–#110 • TWK (Pasal 26/31/23E, Akuntabilitas, EYD V), TIU (8 Tabel CAT, Rumus Cepat & Figural), TKP (Etika AI, Aksesibilitas & Anti-Prasangka)",
-    "badge": "🆕 TERBARU • SKD 42",
-    "accent": "#0d9488",
+    "badge": "🔥 SKD 42 • URUT 1–110",
     "durationFull": 100,
     "durationMini": 28,
     "questionCount": 110,
@@ -142,7 +141,27 @@ window.CPNS_PACKAGES = [
       "TIU": 80,
       "TKP": 166
     },
-    "pdfFile": "downloads/cpns/Tryout_8_Try_Out_SKD_42_110_Soal.pdf"
+    "pdfFile": "downloads/cpns/Tryout_8_Try_Out_SKD_42_110_Soal.pdf",
+    "icon": "🌊",
+    "color": "linear-gradient(135deg, #0d9488 0%, #0284c7 100%)"
+  },
+  {
+    "id": "paket-skd43",
+    "title": "Paket Tryout 9 — Try Out SKD 43 (Urut 1–110)",
+    "subtitle": "Koleksi Paling Baru 110 Soal Resmi Urut #1–#110 • TWK (Pasal 1/30/28J, Hoegeng, Autentik & EYD V), TIU (9 Tabel CAT, Rumus Cepat & Figural), TKP (Voice AI, Akses Layar, MBG & Cegah Kekerasan)",
+    "badge": "🆕 TERBARU • SKD 43",
+    "icon": "🎯",
+    "color": "linear-gradient(135deg, #dc2626 0%, #ea580c 55%, #f59e0b 100%)",
+    "durationFull": 100,
+    "durationMini": 28,
+    "questionCount": 110,
+    "maxScore": 550,
+    "passingGrade": {
+      "TWK": 65,
+      "TIU": 80,
+      "TKP": 166
+    },
+    "pdfFile": "downloads/cpns/Tryout_9_Try_Out_SKD_43_110_Soal.pdf"
   }
 ];
 
@@ -2704,6 +2723,240 @@ window.CPNS_STUDY_MATERIALS = {
     ],
     "carcep": "Rumus cepat membedakan Skor 5 vs Skor 4 pada soal TKP dilema baru: Skor 5 selalu menjaga DUA kepentingan sekaligus (misal: bantu warga sampai peron SEKALIGUS titip meja loket ke rekan agar layanan tetap jalan!).",
     "penting": "Jangan pernah memilih opsi 'diam demi menjaga suasana' pada soal prasangka/ujaran kebencian, dan jangan pernah 'asal percaya hasil AI' tanpa verifikasi dokumen sumber!"
+  },
+  "Kedaulatan, Pasal 30 & 28J, Tokoh Integritas & EYD V (SKD 43)": {
+    "pageNum": 34,
+    "subtest": "TWK",
+    "title": "Kedaulatan, Pasal 30 & 28J, Tokoh Integritas & EYD V (SKD 43)",
+    "ribbonTitle": "TWK SKD 43: Konstitusi, Integritas Tokoh & Bahasa",
+    "icon": "🏛️",
+    "ringkasan": "Ringkasan tuntas seluruh konsep TWK utama Try Out SKD 43: Pancasila kontekstual (Sila 2, 4, 5), Pasal 1 ayat (2), batas tugas TNI vs Polri (Pasal 30 ayat 3–4), Pasal 28E(3) vs 28J(2), keteladanan Hoegeng & Ki Hadjar Dewantara, kata baku 'autentik', kalimat tanpa subjek, serta larangan koma antara Subjek–Predikat.",
+    "sectionATitle": "A. Pilar Konstitusi, Bela Negara & Teladan Integritas SKD 43",
+    "sectionAIntro": "Kuasai batas kewenangan konstitusional dan prinsip keteladanan tokoh bangsa yang menjadi poros soal TWK HOTS SKD 43!",
+    "clipboards": [
+      {
+        "icon": "📜",
+        "title": "Pasal 1(2) & Pasal 30",
+        "text": "Pasal 1(2): Kedaulatan rakyat dijalankan menurut UUD (petisi warga disalurkan ke DPR, BUKAN mengganti DPR). Pasal 30(3–4): TNI jaga kedaulatan/perbatasan; Polri/penyidik tangani perkara pidana!"
+      },
+      {
+        "icon": "⚖️",
+        "title": "Pasal 28E(3) & 28J(2)",
+        "text": "Pasal 28E(3) menjamin hak kritik & berkumpul, NAMUN Pasal 28J(2) membatasi pelaksanaannya demi menghormati hak orang lain, keselamatan, dan ketertiban umum."
+      },
+      {
+        "icon": "🌟",
+        "title": "Hoegeng & Ki Hadjar",
+        "text": "Hoegeng: tolak fasilitas/hadiah mitra meski dari sahabat (jaga batas pribadi vs kedinasan). Ki Hadjar Dewantara: hidup sederhana & dahulukan kebutuhan pokok pendidikan di atas kemewahan."
+      }
+    ],
+    "flowLabel": "Penerapan Sila Pancasila, Nasionalisme & Bela Negara Modern:",
+    "flowSteps": [
+      {
+        "icon": "🛡️",
+        "label": "1. Sila 2, 4 & 5:",
+        "text": "Sila 2: hapus unggahan tuduhan & serahkan bukti ke petugas. Sila 4: ajak minoritas/lansia musyawarah. Sila 5: jatah proporsional."
+      },
+      {
+        "icon": "🇮🇩",
+        "label": "2. Budaya & Bahasa:",
+        "text": "Rekaman sanggar asli = acuan utama (AI hanya kreasi). Platform global: Bahasa Indonesia versi utama + pilihan bahasa asing."
+      },
+      {
+        "icon": "⚓",
+        "label": "3. Bela Negara Cerdas:",
+        "text": "Cek keaslian video AI & data bantuan terpisah; catat lokasi rumpon ilegal lalu lapor aparat; uji keselamatan wajib di atas asal komponen!"
+      }
+    ],
+    "sectionBTitle": "B. Bahasa Indonesia SKD 43: Kata Baku, Kalimat Tanpa Subjek & Koma S–P",
+    "sectionBIntro": "Tiga pola jebakan Bahasa Indonesia paling sering muncul di CAT BKN kembali diuji pada SKD 43 — hafalkan trik deteksi 5 detiknya!",
+    "sectionBSub": "Empat Aturan Wajib Hafal Bahasa Indonesia SKD 43",
+    "arrowPoints": [
+      {
+        "icon": "📖",
+        "label": "Baku: AUTENTIK",
+        "text": "Bentuk BAKU KBBI adalah AUTENTIK (BUKAN otentik!). Sekelompok wajib hafal: autentik, metode, karakteristik, analisis, sintesis, praktik, risiko, apotek, nasihat!"
+      },
+      {
+        "icon": "🚫",
+        "label": "Hilang Subjek (Preposisi)",
+        "text": "SALAH: 'Dalam studi kelayakan... mengungkapkan bahwa...' — kata depan 'Dalam/Di/Pada/Bagi/Untuk' di depan membuat kalimat KEHILANGAN SUBJEK! Hapus 'Dalam' atau ubah jadi pasif!"
+      },
+      {
+        "icon": "✍️",
+        "label": "Dilarang Koma S–P!",
+        "text": "Tanda koma (,) DILARANG memisahkan Subjek (meski panjang!) dengan Predikatnya! Contoh SALAH: 'Pemanfaatan perangkat lunak di berbagai fasilitas..., membutuhkan jaringan...'"
+      },
+      {
+        "icon": "🎯",
+        "label": "Paragraf Deduktif vs Induktif",
+        "text": "Cek kalimat #1 dan kalimat terakhir: jika rincian khusus dulu baru rangkuman umum di kalimat akhir = INDUKTIF (kalimat utama di nomor terakhir!)."
+      }
+    ],
+    "wajibHafal": [
+      "Pasal 30 ayat (3) & (4) UUD 1945: TNI bertugas mempertahankan kedaulatan & keutuhan wilayah (patroli perbatasan); Polri/penyidik berwenang menyidik tindak pidana (narkotika) — jangan dicampur!",
+      "Budi Utomo & Sarekat Islam + Indische Partij: Pelajaran kunci = satukan lintas golongan lewat tujuan & langkah bersama yang disepakati, hindari perpecahan sektoral.",
+      "Cinta Tanah Air & Integritas UMKM: Tanggapi kritik lulusan dengan kajian kesenjangan, pelatihan terarah, & evaluasi; tolak titipan kerabat pejabat, dokumentasikan arahan melanggar ke pengawasan internal!",
+      "Bahasa Indonesia EYD V: (1) Kata depan 'Dalam/Bagi/Untuk' + verba aktif 'me-' = PASTI kalimat tidak efektif tanpa Subjek; (2) Jangan pernah pasang tanda koma tepat sebelum Predikat!"
+    ],
+    "carcep": "Trik 3 detik soal Kalimat Tidak Efektif: cari kalimat yang diawali 'Dalam / Pada / Bagi / Untuk / Dari' lalu langsung bertemu kata kerja aktif 'mengungkapkan / menunjukkan / menjelaskan' — 99% itulah jawabannya!",
+    "penting": "Pada soal kata baku, 'otentik' terasa sangat akrab di telinga, padahal TIDAK BAKU di KBBI! Bentuk resminya adalah AUTENTIK (dari bahasa Inggris 'authentic' → 'au' tetap 'au')."
+  },
+  "Rumus Cepat Umum TIU: Pecahan, KPK 3 Pompa, Matriks & Figural (SKD 43)": {
+    "pageNum": 35,
+    "subtest": "TIU",
+    "title": "Rumus Cepat Umum TIU: Pecahan, KPK 3 Pompa, Matriks & Figural (SKD 43)",
+    "ribbonTitle": "TIU SKD 43: Rumus Cepat Semua Angka & Figural",
+    "icon": "⚡",
+    "ringkasan": "Rumus cepat umum SKD 43 yang PASTI BENAR untuk segala angka: pemisahan pecahan campuran, estimasi kelipatan penyebut, tabel linier & kuadrat B=A(A+k), matriks K₃=K₁K₂−(K₁+K₂), KPK 3 pompa isi-kuras, ketidaksamaan ketat (<20), pohon peringkat, meja bundar 6 kursi, & 4 pola figural wajib!",
+    "sectionATitle": "A. Rumus Cepat Numerik & Tabel Pola Angka SKD 43",
+    "sectionAIntro": "Semua rumus berikut berlaku universal — ganti angkanya dengan angka apa pun di ujian CAT nanti, hasilnya tetap 100% akurat!",
+    "clipboards": [
+      {
+        "icon": "➗",
+        "title": "Pecahan & Estimasi",
+        "text": "Pecahan campuran: pisahkan bulat + pecahan, kerjakan (×/÷) dulu! Estimasi (A×B)/C: cari kelipatan C terdekat ke A (683÷23 ≈ 690÷23 = 30), lalu 30×54 = 1.620 → terdekat 1.600!"
+      },
+      {
+        "icon": "📊",
+        "title": "Tabel Linear & Kuadrat",
+        "text": "Tabel suku loncat: m = ΔU/Δn, lalu U_target = U_dekat + m·Δn! Tabel B habis dibagi A: cek B/A → jika membentuk A+k, langsung pakai B = A(A + k)!"
+      },
+      {
+        "icon": "🧩",
+        "title": "Matriks 3×3 & FPB Silang",
+        "text": "Cek selisih K₁×K₂ terhadap K₃: bila sama dengan K₁+K₂, rumus K₃ = K₁K₂ − (K₁+K₂)! Uji a×b = c×d atau a÷b = c÷d: bagi FPB silang, JANGAN kalikan angka ratusan!"
+      }
+    ],
+    "flowLabel": "Rumus Sakti Soal Cerita, Kecukupan Data & Penalaran Analitis:",
+    "flowSteps": [
+      {
+        "icon": "🚰",
+        "label": "1. 3 Pompa (KPK):",
+        "text": "Ambil KPK(t₁,t₂,t₃) sbg volume! Debit +isi, −kuras → t = KPK / (d₁ + d₂ − d₃). (KPK(4,12,6)=12 → 12/(3+1−2)=6 jam!)"
+      },
+      {
+        "icon": "⚖️",
+        "label": "2. Kecukupan Data:",
+        "text": "Cek kelipatan k(pa+qb) dulu! Pada berbalik nilai n₁t₁ = n₂t₂, WAJIB beban kerja sama. Tepat 20 ≠ kurang dari 20 (jawaban pasti TIDAK = CUKUP!)."
+      },
+      {
+        "icon": "🪑",
+        "label": "3. Meja Bundar & Lari:",
+        "text": "Meja 6 kursi: berhadapan berjarak 3 kursi; kiri jam 6 = jam 8! Cari peringkat #1: coret semua nama yang pernah kalah → sisa 1 nama!"
+      }
+    ],
+    "sectionBTitle": "B. Panduan Kilat 4 Pola Figural Wajib CAT BKN (SKD 43)",
+    "sectionBIntro": "Sembilan soal figural SKD 43 (#57–#65) merangkum 4 tipe inti yang selalu keluar tiap tahun — pakai teknik sistematis ini agar anti-bingung!",
+    "sectionBSub": "Empat Jurus Cepat Menaklukkan Figural",
+    "arrowPoints": [
+      {
+        "icon": "🔢",
+        "label": "Grid 3×3 (Nomor 1–9)",
+        "text": "Beri nomor petak 1–9 (kiri atas ke kanan bawah)! Lacak 1 objek dulu dengan aritmetika melingkar (misal +3 petak/turun 1 baris, +2 petak melingkar) untuk eliminasi 3 opsi seketika."
+      },
+      {
+        "icon": "🪞",
+        "label": "Cermin vs Rotasi 180°",
+        "text": "Tarik garis lipat mendatar! Pada CERMIN HORIZONTAL, sisi kiri tetap di kiri (hanya atas–bawah terbalik). Jika kiri pindah ke kanan, itu ROTASI 180° — langsung ketemu yang berbeda!"
+      },
+      {
+        "icon": "⚫",
+        "label": "Hitung Jumlah Titik",
+        "text": "Jika matriks 3×3 berisi titik/ikon tersebar acak, ubah jadi MATRIKS ANGKA (hitung jumlah objek per kotak: 5–4–4 / 5–4–4 / 3–2–?) — jawaban 2 titik langsung ketemu dalam 5 detik!"
+      },
+      {
+        "icon": "🔺",
+        "label": "Latin Square + Rotasi",
+        "text": "Pada matriks 3×3 berisi 3 jenis simbol: (1) temukan simbol yang hilang di baris ke-3 (wajib muncul 1× tiap baris/kolom), (2) cek pola rotasi antar-baris (+90° CW lalu +180° CW)!"
+      }
+    ],
+    "wajibHafal": [
+      "Rumus Persentase Tangki: V_target = (Δ%_target / Δ%_info) × V_info — wajib pakai selisih persen (90%−15% = 75%, 55%−15% = 40%)!",
+      "Optimasi Biaya & Berat (Semen/Kotak): Filter batas rentang berat DULU (300 ≤ W ≤ 320 kg) untuk coret opsi gagal tanpa hitung rupiah; lalu pilih yang paling banyak memakai kemasan harga/kg termurah!",
+      "Kecukupan Data Pertanyaan 'Apakah t < 20?': Jika hasil hitung tepat 20 menit, jawabannya PASTI 'TIDAK' → artinya informasi SUDAH CUKUP! Sama halnya dengan hasil 12 jam untuk pertanyaan '< 10 jam'.",
+      "Odd-One-Out Poligon Diagonal: Beri label titik sudut A–F, lalu cek titik jangkar bersama (4 gambar menyentuh sudut yang sama, 1 gambar tidak menyentuhnya!)."
+    ],
+    "carcep": "Trik kilat 10 detik: (1) Peringkat #1 ➔ coret semua yang pernah kalah; (2) Pecahan campuran ➔ jumlahkan bulat & pecahan terpisah; (3) Matriks titik ➔ ubah jadi angka jumlah titik per kotak!",
+    "penting": "Pada Kecukupan Data aljabar (ditanya 2a+5b), JANGAN langsung anggap butuh 2 persamaan! Selalu cek apakah salah satu persamaan merupakan kelipatan persis (4a+10b = 36 dibagi 2 → 2a+5b = 18 = LANGSUNG CUKUP!)."
+  },
+  "Strategi Skor 5 TKP SKD 43: Deepfake, Akses Layar, Pangan Lokal & Cegah Kekerasan": {
+    "pageNum": 36,
+    "subtest": "TKP",
+    "title": "Strategi Skor 5 TKP SKD 43: Deepfake, Akses Layar, Pangan Lokal & Cegah Kekerasan",
+    "ribbonTitle": "TKP SKD 43: Keamanan Digital, Inklusi & Cegah Kekerasan",
+    "icon": "🤝",
+    "ringkasan": "Peta lengkap penentu Skor 5 dari 45 soal TKP terbaru Try Out SKD 43: bukti unggah & perwakilan terverifikasi, kloning suara AI (voice deepfake), izin aplikasi berlebihan, formulir aksesibel tunanetra, pengujian sampel impor teks, pangan lokal MBG, privasi pengungsian, serta pencegahan ancaman kekerasan nyata!",
+    "sectionATitle": "A. Keamanan Siber Modern (TIK) & Pelayanan Publik Inklusif SKD 43",
+    "sectionAIntro": "Soal TIK & Pelayanan Publik SKD 43 menghadirkan skenario sangat kekinian: voice cloning atasan, rujukan palsu AI, kode 0 hilang saat impor, pembaca layar tunanetra, hingga survei rasa aman warga!",
+    "clipboards": [
+      {
+        "icon": "🔐",
+        "title": "Anti-Phishing & Voice AI",
+        "text": "Pesan suara mirip atasan dari nomor baru: konfirmasi lewat KONTAK LAMA YANG DIKENAL! Tautan mirip kantor minta sandi pribadi: cek kontak resmi pengelola. Rujukan AI tak ada: verifikasi klaim ke sumber asli!"
+      },
+      {
+        "icon": "💻",
+        "title": "Ketelitian Data & Akses",
+        "text": "Kode awalan 0 hilang saat impor: UJI impor sampel format teks dulu! Aplikasi baru: uji di komputer cadangan! Izin aplikasi minta kontak/lokasi: batasi izin sesuai fungsi. Tunanetra tak terbaca: perbaiki label & uji pembaca layar!"
+      },
+      {
+        "icon": "🏥",
+        "title": "Pelayanan Berbasis Bukti",
+        "text": "Antrean terlewati: cocokkan catatan + keterangan warga. Gangguan sistem unggah: verifikasi bukti unggah! Sulit berjalan: fasilitasi verifikasi anak sbg perwakilan. Survei warga takut: jelaskan nilai tak pengaruhi layanan!"
+      }
+    ],
+    "flowLabel": "Prinsip Emas Skor 5 pada Profesionalisme & Jejaring Kerja:",
+    "flowSteps": [
+      {
+        "icon": "🛡️",
+        "label": "1. Konflik & Standar:",
+        "text": "Kerabat ikut tes: lapor ketua & alihkan penilai! Uji keselamatan belum beres: lapor belum layak + estimasi selesai. Jaga batas info rahasia!"
+      },
+      {
+        "icon": "🔄",
+        "label": "2. Koreksi & Simulasi:",
+        "text": "Salah tempel label saat kurir baru jalan: langsung hubungi kurir untuk koreksi tujuan! Tugas baru: pelajari & simulasi bersama rekan ahli!"
+      },
+      {
+        "icon": "🤝",
+        "label": "3. Kemitraan Setara:",
+        "text": "Petakan kebutuhan sesi bersama, sepakati batas timbal balik, rancang alur persetujuan mitra, & sampaikan koreksi senior secara pribadi berbasis contoh!"
+      }
+    ],
+    "sectionBTitle": "B. Sosial Budaya Inklusif & Pencegahan Dini Anti-Radikalisme SKD 43",
+    "sectionBIntro": "Soal Sosial Budaya & Anti-Radikalisme SKD 43 membedakan dengan tegas antara kritik sah berbasis data vs kekerasan nyata atau diskriminasi berbasis identitas!",
+    "sectionBSub": "Empat Kunci Skor 5 Sosial Budaya & Anti-Radikalisme",
+    "arrowPoints": [
+      {
+        "icon": "🌾",
+        "label": "Pangan Lokal & Adat",
+        "text": "MBG di wilayah sagu: usulkan pangan lokal ke tim gizi sesuai standar! Telaah kearifan tetua bersama tenaga teknis; libatkan perajin & desainer tentukan batas motif adat; sediakan label bahan makanan!"
+      },
+      {
+        "icon": "♿",
+        "label": "Setara & Hormati Privasi",
+        "text": "Pengguna kursi roda ingin tampil: bahas bentuk penampilan & akses BERSAMANYA (bukan diputuskan sepihak)! Pengungsi perempuan: beri pilihan ruang pribadi & petugas nyaman. Tolak stereotip gender pembagian tugas!"
+      },
+      {
+        "icon": "🚨",
+        "label": "Ancaman Nyata ➔ Aparat!",
+        "text": "Jika sudah ada RENCANA PENYERANGAN dengan sasaran & waktu jelas (malam itu): LANGSUNG sampaikan bukti ke APARAT BERWENANG (Skor 5), bukan sekadar bujuk pribadi atau tunggu rapat besok!"
+      },
+      {
+        "icon": "🧭",
+        "label": "Kritik ≠ Radikal & Dana Aman",
+        "text": "Luruskan pelabelan 'kritik = radikal' & kembalikan ke bukti! Tolak penghukuman berbasis suku. Dana kemanusiaan: tolak pengalihan ke pendukung kekerasan, salurkan via lembaga terverifikasi. Dampingi remaja/pelajar via platform & guru BK!"
+      }
+    ],
+    "wajibHafal": [
+      "TIK SKD 43: (1) Verifikasi klaim AI ke sumber asli; (2) Konfirmasi voice-note/tautan lewat kontak resmi yang sudah dikenal; (3) Pakai riwayat versi dokumen daring; (4) Uji sampel format teks & komputer cadangan; (5) Format luring ber-ID unik saat internet putus; (6) Cek tanggal & batas peta bencana!",
+      "Profesionalisme SKD 43: Atur pengawas pengganti sebelum tinggalkan ruang ujian; alihkan penilaian kerabat ke penilai lain; kirim desain sesuai kesepakatan tepat waktu (simpan usulan hiasan untuk berikutnya); tinjau ulang jadwal berulang bersama koordinator!",
+      "Sosial Budaya SKD 43: Komunikasi lintas generasi ➔ sepakati format konfirmasi jelas sambil menghargai gaya berbeda; warga pendatang keberatan ritual adat ➔ sepakati bentuk kontribusi lain yang menghormati batas keyakinannya!",
+      "Anti-Radikalisme SKD 43: Bedakan 3 tingkat respon: (a) Kritik berbasis data ➔ lindungi & luruskan pelabelan; (b) Pelajar mulai memuji kekerasan tanpa ancaman konkret ➔ dialog pribadi + guru BK; (c) Rencana serangan bersasaran & berwaktu ➔ segera lapor aparat dengan bukti!"
+    ],
+    "carcep": "Trik Skor 5 TIK & TKP SKD 43: pilih opsi yang MENGUJI DULU PADA SAMPEL/PERANGKAT CADANGAN (bukan langsung timpa sistem utama), MENGGUNAKAN KONTAK LAMA/RESMI untuk verifikasi, dan MELIBATKAN LANGSUNG pihak terdampak (disabilitas/perajin/mitra)!",
+    "penting": "Jangan tertukar! Pada kasus ancaman penyerangan nyata malam ini, membujuk pelaku secara pribadi hanya Skor 3; melapor ke aparat berwenang membawa bukti adalah Skor 5 karena mencegah kekerasan segera!"
   }
 };
 
@@ -21298,6 +21551,2605 @@ window.CPNS_QUESTION_BANK = [
       "C": 1,
       "D": 5,
       "E": 3
+    }
+  },
+  {
+    "id": "cpns-skd43-q1",
+    "packageId": "paket-skd43",
+    "num": 1,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "HOTS",
+    "question": "Seorang pelanggan dituduh mencuri dan rekaman wajahnya tersebar di grup warga. Pemeriksaan belum selesail, tetapi rekaman asli diperlukan petugas sebagai bukti. Tindakan yang dapat melindungi martabat pelanggan tanpa menghambat proses pemeriksaan adalah",
+    "options": [
+      "Menutup komentar grup sambill mempertahankan unggahan hingga pemeriksaan selesai.",
+      "Membagikan rekaman dengan wajah di sama rkan agar warga tetap mendapat info rmasl.",
+      "Menghapus unggahan darl grup dan menyerahkan rekaman asli kepada petugas.",
+      "Menambahkan keterangan bahwa tuduhan belum terbukti pada unggahan yang beredar.",
+      "Membatasl penyebaran rekaman dan meminta warga menunggu haslipemeriksaan."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Perlindungan Hak Asasi Manusia (HAM) dalam Pasal 28A–28J UUD NRI 1945.\n⚡ Trik Cepat Membedakan Opsi: Cek fokus HAM-nya: Hak hidup & bebas takut (28A/28G), hak jaminan sosial (28H ayat 3), dan batas HAM wajib menghormati hak orang lain (28J). Pilih opsi yang melindungi hak warga secara adil & konstitusional!\n✅ Kunci (C) & Alasan: Pilihan C (\"Menghapus unggahan darl grup dan menyerahkan rekaman asli kepada petugas.\") paling tepat. Sila kedua Pancasila menekankan penghormatan terhadap martabat manusia, keadilan, dan perlakuan yang beradab. Dalam kasus tersebut, pelanggan belum terbukti mencuri sehingga penyebaran rekaman wajahnya berisiko menimbulkan prasangka dan merugikan nama baiknya. Namun, rekaman tetap diperlukan sebagai bukti pemeriksaan."
+  },
+  {
+    "id": "cpns-skd43-q2",
+    "packageId": "paket-skd43",
+    "num": 2,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "HOTS",
+    "question": "Mayoritas warga menyetujui balai RT dijadikan ruang belajar, tetapi kelompok lansia masih menggunakan balai untuk pemeriksaan kesehatan. Sebelum keputusan disahkan, sikap ketua RT yang paling sesuai dengan sila keempat adalah..",
+    "options": [
+      "Mengikutisuaramayorltassambllmencarikantempatlalnbagilansla.",
+      "Meminta pengurus menentukan kegiatan yang lebih diprioritaskan.",
+      "Membagi jadwal penggunaan balai untuk kedua kegiatan.",
+      "Mengajak kedua kelompok membahas altermatif sebelum meng ambil keputusan.",
+      "Mengulang pemungutan suara setelah mendengar keberatan lansia."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Pengamalan Nilai-Nilai Pancasila (Sila ke-1 s.d. ke-5) dalam Kehidupan Nyata.\n⚡ Trik Cepat Membedakan Opsi: Peta 5 Sila anti-tertukar: Sila 1 = iman & toleransi ibadah; Sila 2 = martabat manusia, empati & etika kemanusiaan (termasuk kontrol manusia atas AI!); Sila 3 = persatuan di atas perbedaan suku/daerah; Sila 4 = musyawarah yang SUNGGUH mempertimbangkan aspirasi; Sila 5 = keadilan sosial & hak merata!\n✅ Kunci (D) & Alasan: Pilihan D (\"Mengajak kedua kelompok membahas altermatif sebelum meng ambil keputusan.\") paling tepat. Sila keempat Pancasila menekankan musyawarah yang bljaksana. penghargaan terhadap perbedaan pendapat, dan pengambilan keputusan demi kepentingan bersama. Dalam kasus tersebut, dukungan mayoritas tidak boleh mengabaikan kebutuhan kelompok lansia yang juga menggunakan fasiitas bersama."
+  },
+  {
+    "id": "cpns-skd43-q3",
+    "packageId": "paket-skd43",
+    "num": 3,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "HOTS",
+    "question": "Saat kemarau, persediaan air bersama terbatas. Sebagian warga memiliki sumur, sedangkan lainnya kekurangan air untuk kebutuhan pokok. Penerapan prinsip keadilan sosial dalam pembagian air tersebut dilakukan dengan..",
+    "options": [
+      "Menyesualkan Jatah berdasarkan kebutuhan dan sumber alr setlap rumah.",
+      "Membagi alr sama rata agar setlap rumah memperoleh hak setara.",
+      "Mendahulukan rumah tanpa sumur dalam antrean pembagian alr.",
+      "Menambah jatah alr bagi rumah yang memiliki lebih banyak peng hunl.",
+      "Mengatur jadwal pembagian alr secara bergliran agar penyaluran berlangsung tertib."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Pengamalan Nilai-Nilai Pancasila (Sila ke-1 s.d. ke-5) dalam Kehidupan Nyata.\n⚡ Trik Cepat Membedakan Opsi: Peta 5 Sila anti-tertukar: Sila 1 = iman & toleransi ibadah; Sila 2 = martabat manusia, empati & etika kemanusiaan (termasuk kontrol manusia atas AI!); Sila 3 = persatuan di atas perbedaan suku/daerah; Sila 4 = musyawarah yang SUNGGUH mempertimbangkan aspirasi; Sila 5 = keadilan sosial & hak merata!\n✅ Kunci (A) & Alasan: Pilihan A (\"Menyesualkan Jatah berdasarkan kebutuhan dan sumber alr setlap rumah.\") paling tepat. Sila kelima Pancasila menekankan keadilan sosial dengan memperhatikan kebutuhan dan kondisi masyarakat. Dalam kasus tersebut, persediaan alr terbatas, sedangkan sumber alr setiap rumah berbeda. Oleh karena itu, pembagian alr harus mempertimbangkan kebutuhan dasar warga."
+  },
+  {
+    "id": "cpns-skd43-q4",
+    "packageId": "paket-skd43",
+    "num": 4,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS",
+    "question": "Perbedaan pilihan politik membuat sebagian warga enggan bekerja sama dalam program pelatihan kerja yang di usul kan kelompok dengan pilihan politik berbeda. Padahal, banyak pemuda membutuhkan pelatihan tersebut. Sikap yang paling mencerminkan nasionalisme dalam situaslini adalah..",
+    "options": [
+      "Mengajak kelompok pengusul menjelaskan manfaat pelatihan kepada seluruh warga.",
+      "Memintapemerintahdesamengkalilkelayakanprogramsebelumwargaberpartisipasl.",
+      "Melibatkan warga darl berbagai kelompok untuk menjalankan pelatlh an sesual kebutuhan pemuda.",
+      "Membagi tanggungjawab pelatihan berdasarkan ke sed la an setiapkelompok pendukung.",
+      "Menyepakati aturan pelaksanaan agar setiapkelompok memperoleh peran yang setara."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Perlindungan Hak Asasi Manusia (HAM) dalam Pasal 28A–28J UUD NRI 1945.\n⚡ Trik Cepat Membedakan Opsi: Cek fokus HAM-nya: Hak hidup & bebas takut (28A/28G), hak jaminan sosial (28H ayat 3), dan batas HAM wajib menghormati hak orang lain (28J). Pilih opsi yang melindungi hak warga secara adil & konstitusional!\n✅ Kunci (C) & Alasan: Pilihan C (\"Melibatkan warga darl berbagai kelompok untuk menjalankan pelatlh an sesual kebutuhan pemuda.\") paling tepat. Nasionalisme menekankan ke cinta an terhadap tanah alr dengan mengutamakan kepentingan bangsa di atas perbedaan pilihan politik. Dalam kasus tersebut. perbedaan pilihan politik tidak seharusnya menghambat kerja sama dalam program pelatihan yang dibutuhkan pemuda."
+  },
+  {
+    "id": "cpns-skd43-q5",
+    "packageId": "paket-skd43",
+    "num": 5,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS",
+    "question": "Desa pesisir berencana menata kawasan wisata. Pelaku wisata menginginkan lahan parkir, sedangkan nelayan membutuhkan lahan tersebut untuk mengangkut hasil tangkapan. Sikap pemuda yang paling mencerminkan nasionalisme dalam menjaga persatuan adalah...",
+    "options": [
+      "Mendukung penyediaan lahan parkir untuk meningkatkan kunjungan wisata.",
+      "Mengajak pelaku wisata mengatur penggunaan lahan sesual jumlah pengunjung.",
+      "Memfasilitasi kesepakatan penggunaan lahan agar kebutuhan kedua kelompok terpenuhi.",
+      "Meminta pemerintah desa menentukan penggunaan lahan setelah menerima aspirasi warga.",
+      "Mengajak nelayan dan pelaku wisata mengadakan kegiatan bersama untuk mempererat hubungan."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Penerapan Nilai Nasionalisme & Wawasan Kebangsaan dalam Kasus Konstitusional & Sosial.\n⚡ Trik Cepat Membedakan Opsi: Pilih opsi yang paling menjunjung kedaulatan NKRI, konstitusi UUD 1945, kemandirian bangsa, persatuan lintas golongan, serta pendekatan rasional-konstruktif (coret opsi ekstrem, egois, atau melanggar aturan)!\n✅ Kunci (C) & Alasan: Pilihan C (\"Memfasilitasi kesepakatan penggunaan lahan agar kebutuhan kedua kelompok terpenuhi.\") paling tepat. Nasionalisme mencerminkan ke cinta an terhadap tanah air dengan mengutamakan persatuan dan kepentingan bersama di tengah perbedaan. Dalam kasus tersebut, perbedaan kebutuhan antara pelaku wisata dan nelayan perlu diselesaikan agar tidak menimbulkan konflik antarwarga."
+  },
+  {
+    "id": "cpns-skd43-q6",
+    "packageId": "paket-skd43",
+    "num": 6,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS",
+    "question": "Pelajar membuat video tari daerah menggunakan AI untuk pembelajaran budaya. Haslnya menarik, tetapi beberapa gerakan tidak sesuai dengan gerak dasar yang diajarkan sanggar setempat. Sikap yang paling mencerminkan nasionalisme adalah..",
+    "options": [
+      "Menjadikan video AI sebagai panduan dan rekaman sanggar sebagai pembanding.",
+      "Menggabungkan gerakan kedua video agar pembelajaran lebih menarik.",
+      "Menampilkan rekaman sanggar setelah siswa mempelajari gerakan AI.",
+      "Menggunakan rekaman sanggar sebagai panduan dan Al sebagal contohkreasl.",
+      "Menayangkan kedua video dan membebaskan slswa mem iih gerakan latihan."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Perlindungan Hak Asasi Manusia (HAM) dalam Pasal 28A–28J UUD NRI 1945.\n⚡ Trik Cepat Membedakan Opsi: Cek fokus HAM-nya: Hak hidup & bebas takut (28A/28G), hak jaminan sosial (28H ayat 3), dan batas HAM wajib menghormati hak orang lain (28J). Pilih opsi yang melindungi hak warga secara adil & konstitusional!\n✅ Kunci (D) & Alasan: Pilihan D (\"Menggunakan rekaman sanggar sebagai panduan dan Al sebagal contohkreasl.\") paling tepat. Nasionalisme mencerminkan ke cinta an terhadap budaya bangsa melalui pelestarian warisan budaya ditengah perkembangan teknologi. Dalam kasus tersebut, video AI memiliki gerakan yang berbeda dari rekaman sanggar sehingga berisiko memberikan pemahaman keliru. Oleh karena itu, penggunaan teknologi harus tetap memperhatikan ketepatan penyajian budaya."
+  },
+  {
+    "id": "cpns-skd43-q7",
+    "packageId": "paket-skd43",
+    "num": 7,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS",
+    "question": "Koperasi desa mendapat permintaan beras dari daerah yang kekurangan pasokan. Namun, persediaan desa juga harus mencukupi kebutuhan hingga panen berikutnya. Keputusan koperasi sesuai nilai nasionalisme adalah...",
+    "options": [
+      "Menyimpan per sed la an desa sambll menunggu hasil panen berikutnya.",
+      "Menjual beras secara bertahap berdasarkan per mlntaan antardaerah.",
+      "Membagi per sed la an untuk warga desa dan daerah lain secara merata.",
+      "Menyalurkan beras ke daerah laln melalui jaringan mitra koperasi.",
+      "Menetapkan cadangan desa sebelum meng lrimslsa beras ke daerah lain."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Penerapan Nilai Nasionalisme & Wawasan Kebangsaan dalam Kasus Konstitusional & Sosial.\n⚡ Trik Cepat Membedakan Opsi: Pilih opsi yang paling menjunjung kedaulatan NKRI, konstitusi UUD 1945, kemandirian bangsa, persatuan lintas golongan, serta pendekatan rasional-konstruktif (coret opsi ekstrem, egois, atau melanggar aturan)!\n✅ Kunci (E) & Alasan: Pilihan E (\"Menetapkan cadangan desa sebelum meng lrimslsa beras ke daerah lain.\") paling tepat. Nasionalisme menekankan kepentingan bangsa melalui solidaritas antardaerah dan tanggung jawab terhadap kesejahteraan masyarakat. Dalam kasus tersebut, koperasi diminta membantu daerah yang kekurangan beras, sementara persediaan desa harus mencukupi kebutuhan hingga panen berikutnya."
+  },
+  {
+    "id": "cpns-skd43-q8",
+    "packageId": "paket-skd43",
+    "num": 8,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "HOTS",
+    "question": "Perdebatan politik di media sosial memicu saling hina bermuatan SARA antarkelompok yang berbeda pilihan. Sikap yang paling mencerminkan Bhinneka Tunggallka adalah..",
+    "options": [
+      "Meng upaya kan dialog antarkelompok agar perselisihan tidak meluas ke masyarakat.",
+      "Menyusun aturan diskusi yang berlaku sama bagi seluruh kelompok pendukung.",
+      "Mengajak setiapkelompok menertibkan komentar pendukung yang menyerang pihak laln.",
+      "Mempertemukan kelompok berbeda pllhan untuk menyepakati penolakan terhadap hinaan SARA.",
+      "Memberikanruang klarifikasi bagi setiap pihak yang merasa dis era ng dalam perdebatan."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Implementasi Bhinneka Tunggal Ika — Kesetaraan & Harmoni dalam Keberagaman.\n⚡ Trik Cepat Membedakan Opsi: Kunci Bhinneka Tunggal Ika: merawat kekhasan/identitas budaya daerah SEMBARI membangun interaksi setara tanpa diskriminasi, stereotip, atau pemaksaan penyeragaman!\n✅ Kunci (D) & Alasan: Pilihan D (\"Mempertemukan kelompok berbeda pllhan untuk menyepakati penolakan terhadap hinaan SARA.\") paling tepat. Bhinneka Tunggal ika menekankan persatuan di tengah keberagaman tanpa menghilangkan identitas dan perbedaan setiap kelompok. Dalam kasus tersebut, perbedaan pilihan politik harus tetap dihormati agar tidak menimbulkan permusuhan berdasarkan SARA."
+  },
+  {
+    "id": "cpns-skd43-q9",
+    "packageId": "paket-skd43",
+    "num": 9,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "HOTS",
+    "question": "Penolakan rencana pembangunan gereja di Banyuanyar dan gangguan kegiatan keagamaan di Tawangmangu memicu perhatian publik karena berkaitan dengan kelompok minoritas. Langkah yang perlu diprioritaskan untuk melindungi hak beragama adalah...",
+    "options": [
+      "Mendorong mediasi antar pihak untuk meredakan ketegangan masyarakat.",
+      "Mengutamakan kesepakatan warga dalam menyelesalkan persoalan keagamaan.",
+      "Melibatkan tokoh lintas agama untuk menjagahubungan antarkelompok.",
+      "Menanganlkeberatansesualaturandanmelindunglkegiatankeagamaanyangsah.",
+      "Mempertimbangkan aspirasi masyarakat agar konflik tidak semakin meluas."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Implementasi Bhinneka Tunggal Ika — Kesetaraan & Harmoni dalam Keberagaman.\n⚡ Trik Cepat Membedakan Opsi: Kunci Bhinneka Tunggal Ika: merawat kekhasan/identitas budaya daerah SEMBARI membangun interaksi setara tanpa diskriminasi, stereotip, atau pemaksaan penyeragaman!\n✅ Kunci (D) & Alasan: Pilihan D (\"Menanganlkeberatansesualaturandanmelindunglkegiatankeagamaanyangsah.\") paling tepat. Bhinneka Tunggal Ika menekankan penghormatan terhadap keberagaman agama dan persatuan tanpa membedakan kelompok mayoritas maupun minoritas. Dalam kasus tersebut, penolakan rumah ibadah dan gangguan kegiatan keagamaan berisiko menimbulkan diskriminasi. Oleh karena itu, penyelesaian harus menjunjung keadilan dan menghormati hak beragama."
+  },
+  {
+    "id": "cpns-skd43-q10",
+    "packageId": "paket-skd43",
+    "num": 10,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS",
+    "question": "Budi Utomo berkembang melalui kaum terpelajar, sedangkan Sarekat Islam menghimpun massa yang kemudian mengalami perpecahan. Ketika komunitas pemuda lintas daerah berselisih menentukan arah kampanye di media sosial, langkah yang paling mencerminkan pelajaran dari kedua organisasi adalah...",
+    "options": [
+      "Melibatkan mahasiswa dalam menyusun materi kampanye berdasarkan kajlian bersama.",
+      "Memperluas Jaringan relawan agar kampanye menjangkau leblh banyak daerah.",
+      "Meng al ak berbagai kelompok menyepakati tujuan dan langkah kampanye bersama.",
+      "Mengutamakan kesepakatan pengurus untuk menjaga keberlanjutan kegiatan kampanye.",
+      "Menyesuaikan program kampanye dengan kebutuhan pemuda di setiapdaerah."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Pemaknaan Nilai Sejarah Pergerakan Nasional & Semangat Kebangsaan.\n⚡ Trik Cepat Membedakan Opsi: Trik Soal Sejarah HOTS CPNS: JANGAN hanya hafal tanggal — tangkap MAKNA PERJUANGANNYA (dari kedaerahan ➔ organisasi modern nasional, kompetensi tanpa asal suku, diplomasi eksistensi RI, & titik temu berprinsip demi NKRI)!\n✅ Kunci (C) & Alasan: Pilihan C (\"Meng al ak berbagai kelompok menyepakati tujuan dan langkah kampanye bersama.\") paling tepat. Budi Utomo menunjukkan pentingnya peran kaum terpelajar dalam membangun gerakan yang terorganisasi. Sementara itu, Sarekat Islam mem per lihat kan bahwa keterlibatan masyarakat luas dapat memperkuat perjuangan nasional. Namun, perpecahan Sarekat Islam akibat perbedaan pandangan ideologi menunjukkan pentingnya menjaga kesatuan arah perjuangan."
+  },
+  {
+    "id": "cpns-skd43-q11",
+    "packageId": "paket-skd43",
+    "num": 11,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS",
+    "question": "Indische Partij memperjuangkan persatuan berbagai golongan untuk melawan kolonialisme. Dalam gerakan sosial, beberapa komunitas memiliki tuntutan berbeda sehingga sulit menentukan prioritas bersama. Penerapan nilai perjuangan Indische Partij yang paling tepat adalah...",
+    "options": [
+      "Mendahulukan tuntutan komunitas yang paling terdampak oleh per masa lahan.",
+      "Menyepakatiprloritasyangmengakomodaslasplraslberbagaikomunltasdemltujuanbersama.",
+      "Menetapkan tuntutan yang memperoleh dukungan terbanyak dari seluruh komunitas.",
+      "Menggabungkan seluruh tuntutan komunitas menjadi agenda perjuangan yang setara.",
+      "Membagi tanggungjawab perjuangan sesual kepentingan utama setiap komunitas."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pemaknaan Nilai Sejarah Pergerakan Nasional & Semangat Kebangsaan.\n⚡ Trik Cepat Membedakan Opsi: Trik Soal Sejarah HOTS CPNS: JANGAN hanya hafal tanggal — tangkap MAKNA PERJUANGANNYA (dari kedaerahan ➔ organisasi modern nasional, kompetensi tanpa asal suku, diplomasi eksistensi RI, & titik temu berprinsip demi NKRI)!\n✅ Kunci (B) & Alasan: Pilihan B (\"Menyepakatiprloritasyangmengakomodaslasplraslberbagaikomunltasdemltujuanbersama.\") paling tepat. Indische Partij memperjuangkan persatuan berbagai golongan tanpa membedakan asal keturunan untuk melawan kolonialisme. Semangat perjuangannya menekankan pentingnya mengutamakan kepentingan bersama di tengah perbedaan. Dalam kasus tersebut, setiap komunitas perlu menyepakati prioritas agar gerakan memiliki tujuan yang sama."
+  },
+  {
+    "id": "cpns-skd43-q12",
+    "packageId": "paket-skd43",
+    "num": 12,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS",
+    "question": "Platform belajar karya pemuda Indonesia mulai diminati pengguna luar negeri. Sebagian pengelola mengusulkan seluruh materi diubah ke bahasa Inggris agar jangkauan nya lebih luas. Kebijakan yang dapat menjaga identitas nasional sckaligus menjangkau pengguna global adalah...",
+    "options": [
+      "Menyajikan materi berbahasa Inggris dengan ringkasan dalam bahasa Indonesla.",
+      "Menjadi kan bahasa Indonesla sebagai versi utama dengan pilihan bahasa asing.",
+      "Mengelompokkan materi berdasarkan bahasa yang paling dlmlnati setiap pengguna.",
+      "Menyertakan Istilah bahasa Indonesla dalammaterluntuk memperkenalkan identitas bangsa.",
+      "Mempertahankan pengumuman berbahasa Indonesla dengan materi utama berbahasa Inggris."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pemaknaan Nilai Sejarah Pergerakan Nasional & Semangat Kebangsaan.\n⚡ Trik Cepat Membedakan Opsi: Trik Soal Sejarah HOTS CPNS: JANGAN hanya hafal tanggal — tangkap MAKNA PERJUANGANNYA (dari kedaerahan ➔ organisasi modern nasional, kompetensi tanpa asal suku, diplomasi eksistensi RI, & titik temu berprinsip demi NKRI)!\n✅ Kunci (B) & Alasan: Pilihan B (\"Menjadi kan bahasa Indonesla sebagai versi utama dengan pilihan bahasa asing.\") paling tepat. Sumpah Pemuda menegaskan komitmen menjunjung bahasa Indonesia sebagai bahasa persatuan dan identitas bangsa. Semangat tersebut tetap relevan di tengah perkembangan teknologi dan komunikasi global. Dalam kasus tersebut, perluasan jangkauan platform tidak seharusnya menggeser kedudukan bahasa Indonesia."
+  },
+  {
+    "id": "cpns-skd43-q13",
+    "packageId": "paket-skd43",
+    "num": 13,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "HOTS",
+    "question": "Petisi digital menolak rancangan undang-undang mendapat dukungan luas. Sebagian warga menuntut hasil petisi langsung menentukan keputusan DPR. Berdasarkan prinsip kedaulatan rakyat dalam Pasal layat(2) UUD1945, tindakan yang tepat adalah...",
+    "options": [
+      "Menyerahkanpetisl kepada DPR untuk dipertimbangkan dalam pembahasan.",
+      "Menunda pembahasan hingga seluruh kelompok menyampalkan asplrasinya.",
+      "Menyusun usulan pengganti rancangan undang-undang bersama perwakilan warga.",
+      "Mengadakan jajak pendapat publik sebelum DPR mengambil keputusan.",
+      "Meminta penyusun rancangan undang-undang menjelaskan kebllakan dalam forum terbuka."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Penerapan Nilai Pilar Negara (UUD NRI 1945) dalam Kasus Konstitusional & Sosial.\n⚡ Trik Cepat Membedakan Opsi: Pilih opsi yang paling menjunjung kedaulatan NKRI, konstitusi UUD 1945, kemandirian bangsa, persatuan lintas golongan, serta pendekatan rasional-konstruktif (coret opsi ekstrem, egois, atau melanggar aturan)!\n✅ Kunci (A) & Alasan: Pilihan A (\"Menyerahkanpetisl kepada DPR untuk dipertimbangkan dalam pembahasan.\") paling tepat. Pasal 1 ayat (2) UUD 1945 menegaskan bahwa kedaulatan berada di tangan rakyat dan di il ak sana kan menurut Undang-Undang Dasar. Ketentuan ini menunjukkan bahwa aspirasi rakyat harus dihormati melalui mekanisme konstitusional."
+  },
+  {
+    "id": "cpns-skd43-q14",
+    "packageId": "paket-skd43",
+    "num": 14,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "HOTS",
+    "question": "Satgas TNI meng gagal kan penyelundupan narkotika di perbatasan Indonesia-Malaysia. Sebagian warga menilai TNI perlu menangani seluruh perkara karena menemukan pelaku nya. Berdasarkan Pasal30 Uu D1945, pembagian peran yang tepat adalah..",
+    "options": [
+      "Menugaskan TNI melakukan penyidikan karena kasus ditemukan saat patroli perbatasan.",
+      "Mengalihkan pengamanan perbatasan kepada Polri selama proses penyidikan berlangsung.",
+      "Mempertahankan pengamanan TNI dan menyerahkan perkara kepada penyidik berwenang.",
+      "Membentuk tim TNldan Polri untuk membagi kewenangan penyidikan perkara.",
+      "Menentukan kewenangan penanganan berdasarkan lokasi penangkap an dan tingkat ancaman."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Implementasi Bela Negara (Pasal 27 ayat 3 & Pasal 30 UUD NRI 1945).\n⚡ Trik Cepat Membedakan Opsi: Rumus Bela Negara Modern: (1) Bisa militer maupun NON-MILITER sesuai profesi/keahlian (siber, pelatihan teknologi, literasi persatuan); (2) Wajib berkoordinasi dengan aparat resmi (BUKAN main hakim sendiri!); (3) Dilakukan proporsional tanpa merampas hak dasar warga.\n✅ Kunci (C) & Alasan: Pilihan C (\"Mempertahankan pengamanan TNI dan menyerahkan perkara kepada penyidik berwenang.\") paling tepat. Pasal 30 ayat (3) UUD 1945 mengatur tugas TNI dalam mempertahankan dan menjaga kedaulatan negara. Sementara itu, ayat (4) menegaskan peran Polri dalam menjaga keamanan, ketertiban, dan menegakkan hukum. Dalam kasus tersebut, pengamanan perbatasan dan penyidikan tindak pidana harus dilaksanakan sesuai kewenangan masing-masing."
+  },
+  {
+    "id": "cpns-skd43-q15",
+    "packageId": "paket-skd43",
+    "num": 15,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "HOTS",
+    "question": "Greenpeace mem bentang kan spanduk kritik terkait krisis iklim dan kebijakan pemerintah Prabowo di Bundaran Hl. Berdasarkan Pasal 28E ayat(3) dan Pasal 28 Jayat(2) UUD 1945. sikap yang paling tepat terhadap aksi tersebut adalah..",
+    "options": [
+      "Memfasilitasi dialog agar tuntutan tersampalkan tanpa mengganggu faslitas umum.",
+      "Mengutamakan pengamanan kawasan sebelum memberikanruang penyampalanasplrasl.",
+      "Menghormati tuntutan lingkungan dengan mengarahkan demonstrasi kelokasl alternatif.",
+      "Mellindungl hak menyampaikan kritik dengan memperhatikan keselamatan dan ketertiban.",
+      "Mengizinkan aksi selama pelaksanaannya telah dl sepakati bersama aparat keamanan."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Perlindungan Hak Asasi Manusia (HAM) dalam Pasal 28A–28J UUD NRI 1945.\n⚡ Trik Cepat Membedakan Opsi: Cek fokus HAM-nya: Hak hidup & bebas takut (28A/28G), hak jaminan sosial (28H ayat 3), dan batas HAM wajib menghormati hak orang lain (28J). Pilih opsi yang melindungi hak warga secara adil & konstitusional!\n✅ Kunci (D) & Alasan: Pilihan D (\"Mellindungl hak menyampaikan kritik dengan memperhatikan keselamatan dan ketertiban.\") paling tepat. Aksi Greenpeace di Bundaran Hl merupakan bentuk penyampaian kritik terhadap penanganan krisis iklim oleh pemerintah. Pasal 28E ayat (3) UUD 1945 menjamin hak setiap orang untuk ber serikat, berkumpul, dan mengeluarkan pendapat."
+  },
+  {
+    "id": "cpns-skd43-q16",
+    "packageId": "paket-skd43",
+    "num": 16,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "HOTS",
+    "question": "Video yang diduga hasil rekayasa AI menyebut bantuan sosial dihentikan. Pejabat terkait membantah, tetapi sejumlah warga belum menerima bantuan. Tindakan yang paling mencerminkan kemampuan awalbela negara dalam menghadapi situasitersebut adalah...",
+    "options": [
+      "Mencocokkan isi video dengan laporan warga sebelum menyampalkan klarifikasi kepada masyarakat.",
+      "Menjadikan bantahan pejabat sebagai acuan sambil memeriksa data penerima bantuan.",
+      "Menelusuri sumber video untuk memastikan penyebab keterlambatan penyaluran bantuan.",
+      "Memerlksa keaslianvldeo dan status penyaluran bantuan berdasarkanbuktl masing-masing.",
+      "Memastikan penyebab keterlambatan sebelum menilai kebenaran video yang beredar."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Implementasi Bela Negara (Pasal 27 ayat 3 & Pasal 30 UUD NRI 1945).\n⚡ Trik Cepat Membedakan Opsi: Rumus Bela Negara Modern: (1) Bisa militer maupun NON-MILITER sesuai profesi/keahlian (siber, pelatihan teknologi, literasi persatuan); (2) Wajib berkoordinasi dengan aparat resmi (BUKAN main hakim sendiri!); (3) Dilakukan proporsional tanpa merampas hak dasar warga.\n✅ Kunci (D) & Alasan: Pilihan D (\"Memerlksa keaslianvldeo dan status penyaluran bantuan berdasarkanbuktl masing-masing.\") paling tepat. Kemampuan awal bela negara mencakup kecakapan berpikir kritis dalam menghadapi ancaman nonmiliter, termasuk penyebaran informasi palsu. Pada kasus tersebut, keterlambatan penerimaan bantuan tidak otomatis membuktikan bahwa program bantuan sosial telah dihentikan."
+  },
+  {
+    "id": "cpns-skd43-q17",
+    "packageId": "paket-skd43",
+    "num": 17,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "HOTS",
+    "question": "Nelayan di perairan perbatasan menemukan rumpon ilegal yang diduga terkait penangkap an ikan oleh kapal asing. Ketika sejumlah nelayan ingin membongkamya sendiri, tindakan bela negara yang tepat adalah..",
+    "options": [
+      "Mengajak nelayan laln mengawasi area rumpon secara bergantian hingga petugas datang.",
+      "Mengoordinasikan pembongkaran rumpon melalui kesepakatan nelayan dan aparat desa.",
+      "Mencatatlokaslrumpondanmelaporkannyakepadapetugasperlkanan",
+      "Menelusuri asal rumpon bersama pemilik kapal agar diketahui pihak yang bertanggung jawab.",
+      "Menglmbaukapalnelayanmenjauhilokaslrumponagaraktivitasmenangkapikantetapaman."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Implementasi Bela Negara (Pasal 27 ayat 3 & Pasal 30 UUD NRI 1945).\n⚡ Trik Cepat Membedakan Opsi: Rumus Bela Negara Modern: (1) Bisa militer maupun NON-MILITER sesuai profesi/keahlian (siber, pelatihan teknologi, literasi persatuan); (2) Wajib berkoordinasi dengan aparat resmi (BUKAN main hakim sendiri!); (3) Dilakukan proporsional tanpa merampas hak dasar warga.\n✅ Kunci (C) & Alasan: Pilihan C (\"Mencatatlokaslrumpondanmelaporkannyakepadapetugasperlkanan\") paling tepat. Bela negara mencerminkan kesadaran warga untuk menjaga kedaulatan wilayah dan melindungi sumber daya alam Indonesia. Keberadaan rumpon ilegal di perairan perbatasan dapat mengancam kelestarian sumber daya ikan serta merugikan nelayan Indonesia."
+  },
+  {
+    "id": "cpns-skd43-q18",
+    "packageId": "paket-skd43",
+    "num": 18,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "HOTS",
+    "question": "Menjelang kapal patroli bertugas, komponen buatan dalam negeri yang akan dipasang belum lolos uji keselamatan. Padahal, proyek dli target kan mengutamakan produk lokal. Keputusan yang paling mencerminkan bela negara adalah..",
+    "options": [
+      "Memasang komponen lokal secara terbatas sambll melanjutkan proses peng uji an keselamatan.",
+      "Mengutamakan komponen lokal dengan mem per ketat pengawasan selama masa awaloperasl.",
+      "Meml lih komponen impor dari produsen berpengalaman agar pengerjaan tidak tertunda.",
+      "Menjadikan hasil uji keselamatan sebagai dasar penentuan komponen yang layak di pasang.",
+      "Mendampingiprodusenlokalmenyempurnakankomponenagartargetpengadaandapatterpenuhl."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Implementasi Bela Negara (Pasal 27 ayat 3 & Pasal 30 UUD NRI 1945).\n⚡ Trik Cepat Membedakan Opsi: Rumus Bela Negara Modern: (1) Bisa militer maupun NON-MILITER sesuai profesi/keahlian (siber, pelatihan teknologi, literasi persatuan); (2) Wajib berkoordinasi dengan aparat resmi (BUKAN main hakim sendiri!); (3) Dilakukan proporsional tanpa merampas hak dasar warga.\n✅ Kunci (D) & Alasan: Pilihan D (\"Menjadikan hasil uji keselamatan sebagai dasar penentuan komponen yang layak di pasang.\") paling tepat. Bela negara mencakup tanggung jawab menjaga kedaulatan dan kesiapan pertahanan Indonesia. Pengembangan komponen dalam negeri merupakan langkah penting untuk memperkuat kemandirian industri pertahanan nasional. Namun, ke cinta an terhadap produk lokal tidak boleh mengabaikan keselamatan dan keandalan peralatan pertahanan."
+  },
+  {
+    "id": "cpns-skd43-q19",
+    "packageId": "paket-skd43",
+    "num": 19,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "HOTS",
+    "question": "Di tengah kebakaran hutan dan lahan di Kali mantan Tengah, sebuah posko membutuhkan relawan distribusi bantuan, sedangkan jalur menuju titik api berbahaya. Sikap rela berkorban yang sesuai adalah..",
+    "options": [
+      "Menggalang dana untuk kebutuhan posko melalui jaringan komunitas dan rekan kerja.",
+      "Menunda kegiatan pribadi untuk membantu distribusi bantuan sesual arahan petugas posko.",
+      "Menawarkan diri membantu pemadaman langsung dengan perlengkapan yang dimlikikomunitas.",
+      "Membuat laporan visual mengenal bencana agar semakin banyak pihak ber sed la membantu.",
+      "Menye dl akan sarana transportasi bagi relawan untuk mendekati lokasi kebakaran hutan."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Implementasi Bela Negara (Pasal 27 ayat 3 & Pasal 30 UUD NRI 1945).\n⚡ Trik Cepat Membedakan Opsi: Rumus Bela Negara Modern: (1) Bisa militer maupun NON-MILITER sesuai profesi/keahlian (siber, pelatihan teknologi, literasi persatuan); (2) Wajib berkoordinasi dengan aparat resmi (BUKAN main hakim sendiri!); (3) Dilakukan proporsional tanpa merampas hak dasar warga.\n✅ Kunci (B) & Alasan: Pilihan B (\"Menunda kegiatan pribadi untuk membantu distribusi bantuan sesual arahan petugas posko.\") paling tepat. Rela berkorban merupakan sikap mendahulukan kepentingan bangsa dan masyarakat di atas kepentingan pribadi dengan tetap mempertimbangkan keselamatan. Dalam kasus tersebut, posko membutuhkan relawan untuk menyalurkan bantuan kepada warga terdampak karhutla."
+  },
+  {
+    "id": "cpns-skd43-q20",
+    "packageId": "paket-skd43",
+    "num": 20,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "HOTS",
+    "question": "Dalam sidang BPUPKI, Soekarmo menekankan semangat gotong royong. Kini, program pengumpulan limbah elektronik antar-RT terkendala tempat penyimpanan terbatas dan adanya baterai bocor. Penerapan semangat gotong royong dalam BPUPKI yang paling tepat untuk mengatasi masalah tersebut adalah..",
+    "options": [
+      "Membagi ruang penyimpanan berdasarkan jumlah limbah yang dikumpulkan setiap RT.",
+      "Mengatur jadwal pengumpulan agar penggunaan tempat penyimpanan lebih teratur.",
+      "Mengoordiinaslkanpengangkutanllmbahbersamamelalulpengelolayangberlzin.",
+      "Menggalang dana antar-RT untuk menambah kapasitas tempat penyimpanan limbah.",
+      "Memlsahkanbateral bocor sebelum melanjutkan kegiatan pengumpulan limbah elektronik."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Pengamalan Nilai-Nilai Pancasila (Sila ke-1 s.d. ke-5) dalam Kehidupan Nyata.\n⚡ Trik Cepat Membedakan Opsi: Peta 5 Sila anti-tertukar: Sila 1 = iman & toleransi ibadah; Sila 2 = martabat manusia, empati & etika kemanusiaan (termasuk kontrol manusia atas AI!); Sila 3 = persatuan di atas perbedaan suku/daerah; Sila 4 = musyawarah yang SUNGGUH mempertimbangkan aspirasi; Sila 5 = keadilan sosial & hak merata!\n✅ Kunci (C) & Alasan: Pilihan C (\"Mengoordiinaslkanpengangkutanllmbahbersamamelalulpengelolayangberlzin.\") paling tepat. Dalam sidang BPu PKl, Soekarno mengemukakan gotong royong sebagai semangat bekerja demi kepentingan bersama. Nilai ini menekankan kerja sama dan tanggung jawab dalam menyelesaikan persoalan masyarakat. Dalam kasus tersebut."
+  },
+  {
+    "id": "cpns-skd43-q21",
+    "packageId": "paket-skd43",
+    "num": 21,
+    "subtest": "TWK",
+    "topic": "Integritas & Anti-Korupsi",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pernyataan berikut! 1. Mempertahankan hasil seleksi selama tidak ditemukan kekeliruan dalam proses penilaian. 2. Mempertimbangkan jaminan pendampingan dari pejabat sebagai nilai tambahan bagi calon penerima. 3. Mendokumentasikan arahan diluar prosedur melalui mekanisme pengawasan in termal. 4. Membuka penilaian lanjutan bagi calon rekomendasi pejabat untuk memastikan kelayakan nya. 5. Menyampaikan dasar penetapan dan mekanisme keberatan yang berlaku bagi seluruh pemohon. 6. Menyesuaikan daftar penerima dengan kemudahan pendampingan agar pelaksanaan program lebih efektif. Seorang pejabat daerah meminta panitia memasukkan kerabatnya sebagai penerima bantuan UMKM. padahal dinyatakan tidak lolos seleksi. Tindakan panitia yang mencerminkan integritas ditunjukkan oleh pernyataan..",
+    "options": [
+      "1,2, dan5.",
+      "1,3, dan4.",
+      "2,3, dan6.",
+      "1,3, dan5.",
+      "3,5, dan6."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Integritas ASN, Akuntabilitas Publik, & Pencegahan Konflik Kepentingan / Gratifikasi.\n⚡ Trik Cepat Membedakan Opsi: Rumus Integritas Mutlak: (1) Tolak tegas gratifikasi & tarik diri jika ada konflik kepentingan (keluarga ikut tender!); (2) Transparan & buka dokumen saat diperiksa (akuntabilitas); (3) Laporkan penyimpangan lewat saluran resmi disertai bukti, hidup bersahaja!\n✅ Kunci (D) & Alasan: Pilihan D (\"1,3, dan5.\") paling tepat. Integritas menuntut pejabat publik bersikap jujur, adil dan bertanggung jawab tanpa mengutamakan kepentingan pribadi maupun hubungan kedekatan. Permintaan pejabat untuk meloloskan kerabat dan sahabat yang tidak memenuhi syarat mencerminkan praktik favoritisme yang berpotensi mengarah pada nepotisme."
+  },
+  {
+    "id": "cpns-skd43-q22",
+    "packageId": "paket-skd43",
+    "num": 22,
+    "subtest": "TWK",
+    "topic": "Integritas & Anti-Korupsi",
+    "difficulty": "HOTS",
+    "question": "Hoegeng Iman Santoso dikenal menolak pemberian terkait jabatannya. Sikap ini menjadi teladan bagi kepala dinas yang diitawari fasilitas liburan oleh sahabat nya setelah menyelesaikan kontrak dengan instansi. Penerapan nilai integritas Hoegeng yang paling tepat adalah..",
+    "options": [
+      "Menjagabatashubunganprlbadidankedinasandengantidakmengambllfasilitasdarimitra Instansi.",
+      "Menjaga objektivitas dengan memastikan fasilitas tidak memengaruhi penilaian terhadap hasil kontrak.",
+      "Menjaga ke patut an dengan menunda penerimaan faslitas hingga seluruh evaluasi kontrak selesai.",
+      "Menjaga kepentingan bersama dengan mengalihkan fasilitas kepada anggota tim dinas.",
+      "Menjaga transparansi dengan mencatat penerima an fasilitas melalui mekanisme admin istraslinstansl."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Integritas ASN, Akuntabilitas Publik, & Pencegahan Konflik Kepentingan / Gratifikasi.\n⚡ Trik Cepat Membedakan Opsi: Rumus Integritas Mutlak: (1) Tolak tegas gratifikasi & tarik diri jika ada konflik kepentingan (keluarga ikut tender!); (2) Transparan & buka dokumen saat diperiksa (akuntabilitas); (3) Laporkan penyimpangan lewat saluran resmi disertai bukti, hidup bersahaja!\n✅ Kunci (A) & Alasan: Pilihan A (\"Menjagabatashubunganprlbadidankedinasandengantidakmengambllfasilitasdarimitra Instansi.\") paling tepat. Hoegeng Iman Santoso dikenal sebagai tokoh yang menjunjung tinggi kejujuran dan menolak pemberian yang berkaitan dengan jabatannya. Keteladanan tersebut mencerminkan integritas, yaitu menjaga kepercayaan publik dengan tidak memanfaatkan jabatan untuk memperoleh keuntungan prilbadli."
+  },
+  {
+    "id": "cpns-skd43-q23",
+    "packageId": "paket-skd43",
+    "num": 23,
+    "subtest": "TWK",
+    "topic": "Integritas & Anti-Korupsi",
+    "difficulty": "HOTS",
+    "question": "Ki Hadjar Dewantara dikenal hidup sederhana dengan menggunakan perabot bekas. Keteladanan ini relevan bagi kepala sekolah yang ingin mengganti perabot layak pakai, padahal buku siswa masih kurang. Sikap yang paling mencerminkan nilai kesederhanaan tersebut adalah...",
+    "options": [
+      "Memastikan setiap pengadaan meng lkuti prosedur agar penggunaan anggaran dapat dipertanggungjawabkan.",
+      "Menata kembali prioritas anggaran dengan mendahulukan kebutuhan utama dalamkegiatan pendidikan.",
+      "Membandingkan harga perabot dari beberapa penyedia agar pembelian lebih hemat dan efisien.",
+      "Melibatkan guru dan komite sekolah dalam menyepakati rencana pengeluaran untuk fasilitas sekolah.",
+      "Menyampalkan kondisi anggaran secara terbuka kepada mitra untuk menjaga kepercayaan terhadap sekolah."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Integritas ASN, Akuntabilitas Publik, & Pencegahan Konflik Kepentingan / Gratifikasi.\n⚡ Trik Cepat Membedakan Opsi: Rumus Integritas Mutlak: (1) Tolak tegas gratifikasi & tarik diri jika ada konflik kepentingan (keluarga ikut tender!); (2) Transparan & buka dokumen saat diperiksa (akuntabilitas); (3) Laporkan penyimpangan lewat saluran resmi disertai bukti, hidup bersahaja!\n✅ Kunci (B) & Alasan: Pilihan B (\"Menata kembali prioritas anggaran dengan mendahulukan kebutuhan utama dalamkegiatan pendidikan.\") paling tepat. Ki Hadjar Dewantara dikenal menjunjung tinggi integritas. terutama nilai kesederhanaan dan tanggung jawab. Kebiasaan nya memilih perabot bekas yang masih layak menunjukkan bahwa manfaat barang lebih penting daripada kemewahan."
+  },
+  {
+    "id": "cpns-skd43-q24",
+    "packageId": "paket-skd43",
+    "num": 24,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pernyataan berikut! 1. Menampilkan prestasi lulusan Indonesia untuk meningkatkan kepercayaan dunia industril. 2. Mengkaji kesenjangan keterampilan lulusan berdasarkan kebutuhan dunia industril. 3. Memperluas kerja sama perusahaan untuk meningkatkan kesempatan kerja lulusan. 4. Mengembangkan pelatihan sesuai keterampilan yang masih perlu ditingkatkan. 5. Mengevaluasi peningkatan kompetensi lulusan setelah mengikuti program pelatihan. 6. Mengadakan forum motivasi untuk meningkatkan kesiapan lulusan menghadapi persaingan. Kemampuan lulusan muda Indonesia dikritik karena dinilai belum sesuai kebutuhan industri. Sebagian pemuda menganggap kritik tersebut sebagai bentuk kurangnya cinta tanah air. Tindakan yang menunjukkan cinta tanah air melalui upaya perbaikan kualitas lulusan ditunjukkan oleh..",
+    "options": [
+      "1,2, dan4.",
+      "2,3, dan5.",
+      "2,4, dan5.",
+      "1, 4, dan5.",
+      "4,5, dan6."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Penerapan Nilai Nasionalisme & Wawasan Kebangsaan dalam Kasus Konstitusional & Sosial.\n⚡ Trik Cepat Membedakan Opsi: Pilih opsi yang paling menjunjung kedaulatan NKRI, konstitusi UUD 1945, kemandirian bangsa, persatuan lintas golongan, serta pendekatan rasional-konstruktif (coret opsi ekstrem, egois, atau melanggar aturan)!\n✅ Kunci (C) & Alasan: Pilihan C (\"2,4, dan5.\") paling tepat. Cinta tanah air dapat diwujudkan dengan menanggapi kritik secara objektif demi kemajuan kualitas sumber daya manusia Indonesia. Dalam kasus tersebut, kritik terhadap lulusan perlu disertai upaya nyata untuk mengatasi kesenjangan keterampilan. Oleh karena itu."
+  },
+  {
+    "id": "cpns-skd43-q25",
+    "packageId": "paket-skd43",
+    "num": 25,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS",
+    "question": "(1) Kebakaran hutan dan lahan gambut di wilayah tropis memicu pe lepas an emisi gas rumah kaca dalam skala masif yang mempercepat laju perubahan iklim global. (2) Lapisan gambut tebal di bawah permukaan tanah menyimpan cadangan karbon padat yang terbentuk melalui proses pelapukan vegetasi selama ribuan tahun. (3) Pembakaran nirsempuma pada biomassa basah melepaskan gas karbon monoksida serta senyawa metana dengan konsentrasi tinggi langsung ke atmosfer. (4) Asap pekat yang membubung tinggi terbawa sirkulasi angin lintas benua sehingga memperluas sebaran partikel aerosol penyerap radiasitermal matahari. (5) Akumulasi polutan udara tersebut menahan pantulan panas di lapisan troposfer dan mengganggu stabilitas iklim bumi secara berkepanjangan. Gagasan utama paragraf diatas adalah..",
+    "options": [
+      "Cadangan karbon padat pada la pl san gambut troplsyangter lepas akibat proses pembakaran vegetasl basah.",
+      "Pembakaran nlr sempurna biomassa hutan yang menghasilkan konsentrasi gas metana dan karbon monoksida.",
+      "Pe lepas an emisi gas rumah kaca akibat kebakaran hutan dan gambut yang mempercepat perubahan Iklim global.",
+      "Peran slrkulasl angin lintas benua dalam memperluas Jangkauan sebaran partikel aerosol penyerap panas.",
+      "Tertahan nya pantulanradiasltermalmataharil di atmosfer bumi akibat aku mula sl asap pekat kebakaran."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Menentukan Gagasan Utama / Ide Pokok & Pola Penalaran Paragraf.\n⚡ Trik Cepat Membedakan Opsi: Trik Ide Pokok Kilat: cari kalimat yang paling UMUM dan memayungi semua kalimat penjelas (Deduktif = di awal, Induktif = simpulan di akhir, Ineratif = di tengah). Coret opsi yang terlalu sempit (cuma contoh) atau keluar dari teks!\n✅ Kunci (C) & Alasan: Pilihan C (\"Pe lepas an emisi gas rumah kaca akibat kebakaran hutan dan gambut yang mempercepat perubahan Iklim global.\") paling tepat. Paragraf ini kalimat utama berada di awal paragraf (kalimat 1). Kalimat tersebut menyatakan pernyataan umum bahwa kebakaran hutan dan lahan gambut memicu emisi gas rumah kaca masif yang mempercepat perubahan iklim global. Kalimat (2) hingga (5) merupakan kalimat penjelas yang mengurai kan mekanisme pe lepas an karbon."
+  },
+  {
+    "id": "cpns-skd43-q26",
+    "packageId": "paket-skd43",
+    "num": 26,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS",
+    "question": "(1) Tumpukan busana berbahan serat sintetis tak terpakai di tempat pemrosesan akhir membutuhkan waktu ratusan tahun agar dapat terurai secara alami oleh tanah. (2) Pe lepas an miliar an partikel mikroplastik saat pencucian limbah pakaian sintetis meracunibiota perairan serta merusak keseimbangan rantai makanan laut. (3) Rembesan zat pewarna sintetis dari buangan garmen pabrik mencemari sumber air tanah dan menurunkan derajat kesehatan warga di kawasan bantaran sungai. (4) Pembusukan gunungan sisa serat pakaian organik dli ruang terbuka menghasilkan emisi gas metana yang memperburuk kualitas udara kawasan permukiman. (5) Lonjakan volume timbunan residu tekstil yang dibuang setiap pergantian tren mode membebani kapasitas operasional dan anggaran kebersihan pemerintah daerah. (6) Akumulasi limbah pakaian bekas konsumsi masyarakat memicu rentetan krisis ekologis dan beban tata kelola lingkungan yang kian mencemaskan. Kalimat utama paragraf diatas ditunjukkan pada nomor...",
+    "options": [
+      "(1)",
+      "(2)",
+      "(4)",
+      "(5)",
+      "(6)"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Menentukan Gagasan Utama / Ide Pokok & Pola Penalaran Paragraf.\n⚡ Trik Cepat Membedakan Opsi: Trik Ide Pokok Kilat: cari kalimat yang paling UMUM dan memayungi semua kalimat penjelas (Deduktif = di awal, Induktif = simpulan di akhir, Ineratif = di tengah). Coret opsi yang terlalu sempit (cuma contoh) atau keluar dari teks!\n✅ Kunci (E) & Alasan: Pilihan E (\"(6)\") paling tepat. Paragraf ini diibangun dengan memaparkan premis-premis khusus terlebih dahulu sebelum ditutup dengan pernyataan umum di akhir paragraf. Kalimat (1) sampai (5) merupakan kalimat penjelas (khusus) yang meme rinci titik kerusakan lingkungan dan beban biaya secara sektoral: tanah (kalimat 1), biota perairan (kalimat 2), airtanah (kalimat 3), kualitas udara (kalimat 4), dan beban APBD/anggaran kebersihan (kalimat 5)."
+  },
+  {
+    "id": "cpns-skd43-q27",
+    "packageId": "paket-skd43",
+    "num": 27,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS",
+    "question": "(1) Anomaliklim global menurunkan produktivitas komoditas pangan pokok akibat pergeseran kalender tanam dan cuaca ekstrem yang sulit diprediksi. (2) Keterbatasan ketersediaan lahan pertanian subur mempersempit peluang ekstensifikasi konvensional guna mengimbangi laju pertumbuhan populasi penduduk.(3) Pemanfaatan teknologi pertanian presisi berbasis sensor tanah dan pemantauan satelit mampu meningkatkan efisiensi input pupuk serta air irigasi secara terukur. (4) Biaya modal pengadaan perangkat teknologi mutakhir tersebut masih berada diluar jangkauan kemampuan mayoritas petani kecil di pe desa an.(5) Kesiapan pendampingan teknis dan skema pembiayaan terjangkau menjadi prasyarat krusial agar transformasi teknologi agrikultur dapat diterapkan secara massal. Kesimpulanyang paling tepat berdasarkan paragraf diatas adalah..",
+    "options": [
+      "Keberhaslianteknologlpresislmenjagastabllitaspanganbergantungpadafasilitaslaksesbagipetanlkecll.",
+      "Ke ber hasil an teknologi presisi memitigasi krisis iklim menuntut peng hentlan total metode tanamkonvenslonal.",
+      "Keberhasilan teknologi presisi menaikkan produksi pangan otomatis menuntaskan defisit lahan per tanlansubur.",
+      "Keberhasilan teknologi presisi dl sektor per tanlan bertumpu pada kesiapan modal mandiri kelompok petani kecil.",
+      "Ke ber hasil an teknologi presisi mempertahankan ketahanan pangan mensyaratkan percepatan ekstenslfikasliahan."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Menentukan Gagasan Utama / Ide Pokok & Pola Penalaran Paragraf.\n⚡ Trik Cepat Membedakan Opsi: Trik Ide Pokok Kilat: cari kalimat yang paling UMUM dan memayungi semua kalimat penjelas (Deduktif = di awal, Induktif = simpulan di akhir, Ineratif = di tengah). Coret opsi yang terlalu sempit (cuma contoh) atau keluar dari teks!\n✅ Kunci (A) & Alasan: Pilihan A (\"Keberhaslianteknologlpresislmenjagastabllitaspanganbergantungpadafasilitaslaksesbagipetanlkecll.\") paling tepat. Kesimpulan yang sah harus menyintesis premis masalah (krisis iklim dan sempit nya lahan), premis solusi (pertanian presisi), serta prasyarat keberhasilannya (bantuan teknis dan biaya bagi petani kecil). Opsi A tepat karena memadukan fungsi teknologi presisi terhadap pangan dengan syarat ke terjangkau an bagi petani kecil."
+  },
+  {
+    "id": "cpns-skd43-q28",
+    "packageId": "paket-skd43",
+    "num": 28,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS",
+    "question": "Restorasi naskah kuno nusantara memerlukan metode pembersihan serat kertas yang presisi guna menghindari kerapuhan fisik dokumen. Tim filolog melakukan serangkai an pengujian laboratorium untuk membuktikan bahwa manuskrip keagamaan abad ke-16 tersebut benar- benar otentik dan bukan karya reproduksi modern. Melalui pengamatan terhadap karakteristik tinta berbahan alami, para peneliti membedah usia tulisan tangan dengan akurasi tinggi. Hasil analisis spektroskopi kemudian dipadukan dengan telaah linguistik perbandingan naskah sejenis di kawasan Asia Tenggara. Tahap sintesis data filologis ini diharapkan mampu merekonstruksi dinamika transmisikeilmuanmasalampausecaratepercaya. Berdasarkan paragraf diatas, kata bercetak tebal yang penulisan nya tidak baku adalah...",
+    "options": [
+      "Metode",
+      "Otentik",
+      "Karakteristik",
+      "Analisis",
+      "Sintesis"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Menentukan Gagasan Utama / Ide Pokok & Pola Penalaran Paragraf.\n⚡ Trik Cepat Membedakan Opsi: Trik Ide Pokok Kilat: cari kalimat yang paling UMUM dan memayungi semua kalimat penjelas (Deduktif = di awal, Induktif = simpulan di akhir, Ineratif = di tengah). Coret opsi yang terlalu sempit (cuma contoh) atau keluar dari teks!\n✅ Kunci (B) & Alasan: Pilihan B (\"Otentik\") paling tepat. Kata bercetak tebal yang penulisan nya salah adalah otentik. Berdasarkan Kamus Besar Bahasa Indonesla (KBBl). kata otentik merupakan bentuk tidak baku."
+  },
+  {
+    "id": "cpns-skd43-q29",
+    "packageId": "paket-skd43",
+    "num": 29,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS",
+    "question": "(1) Sistem transportasi publik berbasis rel perkotaan terbukti mampu memangkas durasi perjalanan komuter secara terukur. (2) Integrasi antarmoda transportasi di kawasan stasiun transit dapat mengurangi ketergantungan masyarakat pada penggunaan kendaraan pribadi. (3) Dalam studi kelayakan infrastruktur perkotaan mengungkapkan bahwa tata kelola ruang terpadu meningkatkan aksesibilitas warga. (4) Penerapan tarif terintegrasi berbasis tiket digital memudahkan perpindahan antarlini angkutan umum tanpa biaya tambahan. (5) Peningkatan kualitas fasilitas pejalan kaki disekitar stasiun mendorong mobilitas aktif masyarakat dalam kehidupan sehari-hari. Kalimat yang tidak efektif pada teks diatas ditunjukkan oleh nomor...",
+    "options": [
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Menentukan Gagasan Utama / Ide Pokok & Pola Penalaran Paragraf.\n⚡ Trik Cepat Membedakan Opsi: Trik Ide Pokok Kilat: cari kalimat yang paling UMUM dan memayungi semua kalimat penjelas (Deduktif = di awal, Induktif = simpulan di akhir, Ineratif = di tengah). Coret opsi yang terlalu sempit (cuma contoh) atau keluar dari teks!\n✅ Kunci (C) & Alasan: Pilihan C (\"(3)\") paling tepat. Kalimat (3) tidak efektif karena kehilangan subjek akibat penempatan preposisi diawal kalimat yang dipadukan dengan kata kerja transitif. Kalimat (3) yaitu “Dalam studli kelayakan infrastruktur perkotaan”= Keterangan (K).\"mengungkapkan” = Predikat (P). \"bahwa tata kelola ruang terpadu meningkatkan aksesibiitas warga= Objek(O)."
+  },
+  {
+    "id": "cpns-skd43-q30",
+    "packageId": "paket-skd43",
+    "num": 30,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "HOTS",
+    "question": "(1) Penerapan teknologi kecerdasan buatan dalam sistem diagnosis medis mulai diadopsi oleh sejumlah rumah sakit rujukan di kota-kota besar. (2) Algoritma pemelajaranmesin tersebut terbukti mampu mempercepat analisis citra radiologi dan mendeteksi anomali sel secara presisi. (3) Pemanfaatan perangkat lunak mutakhir berbasis komputasi awan di berbagai fasilitas kesehatan daerah, membutuhkan Infrastruktur jaringan internet pita lebar yang stabil (4) Selain itu, dokter penanggung jawab tetap memegang wewenang penuh dalam menentukan rekomendasiterapi lanjutan bagi pasien. (5) Oleh sebab itu, integrasi teknologi canggih ini di posisi kan mumi sebagai sarana penunjang klinis, bukan sebagai pengganti peran tenaga medis. Penggunaantanda baca yang salah pada teks diatas ditunjukkan pada kalimat nomor...",
+    "options": [
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Kaidah Penulisan Tanda Baca & Huruf Kapital sesuai EYD V.\n⚡ Trik Cepat Membedakan Opsi: Aturan Emas Koma EYD V: (1) WAJIB koma sebelum `sedangkan / melainkan / tetapi`; (2) DILARANG koma sebelum `karena / bahwa / agar / jika` bila anak kalimat berada di belakang induk kalimat; (3) Koma dipakai jika anak kalimat mendahului induk kalimat!\n✅ Kunci (C) & Alasan: Pilihan C (\"(3)\") paling tepat. Kesalahan tanda baca terdapat pada kalimat (3). yaitu penyisipan tanda koma (.) sebelum kata membutuhkan. Pola Struktur Kalimat (3) yaitu“Pemanfaatan perangkat lunak mutakhir berbasis komputasi awan di berbagai fasilitas kesehatan daerah”=Subjek(S)."
+  },
+  {
+    "id": "cpns-skd43-q31",
+    "packageId": "paket-skd43",
+    "num": 31,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "HOTS",
+    "question": "REPLIKA : TIRUAN = ....",
+    "options": [
+      "Kronologi : Peristiwa",
+      "Hipotesis : Pengujian",
+      "Kendala : Hambatan",
+      "Prototipe : Produksi",
+      "Arsip : Penyimpanan"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Analogi **sinonim (persamaan makna langsung)** antara dua kata benda.\n⚡ Rumus Cepat Umum: Uji dengan kalimat jembatan `X sama artinya dengan Y`. Cari pasangan opsi yang benar-benar bersinonim (bukan alat–fungsi, urutan–objek, atau tahap–proses)!\n✅ Langkah & Kunci: **Replika** sama artinya dengan **tiruan**. Hanya opsi **C** (**Kendala : Hambatan**) yang merupakan pasangan sinonim murni (keduanya berarti penghalang). Opsi lain bersifat proses/fungsi (Prototipe→Produksi, Arsip→Penyimpanan). Kunci: **C**."
+  },
+  {
+    "id": "cpns-skd43-q32",
+    "packageId": "paket-skd43",
+    "num": 32,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "HOTS",
+    "question": "Infeksi virus menimbulkan demam dan batuk. Hubungan objek pada kalimat tersebut sama dengan ....",
+    "options": [
+      "Gigitan nyamuk menyebabkan gatal dan bentol.",
+      "Kecelakaan jalan melibatkan mobil dan motor.",
+      "Resep dokter berisi sirup dan kapsul.",
+      "Cuaca dingin memerlukan jaket dan selimut.",
+      "Olahraga pagi membutuhkan sepatu dan kaus."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Analogi **hubungan sebab → 2 akibat/gejala fisik** (`Sebab X menimbulkan Akibat Y₁ dan Y₂`).\n⚡ Rumus Cepat Umum: Petakan arah kausalnya! Pastikan objek pertama adalah **penyebab**, sedangkan dua objek setelahnya adalah **gejala/reaksi langsung** (bukan alat/perlengkapan atau isi resep).\n✅ Langkah & Kunci: **Infeksi virus** (sebab) menimbulkan **demam dan batuk** (2 gejala tubuh). Pola identik ada pada opsi **A**: **Gigitan nyamuk** (sebab) menyebabkan **gatal dan bentol** (2 reaksi/gejala tubuh). Opsi B–E bukan hubungan sebab–gejala. Kunci: **A**."
+  },
+  {
+    "id": "cpns-skd43-q33",
+    "packageId": "paket-skd43",
+    "num": 33,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "HOTS",
+    "question": "Penggunaan teknologi digital dalam pembelajaran dapat meningkatkan pemahaman siswa karena menyediakan akses terhadap berbagai sumber informasi dan media pembelajaran interaktif. Oleh karena itu, semakin sering siswa menggunakan teknologi digital dalam pembelajaran, semakin tinggi tingkat pemahaman mereka. Manakah pernyataan yang MEMPERLEMAH argumen di atas?",
+    "options": [
+      "Teknologi digital dapat membantu siswa memperoleh informasi dengan lebih cepat.",
+      "Banyak sekolah mulai menyediakan fasilitas komputer dan akses internet.",
+      "Media pembelajaran interaktif dapat membuat kegiatan belajar lebih menarik.",
+      "Beberapa siswa lebih menyukai pembelajaran menggunakan buku cetak.",
+      "Penggunaan teknologi digital secara berlebihan dapat mengurangi konsentrasi siswa sehingga menghambat pemahaman materi."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Penalaran kritis — mencari pernyataan yang **MEMPERLEMAH** klaim sebab-akibat linear (`semakin sering X → semakin tinggi Y`).\n⚡ Rumus Cepat Umum: Untuk mematahkan klaim **'semakin sering X, semakin baik Y'**, cari opsi yang menunjukkan **efek balik / dampak negatif saat X berlebihan** atau faktor penghambat yang memutus hubungan lurus tersebut!\n✅ Langkah & Kunci: Klaim menyatakan makin sering memakai teknologi digital makin tinggi pemahaman. Opsi **E** langsung mematahkan klaim ini karena pemakaian berlebihan justru **mengurangi konsentrasi sehingga menghambat pemahaman**. Opsi A–C justru memperkuat, D tidak membantah efektivitas. Kunci: **E**."
+  },
+  {
+    "id": "cpns-skd43-q34",
+    "packageId": "paket-skd43",
+    "num": 34,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "HOTS",
+    "question": "Semua pasien yang menjalani pemeriksaan rutin mendapatkan pemantauan kesehatan. Semua pasien yang mendapatkan pemantauan kesehatan memperoleh catatan perkembangan kondisi tubuh. Kesimpulan: (1) Beberapa pasien yang tidak memperoleh catatan perkembangan kondisi tubuh menjalani pemeriksaan rutin. (2) Semua pasien yang menjalani pemeriksaan rutin memperoleh catatan perkembangan kondisi tubuh.",
+    "options": [
+      "Hanya kesimpulan (1) yang tepat.",
+      "Hanya kesimpulan (2) yang tepat.",
+      "Kesimpulan (1) dan (2) tidak relevan.",
+      "Kesimpulan (1) saja atau (2) saja tepat.",
+      "Baik kesimpulan (1) maupun (2) tidak ada yang tepat."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Silogisme transitif berantai (`Semua P → Q` dan `Semua Q → R`) serta pengujian **kontraposisi vs kontradiksi**.\n⚡ Rumus Cepat Umum: Dari `P → Q` dan `Q → R` berlaku 2 simpulan sah: (1) `Semua P → R`, dan (2) Kontraposisi `Semua ~R → ~P`. Maka klaim `'Beberapa ~R adalah P'` PASTI **SALAH** (kontradiksi langsung)!\n✅ Langkah & Kunci: `Pemeriksaan rutin (P) → Pemantauan (Q) → Catatan perkembangan (R)`. Kesimpulan (1) `'Beberapa ~R adalah P'` salah total (bertentangan dengan `Semua P → R`). Kesimpulan (2) `'Semua P → R'` **100% SAH**. Jadi hanya kesimpulan (2) yang tepat. Kunci: **B**."
+  },
+  {
+    "id": "cpns-skd43-q35",
+    "packageId": "paket-skd43",
+    "num": 35,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "HOTS",
+    "question": "Semua daerah yang memiliki ruang terbuka hijau yang luas memiliki kualitas udara yang lebih baik. Semua daerah yang memiliki kualitas udara yang lebih baik memberikan lingkungan yang nyaman bagi masyarakat. Kesimpulan dari kedua premis di atas adalah ....",
+    "options": [
+      "Semua daerah yang memberikan lingkungan nyaman memiliki ruang terbuka hijau yang luas.",
+      "Semua daerah yang memiliki ruang terbuka hijau yang luas memberikan lingkungan yang nyaman bagi masyarakat.",
+      "Sebagian daerah yang memiliki ruang terbuka hijau tidak memiliki kualitas udara yang baik.",
+      "Semua daerah yang memiliki kualitas udara baik tidak memiliki ruang terbuka hijau.",
+      "Tidak ada daerah yang memiliki ruang terbuka hijau memberikan lingkungan nyaman."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Silogisme hipotesis berantai (`Semua A → B`, `Semua B → C` ➔ `Semua A → C`) tanpa boleh dibalik.\n⚡ Rumus Cepat Umum: Coret variabel tengah yang sama (**B**), lalu sambungkan lurus **A → C** (`Semua A adalah C`). JANGAN pernah membalik menjadi `Semua C → A` (itu sesat pikir konversi)!\n✅ Langkah & Kunci: A = *daerah ber-RTH luas*, B = *kualitas udara lebih baik* (dicoret!), C = *lingkungan nyaman bagi masyarakat*. Maka simpulan sah = **Semua A → C**, tepat pada opsi **B** (opsi A terbalik C→A!). Kunci: **B**."
+  },
+  {
+    "id": "cpns-skd43-q36",
+    "packageId": "paket-skd43",
+    "num": 36,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "HOTS",
+    "question": "Argumen 1: Penggunaan kantong belanja yang dapat digunakan kembali dapat mengurangi sampah plastik. Argumen 2: Penanaman pohon di kawasan perkotaan dapat membantu mengurangi suhu lingkungan. Fakta di lapangan: Sebuah pusat perbelanjaan menerapkan kebijakan penggunaan tas belanja pakai ulang dan mencatat adanya penurunan jumlah kantong plastik sekali pakai yang digunakan oleh pengunjung. Simpulan mengenai fakta tersebut adalah ....",
+    "options": [
+      "Memperkuat argumen 1.",
+      "Memperkuat argumen 2.",
+      "Memperlemah argumen 1.",
+      "Memperlemah argumen 2.",
+      "Fakta tidak relevan dengan argumen 1 maupun 2."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Evaluasi hubungan **fakta empiris lapangan** terhadap dua argumen berbeda (memperkuat/memperlemah).\n⚡ Rumus Cepat Umum: Cocokkan **variabel X & Y** pada fakta lapangan dengan Argumen 1 dan 2: jika arah hasil fakta **sejalan** dengan prediksi Argumen k, maka fakta **memperkuat Argumen k**.\n✅ Langkah & Kunci: Fakta lapangan membahas *tas belanja pakai ulang* ➔ *kantong plastik sekali pakai menurun*. Variabel & arahnya 100% sejalan dengan **Argumen 1** (kantong pakai ulang mengurangi sampah plastik), dan tidak membahas pohon (Argumen 2). Kunci: **A**."
+  },
+  {
+    "id": "cpns-skd43-q37",
+    "packageId": "paket-skd43",
+    "num": 37,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS",
+    "question": "Hasil dari 4 1/3 + 6 10/15 − 18 × (1/6) adalah ....",
+    "options": [
+      "5",
+      "7",
+      "8",
+      "9",
+      "11"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Operasi hitung campuran **pecahan campuran dan perkalian** (`a p/q + b r/s − c × u/v`).\n⚡ Rumus Cepat Umum: **Pisahkan bilangan bulat dan pecahan**! Sederhanakan pecahan dulu (`10/15 = 2/3`), jumlahkan bagian bulat tersendiri & pecahan tersendiri (`a + b + (p/q + r/s)`), dan kerjakan **perkalian** lebih dulu sesuai urutan KABATAKU!\n✅ Langkah & Kunci: Sederhanakan `10/15 = 2/3` dan hitung perkalian `18 × (1/6) = 3`. Pisahkan bulat + pecahan: `(4 + 6 − 3) + (1/3 + 2/3) = 7 + 3/3 = 7 + 1 = 8`. Tanpa ubah ke pecahan biasa, selesai dalam 5 detik! Kunci: **C**."
+  },
+  {
+    "id": "cpns-skd43-q38",
+    "packageId": "paket-skd43",
+    "num": 38,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS",
+    "question": "Estimasi terdekat dari hasil perhitungan (683 × 54) / 23 berada pada nilai ....",
+    "options": [
+      "1.000",
+      "1.200",
+      "1.400",
+      "1.600",
+      "1.800"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: **Estimasi cepat pecahan besar** `(A × B) / C` dengan pembulatan kelipatan penyebut.\n⚡ Rumus Cepat Umum: Cari **kelipatan penyebut `C` yang paling dekat dengan `A`** (atau `B`)! Tulis `A / C ≈ k`, lalu kalikan `k × B` — cek apakah `A` sedikit lebih kecil/besar dari `k·C` untuk tahu arah pembulatannya!\n✅ Langkah & Kunci: Kelipatan `23` terdekat ke `683` adalah `23 × 30 = 690` (hanya selisih `-7`, jadi `683/23 ≈ 29,7`). Kalikan cepat: `30 × 54 = 1.620`, lalu koreksi sedikit turun (`-0,3 × 54 ≈ -16`) ➔ `≈ 1.604`, paling dekat ke **1.600**! Kunci: **D**."
+  },
+  {
+    "id": "cpns-skd43-q39",
+    "packageId": "paket-skd43",
+    "num": 39,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pola barisan pada tabel berikut! Nilai yang tepat untuk menggantikan tanda tanya (?) pada Suku ke-44 adalah ....",
+    "options": [
+      "132",
+      "136",
+      "139",
+      "140",
+      "144"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Menemukan rumus fungsi linear `U_n = m·n + c` dari **tabel suku loncat tidak berurutan**.\n⚡ Rumus Cepat Umum: Ambil 2 baris mana saja `(n₁, U₁)` dan `(n₂, U₂)` lalu hitung gradien **`m = (U₂ − U₁) / (n₂ − n₁)`**! Jika rasio tetap di baris lain, langsung pakai **`U_target = U_dekat + m · (n_target − n_dekat)`** (atau `U_n = m·n + c`)!\n✅ Langkah & Kunci: Cek rasio perubahan: `(19−10)/(5−2) = 9/3 = 3`, `(31−19)/(9−5) = 12/4 = 3` ➔ konstan **`m = 3`**! Dari suku ke-35 (`109`) ke suku ke-44 (selisih `9` suku): `U_44 = 109 + 3 × (44 − 35) = 109 + 27 = 136` (cek rumus `3(44)+4 = 136`). Kunci: **B**.",
+    "tableData": {
+      "headers": [
+        "Suku ke-",
+        "Nilai"
+      ],
+      "rows": [
+        [
+          "2",
+          "10"
+        ],
+        [
+          "5",
+          "19"
+        ],
+        [
+          "9",
+          "31"
+        ],
+        [
+          "14",
+          "46"
+        ],
+        [
+          "20",
+          "64"
+        ],
+        [
+          "27",
+          "85"
+        ],
+        [
+          "35",
+          "109"
+        ],
+        [
+          "44",
+          "?"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-skd43-q40",
+    "packageId": "paket-skd43",
+    "num": 40,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "HOTS",
+    "question": "Perhatikan hubungan bilangan antara Kolom A dan Kolom B pada tabel berikut! Nilai yang tepat untuk menggantikan tanda tanya (?) adalah ....",
+    "options": [
+      "132",
+      "143",
+      "154",
+      "165",
+      "176"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Pola hubungan fungsi kuadrat pada tabel 2 kolom (`B = A² + k·A = A(A + k)`).\n⚡ Rumus Cepat Umum: Saat nilai Kolom B selalu **habis dibagi Kolom A**, langsung bagi **`B / A`** di tiap baris! Begitu hasil bagi membentuk pola `A + k` (selisih konstan `k`), rumus sakti langsung ketemu: **`B = A × (A + k)`**!\n✅ Langkah & Kunci: Bagi `B ÷ A` tiap baris: `12/2 = 6 (=2+4)`, `45/5 = 9 (=5+4)`, `60/6 = 10 (=6+4)`, `117/9 = 13 (=9+4)`! Pola pasti **`B = A × (A + 4)`**. Maka untuk `A = 11`: `B = 11 × (11 + 4) = 11 × 15 = 165`. Kunci: **D**.",
+    "tableData": {
+      "headers": [
+        "Kolom A",
+        "Kolom B"
+      ],
+      "rows": [
+        [
+          "2",
+          "12"
+        ],
+        [
+          "5",
+          "45"
+        ],
+        [
+          "6",
+          "60"
+        ],
+        [
+          "9",
+          "117"
+        ],
+        [
+          "11",
+          "?"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-skd43-q41",
+    "packageId": "paket-skd43",
+    "num": 41,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pola bilangan pada tabel 3 × 3 berikut! Nilai x yang tepat adalah ....",
+    "options": [
+      "39",
+      "45",
+      "48",
+      "54",
+      "69"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Pola operasi baris pada **matriks angka 3 × 3** (`K₃ = K₁·K₂ − (K₁ + K₂)`).\n⚡ Rumus Cepat Umum: Uji 3 pola operasi utama baris 3×3: (1) `K₁·K₂ ± c`, (2) `K₁² ± K₂`, (3) **`K₁·K₂ − (K₁ + K₂)`** = `(K₁ − 1)(K₂ − 1) − 1`! Bandingkan hasil kali `K₁·K₂` dengan `K₃`, lalu lihat selisihnya apakah sama dengan `K₁ + K₂`!\n✅ Langkah & Kunci: Cek baris 2: `8×5 = 40`, selisih ke `27` adalah `13 = 8 + 5` ✅. Cek baris 3: `7×12 = 84`, selisih ke `65` adalah `19 = 7 + 12` ✅. Rumus terbukti **`K₃ = (K₁ × K₂) − (K₁ + K₂)`**! Maka baris 1: `x = (6 × 9) − (6 + 9) = 54 − 15 = 39`. Kunci: **A**.",
+    "tableData": {
+      "compact": true,
+      "rows": [
+        [
+          "6",
+          "9",
+          "x"
+        ],
+        [
+          "8",
+          "5",
+          "27"
+        ],
+        [
+          "7",
+          "12",
+          "65"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-skd43-q42",
+    "packageId": "paket-skd43",
+    "num": 42,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS",
+    "question": "Sebuah pabrik minuman mengemas botol ke dalam beberapa kardus secara merata. Pasangan pembagian yang menghasilkan jumlah botol pada setiap kardus yang sama adalah ....",
+    "options": [
+      "1.260 ÷ 28 sama dengan 1.380 ÷ 30",
+      "1.152 ÷ 24 sama dengan 1.536 ÷ 32",
+      "1.350 ÷ 25 sama dengan 1.820 ÷ 35",
+      "1.440 ÷ 32 sama dengan 1.715 ÷ 35",
+      "1.296 ÷ 27 sama dengan 1.564 ÷ 34"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Mencari **pasangan pembagian senilai** `A ÷ B = C ÷ D` tanpa menghitung panjang.\n⚡ Rumus Cepat Umum: Gunakan **uji rasio pembagi (`D / B`)**! Jika `A ÷ B = C ÷ D`, maka perbandingan pembilang HARUS sama dengan perbandingan pembagi (`C / A = D / B`), atau sederhanakan dulu pembagi (misal `24 : 32 = 3 : 4` ➔ cek apakah `1.152 / 3 × 4 = 1.536`)!\n✅ Langkah & Kunci: Pada opsi **B**, rasio pembagi `24 : 32 = 3 : 4`. Cek pembilang: `1.152 ÷ 3 = 384`, lalu `384 × 4 = 1.536` — **COCOK 100%** (keduanya = **48**)! Opsi lain: A (`45 ≠ 46`), C (`54 ≠ 52`), D (`45 ≠ 49`), E (`48 ≠ 46`). Kunci: **B**."
+  },
+  {
+    "id": "cpns-skd43-q43",
+    "packageId": "paket-skd43",
+    "num": 43,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS",
+    "question": "Panitia seminar menata kursi dalam beberapa baris dengan jumlah kursi yang sama pada setiap baris. Pasangan susunan yang menghasilkan total kursi yang sama adalah ....",
+    "options": [
+      "24 × 45 sama dengan 30 × 35",
+      "28 × 36 sama dengan 32 × 30",
+      "36 × 35 sama dengan 42 × 30",
+      "27 × 48 sama dengan 32 × 40",
+      "45 × 32 sama dengan 36 × 42"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Mencari **pasangan perkalian senilai** `a × b = c × d` memakai faktorisasi cepat.\n⚡ Rumus Cepat Umum: **JANGAN kalikan angka ratusan!** Bagi kedua ruas dengan **FPB silang** atau cek **angka satuan (digit terakhir)** dulu! Jika `a × b = c × d`, maka faktor prima kedua sisi wajib identik!\n✅ Langkah & Kunci: Uji cepat opsi **C**: `36 × 35` vs `42 × 30`. Bagi FPB (`6` pada 36 & 42, `5` pada 35 & 30): `(6 × 7) = 42` dan `(7 × 6) = 42` — **100% SAMA** (keduanya = **1.260**)! Opsi lain gagal langsung di faktor/satuan: A (`1.080 ≠ 1.050`), B (`...8 ≠ ...0`), D (`...6 ≠ ...0`), E (`...0 ≠ ...2`). Kunci: **C**."
+  },
+  {
+    "id": "cpns-skd43-q44",
+    "packageId": "paket-skd43",
+    "num": 44,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS",
+    "question": "Bagian katering membandingkan beberapa hasil perhitungan porsi makanan. Pasangan operasi yang menghasilkan nilai yang sama adalah ....",
+    "options": [
+      "780 ÷ 13 sama dengan 12 × 6",
+      "1.120 ÷ 16 sama dengan 15 × 5",
+      "990 ÷ 18 sama dengan 12 × 5",
+      "1.080 ÷ 15 sama dengan 9 × 8",
+      "1.260 ÷ 14 sama dengan 16 × 6"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Membandingkan **hasil pembagian dengan perkalian** (`A ÷ B = C × D`) secara kilat.\n⚡ Rumus Cepat Umum: Ubah pembagian jadi perkalian balik **`A = B × (C × D)`**, lalu cek **angka satuan & pendekatan puluhan**! Begitu digit akhir/puluhan tidak cocok, langsung coret dalam 2 detik!\n✅ Langkah & Kunci: Uji opsi **D**: `9 × 8 = 72`, cek balik `15 × 72 = 15 × (70 + 2) = 1.050 + 30 = 1.080` — **PAS 100%**! Opsi lain langsung gugur: A (`13×72=936 ≠ 780`), B (`16×75=1.200 ≠ 1.120`), C (`18×60=1.080 ≠ 990`), E (`14×96=1.344 ≠ 1.260`). Kunci: **D**."
+  },
+  {
+    "id": "cpns-skd43-q45",
+    "packageId": "paket-skd43",
+    "num": 45,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS",
+    "question": "Tangki bensin sebuah mobil mula-mula terisi 15% dari kapasitasnya. Setelah diisi hingga 55%, bensin yang dimasukkan adalah 20 liter. Berapa liter bensin yang harus dimasukkan jika tangki tersebut ingin diisi dari 15% hingga 90% kapasitasnya?",
+    "options": [
+      "30 liter",
+      "32,5 liter",
+      "35 liter",
+      "37,5 liter",
+      "45 liter"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Perbandingan senilai berbasis **selisih persentase kapasitas (`Δ%`)** tangki.\n⚡ Rumus Cepat Umum: **JANGAN pakai persen akhirnya, SELALU pakai selisih persennya!** Rumus pasti benar untuk semua angka: **`V_target = (Δ%_target / Δ%_diketahui) × V_diketahui`**.\n✅ Langkah & Kunci: Diketahui `Δ%_1 = 55% − 15% = 40%` setara `20 liter` (artinya tiap `1% = 0,5 liter`!). Ditanya `Δ%_2 = 90% − 15% = 75%`. Maka `V_target = (75% / 40%) × 20 = 75 × 0,5 = 37,5 liter`. Kunci: **D**."
+  },
+  {
+    "id": "cpns-skd43-q46",
+    "packageId": "paket-skd43",
+    "num": 46,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "HOTS",
+    "question": "Sebuah kolam renang dilengkapi tiga pompa, yaitu Pompa P, Pompa Q, dan Pompa R. Pompa P dapat mengisi penuh kolam dalam 4 jam, sedangkan Pompa Q dapat mengisi penuh dalam 12 jam. Sementara itu, Pompa R dapat menguras kolam yang penuh dalam 6 jam. Mula-mula kolam dalam keadaan kosong. Pompa P, Pompa Q, dan Pompa R dinyalakan bersamaan. Berapa total waktu yang diperlukan sejak awal hingga kolam terisi penuh?",
+    "options": [
+      "4 jam",
+      "4,5 jam",
+      "5 jam",
+      "6 jam",
+      "7 jam"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Soal 3 pompa/keran bekerja bersamaan (2 mengisi + 1 menguras).\n⚡ Rumus Cepat Umum: **Trik KPK Anti-Pecahan!** Misalkan kapasitas kolam = **`KPK(t_P, t_Q, t_R)`**, hitung debit masing-masing (`+isi`, `−kuras`), lalu **`t_total = KPK / (d_isi1 + d_isi2 − d_kuras)`**! (Setara `1/t = 1/t_P + 1/t_Q − 1/t_R`).\n✅ Langkah & Kunci: Ambil `KPK(4, 12, 6) = 12 satuan`. Debit P = `+12/4 = +3/jam`, Debit Q = `+12/12 = +1/jam`, Debit R (kuras) = `−12/6 = −2/jam`. Debit bersih = `3 + 1 − 2 = +2/jam`. Maka `t_total = 12 ÷ 2 = 6 jam`! Kunci: **D**."
+  },
+  {
+    "id": "cpns-skd43-q47",
+    "packageId": "paket-skd43",
+    "num": 47,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "question": "Dua kereta diuji dengan kecepatan dan waktu tempuh tertentu. Perhatikan data pada tabel berikut! Pertanyaan: Berapa lama waktu tempuh Kereta A? Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut! (1) Kereta A menempuh jarak yang sama dengan Kereta B. (2) Kereta A tiba di stasiun tujuan pukul 14.30.",
+    "options": [
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+      "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+      "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+      "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Kecukupan Data pada **perbandingan kecepatan–jarak–waktu** (`s = v × t`).\n⚡ Rumus Cepat Umum: Untuk menghitung `t_A = s_A / v_A`, karena `v_A` sudah diketahui di tabel, kita **HANYA butuh nilai jarak `s_A`** (atau rasio jarak ke objek lain yang `v` dan `t`-nya lengkap). Jam tiba tanpa jam berangkat TIDAK memberi durasi!\n✅ Langkah & Kunci: Cek (1): `s_A = s_B = 120 × 3 = 360 km` ➔ `t_A = 360 / 80 = 4,5 jam` (**PASTI TUNGGAL ➔ CUKUP!**). Cek (2): tiba pukul 14.30 tanpa jam berangkat ➔ **TIDAK CUKUP**. Jadi pernyataan (1) SAJA cukup. Kunci: **A**.",
+    "tableData": {
+      "headers": [
+        "Jenis",
+        "Waktu",
+        "Kecepatan"
+      ],
+      "rows": [
+        [
+          "Kereta A",
+          "t",
+          "80 km/jam"
+        ],
+        [
+          "Kereta B",
+          "3 jam",
+          "120 km/jam"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-skd43-q48",
+    "packageId": "paket-skd43",
+    "num": 48,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "question": "Berapakah nilai dari 2a + 5b? Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut. (1) a + b = 7 (2) 4a + 10b = 36",
+    "options": [
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+      "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+      "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+      "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Kecukupan Data aljabar linear **kombinasi kelipatan `k(pa + qb)`**.\n⚡ Rumus Cepat Umum: Jika ditanya nilai `pa + qb`, **JANGAN sibuk mencari `a` dan `b` satu per satu!** Langsung cek rasio koefisien pernyataan `(koef_a / p)` vs `(koef_b / q)` — jika **SAMA (= k)**, maka `pa + qb = ruas_kanan / k` (**LANGSUNG CUKUP**!).\n✅ Langkah & Kunci: Ditanya `2a + 5b`. Cek (1): `a + b = 7` → rasio koefisien `1/2 ≠ 1/5`, hasil `14 + 3b` masih berubah-ubah (**TIDAK CUKUP**). Cek (2): `4a + 10b = 36` → rasio `4/2 = 10/5 = 2`! Bagi 2 langsung dapat **`2a + 5b = 18`** (**CUKUP!**). Kunci: **B**."
+  },
+  {
+    "id": "cpns-skd43-q49",
+    "packageId": "paket-skd43",
+    "num": 49,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "question": "Sebuah kantor pos sedang menyelesaikan pekerjaan pengiriman paket. Dua tim memiliki jumlah petugas dan waktu penyelesaian yang berbeda seperti pada tabel berikut. Pertanyaan Utama: Apakah Tim Pengemasan dapat menyelesaikan pekerjaannya dalam waktu paling lama 7 hari? Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut! (1) Tim Pengemasan terdiri atas 15 petugas dan setiap petugas memiliki kecepatan kerja yang sama dengan petugas Tim Penyortiran. (2) Jumlah pekerjaan kedua tim sama.",
+    "options": [
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+      "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+      "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+      "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Kecukupan Data **perbandingan berbalik nilai** (`n₁ × t₁ = n₂ × t₂`) dengan syarat beban kerja sama.\n⚡ Rumus Cepat Umum: Rumus pekerja `t₂ = (n₁ × t₁) / n₂` **HANYA BOLEH dipakai jika DUA syarat terpenuhi**: (a) jumlah pekerja & laju kerja diketahui, DAN (b) **beban/volume pekerjaan sama**! Ingat juga: jawaban pasti **'TIDAK'** tetap berarti **CUKUP**!\n✅ Langkah & Kunci: (1) saja memberi `n = 15` & kecepatan sama, tapi beban kerja belum tentu sama (**TIDAK CUKUP**). (2) saja memberi beban kerja sama, tapi `n` belum diketahui (**TIDAK CUKUP**). Gabung (1)+(2): `t = (12 × 10) / 15 = 8 hari > 7 hari` ➔ terjawab pasti **TIDAK** (**CUKUP BERSAMA-SAMA**!). Kunci: **C**.",
+    "tableData": {
+      "headers": [
+        "Kelompok Kerja",
+        "Jumlah Petugas",
+        "Waktu Penyelesaian"
+      ],
+      "rows": [
+        [
+          "Tim Penyortiran",
+          "12 orang",
+          "10 hari"
+        ],
+        [
+          "Tim Pengemasan",
+          "n orang",
+          "t hari"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-skd43-q50",
+    "packageId": "paket-skd43",
+    "num": 50,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "question": "Sebuah gudang ekspedisi menggunakan sejumlah robot penyortir dengan kemampuan kerja yang sama untuk memilah paket. Jika jumlah robot ditambah 5 unit, apakah seluruh paket dapat disortir dalam waktu kurang dari 10 jam? Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut! (1) Saat ini gudang menggunakan 15 robot penyortir yang dapat menyelesaikan penyortiran seluruh paket dalam waktu 16 jam. (2) Terdapat 4.800 paket yang harus disortir.",
+    "options": [
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+      "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+      "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+      "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Kecukupan Data **perbandingan berbalik nilai pada penambahan unit kerja** (`n₁ × t₁ = (n₁ + Δn) × t₂`).\n⚡ Rumus Cepat Umum: Jika **beban total tetap ('seluruh paket')** dan kemampuan tiap unit sama, kita **TIDAK perlu tahu berapa buah paketnya** — cukup tahu `n₁` dan `t₁` untuk menghitung `t₂ = (n₁ · t₁) / (n₁ + Δn)` lalu bandingkan dengan target waktu!\n✅ Langkah & Kunci: Cek (1): `n₁ = 15`, `t₁ = 16 jam`, ditambah 5 menjadi `n₂ = 20`. Maka `t₂ = (15 × 16) / 20 = 240 / 20 = 12 jam`. Karena `12 jam` tidak kurang dari `10 jam`, pertanyaan terjawab pasti **TIDAK** (**CUKUP!**). Cek (2): jumlah 4.800 paket tanpa kecepatan/jumlah robot **TIDAK CUKUP**. Kunci: **A**."
+  },
+  {
+    "id": "cpns-skd43-q51",
+    "packageId": "paket-skd43",
+    "num": 51,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "question": "Panitia seminar nasional sedang menyusun rencana anggaran perjalanan narasumber. Dua komponen yang dicatat adalah biaya transportasi dan akomodasi seperti pada tabel berikut. Pertanyaan Utama: Berapakah jumlah anggaran Transportasi dan Akomodasi? Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut! (1) Anggaran Akomodasi sebesar Rp8.500.000,00. (2) Anggaran Transportasi 40% lebih kecil daripada anggaran Akomodasi.",
+    "options": [
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+      "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+      "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+      "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Kecukupan Data **penjumlahan dua komponen dengan persentase selisih (`x + y`)**.\n⚡ Rumus Cepat Umum: Jika `x` adalah `p%` lebih kecil daripada `y`, maka `x = (100% − p%)·y`, sehingga total **`x + y = (200% − p%) · y`**! Maka kita WAJIB punya **1 nilai rupiah + 1 hubungan rasio** (keduanya bersama-sama!).\n✅ Langkah & Kunci: (1) saja tahu `y = Rp8.500.000`, tapi `x` belum diketahui (**TIDAK CUKUP**). (2) saja tahu `x = 60%·y`, tapi nilai `y` belum ada (**TIDAK CUKUP**). Gabung (1)+(2): `x + y = 160% × Rp8.500.000 = Rp13.600.000` (**PASTI TUNGGAL ➔ CUKUP BERSAMA!**). Kunci: **C**.",
+    "tableData": {
+      "headers": [
+        "Komponen",
+        "Anggaran"
+      ],
+      "rows": [
+        [
+          "Transportasi",
+          "x"
+        ],
+        [
+          "Akomodasi",
+          "y"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-skd43-q52",
+    "packageId": "paket-skd43",
+    "num": 52,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "question": "Sebuah tangki penampungan air dapat diisi menggunakan beberapa pompa dengan debit yang sama. Data pengisian Tangki A dan Tangki B ditunjukkan pada tabel berikut. Pertanyaan Utama: Apakah Tangki B dapat terisi penuh dalam waktu kurang dari 20 menit? Pilihlah informasi yang dapat digunakan untuk menjawab pertanyaan tersebut! (1) Tangki B diisi menggunakan 6 pompa. (2) Kapasitas Tangki A dan Tangki B sama.",
+    "options": [
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+      "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+      "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+      "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+      "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Kecukupan Data **pompa pengisian tangki (berbalik nilai)** & ketelitian tanda `<` (kurang dari).\n⚡ Rumus Cepat Umum: Waktu pengisian `t₂ = (n₁ · t₁) / n₂` hanya sah jika **jumlah pompa `n₂` diketahui DAN kapasitas kedua tangki sama**. Hati-hati batas ketat: tepat `20 menit` berarti **BUKAN kurang dari 20 menit (`20 ≮ 20`)** — dan jawaban pasti 'TIDAK' tetap **CUKUP**!\n✅ Langkah & Kunci: (1) saja (`n = 6`) belum tahu kapasitas Tangki B (**TIDAK CUKUP**). (2) saja (kapasitas sama) belum tahu jumlah pompa (**TIDAK CUKUP**). Gabung (1)+(2): `t = (4 × 30) / 6 = 20 menit` (tidak `< 20 menit`, terjawab pasti **TIDAK** ➔ **CUKUP BERSAMA**!). Kunci: **C**.",
+    "tableData": {
+      "headers": [
+        "Pengisian",
+        "Jumlah Pompa",
+        "Waktu Pengisian"
+      ],
+      "rows": [
+        [
+          "Tangki A",
+          "4 pompa",
+          "30 menit"
+        ],
+        [
+          "Tangki B",
+          "n pompa",
+          "t menit"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-skd43-q53",
+    "packageId": "paket-skd43",
+    "num": 53,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "HOTS",
+    "question": "Dalam sebuah lomba presentasi, lima tim akan tampil secara bergiliran dengan bidang seperti pada tabel berikut. Urutan penampilan mengikuti ketentuan: (1) Tim pada urutan ketiga dan kelima membawakan bidang yang sama. (2) Tim Camar tampil pada urutan ketiga. (3) Tim Merpati tampil tepat setelah Tim Elang, sedangkan Tim Kenari tampil sebelum Tim Rajawali. Urutan penampilan tim yang tepat adalah ....",
+    "options": [
+      "Rajawali – Kenari – Camar – Elang – Merpati",
+      "Kenari – Rajawali – Camar – Merpati – Elang",
+      "Kenari – Elang – Camar – Rajawali – Merpati",
+      "Kenari – Rajawali – Camar – Elang – Merpati",
+      "Kenari – Rajawali – Merpati – Elang – Camar"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Penalaran analitis **urutan linear 5 posisi** berbasis syarat bidang & blok berurutan.\n⚡ Rumus Cepat Umum: Buat 5 slot `_ _ _ _ _` lalu **kunci posisi absolut dulu**, baru tempelkan **pasangan berdempetan (`X – Y`)** dan sisipkan aturan `sebelum/sesudah`!\n✅ Langkah & Kunci: (1) Kunci slot #3 = **Camar** (Seni). (2) Slot #3 & #5 bidang sama (Seni) ➔ slot #5 pasti **Merpati**. (3) Merpati tepat setelah Elang ➔ slot #4 pasti **Elang**. (4) Sisa slot #1 & #2 untuk Kenari & Rajawali dengan Kenari sebelum Rajawali ➔ `#1 Kenari, #2 Rajawali`. Urutan lengkap: **Kenari – Rajawali – Camar – Elang – Merpati**. Kunci: **D**.",
+    "tableData": {
+      "headers": [
+        "Tim",
+        "Bidang"
+      ],
+      "rows": [
+        [
+          "Elang",
+          "Sains"
+        ],
+        [
+          "Rajawali",
+          "Sains"
+        ],
+        [
+          "Merpati",
+          "Seni"
+        ],
+        [
+          "Camar",
+          "Seni"
+        ],
+        [
+          "Kenari",
+          "Bahasa"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-skd43-q54",
+    "packageId": "paket-skd43",
+    "num": 54,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "HOTS",
+    "question": "Enam pegawai, yaitu Rina, Bayu, Citra, Dimas, Eka, dan Fajar, duduk mengelilingi sebuah meja bundar dengan posisi menghadap ke tengah. Diketahui bahwa: (1) Bayu duduk berhadapan dengan Eka. (2) Citra duduk tepat di antara Eka dan Fajar. Jika Rina duduk tepat di sebelah kiri Bayu, pernyataan berikut yang benar adalah ....",
+    "options": [
+      "Dimas duduk berhadapan dengan Bayu.",
+      "Fajar duduk bersebelahan dengan Eka.",
+      "Dimas duduk tepat di antara Rina dan Eka.",
+      "Rina duduk bersebelahan dengan Citra.",
+      "Citra duduk berhadapan dengan Fajar."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Penalaran analitis **meja bundar 6 kursi** (menghadap ke tengah: posisi berhadapan berjarak 3 kursi).\n⚡ Rumus Cepat Umum: Gambar jam 6 titik (`12, 2, 4, 6, 8, 10`). **Kunci pasangan berhadapan** (`Bayu = 6`, `Eka = 12`), lalu ingat arah **kiri orang di jam 6 (menghadap tengah) adalah jam 8 (searah jarum jam)**! Letakkan blok 3-berurutan di busur yang kosong!\n✅ Langkah & Kunci: Bayu di jam 6, Eka di jam 12. Rina tepat di kiri Bayu ➔ Rina di jam 8. Blok `Eka – Citra – Fajar` wajib isi busur kosong kanan (jam 12 – 2 – 4) karena jam 8 sudah diisi Rina! Maka sisa 1 kursi (jam 10) pasti **Dimas** — tepat di antara **Rina (8) dan Eka (12)**! Kunci: **C**.",
+    "explanationImageSrc": "assets/cpns_skd43/q54_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q55",
+    "packageId": "paket-skd43",
+    "num": 55,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "HOTS",
+    "question": "Dalam sebuah lomba lari, lima pelari, yaitu Ardi, Bima, Cahyo, Doni, dan Eko, mencapai garis finis pada waktu yang berbeda. Diketahui bahwa: (1) Bima mencapai garis finis lebih dahulu daripada Doni. (2) Ardi mencapai garis finis lebih dahulu daripada Bima. (3) Cahyo mencapai garis finis lebih dahulu daripada Eko. (4) Ardi mencapai garis finis lebih dahulu daripada Cahyo. Pelari manakah yang mencapai garis finis paling awal?",
+    "options": [
+      "Bima",
+      "Cahyo",
+      "Doni",
+      "Eko",
+      "Ardi"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Penalaran analitis **graf urutan parsial (pohon peringkat)** — mencari elemen paling awal.\n⚡ Rumus Cepat Umum: Untuk mencari yang **PALING AWAL (tertinggi)**, coret setiap nama yang pernah disebut **'kalah / setelah'** orang lain! Satu-satunya nama yang TIDAK PERNAH berada di sisi kalah pasti peringkat #1!\n✅ Langkah & Kunci: Dari (1) coret Doni (`Bima > Doni`); dari (2) coret Bima (`Ardi > Bima`); dari (3) coret Eko (`Cahyo > Eko`); dari (4) coret Cahyo (`Ardi > Cahyo`). Empat nama sudah tercoret, tersisa hanya **Ardi** di puncak rantai (`Ardi > Bima > Doni` dan `Ardi > Cahyo > Eko`)! Kunci: **E**.",
+    "explanationImageSrc": "assets/cpns_skd43/q55_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q56",
+    "packageId": "paket-skd43",
+    "num": 56,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "HOTS",
+    "question": "Seorang kontraktor membutuhkan sedikitnya 300 kg semen untuk sebuah proyek renovasi. Tersedia lima jenis kemasan semen dengan berat dan harga seperti pada tabel berikut. Ketentuan: (1) Total semen yang dibeli minimal 300 kg. (2) Kelebihan semen dari kebutuhan maksimal 20 kg. (3) Jika terdapat beberapa kombinasi yang memenuhi ketentuan, dipilih kombinasi dengan total harga paling rendah. Manakah kombinasi kemasan semen yang memenuhi seluruh ketentuan dengan biaya paling rendah?",
+    "options": [
+      "5 kemasan Q dan 3 kemasan R",
+      "2 kemasan P, 4 kemasan R, dan 2 kemasan S",
+      "3 kemasan R dan 3 kemasan T",
+      "3 kemasan S dan 3 kemasan T",
+      "1 kemasan P, 2 kemasan R, dan 4 kemasan S"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Optimasi kombinasi diskret dengan **batas rentang berat (`300 ≤ W ≤ 320 kg`) & biaya minimum**.\n⚡ Rumus Cepat Umum: **Filter syarat berat DULU** (`300 ≤ total ≤ 320`) untuk langsung mencoret opsi gagal tanpa hitung harga! Untuk opsi yang lolos, hitung **harga per kg** (atau total harga) lalu pilih yang termurah!\n✅ Langkah & Kunci: Cek berat: A = `5(25)+3(40)=245 kg` (❌ <300); D = `3(50)+3(60)=330 kg` (❌ >320). Sisa B, C, E semuanya tepat `300 kg` ✅! Hitung harga: B = `2(52)+4(100)+2(122) = Rp748.000`; C = `3(100)+3(150) = Rp750.000`; **E** = `1(52)+2(100)+4(122) = 52+200+488 = Rp740.000` (TERMURAH — karena paling banyak memakai S yang Rp2.440/kg!). Kunci: **E**.",
+    "tableData": {
+      "headers": [
+        "Kemasan",
+        "Berat",
+        "Harga"
+      ],
+      "rows": [
+        [
+          "P",
+          "20 kg",
+          "Rp52.000"
+        ],
+        [
+          "Q",
+          "25 kg",
+          "Rp64.000"
+        ],
+        [
+          "R",
+          "40 kg",
+          "Rp100.000"
+        ],
+        [
+          "S",
+          "50 kg",
+          "Rp122.000"
+        ],
+        [
+          "T",
+          "60 kg",
+          "Rp150.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-skd43-q57",
+    "packageId": "paket-skd43",
+    "num": 57,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi kotak kosong / tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Figural **deret perpindahan 2 objek terpisah** pada grid `3 × 3` (petak 1–9).\n⚡ Rumus Cepat Umum: **Beri nomor grid 1–9** (kiri atas ke kanan bawah) dan **lacak 1 objek saja dulu** untuk eliminasi cepat! Gunakan aritmetika melingkar (`mod 9`, setelah 9 balik ke 1).\n✅ Langkah & Kunci: Segitiga kecil bergaris berpindah **`+3` petak** (turun 1 baris): `1 → 4 → 7 → 1 → 4` (tengah kiri) — langsung coret B, C, E! Segitiga besar berpindah **`+2` petak** dengan arah tetap ke kiri: `9 → 2 → 4 → 6 → 8` (bawah tengah, hadap kiri) — coret A (hadap kanan)! Tinggal **D**. Kunci: **D**.",
+    "imageSrc": "assets/cpns_skd43/q57_stem.png",
+    "optionImages": [
+      "assets/cpns_skd43/q57_A.png",
+      "assets/cpns_skd43/q57_B.png",
+      "assets/cpns_skd43/q57_C.png",
+      "assets/cpns_skd43/q57_D.png",
+      "assets/cpns_skd43/q57_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd43/q57_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q58",
+    "packageId": "paket-skd43",
+    "num": 58,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi kotak kosong / tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Figural **deret transformasi ganda** (rotasi konstan + pencerminan selang-seling).\n⚡ Rumus Cepat Umum: Jika bentuk objek ikut terbalik (kiri-kanan/atas-bawah), pecah langkah jadi 2 operasi: **(1) Rotasi sudut tetap (`90° CW`)**, lalu **(2) Cek pola cermin selang-seling (`Vertikal – Horizontal – Vertikal – Horizontal`)**!\n✅ Langkah & Kunci: Setiap langkah objek diputar **`90°` searah jarum jam** lalu dicerminkan dengan pola **V → H → V → H**: (1→2) rotasi 90° CW + cermin Vertikal; (2→3) rotasi 90° CW + cermin Horizontal; (3→4) rotasi 90° CW + cermin Vertikal; maka (4→5) **rotasi 90° CW + cermin Horizontal** menghasilkan tepat gambar **D**! Kunci: **D**.",
+    "imageSrc": "assets/cpns_skd43/q58_stem.png",
+    "optionImages": [
+      "assets/cpns_skd43/q58_A.png",
+      "assets/cpns_skd43/q58_B.png",
+      "assets/cpns_skd43/q58_C.png",
+      "assets/cpns_skd43/q58_D.png",
+      "assets/cpns_skd43/q58_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd43/q58_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q59",
+    "packageId": "paket-skd43",
+    "num": 59,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi kotak kosong / tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Figural **analogi pasangan `(1) : (2) = (3) : (4)`** dengan rotasi & perpindahan elemen.\n⚡ Rumus Cepat Umum: Catat **perubahan terpisah** antara kerangka luar dan elemen kecil (panah/titik) dari `(1)` ke `(2)`, lalu terapkan persis aturan itu ke `(3)`!\n✅ Langkah & Kunci: Dari (1) ke (2): seluruh bangun diputar **`90°` berlawanan arah jarum jam (CCW)**, DAN **panah pada lingkaran pindah ke sisi seberangnya**. Terapkan pada (3): putar `90°` CCW + pindahkan panah pada lingkaran ke posisi seberangnya ➔ menghasilkan persis gambar **E**! Kunci: **E**.",
+    "imageSrc": "assets/cpns_skd43/q59_stem.png",
+    "optionImages": [
+      "assets/cpns_skd43/q59_A.png",
+      "assets/cpns_skd43/q59_B.png",
+      "assets/cpns_skd43/q59_C.png",
+      "assets/cpns_skd43/q59_D.png",
+      "assets/cpns_skd43/q59_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd43/q59_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q60",
+    "packageId": "paket-skd43",
+    "num": 60,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS",
+    "question": "Perhatikan kelima gambar berikut! Pilihlah satu gambar yang paling berbeda (ketidaksamaan pola figural)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Figural **ketidaksamaan (odd-one-out)** berbasis **titik sudut persekutuan / jangkar garis diagonal**.\n⚡ Rumus Cepat Umum: Pada soal poligon dengan garis-garis dalam yang tampak acak, **beri label semua titik sudut (`A, B, C, D, E, F`)** lalu hitung titik mana yang paling sering disentuh garis pada 4 opsi!\n✅ Langkah & Kunci: Beri label 6 titik sudut segi enam searah jarum jam (mulai kiri atas). Pada gambar **A, B, D, dan E**, salah satu garis diagonal **selalu berujung di titik sudut C (kanan tengah)**! Hanya gambar **C** yang kedua diagonalnya sama sekali tidak menyentuh titik sudut tersebut. Kunci: **C**.",
+    "optionImages": [
+      "assets/cpns_skd43/q60_A.png",
+      "assets/cpns_skd43/q60_B.png",
+      "assets/cpns_skd43/q60_C.png",
+      "assets/cpns_skd43/q60_D.png",
+      "assets/cpns_skd43/q60_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd43/q60_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q61",
+    "packageId": "paket-skd43",
+    "num": 61,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS",
+    "question": "Perhatikan kelima gambar berikut! Pilihlah satu gambar yang paling berbeda (ketidaksamaan pola figural)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Figural **ketidaksamaan (odd-one-out)** antara **pencerminan horizontal vs rotasi 180°**.\n⚡ Rumus Cepat Umum: Tarik **garis lipat mendatar** di tengah gambar! Pada pencerminan horizontal (cermin sumbu-X), bagian **kiri tetap di kiri** dan **kanan tetap di kanan** (hanya atas–bawah terbalik). Jika kiri ikut pindah ke kanan, itu **ROTASI 180°**, bukan cermin!\n✅ Langkah & Kunci: Pada opsi A, B, C, dan D, bentuk bawah merupakan **cermin mendatar** dari bentuk atas (sisi kiri tetap di kiri). Hanya pada opsi **E**, bagian bawah adalah hasil **rotasi `180°`** (kiri–kanan ikut terbalik)! Kunci: **E**.",
+    "optionImages": [
+      "assets/cpns_skd43/q61_A.png",
+      "assets/cpns_skd43/q61_B.png",
+      "assets/cpns_skd43/q61_C.png",
+      "assets/cpns_skd43/q61_D.png",
+      "assets/cpns_skd43/q61_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd43/q61_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q62",
+    "packageId": "paket-skd43",
+    "num": 62,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi kotak kosong / tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Figural **analogi pasangan `(1):(2) = (3):(4)`** dengan pergerakan independen 4 ikon di grid `3 × 3`.\n⚡ Rumus Cepat Umum: **Lacak 2 ikon paling mencolok** (pergeseran baris/kolom + rotasi) pada grid `3 × 3`! Cukup 2 ikon yang cocok sudah langsung menyisakan 1 opsi tunggal!\n✅ Langkah & Kunci: Dari (1) ke (2): tanda **X turun 1 petak**, **botol naik 1 petak**, **huruf L naik 1 petak + putar `90°` CCW**, dan **segi enam naik 2 petak** (baris bawah ke baris atas). Terapkan persis aturan tersebut pada (3) ➔ semua 4 posisi & orientasi L cocok 100% hanya pada gambar **B**! Kunci: **B**.",
+    "imageSrc": "assets/cpns_skd43/q62_stem.png",
+    "optionImages": [
+      "assets/cpns_skd43/q62_A.png",
+      "assets/cpns_skd43/q62_B.png",
+      "assets/cpns_skd43/q62_C.png",
+      "assets/cpns_skd43/q62_D.png",
+      "assets/cpns_skd43/q62_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd43/q62_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q63",
+    "packageId": "paket-skd43",
+    "num": 63,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi kotak kosong / tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Figural **matriks 3 × 3 pola Latin Square (Sudoku simbol)**.\n⚡ Rumus Cepat Umum: Pada matriks 3 × 3 yang berisi tepat 3 variasi bentuk/arah, **setiap baris dan setiap kolom WAJIB memuat ketiga variasi masing-masing tepat 1 kali** (`{1, 2, 3}`)!\n✅ Langkah & Kunci: Beri kode 3 arah segitiga hitam: `1` = hadap atas (▲), `2` = hadap kiri (◀), `3` = hadap bawah (▼). Baris 1 = `1–2–3`, Baris 2 = `2–3–1`, maka Baris 3 (`3–1–?`) sekaligus Kolom 3 (`3–1–?`) pasti membutuhkan kode **`2` (segitiga hitam hadap kiri ◀)** = gambar **C**! Kunci: **C**.",
+    "imageSrc": "assets/cpns_skd43/q63_stem.png",
+    "optionImages": [
+      "assets/cpns_skd43/q63_A.png",
+      "assets/cpns_skd43/q63_B.png",
+      "assets/cpns_skd43/q63_C.png",
+      "assets/cpns_skd43/q63_D.png",
+      "assets/cpns_skd43/q63_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd43/q63_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q64",
+    "packageId": "paket-skd43",
+    "num": 64,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi kotak kosong / tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Figural **matriks 3 × 3 berbasis hitung jumlah elemen (titik hitam)** per baris.\n⚡ Rumus Cepat Umum: Setiap kali melihat kumpulan titik/benda acak dalam matriks 3 × 3, **LANGSUNG HITUNG JUMLAHNYA** di setiap kotak lalu tuliskan sebagai matriks angka 3 × 3 — polanya langsung tampak jelas dalam 5 detik!\n✅ Langkah & Kunci: Hitung jumlah titik hitam per kotak: Baris 1 = `5, 4, 4` (`−1`, lalu tetap); Baris 2 = `5, 4, 4` (`−1`, lalu tetap); Baris 3 = `3, 2, ?` (`−1`, lalu **tetap**!). Maka kotak kosong WAJIB berisi **`2` titik hitam** = gambar **B**! Kunci: **B**.",
+    "imageSrc": "assets/cpns_skd43/q64_stem.png",
+    "optionImages": [
+      "assets/cpns_skd43/q64_A.png",
+      "assets/cpns_skd43/q64_B.png",
+      "assets/cpns_skd43/q64_C.png",
+      "assets/cpns_skd43/q64_D.png",
+      "assets/cpns_skd43/q64_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd43/q64_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q65",
+    "packageId": "paket-skd43",
+    "num": 65,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "HOTS",
+    "question": "Perhatikan pola gambar berikut! Tentukan gambar yang paling tepat untuk mengisi kotak kosong / tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Figural **matriks 3 × 3 gabungan Latin Square (3 jenis objek) + rotasi bertingkat antar-baris**.\n⚡ Rumus Cepat Umum: Pecah jadi 2 langkah: **(1) Cek objek apa yang hilang** di baris ke-3 (Latin Square: tiap baris wajib punya 3 jenis objek berbeda), lalu **(2) Cek sudut rotasi objek itu** dari Baris 1 → Baris 2 → Baris 3!\n✅ Langkah & Kunci: Tiap baris memuat 3 objek (`L`, `segitiga ▲`, `F`). Baris 3 sudah punya `F` dan `L` ➔ pasti **segitiga** (coret C & D!). Cek rotasi segitiga antar-baris: Baris 1 (hadap atas ▲) ➔ diputar **`90°` CW** ke Baris 2 (hadap kanan ▶) ➔ diputar **`180°` CW** ke Baris 3 menjadi **hadap kiri (◀)** = gambar **E**! Kunci: **E**.",
+    "imageSrc": "assets/cpns_skd43/q65_stem.png",
+    "optionImages": [
+      "assets/cpns_skd43/q65_A.png",
+      "assets/cpns_skd43/q65_B.png",
+      "assets/cpns_skd43/q65_C.png",
+      "assets/cpns_skd43/q65_D.png",
+      "assets/cpns_skd43/q65_E.png"
+    ],
+    "explanationImageSrc": "assets/cpns_skd43/q65_expl.png"
+  },
+  {
+    "id": "cpns-skd43-q66",
+    "packageId": "paket-skd43",
+    "num": 66,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-43",
+    "question": "Anda menangani pendaftaran puskesmas. Seorang warga mengeluh nomor antreannya terlewati, sedangkan catatan pemanggilan menunjukkan nomornya sudah dipanggil. Warga mengaku berada diruang tunggu sejak awal. Sikap Anda adalah...(Pelayanan Publik)",
+    "options": [
+      "Memeriksa catatan pemanggilan lalu menjelaskan hasilnya kepada warga untuk menentukan tindak lanjut.",
+      "Menawarkan nomor antrean baruagar warga memperoleh kepastian untuk kembali mengikuti pendaftaran.",
+      "Menyarankan warga menunggu antrean lebih lengang agar petugas dapat membantu menyelesalkan keluhannya.",
+      "Mencocokkancatatanpemanggllandenganketeranganwargasebelummenentukankelanjutanantreannyasecaraadl",
+      "Menghubungi petugas pemanggilan agar memberikan penjelasan langsung mengenal nomor antrean warga tersebut."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik): Pelayanan Publik — Tata Kelola Antrean Adil, Efektif & Tanpa Menelantarkan Layanan.\n⚡ Rumus Cepat Skor 5: Kunci Skor 5: jaga DUA kepentingan sekaligus — layani kebutuhan warga secara tuntas & objektif (cek syarat prioritas/pisah jalur berkas-konsultasi/titip loket ke rekan) tanpa membiarkan antrean lain terbengkalai!\n✅ Urutan Bobot [D(5) > A(4) > E(3) > B(2) > C(1)] & Alasan: Opsi D (\"Mencocokkancatatanpemanggllandenganketeranganwargasebelummenentukankelanjutanantreannyasecaraadl\") meraih Skor 5. Dmendapat skor 5 karena mempertimbangkan catatan layanan dan keterangan warga sebelum menentukan penyelesaian.",
+    "scores": {
+      "D": 5,
+      "A": 4,
+      "E": 3,
+      "B": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q67",
+    "packageId": "paket-skd43",
+    "num": 67,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-43",
+    "question": "Anda melayani pengaduan beasiswa. Seorang pelamar memiliki bukti unggah sebelum tenggat, tetapi berkasnya tidak muncul dalam sistem. Penilaian segera dimulai dania khawatir kehilangan kesempatan. Sikap Anda adalah...(Pelayanan Publik)",
+    "options": [
+      "Membantu pelamar mengirim ulang berkas melalui akun yang sama agar kembali tercatat.",
+      "Mengajukan pemeriksaan bukti unggah kepada pengelola agar status pendaftaran di putuskan berdasarkan hasil verifikasi.",
+      "Mendampingi pelamar membuat laporan kendala melalui pusat bantuan resml pengelola slstem bea slswa.",
+      "Menyarankan pelamar menyiapkan kembali dokumen nya sebagai antislpasi apabila tersedla pembukaan pendaftaran berikutnya.",
+      "Memprioritaskan pelaporan gangguan kepada pengelola agar berkas pelamar segera diperiksa sebelum penilaian."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik): Pelayanan Publik — Tata Kelola Antrean Adil, Efektif & Tanpa Menelantarkan Layanan.\n⚡ Rumus Cepat Skor 5: Kunci Skor 5: jaga DUA kepentingan sekaligus — layani kebutuhan warga secara tuntas & objektif (cek syarat prioritas/pisah jalur berkas-konsultasi/titip loket ke rekan) tanpa membiarkan antrean lain terbengkalai!\n✅ Urutan Bobot [B(5) > E(4) > C(3) > A(2) > D(1)] & Alasan: Opsi B (\"Mengajukan pemeriksaan bukti unggah kepada pengelola agar status pendaftaran di putuskan berdasarkan hasil verifikasi.\") meraih Skor 5. B mendapat skor 5 karena menjadikan bukti unggah sebagai dasar pemeriksaan status pendaftaran, tanpa langsung menjanjikan kelulusan administrasi.",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "C": 3,
+      "A": 2,
+      "D": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q68",
+    "packageId": "paket-skd43",
+    "num": 68,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-43",
+    "question": "Anda melayani penyaluran bantuan. Seorang penerima yang sulit berjalan datang bersama anaknya, padahal ketentuan memungkinkan pengambilan melalui perwakilan terverifikasi. la tetap datang karena khawatir bantuan nya dibatalkan. Sikap Anda adalah... (Pelayanan Publik)",
+    "options": [
+      "Menyarankan penerima datang padajamyanglebihseplagarprosespengambllanterasanyaman.",
+      "Menye dl akan tempat duduk dekat loket agar penerima lebih mudah mengikuti proses pengambilan bantuan.",
+      "Mendampingi penerima menyelesalkan peng ambllan saatini agar kesulitan bergerak nya tidak menghambat pelayanan.",
+      "Memberlkan informasi tentang pengambilan melalui perwakilan untuk digunakan penerima pada penyaluran bantuan berikutnya.",
+      "Memfasilitaslverifikaslanaknyasebagalperwakilanagarpenerimadapatberlstlrahatselamaprosespengambllanbantuan."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik): Pelayanan Publik Inklusif — Aksesibilitas Setara bagi Lansia & Disabilitas.\n⚡ Rumus Cepat Skor 5: Utamakan pendampingan aktif yang memudahkan warga (meja setara kursi roda, wawancara singkat lansia, komunikasi tertulis ramah Tuli) SAMBIL menjaga martabat & kemandirian pemohon!\n✅ Urutan Bobot [E(5) > C(4) > B(3) > D(2) > A(1)] & Alasan: Opsi E (\"Memfasilitaslverifikaslanaknyasebagalperwakilanagarpenerimadapatberlstlrahatselamaprosespengambllanbantuan.\") meraih Skor 5. Situasi ini menguji kemampuan menyesuaikan pelayanan dengan kondisi penerima. E mendapat skor5 karena menggunakan mekanisme yang tersedia untuk mengurangi beban fisik penerima dengan tetap menjaga verifikasi.",
+    "scores": {
+      "E": 5,
+      "C": 4,
+      "B": 3,
+      "D": 2,
+      "A": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q69",
+    "packageId": "paket-skd43",
+    "num": 69,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-43",
+    "question": "Anda menerima keluhan warga tentang airyang belum mengalir setelah perbaikan dinyatakan selesai. Tim teknis menyebut jaringan utama sudah normal, tetapi beberapa rumah masih terdampak. Sikap Anda adalah.. (Pelayanan Publik)",
+    "options": [
+      "Memberlkan nomor pengaduan dan jadwal pembaruan informasi agar warga dapat mengikuti perkembangan penanganan.",
+      "Mengarahkan warga menghubungi tim teknis secara langsung agar kondisi rumah nya dapat di jelaskan lebih rinci.",
+      "Menyampaikan bahwa jaringan utama sudah normal dan meminta warga mencoba kembali secara berkala.",
+      "Meng hlmpunlokasl rumah terdampak untuk memlnta pemeriksaan lanjutan yang sesual dengan sebaran keluhan.",
+      "Meminta tim teknis memeriksa kembali wilayah tersebut berdasarkan laporan bahwa gangguan masih berlangsung."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik): Pelayanan Publik — Respons Transparan, Akuntabel & Solutif atas Keluhan Warga.\n⚡ Rumus Cepat Skor 5: JANGAN defensif atau menyalahkan warga/sistem! Verifikasi fakta dulu secara cepat, beri penjelasan jujur-santun, perbaiki hak warga yang dirugikan, & jadikan bahan evaluasi!\n✅ Urutan Bobot [D(5) > E(4) > A(3) > B(2) > C(1)] & Alasan: Opsi D (\"Meng hlmpunlokasl rumah terdampak untuk memlnta pemeriksaan lanjutan yang sesual dengan sebaran keluhan.\") meraih Skor 5. D mendapat skor 5 karena memberikan data lokasi yang membantu tim teknis mengarahkan pemeriksaan secara tepat.",
+    "scores": {
+      "D": 5,
+      "E": 4,
+      "A": 3,
+      "B": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q70",
+    "packageId": "paket-skd43",
+    "num": 70,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-43",
+    "question": "Saat survei kepuasan layanan, seorang warga mengaku memberi nilai tinggi karena khawatir penilaian buruk akan mem per sulit pengurusan dokumen nya. Sikap Anda adalah...(Pelayanan Publik)",
+    "options": [
+      "Menjelaskan bahwa penilaian warga tidak memengaruhi proses pelayanan.",
+      "Menawarkan pengisian survei setelah seluruh proses pelayanan selesai.",
+      "Mendampingi warga mengisi survei sesuai pengalaman pelayanan mereka.",
+      "Menyarankan warga menyampalkan masukan melalui perwakilan kelompok masyarakat.",
+      "Menerima penilaian warga sebagai bentuk apresiasi terhadap pelayanan."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik): Pelayanan Publik Inklusif — Aksesibilitas Setara bagi Lansia & Disabilitas.\n⚡ Rumus Cepat Skor 5: Utamakan pendampingan aktif yang memudahkan warga (meja setara kursi roda, wawancara singkat lansia, komunikasi tertulis ramah Tuli) SAMBIL menjaga martabat & kemandirian pemohon!\n✅ Urutan Bobot [A(5) > B(4) > C(3) > D(2) > E(1)] & Alasan: Opsi A (\"Menjelaskan bahwa penilaian warga tidak memengaruhi proses pelayanan.\") meraih Skor 5. A mendapat skor 5 karena langsung menjawab kekhawatiran warga dengan menjelaskan bahwa penilaian nya tidak memengaruhi proses pelayanan.",
+    "scores": {
+      "A": 5,
+      "B": 4,
+      "C": 3,
+      "D": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q71",
+    "packageId": "paket-skd43",
+    "num": 71,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-43",
+    "question": "Anda bertugas di terminal. Perubahan jalur membuat beberapa bus tidak melewati rumah sakit, tetapi papan informasi belum diperbarui. Sejumlah penumpang sudah menunggu bus berdasarkan informasi lama. Sikap Anda adalah...(Pelayanan Publik)",
+    "options": [
+      "Mengarahkan penumpang menanyakan jalur terbaru kepada pengemudi sebelum memutuskan bus yang akan dinaikil.",
+      "Menempatkan petunjuk sementara tentang Jalurpenggantldititiktunggusetelahmemastikaninformasloperaslonalnya.",
+      "Menyampaikan perubahan jalur dan pilihan perjalanan pengganti melalui pengeras suara berdasarkan informasi operasional terbaru.",
+      "Mendampingi penumpang yang kebingungan untuk menentukan bus pengganti sesual tujuan perjalanan masing-masing penumpang.",
+      "Mencatat keluhan penumpang sebagai bahan usulan perbaikan papan informasi kepada pengelola terminal."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik): Pelayanan Publik — Tata Kelola Antrean Adil, Efektif & Tanpa Menelantarkan Layanan.\n⚡ Rumus Cepat Skor 5: Kunci Skor 5: jaga DUA kepentingan sekaligus — layani kebutuhan warga secara tuntas & objektif (cek syarat prioritas/pisah jalur berkas-konsultasi/titip loket ke rekan) tanpa membiarkan antrean lain terbengkalai!\n✅ Urutan Bobot [B(5) > C(4) > D(3) > A(2) > E(1)] & Alasan: Opsi B (\"Menempatkan petunjuk sementara tentang Jalurpenggantldititiktunggusetelahmemastikaninformasloperaslonalnya.\") meraih Skor 5. Situasi ini menguji ketepatan penyampaian informasi saat layanan berubah. B mendapat skor5 karena menyediakan petunjuk terverifikasi yang dapat dibaca penumpang di lokasi munculnya kesalahpahaman.",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "D": 3,
+      "A": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q72",
+    "packageId": "paket-skd43",
+    "num": 72,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-43",
+    "question": "Anda mengoordinasikan pelatihan bersama dua kampus yang membutuhkan perangkat pinjaman pada waktu bersamaan, sedangkan jumlahnya terbatas. Sikap Anda adalah...(Jejaring Kerja)",
+    "options": [
+      "Membagi perangkat secara merata agar kedua kampus tetap memperoleh dukungan pelaksanaan pelatihan.",
+      "Mendahulukan kampus yang mengajukan permintaan lebih awal berdasarkan urutan peminjaman perangkat tersebut.",
+      "Meminta masing-masing kampus mencari tambahan perangkat agar pelatihan berjalan sesual jadwal semula.",
+      "Mengusulkan jadwal peminjaman bergilran kepada kedua kampus sebelum pelatihan dimulai.",
+      "Memetakankebutuhanseslbersamakeduakampusuntukmenyusunjadwalpemlnjamanperangkatbergantlan."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja): Jejaring Kerja — Kolaborasi Produktif, Transparansi Tugas & Mediasi Konstruktif.\n⚡ Rumus Cepat Skor 5: Skor 5 Jejaring Kerja selalu membangun sinergi win-win: uji beda ide lewat prototipe/data objektif, dokumentasikan kesepakatan/serah terima secara jelas, beri ruang setara pada semua anggota, & komunikasikan perubahan sejak awal!\n✅ Urutan Bobot [E(5) > D(4) > A(3) > B(2) > C(1)] & Alasan: Opsi E (\"Memetakankebutuhanseslbersamakeduakampusuntukmenyusunjadwalpemlnjamanperangkatbergantlan.\") meraih Skor 5. E mendapat skor 5 karena penyusunan jadwal didasarkan pada kebutuhan nyata kedua kampus.",
+    "scores": {
+      "E": 5,
+      "D": 4,
+      "A": 3,
+      "B": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q73",
+    "packageId": "paket-skd43",
+    "num": 73,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-43",
+    "question": "Anda mengelola forum antarsekolah, tetapi peserta enggan berbagi praktik pembelajaran karena khawatir keunggulan sekolah nya ditiru. Sikap Andaadalah...(Jejaring Kerja)",
+    "options": [
+      "Membagikan praktik pembelajaran sekolah Anda terlebih dahulu untuk membangun kepercayaan peserta forum.",
+      "Menyepakatl pertukaran praktik secara timbalballk dengan batas Info rmasl yang di setuju lpe serta.",
+      "Mengundang narasumber eksternal untuk memberikan contoh manfaat berbagi pengalaman bagi kemajuan sekolah.",
+      "Mengganti pembahasan dengan topik pendidikan umum agarpeserta lebih nyaman mengikuti forum.",
+      "Membatasl pertukaran pada sekolah yang sudah akrab agar kegiatan berbagi segera berjalan."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja): Jejaring Kerja — Kolaborasi Produktif, Transparansi Tugas & Mediasi Konstruktif.\n⚡ Rumus Cepat Skor 5: Skor 5 Jejaring Kerja selalu membangun sinergi win-win: uji beda ide lewat prototipe/data objektif, dokumentasikan kesepakatan/serah terima secara jelas, beri ruang setara pada semua anggota, & komunikasikan perubahan sejak awal!\n✅ Urutan Bobot [B(5) > A(4) > C(3) > E(2) > D(1)] & Alasan: Opsi B (\"Menyepakatl pertukaran praktik secara timbalballk dengan batas Info rmasl yang di setuju lpe serta.\") meraih Skor 5. B mendapat skor 5 karena mengatasi kekhawatiran peserta melalui kesepakatan tentang timbal balik dan batas informasi.",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "C": 3,
+      "E": 2,
+      "D": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q74",
+    "packageId": "paket-skd43",
+    "num": 74,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-43",
+    "question": "Anda ingin menggandeng komunitas usaha untuk program magang siswa, tetapi pengurus khawatir pendampingan akan menambah beban anggota. Sikap Andaadalah..(Jejaring Kerja)",
+    "options": [
+      "Menyusun skema pendampingan bersama pengurus dengan menyesualkan kebutuhan slswa dan kapasitas anggota.",
+      "Mengurangi jumlah peserta magang agar beban pendampingan anggota komunitas menjadilebih ringan.",
+      "Menjelaskan manfaat program bagl komunitas agar pengurus tertarik mempertimbangkan kembali tawaran kemitraan.",
+      "Mengalihkan tawaran kepada komunitas lain agar pelaksanaan program mengikuti rencana yang disusun.",
+      "Mengusulkan masa percobaan terbatas agar pengurus dapatmengevaluasl beban pendampingan sebelum melanjutkan."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja): Jejaring Kerja — Kolaborasi Produktif, Transparansi Tugas & Mediasi Konstruktif.\n⚡ Rumus Cepat Skor 5: Skor 5 Jejaring Kerja selalu membangun sinergi win-win: uji beda ide lewat prototipe/data objektif, dokumentasikan kesepakatan/serah terima secara jelas, beri ruang setara pada semua anggota, & komunikasikan perubahan sejak awal!\n✅ Urutan Bobot [A(5) > E(4) > B(3) > C(2) > D(1)] & Alasan: Opsi A (\"Menyusun skema pendampingan bersama pengurus dengan menyesualkan kebutuhan slswa dan kapasitas anggota.\") meraih Skor 5. A mendapat skor 5 karena merancang kerja sama berdasarkan kapasitas mitra dan kebutuhan siswa.",
+    "scores": {
+      "A": 5,
+      "E": 4,
+      "B": 3,
+      "C": 2,
+      "D": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q75",
+    "packageId": "paket-skd43",
+    "num": 75,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-43",
+    "question": "Anda menjadi penghubung program antarlembaga, tetapi keputusan sering tertunda karena perwakilan mitra harus meminta persetujuan pimpinan yang sulit dijadwalkan. Sikap Anda adalah...(Jejaring Kerja)",
+    "options": [
+      "Menyampaikan usulan melalui surat resmi agar pimpinan mitra dapat memberikan keputusan tertulls.",
+      "Mengusulkan jadwal persetujuan berkala kepada perwakilan mitra agar keputusan program lebih terencana.",
+      "Melanjutkan perslapan berdasarkan persetujuan perwakilan mitra agar pelaksanaan program mengikuti jadwal semula.",
+      "Menyepakatl alur persetujuan bersama perwakilan mitra agar keputusan diperoleh sesual kebutuhan program.",
+      "Mengirim pengingat secara berkala kepada perwakilan mitra agar permintaan keputusan mendapat perhatian."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja): Jejaring Kerja — Kolaborasi Produktif, Transparansi Tugas & Mediasi Konstruktif.\n⚡ Rumus Cepat Skor 5: Skor 5 Jejaring Kerja selalu membangun sinergi win-win: uji beda ide lewat prototipe/data objektif, dokumentasikan kesepakatan/serah terima secara jelas, beri ruang setara pada semua anggota, & komunikasikan perubahan sejak awal!\n✅ Urutan Bobot [D(5) > B(4) > A(3) > E(2) > C(1)] & Alasan: Opsi D (\"Menyepakatl alur persetujuan bersama perwakilan mitra agar keputusan diperoleh sesual kebutuhan program.\") meraih Skor 5. D mendapat skor 5 karena menyepakati alur persetujuan bersama mitra sehingga cara pengajuan dan tindak lanjut keputusan menjadi jelas tanpa mengambil alih kewenangan pimpinan.",
+    "scores": {
+      "D": 5,
+      "B": 4,
+      "A": 3,
+      "E": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q76",
+    "packageId": "paket-skd43",
+    "num": 76,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda sedang mengawasi ujian, pada saat yang sama kepala sekolah meminta Anda segera datang untuk membahas perubahan jadwal. Pengawas pengganti belum berada di ruangan, sedangkan ujian masih berlangsung. Sikap Anda adalah.. (Profesionalisme)",
+    "options": [
+      "Menit ip kan pengawasan kepada guru di ruang sebelah agar dapat segera memenuhi panggilan.",
+      "Menyelesalkan pengawasan terlebih dahululalu menjelaskan alasan keterlambatan kepada kepala sekolah.",
+      "Meminta pembahasan ditunda sampalujlan selesai karena Anda masih bertanggung jawab mengawasi.",
+      "Menghubungi kepala sekolah untuk mengatur pengganti sebelum Anda meninggalkan ruang uji an.",
+      "Memberikan petunjuk kepada peserta untuk melanjutkanujlan selama Anda memenuhi panggilan."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Profesionalisme): Profesionalisme ASN — Akuntabilitas Data, Objektivitas, Tanggung Jawab & Taat Aturan.\n⚡ Rumus Cepat Skor 5: Skor 5 Profesionalisme selalu menjunjung integritas & ketuntasan: jujur memperbaiki kesalahan data/sertifikat, batasi kesimpulan sesuai sampel, nilai ulang secara objektif bila kriteria berubah, & selesaikan bentrok jadwal lewat koordinasi tanpa mangkir!\n✅ Urutan Bobot [D(5) > C(4) > B(3) > A(2) > E(1)] & Alasan: Opsi D (\"Menghubungi kepala sekolah untuk mengatur pengganti sebelum Anda meninggalkan ruang uji an.\") meraih Skor 5. D mendapat skor 5 karena meng upaya kan pemenuhan panggilan melalui pengganti an pengawas yang jelas.",
+    "scores": {
+      "D": 5,
+      "C": 4,
+      "B": 3,
+      "A": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q77",
+    "packageId": "paket-skd43",
+    "num": 77,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda menjadi penilai wawancara penerimaan tenaga kontrak. Saat pembagian peserta. nama kerabat dekat Anda masuk dalam daftar penilaian. Hubungan tersebut belum diketahui anggota panitia lain. Sikap Anda adalah.. (Profesionalisme)",
+    "options": [
+      "Meminta penilai laln memeriksa kembali skor kerabat setelah Anda menyelesaikan proses wawancara.",
+      "Menylapkan catatan penilaian lebih terperincl agar objektivitas skor kerabat dapat diperiksa panitla.",
+      "Mem ber il kan pertanyaan yang lebih men dalam kepada kerabat agar kelayakan nya dapat di buktikan secara meyakinkan.",
+      "Mengungkapkan hubungan tersebut kepada ketua panitia dan meminta pendampingan penilai lain selama wawancara.",
+      "Mengungkapkan hubungan tersebut kepada ketua panitla dan mengusulkan pengalihan peserta kepada penilai lain."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Aspek TKP (Profesionalisme): Profesionalisme ASN — Akuntabilitas Data, Objektivitas, Tanggung Jawab & Taat Aturan.\n⚡ Rumus Cepat Skor 5: Skor 5 Profesionalisme selalu menjunjung integritas & ketuntasan: jujur memperbaiki kesalahan data/sertifikat, batasi kesimpulan sesuai sampel, nilai ulang secara objektif bila kriteria berubah, & selesaikan bentrok jadwal lewat koordinasi tanpa mangkir!\n✅ Urutan Bobot [E(5) > D(4) > A(3) > B(2) > C(1)] & Alasan: Opsi E (\"Mengungkapkan hubungan tersebut kepada ketua panitla dan mengusulkan pengalihan peserta kepada penilai lain.\") meraih Skor 5. E mendapat skor 5 karena membuka informasi yang relevan dan meng upaya kan pemisahan hubungan pribadi dari penilaian.",
+    "scores": {
+      "E": 5,
+      "D": 4,
+      "A": 3,
+      "B": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q78",
+    "packageId": "paket-skd43",
+    "num": 78,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda menjadi teknisi pemeriksa peralatan acara. Panitia meminta peralatan segera dinyatakan siap karena tamu mulai datang. padahal satu pengujian keselamatan wajib belum selesai. Sikap Anda adalah.. (Profesionalisme)",
+    "options": [
+      "Meminta panitla menentukan kelanjutan penggunaan setelah Anda menjelaskan peng ujian yang belum selesai.",
+      "Mengusulkan penggunaan bertahap dengan pengawasan teknisi selama pengujian keselamatan masih berlangsung.",
+      "Menyampaikan status belum layak dl gunakan beserta per klraan penyelesaian agar panitia menyesualkan acara.",
+      "Menghentikan perslapan penggunaan dan meminta penanggung jawab teknis mengambil alih komunikasi dengan panitla.",
+      "Menjelaskan bahwa penggunaan perlu menunggu hasil pengujian dan memprloritas kan penyelesaian pemeriksaan tersebut."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Aspek TKP (Profesionalisme): Profesionalisme ASN — Akuntabilitas Data, Objektivitas, Tanggung Jawab & Taat Aturan.\n⚡ Rumus Cepat Skor 5: Skor 5 Profesionalisme selalu menjunjung integritas & ketuntasan: jujur memperbaiki kesalahan data/sertifikat, batasi kesimpulan sesuai sampel, nilai ulang secara objektif bila kriteria berubah, & selesaikan bentrok jadwal lewat koordinasi tanpa mangkir!\n✅ Urutan Bobot [C(5) > E(4) > D(3) > A(2) > B(1)] & Alasan: Opsi C (\"Menyampaikan status belum layak dl gunakan beserta per klraan penyelesaian agar panitia menyesualkan acara.\") meraih Skor 5. C mendapat skor 5 karena memberikan status kesiapan yang jujur sekaligus informasi waktu untuk penyesuaian acara.",
+    "scores": {
+      "C": 5,
+      "E": 4,
+      "D": 3,
+      "A": 2,
+      "B": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q79",
+    "packageId": "paket-skd43",
+    "num": 79,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda ditugaskan berpasangan dengan rekan yang baru berselisih secara pribadi dengan Anda. Pekerjaan membutuhkan koordinasi harian, tetapi komunikasi diantara kali an mulai terasa kaku. Sikap Anda adalah... (Profesionalisme)",
+    "options": [
+      "Mengajak rekan menyepakati pembagian tugas dan cara koordinasl dengantetap menjaga komunikasi yang sopan.",
+      "Mengusulkan pembaglan pekerjaan secara terpisah agar masing-masing dapat ber konsentrasi pada tanggungjawab nya.",
+      "Meminta anggotatim laln menjadi penghubung agar pertukaran informasi pekerjaantetap berjalan lancar.",
+      "Menyampaikan informasi pekerjaan secara tertullis dan menanggapi kebutuhan koordinasi rekan dengantetap sopan.",
+      "Mengajukan pergantian pasangan kerja agar penyelesaian tugas dapat berlangsung dalam suasana yang nyaman."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Aspek TKP (Profesionalisme): Profesionalisme ASN — Akuntabilitas Data, Objektivitas, Tanggung Jawab & Taat Aturan.\n⚡ Rumus Cepat Skor 5: Skor 5 Profesionalisme selalu menjunjung integritas & ketuntasan: jujur memperbaiki kesalahan data/sertifikat, batasi kesimpulan sesuai sampel, nilai ulang secara objektif bila kriteria berubah, & selesaikan bentrok jadwal lewat koordinasi tanpa mangkir!\n✅ Urutan Bobot [A(5) > D(4) > C(3) > B(2) > E(1)] & Alasan: Opsi A (\"Mengajak rekan menyepakati pembagian tugas dan cara koordinasl dengantetap menjaga komunikasi yang sopan.\") meraih Skor 5. A mendapat skor 5 karena secara aktif membangun kesepakatan koordinasi yang diperlukan dalam pekerjaan bersama.",
+    "scores": {
+      "A": 5,
+      "D": 4,
+      "C": 3,
+      "B": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q80",
+    "packageId": "paket-skd43",
+    "num": 80,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda diminta menjadi operator siaran langsung kegiatan kantor minggu depan. Anda terbiasa meng operasi kan komputer, tetapi belum pernah menangani siaran langsung. Rekan berpengalaman tersedia untuk membantu persiapan. Sikap Anda adalah... (Profesionalisme)",
+    "options": [
+      "Meminta rekan berpengalaman menjadi operator utama sementara Anda membantu kebutuhan teknis selama kegiatan.",
+      "Mempelajaripengoperaslanlalumelakukanslmulaslbersamarekanuntukmengujilkesiapansebelumkegiatan.",
+      "Menerima penugasan dan menyiapkan panduan singkat sebagai pegangan saat kegiatan mulai berlangsung.",
+      "Mengikuti arahan rekan selama perslapan agar langkah peng operaslan dapat dipelajari sebelum kegiatan dl mulai.",
+      "Mengusulkanoperatordarlunitlalnagarpelaksanaanditanganipegawalyangsudahlebihterblasa."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Aspek TKP (Profesionalisme): Profesionalisme ASN — Akuntabilitas Data, Objektivitas, Tanggung Jawab & Taat Aturan.\n⚡ Rumus Cepat Skor 5: Skor 5 Profesionalisme selalu menjunjung integritas & ketuntasan: jujur memperbaiki kesalahan data/sertifikat, batasi kesimpulan sesuai sampel, nilai ulang secara objektif bila kriteria berubah, & selesaikan bentrok jadwal lewat koordinasi tanpa mangkir!\n✅ Urutan Bobot [B(5) > D(4) > A(3) > E(2) > C(1)] & Alasan: Opsi B (\"Mempelajaripengoperaslanlalumelakukanslmulaslbersamarekanuntukmengujilkesiapansebelumkegiatan.\") meraih Skor 5. B mendapat skor 5 karena menggabungkan pembelajaran dengan simulasi untuk mengetahui kemampuan dan kendala sebelum acara.",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "A": 3,
+      "E": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q81",
+    "packageId": "paket-skd43",
+    "num": 81,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-43",
+    "question": "Desain materi kegiatan yang Anda buat sudah memenuhi isi dan format yang disepakati. Menjelang batas pengiriman ke percetakan, rekan mengusulkan perubahan hiasan yang membutuhkan banyak waktu. Sikap Anda adalah.. (Profesionalisme)",
+    "options": [
+      "Mengajukan tambahan waktu kepada percetakan agar usulan perubahan tampilan dapat dikerjakan leblh lengkap.",
+      "Mengirim desain yangtelah memenuhi kesepakatan dan menyimpan usulan hiasan untuk pengembangan berikutnya.",
+      "Mengubah bagian hlasanyang paling terlihat agar masukan rekan tetap terakomodasi sebelum pengiriman.",
+      "Meminta rekan menyelesaikan perubahan hlasansementara Anda menyiapkan dokumen untuk proses pencetakan.",
+      "Menunda pengiriman sampalitim mencapai kesepakatan mengenal tampllanyang paling menarik untuk digunakan."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Aspek TKP (Profesionalisme): Profesionalisme ASN — Akuntabilitas Data, Objektivitas, Tanggung Jawab & Taat Aturan.\n⚡ Rumus Cepat Skor 5: Skor 5 Profesionalisme selalu menjunjung integritas & ketuntasan: jujur memperbaiki kesalahan data/sertifikat, batasi kesimpulan sesuai sampel, nilai ulang secara objektif bila kriteria berubah, & selesaikan bentrok jadwal lewat koordinasi tanpa mangkir!\n✅ Urutan Bobot [B(5) > C(4) > A(3) > D(2) > E(1)] & Alasan: Opsi B (\"Mengirim desain yangtelah memenuhi kesepakatan dan menyimpan usulan hiasan untuk pengembangan berikutnya.\") meraih Skor 5. B mendapat skor 5 karena menjaga tenggat ketika hasil sudah memenuhi standar yang disepakati.",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "A": 3,
+      "D": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q82",
+    "packageId": "paket-skd43",
+    "num": 82,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda menyadari telah menempelkan label tujuan yang tertukar pada dua paket perlengkapan pelatihan. Kendaraan pengiriman baru berangkat danmasih dapat diihubungi. Pelatihan berlangsung besok pagi. Sikap Anda adalah.. (Profesionalisme)",
+    "options": [
+      "Melaporkan kesalahan kepada atasan dan meminta arahan mengenal langkah perbaikan pengiriman yang diperlukan.",
+      "Menyiapkan peng lr iman pengganti agar kedua lokasi tetap memperoleh perlengkapan sebelum kegiatan pelatihan dimulai.",
+      "Mengabarlpenerima tentang kemungkinan ke ke ll ru an agar paket diperiksa dengan teliti ketika tiba dilokasl.",
+      "Menghubungi petugas pengiriman untuk memerlksa label dan meng oordinaslkankoreksl tujuan sebelum paket tiba.",
+      "Menghubungi petugas pengiriman untuk menahan penyerahan paket sampai Anda memastikan kembali rincian tujuan."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Profesionalisme): Profesionalisme ASN — Akuntabilitas Data, Objektivitas, Tanggung Jawab & Taat Aturan.\n⚡ Rumus Cepat Skor 5: Skor 5 Profesionalisme selalu menjunjung integritas & ketuntasan: jujur memperbaiki kesalahan data/sertifikat, batasi kesimpulan sesuai sampel, nilai ulang secara objektif bila kriteria berubah, & selesaikan bentrok jadwal lewat koordinasi tanpa mangkir!\n✅ Urutan Bobot [D(5) > E(4) > A(3) > B(2) > C(1)] & Alasan: Opsi D (\"Menghubungi petugas pengiriman untuk memerlksa label dan meng oordinaslkankoreksl tujuan sebelum paket tiba.\") meraih Skor 5. D mendapat skor 5 karena langsung meng upaya kan koreksi pada proses pengiriman yang sedang berlangsung.",
+    "scores": {
+      "D": 5,
+      "E": 4,
+      "A": 3,
+      "B": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q83",
+    "packageId": "paket-skd43",
+    "num": 83,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda bersedia menggantikan jadwal rekan yang berhalangan. Namun, permintaan serupa terus berulang hingga mengganggu waktu penyelesaian tugas Anda sendiri. Koordinator belum mengetahui dampaknya. Sikap Anda adalah... (Profesionalisme)",
+    "options": [
+      "Membatasi bantuan pada waktu luang agar tugas utama Anda tetap memperoleh perhatian yang cukup.",
+      "Meminta rekan mencari pengganti laln agar kesempatan membantu dapat dl bagi kepada anggota lainnya.",
+      "Meneruskan bantuan sambil menambah waktu kerja prilbadi agar tanggung Jawab Anda tetap dapat diselesaikan.",
+      "Memblcarakanbatas bantuan dengan rekan berdasarkan jadwal tugas dan kapasitas kerja yang Anda mlliki.",
+      "Mengajukan peninjauan pembaglan Jadwal kepada koordinator dengan menjelaskan dampaknya terhadap penyelesaian tugas Anda."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Aspek TKP (Profesionalisme): Profesionalisme ASN — Akuntabilitas Data, Objektivitas, Tanggung Jawab & Taat Aturan.\n⚡ Rumus Cepat Skor 5: Skor 5 Profesionalisme selalu menjunjung integritas & ketuntasan: jujur memperbaiki kesalahan data/sertifikat, batasi kesimpulan sesuai sampel, nilai ulang secara objektif bila kriteria berubah, & selesaikan bentrok jadwal lewat koordinasi tanpa mangkir!\n✅ Urutan Bobot [E(5) > D(4) > A(3) > B(2) > C(1)] & Alasan: Opsi E (\"Mengajukan peninjauan pembaglan Jadwal kepada koordinator dengan menjelaskan dampaknya terhadap penyelesaian tugas Anda.\") meraih Skor 5. E mendapat skor 5 karena membawa persoalan berulang kepada pihak yang dapat memperbaiki pembagian jadwal.",
+    "scores": {
+      "E": 5,
+      "D": 4,
+      "A": 3,
+      "B": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q84",
+    "packageId": "paket-skd43",
+    "num": 84,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda membantu menyiapkan rencana penempatan pegawai yang belum disahkan. Seorang rekan dekat meminta kepastian apakah namanya dipindahkan karena sedang mempertimbangkan kontrak tempat tinggal. Sikap Anda adalah. (Profesionalisme)",
+    "options": [
+      "Menyarankan rekan menunggu pengumuman dan membantu menyiapkan pertimbangan tempat tinggal berdasarkan kondisi saatinl.",
+      "Menyampaikan gambaran arah penempatan agarrekan dapat mempersiapkan pilihan tempat tinggal lebih awal.",
+      "Menjelaskan status rencana danmengarahkan kebutuhan kepastian kepada pejabat yang berwenang memberlkan Informasi.",
+      "Menjelaskan bahwa rencana belum disahkan dan menyarankan rekan menunggu informasi melalui pengumuman resmi.",
+      "Menanyakan kepada anggota timlain informasi apa yang sebaiknya disampaikan untuk membantu rekan tersebut."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Aspek TKP (Profesionalisme): Profesionalisme ASN — Akuntabilitas Data, Objektivitas, Tanggung Jawab & Taat Aturan.\n⚡ Rumus Cepat Skor 5: Skor 5 Profesionalisme selalu menjunjung integritas & ketuntasan: jujur memperbaiki kesalahan data/sertifikat, batasi kesimpulan sesuai sampel, nilai ulang secara objektif bila kriteria berubah, & selesaikan bentrok jadwal lewat koordinasi tanpa mangkir!\n✅ Urutan Bobot [C(5) > D(4) > A(3) > E(2) > B(1)] & Alasan: Opsi C (\"Menjelaskan status rencana danmengarahkan kebutuhan kepastian kepada pejabat yang berwenang memberlkan Informasi.\") meraih Skor 5. C mendapat skor 5 karena menjaga kerahasiaan isi rencana dan menunjukkan jalur yang berwenang menangani kebutuhan kepastian.",
+    "scores": {
+      "C": 5,
+      "D": 4,
+      "A": 3,
+      "E": 2,
+      "B": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q85",
+    "packageId": "paket-skd43",
+    "num": 85,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda menjadi koordinator tim yang beranggotakan seorang pegawai senior. Hasil pekerjaannya beberapa kali tidak memenuhi kriteria yang disepakati, tetapi anggota lain enggan mengoreksi karena menghormati pengalaman nya. Sikap Anda adalah.. (Profesionalisme)",
+    "options": [
+      "Membahas contoh ke tidak sesual an secara pribadi dengan pegawai tersebut untuk menyepakatl perbaikan yang dperlukan.",
+      "Meng ingat kan kembali kriteria hasil kerja kepada tim agarpegawal tersebut dapat menyesuaikan pekerjaannya.",
+      "Meminta anggota berpengalaman mendampingi pekerjaannya agar kekurangan dapat di pe rb al ki melalui kerja bersama.",
+      "Memblcarakan haslikerjanya secara pribadi dan meminta peningkatan kualitas sesual kriteria yang di sepakat il.",
+      "Menyesualkan pembaglan tugas agarpegawal tersebut menangani baglan yang memerlukan pemeriksaan leblh sederhana."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Aspek TKP (Profesionalisme): Profesionalisme ASN — Akuntabilitas Data, Objektivitas, Tanggung Jawab & Taat Aturan.\n⚡ Rumus Cepat Skor 5: Skor 5 Profesionalisme selalu menjunjung integritas & ketuntasan: jujur memperbaiki kesalahan data/sertifikat, batasi kesimpulan sesuai sampel, nilai ulang secara objektif bila kriteria berubah, & selesaikan bentrok jadwal lewat koordinasi tanpa mangkir!\n✅ Urutan Bobot [A(5) > D(4) > B(3) > C(2) > E(1)] & Alasan: Opsi A (\"Membahas contoh ke tidak sesual an secara pribadi dengan pegawai tersebut untuk menyepakatl perbaikan yang dperlukan.\") meraih Skor 5. A mendapat skor 5 karena umpan balik didasarkan pada contoh yang jelas dan menghasilkan kesepakatan perbaikan.",
+    "scores": {
+      "A": 5,
+      "D": 4,
+      "B": 3,
+      "C": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q86",
+    "packageId": "paket-skd43",
+    "num": 86,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-43",
+    "question": "Anda mendampingi pelaksanaan MBG di wilayah yang terbiasa mengonsumsi sagu. Sebagian siswa kurang menerima menu berbahan nasi, sedangkan tim ingin mempertahankan standar gizi. Sikap Anda adalah.. (Sosial Budaya)",
+    "options": [
+      "Mengajak slswa mengenal manfaat menuyang tersedla sambll menampung tanggapan tentang keblasaan makan.",
+      "Mengusulkan pengenalan menu baru secara bertahap agar slswa memiliki waktu untuk menyesuaikan diril.",
+      "Meminta sekolah mem bias akan slswa mengonsumsi menuyang tersedla agar pembagian makanan lebih seragam.",
+      "Mengusulkan pilihan pangan setempat kepada tlmgizl agar menu sesual kebutuhan dan keblasaan slswa.",
+      "Menyediakan penjelasan kepada orang tua agar mereka membantu meningkatkan penerima an slswa terhadap menu."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Sosial Budaya): Kepekaan Sosial Budaya — Empati, Hormati Batas Privasi & Solusi Adil di Tengah Keberagaman.\n⚡ Rumus Cepat Skor 5: Skor 5 Sosial Budaya mengedepankan kemanusiaan & penghormatan nyata atas perbedaan (hormati privasi narasumber/adat, dahulukan warga terdampak bencana lalu atur ulang jadwal, musyawarahkan aturan bersama tanpa memaksakan kehendak)!\n✅ Urutan Bobot [D(5) > A(4) > B(3) > E(2) > C(1)] & Alasan: Opsi D (\"Mengusulkan pilihan pangan setempat kepada tlmgizl agar menu sesual kebutuhan dan keblasaan slswa.\") meraih Skor 5. Situasi ini menguji kepekaan terhadap kebiasaan budaya dalam pelaksanaan program. D mendapat skor5 karena membuka penyesuaian pangan lokal melalui pihak yang berwenang menjaga standar gizi.",
+    "scores": {
+      "D": 5,
+      "A": 4,
+      "B": 3,
+      "E": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q87",
+    "packageId": "paket-skd43",
+    "num": 87,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-43",
+    "question": "Anda menjadi relawan di pengungsian bencana. Beberapa perempuan enggan menyampaikan kebutuhan pribadi melalui meja layanan terbuka yang dijaga relawan laki-laki. Sikap Andaadalah.. (Sosial Budaya)",
+    "options": [
+      "Memlnta kepala keluarga menyampaikan kebutuhan anggota keluarganya agar pencatatan bantuan tetap berjalan lancar.",
+      "Menawarkan pendampingan relawan perempuan agar penghuni lebih nyaman menyampalkan kebutuhannya kepada petugas.",
+      "Mengajak penghuni mem bias akan komunikasi dengan petugas yang tersedia agar pelayanan dapat berlangsung merata.",
+      "Menye dl akan formulir kebutuhan yang dapat diserahkan penghuni kepadapetugas ketika antrean mulai lengang.",
+      "Menawarkan pilihan penyampaian secara pribadi dengan petugas yang mereka rasa nyaman untuk dlajak berbicara."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Aspek TKP (Sosial Budaya): Kepekaan Sosial Budaya — Empati, Hormati Batas Privasi & Solusi Adil di Tengah Keberagaman.\n⚡ Rumus Cepat Skor 5: Skor 5 Sosial Budaya mengedepankan kemanusiaan & penghormatan nyata atas perbedaan (hormati privasi narasumber/adat, dahulukan warga terdampak bencana lalu atur ulang jadwal, musyawarahkan aturan bersama tanpa memaksakan kehendak)!\n✅ Urutan Bobot [E(5) > B(4) > D(3) > C(2) > A(1)] & Alasan: Opsi E (\"Menawarkan pilihan penyampaian secara pribadi dengan petugas yang mereka rasa nyaman untuk dlajak berbicara.\") meraih Skor 5. E mendapat skor 5 karena memberikan pilihan petugas sekaligus ruang komunikasi yang lebih pribadi.",
+    "scores": {
+      "E": 5,
+      "B": 4,
+      "D": 3,
+      "C": 2,
+      "A": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q88",
+    "packageId": "paket-skd43",
+    "num": 88,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-43",
+    "question": "Anda mengikuti pemulihan lahan pascakebakaran. Tetua setempat menawarkan pengetahuan tentang tanaman yang cocok, tetapi anggota tim meragukan nya karena tidak tercantum dalam panduan teknis. Sikap Anda adalah... (Sosial Budaya)",
+    "options": [
+      "Mengajak tim menelaah pengetahuan tetua bersama tenaga teknis untuk menentukan penerapan yang sesual.",
+      "Mendahulukan panduan teknis agar pillihan tanaman dapat meng ikutl acuan yang sudah digunakan tim.",
+      "Mencatat pengetahuan tetua dan meminta tenaga teknis mempertimbangkan nya dalam penyusunan rencana pemulihan.",
+      "Mengundang tetua menjelaskan pengalaman nya agar anggota tim mengenal cara masyarakat mengelola lingkungan.",
+      "Memberikan petak ter sendiri kepada tetua agar pengetahuan lokal tetap memperoleh ruang dalamkegiatan."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Aspek TKP (Sosial Budaya): Kepekaan Sosial Budaya — Empati, Hormati Batas Privasi & Solusi Adil di Tengah Keberagaman.\n⚡ Rumus Cepat Skor 5: Skor 5 Sosial Budaya mengedepankan kemanusiaan & penghormatan nyata atas perbedaan (hormati privasi narasumber/adat, dahulukan warga terdampak bencana lalu atur ulang jadwal, musyawarahkan aturan bersama tanpa memaksakan kehendak)!\n✅ Urutan Bobot [A(5) > C(4) > D(3) > E(2) > B(1)] & Alasan: Opsi A (\"Mengajak tim menelaah pengetahuan tetua bersama tenaga teknis untuk menentukan penerapan yang sesual.\") meraih Skor 5. A mendapat skor 5 karena mempertemukan pengalaman masyarakat dengan penilaian teknis dalam menentukan penerapan.",
+    "scores": {
+      "A": 5,
+      "C": 4,
+      "D": 3,
+      "E": 2,
+      "B": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q89",
+    "packageId": "paket-skd43",
+    "num": 89,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-43",
+    "question": "Anda menjadi panitia festival desa. Seorang anggota perempuan berpengalaman meng operasi kan perangkat suara, tetapi diiusulkan mengurus konsumsi karena pekerjaan teknis dianggap lebih cocok untuk laki-laki. Sikap Anda adalah... (Sosial Budaya)",
+    "options": [
+      "Menawarkan pembaglan waktu agar anggota tersebut dapat membantu pekerjaan teknis sekaligus bagian konsumsi.",
+      "Mengikuti pembagian yang di usul kan sambll membuka kesempatan tugas teknis pada kegiatan desa berikutnya.",
+      "Mengusulkan pembagian tugas berdasarkan kompetensi dan kesediaan anggota dengan meninjau penugasan yang dl per soal kan.",
+      "Meminta anggota tersebut menunjukkan kemampuannya kembali agar panitia leblh yakin memberikan tugas teknis.",
+      "Mengingatkan panitia bahwa perempuan dan laki-laki memiliki kesempatan yang setara dalam menjalankan tugas."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Aspek TKP (Sosial Budaya): Kepekaan Sosial Budaya — Empati, Hormati Batas Privasi & Solusi Adil di Tengah Keberagaman.\n⚡ Rumus Cepat Skor 5: Skor 5 Sosial Budaya mengedepankan kemanusiaan & penghormatan nyata atas perbedaan (hormati privasi narasumber/adat, dahulukan warga terdampak bencana lalu atur ulang jadwal, musyawarahkan aturan bersama tanpa memaksakan kehendak)!\n✅ Urutan Bobot [C(5) > E(4) > A(3) > D(2) > B(1)] & Alasan: Opsi C (\"Mengusulkan pembagian tugas berdasarkan kompetensi dan kesediaan anggota dengan meninjau penugasan yang dl per soal kan.\") meraih Skor 5. C mendapat skor 5 karena menerapkan kesetaraan langsung pada pembagian tugas berdasarkan kemampuan dan kesediaan.",
+    "scores": {
+      "C": 5,
+      "E": 4,
+      "A": 3,
+      "D": 2,
+      "B": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q90",
+    "packageId": "paket-skd43",
+    "num": 90,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-43",
+    "question": "Anda mengelola grup kerja lintas usia. Pegawai muda menggunakan balasan singkat dan emoji untuk mengonfirmasi tugas, sedangkan beberapa pegawai senior menganggap nya kurang sopan dan tidak jelas. Sikap Anda adalah... (Sosial Budaya)",
+    "options": [
+      "Menjelaskan maksud balasan pegawai muda agar anggota seni or tidak langsung menilai nya sebagai ke tidak sopan an.",
+      "Menyepakati bentuk konfi rmasl tugas yang jelas dengantetap mem ber ruang bagl gaya komunikasi berbeda.",
+      "Mengingatkan anggota untuk mempertimbangkan keblasaan penerima ketika memilih bentuk balasan dalam grup kerja.",
+      "Membuat grup berdasarkan kelompok usia agar setiap anggota dapat berkomunikasi dengan lebih nyaman.",
+      "Meminta pegawai muda menggunakan gaya komunikasi senior agar kesalahpahaman dalam grup segera berkurang."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Aspek TKP (Sosial Budaya): Kepekaan Sosial Budaya — Empati, Hormati Batas Privasi & Solusi Adil di Tengah Keberagaman.\n⚡ Rumus Cepat Skor 5: Skor 5 Sosial Budaya mengedepankan kemanusiaan & penghormatan nyata atas perbedaan (hormati privasi narasumber/adat, dahulukan warga terdampak bencana lalu atur ulang jadwal, musyawarahkan aturan bersama tanpa memaksakan kehendak)!\n✅ Urutan Bobot [B(5) > A(4) > C(3) > E(2) > D(1)] & Alasan: Opsi B (\"Menyepakati bentuk konfi rmasl tugas yang jelas dengantetap mem ber ruang bagl gaya komunikasi berbeda.\") meraih Skor 5. B mendapat skor 5 karena menetapkan kejelasan informasi sebagai kebutuhan bersama sambil menghargai perbedaan gaya.",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "C": 3,
+      "E": 2,
+      "D": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q91",
+    "packageId": "paket-skd43",
+    "num": 91,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-43",
+    "question": "Anda mengadakan makan bersama warga dari berbagai latar budaya dan agama. Beberapa peserta ragu mengambil hidangan karena memiliki pantangan makanan, sedangkan informasi bahan belum tersedia. Sikap Anda adalah. (Sosial Budaya)",
+    "options": [
+      "Menyiapkan meja khusus berdasarkan kelompok peserta agar pemilihan makanan menjadilebih mudah dilakukan.",
+      "Menyarankan peserta membawa makanan sendiri agar kebutuhan masing-masing dapat dipenuhi dengan lebih pasti.",
+      "Menghubungi penyedia hidangan untuk menjelaskan bahan makanan kepada peserta yang menyampalkan keraguan.",
+      "Memastikan keterangan bahan tersedia agarpeserta dapat mem llhhldangan sesual kebutuhan dan keyakinannya.",
+      "Menawarkan hidangan altermatif yang bahan nya sudah diketahui kepada peserta yang masih merasa ragu."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Sosial Budaya): Kepekaan Sosial Budaya — Empati, Hormati Batas Privasi & Solusi Adil di Tengah Keberagaman.\n⚡ Rumus Cepat Skor 5: Skor 5 Sosial Budaya mengedepankan kemanusiaan & penghormatan nyata atas perbedaan (hormati privasi narasumber/adat, dahulukan warga terdampak bencana lalu atur ulang jadwal, musyawarahkan aturan bersama tanpa memaksakan kehendak)!\n✅ Urutan Bobot [D(5) > C(4) > E(3) > A(2) > B(1)] & Alasan: Opsi D (\"Memastikan keterangan bahan tersedia agarpeserta dapat mem llhhldangan sesual kebutuhan dan keyakinannya.\") meraih Skor 5. D mendapat skor 5 karena memberikan informasi yang dapat digunakan peserta secara mandiri tanpa harus menjelaskan identitasnya.",
+    "scores": {
+      "D": 5,
+      "C": 4,
+      "E": 3,
+      "A": 2,
+      "B": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q92",
+    "packageId": "paket-skd43",
+    "num": 92,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-43",
+    "question": "Anda menjadi pengurus lingkungan. Warga pendatang bersedia membantu kegiatan kampung. tetapi keberatan mengikuti bagian upacara adat karena keyakinannya. Beberapa warga menilai sikap itu sebagai penolakan terhadap kebersamaan. Sikap Anda adalah... (Sosial Budaya)",
+    "options": [
+      "Menyepakatibentukkontribuslyangdapatdilkutipendatangdengantetapmenghormatlbataskeyakinanmereka.",
+      "Menjelaskan ke sed la an pendatang membantu agar warga melihat bahwa mereka tetaplnginmenjaga kebersamaan.",
+      "Meminta pendatang hadiirsebagal penonton agar penghormatan terhadap kegiatan adat tetap dapat terlihat.",
+      "Menyarankan pendatang membantu setelah upacara selesai agarperbedaan sikap tidak menjadi perhatian warga.",
+      "Mengajak warga membedakan penghormatan terhadap adat dari kewajiban mengikuti bagian upacara yang bersifat keyakinan."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Aspek TKP (Sosial Budaya): Kepekaan Sosial Budaya — Empati, Hormati Batas Privasi & Solusi Adil di Tengah Keberagaman.\n⚡ Rumus Cepat Skor 5: Skor 5 Sosial Budaya mengedepankan kemanusiaan & penghormatan nyata atas perbedaan (hormati privasi narasumber/adat, dahulukan warga terdampak bencana lalu atur ulang jadwal, musyawarahkan aturan bersama tanpa memaksakan kehendak)!\n✅ Urutan Bobot [A(5) > E(4) > B(3) > C(2) > D(1)] & Alasan: Opsi A (\"Menyepakatibentukkontribuslyangdapatdilkutipendatangdengantetapmenghormatlbataskeyakinanmereka.\") meraih Skor 5. A mendapat skor 5 karena menghasilkan bentuk partisipasi yang dapat diterima kedua pihak.",
+    "scores": {
+      "A": 5,
+      "E": 4,
+      "B": 3,
+      "C": 2,
+      "D": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q93",
+    "packageId": "paket-skd43",
+    "num": 93,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-43",
+    "question": "Anda mengoordinasikan pertunjukan budaya. Seorang pengguna kursi roda ingin tampil, tetapi panitia langsung menawarinya tugas administrasi karena menganggap penampilan panggung akan menyulitkannya. Sikap Anda adalah .... (Sosial Budaya)",
+    "options": [
+      "Menawarkan peran pembawa acara agarla tetap dapattampll dengankebutuhan gerak yang lebih sedikit.",
+      "Meminta panitia membuka kesempatan tampil dan menyiapkan dukungan akses yang dperlukanpeserta tersebut.",
+      "Membahasbentukpenampllandankebutuhanaksesdengannyasebelummenentukanpenyesualanbersamatimpanggung.",
+      "Mengundang nya mengikuti latilhan awal agar panitla dapat melihat bentuk keterlibatan yang paling memungkinkan.",
+      "Menguatkan perannya dalamadministrasl agar kontribusi nya tetap mendapat pengakuan dalam penyelenggaraan pertunjukan."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Aspek TKP (Sosial Budaya): Kepekaan Sosial Budaya — Empati, Hormati Batas Privasi & Solusi Adil di Tengah Keberagaman.\n⚡ Rumus Cepat Skor 5: Skor 5 Sosial Budaya mengedepankan kemanusiaan & penghormatan nyata atas perbedaan (hormati privasi narasumber/adat, dahulukan warga terdampak bencana lalu atur ulang jadwal, musyawarahkan aturan bersama tanpa memaksakan kehendak)!\n✅ Urutan Bobot [C(5) > B(4) > D(3) > A(2) > E(1)] & Alasan: Opsi C (\"Membahasbentukpenampllandankebutuhanaksesdengannyasebelummenentukanpenyesualanbersamatimpanggung.\") meraih Skor 5. C mendapat skor 5 karena melibatkan peserta dalam menentukan penampilan dan dukungan yang dibutuhkan.",
+    "scores": {
+      "C": 5,
+      "B": 4,
+      "D": 3,
+      "A": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q94",
+    "packageId": "paket-skd43",
+    "num": 94,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-43",
+    "question": "Anda mendampingi usaha kain tradisional. Desainermuda ingin menyederhanakan motif agar diminatipembeli, tetapi perajin menyatakan beberapa unsur memiliki makna adat yang perlu dipertahankan. Sikap Anda adalah... (Sosial Budaya)",
+    "options": [
+      "Mengusulkan dua versi produk agar desalntradislonal dan desa ln baru sama-sama memperoleh pasar.",
+      "Membatasl desa ln baru pada jumlah kecil agar tanggapan masyarakat dapat diketahui sebelum produksi di per luas.",
+      "Mendahulukan desain yang paling diminati pembeliagarusaha perajin tetap berkembang dan menghasilkan pendapatan.",
+      "Meminta desainer memperoleh persetujuan perajin sebelum menggunakan penyederhanaan motif pada produk yang dilpasarkan.",
+      "Mempertemukan keduanya untuk menentukan unsur bermakna adat dan bagian yang dapat dkembang kan bersama."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Aspek TKP (Sosial Budaya): Kepekaan Sosial Budaya — Empati, Hormati Batas Privasi & Solusi Adil di Tengah Keberagaman.\n⚡ Rumus Cepat Skor 5: Skor 5 Sosial Budaya mengedepankan kemanusiaan & penghormatan nyata atas perbedaan (hormati privasi narasumber/adat, dahulukan warga terdampak bencana lalu atur ulang jadwal, musyawarahkan aturan bersama tanpa memaksakan kehendak)!\n✅ Urutan Bobot [E(5) > D(4) > A(3) > B(2) > C(1)] & Alasan: Opsi E (\"Mempertemukan keduanya untuk menentukan unsur bermakna adat dan bagian yang dapat dkembang kan bersama.\") meraih Skor 5. E mendapat skor 5 karena memperjelas batas pengembangan berdasarkan pengetahuan perajin dan gagasan desainer.",
+    "scores": {
+      "E": 5,
+      "D": 4,
+      "A": 3,
+      "B": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q95",
+    "packageId": "paket-skd43",
+    "num": 95,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-43",
+    "question": "Anda memakai aplikasi kecerdasan buatan untuk menyusun bahan pelatihan. Jawabannya terlihat meyakinkan, tetapi beberapa rujukan yang dicantumkantidak ditemukan saat dibuka. Materi akan dibagikan besok. Sikap Anda adalah... (TIK)",
+    "options": [
+      "Meminta rekan membaca materi untuk menilai apakah penjelasan nya sesual dengan pengalaman kerja mereka.",
+      "Membandingkan jawaban dengan aplikasi kecerdasan buatan laln agar informasiyang sama dapat dipilih.",
+      "Memerlksa klaim penting pada sumberaslidanmemperbalklmaterlberdasarkaninformaslyangterverihkasl.",
+      "Menghapus daftar rujukan yang bermasalah agar materi lebih ringkas ketika dibagikan kepada peserta.",
+      "Mengganti rujukan yang tidak diitemukan dengan sumber tepercaya yang membahas topik materltersebut."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi): Literasi & Etika AI — Pengawasan Manusia (Human-in-the-Loop) & Verifikasi Sumber.\n⚡ Rumus Cepat Skor 5: AI hanyalah alat bantu! Opsi Skor 5 WAJIB memeriksa/memverifikasi ulang seluruh keluaran AI terhadap sumber asli sebelum dipakai atau dikirim ke publik!\n✅ Urutan Bobot [C(5) > E(4) > A(3) > B(2) > D(1)] & Alasan: Opsi C (\"Memerlksa klaim penting pada sumberaslidanmemperbalklmaterlberdasarkaninformaslyangterverihkasl.\") meraih Skor 5. C mendapat skor 5 karena memeriksa kebenaran klaim dan menyesuaikan isi materi.",
+    "scores": {
+      "C": 5,
+      "E": 4,
+      "A": 3,
+      "B": 2,
+      "D": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q96",
+    "packageId": "paket-skd43",
+    "num": 96,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-43",
+    "question": "Anda menerima tautan pembaruan akun kerja melalui grup pegawai. Halaman nya menyerupai situs kantor, tetapi meminta kata sandi email pribadi. Pengirim mengaku meneruskan pesan dari bagian administrasi. Sikap Anda adalah... (TIK)",
+    "options": [
+      "Memastikankeasliianpermintaanmelalulkontakresmipengelolasebelummemasukkanlnformaslpadahalamantersebut.",
+      "Mengisi data yang di minta lalu mengganti kata sandi agar akun tetap dapat digunakan dengan aman.",
+      "Menanyakan asal tautan kepada peng lrim sebelum memutuskan apakah pembaruan akun perlu segera dilakukan.",
+      "Menunda pengisian dan meneruskan tautan kepada petugas Tluntuk diperiksa melalui saluran resmi.",
+      "Membandingkan pengalaman rekan yang sudah meng is lagar dapat menilai apakah prosesnya berjalan normal."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi): Literasi & Etika AI — Pengawasan Manusia (Human-in-the-Loop) & Verifikasi Sumber.\n⚡ Rumus Cepat Skor 5: AI hanyalah alat bantu! Opsi Skor 5 WAJIB memeriksa/memverifikasi ulang seluruh keluaran AI terhadap sumber asli sebelum dipakai atau dikirim ke publik!\n✅ Urutan Bobot [A(5) > D(4) > C(3) > E(2) > B(1)] & Alasan: Opsi A (\"Memastikankeasliianpermintaanmelalulkontakresmipengelolasebelummemasukkanlnformaslpadahalamantersebut.\") meraih Skor 5. A mendapat skor 5 karena memeriksa keabsahan permintaan langsung melalui kontak resmi yang dikenal. A mendapat skor 5 karena memeriksa keabsahan permintaan langsung melalui kontak resmi yang dikenal.",
+    "scores": {
+      "A": 5,
+      "D": 4,
+      "C": 3,
+      "E": 2,
+      "B": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q97",
+    "packageId": "paket-skd43",
+    "num": 97,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-43",
+    "question": "Anda menerima pesan suara dari nomor baru yang terdengar seperti atasan. Pesan itu meminta pengiriman dokumen internal segera, sedangkan atasan sedang mengikuti kegiatan diluar kantor. Sikap Anda adalah.. (TIK)",
+    "options": [
+      "Meminta pengirim menjelaskan kegiatan kantor yang sedang berlangsung untuk memastikan kedekatan nya denganinstansl.",
+      "Menahanpengirimandanmemintabantuansekretarlatuntukmemastikanbahwapermlntaantersebutberasal dari atasan.",
+      "Mengirim baglan dokumen yang dianggap kurang sensitif sambll menunggu konfirmasi lebih lanjut darl pengirim.",
+      "Membandingkan nomor pengirim dengan informasi kontak yang terslmpandalam daftar komunikaslpeg awal kantor.",
+      "Menghubungi atasanmelalul kontak yang sudah dkenal untuk meng onf rmasl permintaan sebelum dokumen dibagikan."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi): Literasi & Etika AI — Pengawasan Manusia (Human-in-the-Loop) & Verifikasi Sumber.\n⚡ Rumus Cepat Skor 5: AI hanyalah alat bantu! Opsi Skor 5 WAJIB memeriksa/memverifikasi ulang seluruh keluaran AI terhadap sumber asli sebelum dipakai atau dikirim ke publik!\n✅ Urutan Bobot [E(5) > B(4) > D(3) > A(2) > C(1)] & Alasan: Opsi E (\"Menghubungi atasanmelalul kontak yang sudah dkenal untuk meng onf rmasl permintaan sebelum dokumen dibagikan.\") meraih Skor 5. E mendapat skor 5 karena menggunakan jalurkomunikasl independen yang telah dikenal.",
+    "scores": {
+      "E": 5,
+      "B": 4,
+      "D": 3,
+      "A": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q98",
+    "packageId": "paket-skd43",
+    "num": 98,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-43",
+    "question": "Anda mengerjakan dokumen bersama secara daring. Seorang rekan tidak sengaja mengganti beberapa bagian, sementara anggota lair sudah menambahkan isi baru setelah perubahan tersebut. Sikap Anda adalah... (TIK)",
+    "options": [
+      "Menyalin tambahan terbaru lalu mengembalikan dokumen ke versi sebelum perubahan yang keliruterjadl.",
+      "Meninjau riwayatversl dan memulihkan baglan yang kelru dengan mempertahankan perubahan lain yang benar.",
+      "Meminta anggota mengirim ulang bagiannya agar dokumen dapat disusun kembali dari kontribusi masing-masing.",
+      "Memulihkan versi terakhir sebelum kesalahan lalu meminta anggota memasukkan kembali tambahan yang belum tercantum.",
+      "Membandingkan dokumen dengan salinan cadangan lalu memperbaiki bagian yang diketahui mengalami perubahan keliru."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi): Literasi & Etika AI — Pengawasan Manusia (Human-in-the-Loop) & Verifikasi Sumber.\n⚡ Rumus Cepat Skor 5: AI hanyalah alat bantu! Opsi Skor 5 WAJIB memeriksa/memverifikasi ulang seluruh keluaran AI terhadap sumber asli sebelum dipakai atau dikirim ke publik!\n✅ Urutan Bobot [B(5) > A(4) > E(3) > C(2) > D(1)] & Alasan: Opsi B (\"Meninjau riwayatversl dan memulihkan baglan yang kelru dengan mempertahankan perubahan lain yang benar.\") meraih Skor 5. B mendapat skor 5 karena menggunakan riwayat perubahar secara terarah dan mempertahankan pekerjaan yang masih benar.",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "E": 3,
+      "C": 2,
+      "D": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q99",
+    "packageId": "paket-skd43",
+    "num": 99,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-43",
+    "question": "Anda meng impor daftar peserta ke aplikasi pelatihan. Kode peserta yang diawali angka nol berubah, sehingga beberapa identitas tidak cocok dengan daftar sumber. File asli masih tersedia. Sikap Anda adalah... (TIK)",
+    "options": [
+      "Memperbalki kode yang diketahui berubah dengan membandingkan nya satu per satu pada daftar sumber.",
+      "Meminta peserta mengonfirmasi kode masing-masing agar kesalahan dapat dperbaiki ketika pendaftaran ulang berlangsung.",
+      "Mengatur kolom kode sebagai teks lalu meng impor ulang daftar peserta menggunakan file aslil.",
+      "Menguji Impor sebagian data dengan format teks sebelum menerapkan nya pada daftar peserta lengkap.",
+      "Menggunakan kode hasil impor sebagai identitas baruagar pengelolaan peserta mengikuti format aplikasi."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi): Literasi & Etika AI — Pengawasan Manusia (Human-in-the-Loop) & Verifikasi Sumber.\n⚡ Rumus Cepat Skor 5: AI hanyalah alat bantu! Opsi Skor 5 WAJIB memeriksa/memverifikasi ulang seluruh keluaran AI terhadap sumber asli sebelum dipakai atau dikirim ke publik!\n✅ Urutan Bobot [D(5) > C(4) > A(3) > B(2) > E(1)] & Alasan: Opsi D (\"Menguji Impor sebagian data dengan format teks sebelum menerapkan nya pada daftar peserta lengkap.\") meraih Skor 5. Situaslinimenguji ketelitian dalam memindahkan data antar perangkat lunak. Dmendapat skor5 karena menguji pengaturan pada sampel sebelum memproses daftar lengkap.",
+    "scores": {
+      "D": 5,
+      "C": 4,
+      "A": 3,
+      "B": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q100",
+    "packageId": "paket-skd43",
+    "num": 100,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-43",
+    "question": "Anda akan menggunakan aplikasi presentasi versi baru untuk acara besok. Berkas lama memuat video dan animasi khusus, sedangkan komputer cadangan tersedia untuk pengujian. Sikap Anda adalah... (TIK)",
+    "options": [
+      "Mem per baru laplikasl menjelang acara agar fitur terbaru dapat langsung digunakan dalam presentasl.",
+      "Menggunakan versi lama yang sudah ter uji dan menjadwalkan pemeriksaan versi baru setelah acara.",
+      "Membuat cadangan berkas sebelum memperbarui aplikasi lalu memeriksa kembali isi presentasl pada perangkat utama.",
+      "Mengubah presentasi menjadi gambar agar tampilannya tetap seragam ketika dibuka menggunakan aplikasi baru.",
+      "Menguji salinan presentasi pada komputer cadangan sebelum menentukan penggunaan versi baru dalam acara."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi): Optimalisasi TIK — Kolaborasi Efektif, Aksesibilitas & Memberdayakan Rekan.\n⚡ Rumus Cepat Skor 5: Pilih solusi digital yang paling rapi & berkelanjutan (1 dokumen kolaboratif ber-riwayat perubahan, simpan luring saat sinyal lemah, kompres file ramah kuota, atau ajari rekan agar mandiri—BUKAN mengerjakan semuanya untuk mereka)!\n✅ Urutan Bobot [E(5) > C(4) > B(3) > D(2) > A(1)] & Alasan: Opsi E (\"Menguji salinan presentasi pada komputer cadangan sebelum menentukan penggunaan versi baru dalam acara.\") meraih Skor 5. E mendapat skor 5 karena menguji kecocokan pada perangkat terpisah sebelum menentukan penggunaan.",
+    "scores": {
+      "E": 5,
+      "C": 4,
+      "B": 3,
+      "D": 2,
+      "A": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q101",
+    "packageId": "paket-skd43",
+    "num": 101,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-43",
+    "question": "Anda mengelola akun informasi warga saat kebakaran hutan danlahan. Sebuah peta titik api viral disebut menggambarkan kondisi desa hariini, tetapi tanggal danbatas wilayah nya tidak terlihat. Sikap Anda adalah.. (TIK)",
+    "options": [
+      "Memeriksasumberpetabesertawaktudancakupanwllayahnyasebelummenyusunlnformasluntukwarga.",
+      "Membandingkan peta dengan unggahan yang paling banyak dibagikan agar informasiyang disampaikan tetap seragam.",
+      "Menanyakan asal peta kepada peng unggah dan menunda penyebaran nya sampal keterangan tambahan diperoleh.",
+      "Mencari peta dar kanal resmi dan menggunakan informasi terbaru sebagai pengganti unggahan tersebut.",
+      "Membagikan peta dengan keterangan belum terkonfi rmasl agar warga dapat meningkatkan ke waspada an lebih awal."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi): Literasi & Etika AI — Pengawasan Manusia (Human-in-the-Loop) & Verifikasi Sumber.\n⚡ Rumus Cepat Skor 5: AI hanyalah alat bantu! Opsi Skor 5 WAJIB memeriksa/memverifikasi ulang seluruh keluaran AI terhadap sumber asli sebelum dipakai atau dikirim ke publik!\n✅ Urutan Bobot [A(5) > D(4) > C(3) > B(2) > E(1)] & Alasan: Opsi A (\"Memeriksasumberpetabesertawaktudancakupanwllayahnyasebelummenyusunlnformasluntukwarga.\") meraih Skor 5. A mendapat skor 5 karena memeriksa unsur yang menentukan relevansi peta bagi desa dan waktu kejadian.",
+    "scores": {
+      "A": 5,
+      "D": 4,
+      "C": 3,
+      "B": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q102",
+    "packageId": "paket-skd43",
+    "num": 102,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-43",
+    "question": "Anda membuat formulir pendaftaran pelatihan daring. Seorang calon peserta tunanetra melaporkan bahwa beberapa kolom tidak terbaca oleh aplikasi pembaca layar, padahal tenggat pendaftaran masih tiga hari. Sikap Anda adalah... (TIK)",
+    "options": [
+      "Meminta pendamping peserta membantu meng is lagar pendaftaran dapat selesai sesual jadwal yang ditetapkan.",
+      "Menawarkan pengisian melalui telepon agar data peserta tetap tercatat sebelum tenggat pendaftaran berakhir.",
+      "Menambah waktu pendaftaran bagipeserta tersebut agarla dapat mencari cara pengisian yang sesual.",
+      "Memperbalkllabelkolomdanmengujlformullrdenganpembacalayarsebelummemlntapesertamencobakembali.",
+      "Menyediakan formulir alternatif yang dapat dl akses sambll meneruskan kendala kepada pengelola formulir utama."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi): Literasi & Etika AI — Pengawasan Manusia (Human-in-the-Loop) & Verifikasi Sumber.\n⚡ Rumus Cepat Skor 5: AI hanyalah alat bantu! Opsi Skor 5 WAJIB memeriksa/memverifikasi ulang seluruh keluaran AI terhadap sumber asli sebelum dipakai atau dikirim ke publik!\n✅ Urutan Bobot [D(5) > E(4) > B(3) > A(2) > C(1)] & Alasan: Opsi D (\"Memperbalkllabelkolomdanmengujlformullrdenganpembacalayarsebelummemlntapesertamencobakembali.\") meraih Skor 5. D mendapat skor 5 karena memperbaiki penyebab kendala pada formulir utama dan menguji hasilnya.",
+    "scores": {
+      "D": 5,
+      "E": 4,
+      "B": 3,
+      "A": 2,
+      "C": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q103",
+    "packageId": "paket-skd43",
+    "num": 103,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-43",
+    "question": "Anda mendata bantuan di posko yang koneksi intemetnya sering terputus. Beberapa petugas mencatat penerima secara terpisah sehingga nama yang sama berisiko masuk lebih dari sekali saat data di gabungkan. Sikap Anda adalah... (TIK)",
+    "options": [
+      "Menyeragamkan format pencatatan agar data lebih mudah di gabungkan.",
+      "Memeriksa kesamaan identitas penerima sebelum menggabungkan seluruh catatan.",
+      "Meng urutkan nama penerima untuk memudahkan pemeriksaan setelah penggabungan.",
+      "Menyepakati format luring denganldentitas unlksetlappenerlma.",
+      "Mengunggah catatan secara bergiliran saat koneksi internet tersedia."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi): Literasi & Etika AI — Pengawasan Manusia (Human-in-the-Loop) & Verifikasi Sumber.\n⚡ Rumus Cepat Skor 5: AI hanyalah alat bantu! Opsi Skor 5 WAJIB memeriksa/memverifikasi ulang seluruh keluaran AI terhadap sumber asli sebelum dipakai atau dikirim ke publik!\n✅ Urutan Bobot [D(5) > B(4) > A(3) > C(2) > E(1)] & Alasan: Opsi D (\"Menyepakati format luring denganldentitas unlksetlappenerlma.\") meraih Skor 5. D mendapat skor 5 karena format luring dengan identitas unik membantu petugas mencatat secara konsisten tanpa bergantung pada internet. Namun, kesamaan nama belum tentu menunjukkan orang yang sama, sedangkan perbedaan penulisan dapat menyamarkan pencatatan berulang.",
+    "scores": {
+      "D": 5,
+      "B": 4,
+      "A": 3,
+      "C": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q104",
+    "packageId": "paket-skd43",
+    "num": 104,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-43",
+    "question": "Anda mencoba aplikasi pemindai dokumen untuk pekerjaan kantor. Aplikasi meminta akses kamera, kontak, dan lokasi, padahal kebutuhan Anda adalah mengubah dokumen kertas menjadi berkas digital. Sikap Anda adalah.. (TIK)",
+    "options": [
+      "Memeriksa penjelasan penggunaan data sebelum menentukan apakah izin aplikasi sesual dengan kebutuhan pekerjaan.",
+      "Memberikan izin selama pemlndalan berlangsung lalu menonaktifkan nya kembali setelah dokumen selesai disimpan.",
+      "Membatasliizinsesualfungslpemindalandanmemllihaplikaslialnblla akses berlebihan diwajibkan.",
+      "Mengikuti pengaturan bawaan aplikasi agar fungsi pemindalan dapat digunakan dengan lebih lancar.",
+      "Mencari aplikasi sejenls dengan penilaian pengguna yang lebih baik untuk membandingkan kebutuhan izinnya."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi): Literasi & Etika AI — Pengawasan Manusia (Human-in-the-Loop) & Verifikasi Sumber.\n⚡ Rumus Cepat Skor 5: AI hanyalah alat bantu! Opsi Skor 5 WAJIB memeriksa/memverifikasi ulang seluruh keluaran AI terhadap sumber asli sebelum dipakai atau dikirim ke publik!\n✅ Urutan Bobot [C(5) > A(4) > E(3) > B(2) > D(1)] & Alasan: Opsi C (\"Membatasliizinsesualfungslpemindalandanmemllihaplikaslialnblla akses berlebihan diwajibkan.\") meraih Skor 5. C mendapat skor 5 karena menerapkan pembatasan izin berdasarkan kebutuhan dan menyediakan pilihan ketika akses berlebihan di paksa kan.",
+    "scores": {
+      "C": 5,
+      "A": 4,
+      "E": 3,
+      "B": 2,
+      "D": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q105",
+    "packageId": "paket-skd43",
+    "num": 105,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda memandu diskusi evaluasi MBG. Seorang peserta menyampaikan kritik tentang keterlambatan distribusi berdasarkan catatan sekolah, tetapi peserta lain menyebut nya radikal karena dianggap menentang program pemerintah. Sikap Anda adalah.. (Anti Radikalisme)",
+    "options": [
+      "Meluruskan pelabelan tersebut dan meng emballkan pembahasan pada bukti serta usulan perbaikan distribusi.",
+      "Meminta kedua peserta memblcarakan perselislhannya setelah forum agar agenda evaluasi tetap berjalan.",
+      "Mengganti pembicara sementara agarpeserta dapat menenangkan diri sebelum diskusi kembali dilanjutkan.",
+      "Membatasl pembahasan pada capalanprogram agar pertemuan tetap menghasilkan suasana yang mendukung.",
+      "Meminta peserta menanggaplisi kritik secara santun dan menghindari penilaian terhadap prilbadi pembicara."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme): Anti-Radikalisme — Menangkal Intoleransi, Prasangka, Hoaks & Ujaran Kebencian.\n⚡ Rumus Cepat Skor 5: Rumus Emas Skor 5 Anti-Radikalisme: (1) JANGAN diam membiarkan & JANGAN menyebar ulang; (2) Tolak tegas namun tenang berbasis bukti/data/sumber resmi; (3) Edukasi santun & laporkan ke kanal/admin berwenang!\n✅ Urutan Bobot [A(5) > E(4) > B(3) > C(2) > D(1)] & Alasan: Opsi A (\"Meluruskan pelabelan tersebut dan meng emballkan pembahasan pada bukti serta usulan perbaikan distribusi.\") meraih Skor 5. A mendapat skor 5 karena memperbaiki pelabelan yang keliru sekaligus menjaga evaluasi berbasis bukti.",
+    "scores": {
+      "A": 5,
+      "E": 4,
+      "B": 3,
+      "C": 2,
+      "D": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q106",
+    "packageId": "paket-skd43",
+    "num": 106,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda berada dalam grup warga terdampak kebakaran hutan dan lahan. Beberapa anggota menyusun rencana menyerang rumah orang yang mereka tuduh sebagai pelaku pada malamitu. Identitas pelaku belum di pastikan. Sikap Anda adalah.. (Anti Radikalisme)",
+    "options": [
+      "Menghubungi pengusul aksl secara pribadi untuk membujuknya membatalkan rencana penyerangan tersebut.",
+      "Membatasi penyebaran pesan ajakan di grup tanpa memastikan rencana penyerangan dibatalkan.",
+      "Menyampaikan bukti rencana kepada aparat agar ancaman dapat segera dl cegah melalui penanganan berwenang.",
+      "Meneruskan rencana kepada ketua lingkungan agar segera meng upaya kan pencegahan bersama pihak berwenang.",
+      "Mengusulkan rapat warga keesokan harinya untuk membahas tuduhan dan menentukan langkah bersama."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme): Anti-Radikalisme — Menangkal Intoleransi, Prasangka, Hoaks & Ujaran Kebencian.\n⚡ Rumus Cepat Skor 5: Rumus Emas Skor 5 Anti-Radikalisme: (1) JANGAN diam membiarkan & JANGAN menyebar ulang; (2) Tolak tegas namun tenang berbasis bukti/data/sumber resmi; (3) Edukasi santun & laporkan ke kanal/admin berwenang!\n✅ Urutan Bobot [C(5) > D(4) > A(3) > B(2) > E(1)] & Alasan: Opsi C (\"Menyampaikan bukti rencana kepada aparat agar ancaman dapat segera dl cegah melalui penanganan berwenang.\") meraih Skor 5. C mendapat skor 5 karena langsung menyampaikan informasi kepada pihak yang dapat melakukan pencegahan.",
+    "scores": {
+      "C": 5,
+      "D": 4,
+      "A": 3,
+      "B": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q107",
+    "packageId": "paket-skd43",
+    "num": 107,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-43",
+    "question": "Dalam pertemuan pemulihan pascakebakaran hutan, seorang warga menyalahkan suku pendatang dan mengusulkan pembatasan kegiatan mereka. Anda mengetahui dugaan pembakaran masih diperiksa berdasarkan lokasi dan bukti lapangan. Sikap Anda adalah (Anti Radikalisme)",
+    "options": [
+      "Meminta perwakilan pendatang menjelaskan kegiatan anggotanya agar kecurigaan warga dapat segera berkurang.",
+      "Mengingatkan bahwa dugaan pembakaran masih diperiksa dan warga perlu menunggu hasilnya sebelum menyimpulkan.",
+      "Mengusulkan pembahasan pemulihan lingkungan didahulukan agar pertemuan tidak berkembang menjadi perselisihan antarkelompok.",
+      "Menegaskan bahwa pertanggungjawaban mengikuti bukti perbuatan dan menolak pembatasan berdasarkan identitas suku.",
+      "Menyarankan kegiatan pendatang dikurangi sementara agar hubungan dengan warga setempat kembali lebih tenang."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme): Anti-Radikalisme — Menangkal Intoleransi, Prasangka, Hoaks & Ujaran Kebencian.\n⚡ Rumus Cepat Skor 5: Rumus Emas Skor 5 Anti-Radikalisme: (1) JANGAN diam membiarkan & JANGAN menyebar ulang; (2) Tolak tegas namun tenang berbasis bukti/data/sumber resmi; (3) Edukasi santun & laporkan ke kanal/admin berwenang!\n✅ Urutan Bobot [D(5) > B(4) > C(3) > A(2) > E(1)] & Alasan: Opsi D (\"Menegaskan bahwa pertanggungjawaban mengikuti bukti perbuatan dan menolak pembatasan berdasarkan identitas suku.\") meraih Skor 5. D mendapat skor 5 karena menempatkan bukti perbuatan sebagai dasar pertanggungjawaban sekaligus menolak pembatasan diskriminatif.",
+    "scores": {
+      "D": 5,
+      "B": 4,
+      "C": 3,
+      "A": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q108",
+    "packageId": "paket-skd43",
+    "num": 108,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda mendampingi kegiatan remaja. Seorang peserta berusia 16 tahun menunjukkan pesan dari teman gim yang mengajaknya ke grup tertutup untuk mendukung kekerasan terhadap kelompok berbeda.la belum bergabung dan meminta saran. Sikap Anda adalah... (Anti Radikalisme)",
+    "options": [
+      "Mendampinginya melaporkan akun pengajak dan melibatkan orang tua untuk mendukung perlindungan berikutnya.",
+      "Menyarankan ia meninggalkan komunitas gim tersebut agar dapat mencari lingkungan ber ma ln yang lebih sehat.",
+      "Mengajaknya menolak undangan dan melaporkan akun pengajak melalui faslitas pengaduan pada platform.",
+      "Memintanya membatasl percakapan pada permainan agar hubungan pertemanan tetap berada dalamkegiatan positif.",
+      "Menyarankan ia mengamati percakapan berikutnya agar maksud ajakan tersebut dapat diketahui lebih jelas."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme): Anti-Radikalisme — Menangkal Intoleransi, Prasangka, Hoaks & Ujaran Kebencian.\n⚡ Rumus Cepat Skor 5: Rumus Emas Skor 5 Anti-Radikalisme: (1) JANGAN diam membiarkan & JANGAN menyebar ulang; (2) Tolak tegas namun tenang berbasis bukti/data/sumber resmi; (3) Edukasi santun & laporkan ke kanal/admin berwenang!\n✅ Urutan Bobot [C(5) > A(4) > B(3) > D(2) > E(1)] & Alasan: Opsi C (\"Mengajaknya menolak undangan dan melaporkan akun pengajak melalui faslitas pengaduan pada platform.\") meraih Skor 5. C mendapat skor 5 karena memberikan arahan langsung untuk menolak undangan dan melaporkan akun melalui fasilitas pengaduan platform.",
+    "scores": {
+      "C": 5,
+      "A": 4,
+      "B": 3,
+      "D": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q109",
+    "packageId": "paket-skd43",
+    "num": 109,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda menjadi bendahara penggalangan dana kemanusiaan. Dalam rapat, seorang pengurus mengusulkan sebagian dana dialihkan kepada kelompok yang terang-terangan membenarkan serangan terhadap warga sipil la menyebut nya bentuk solidaritas. Sikap Anda adalah... (Anti Radikalisme)",
+    "options": [
+      "Meminta pengurus menyepakati keputusan bersama agar penggunaan dana mencerminkan kehendak anggota organisasi.",
+      "Mengusulkan dana disimpan sementara sampal perbedaan pandangan antar pengurus dapat diselesaikan secara kekeluargaan.",
+      "Menolakpengallhandanmengusulkanpenyaluranmelalullembagaterverihkaslsesualtujuanbantuanyangdiumumkan.",
+      "Menolak pengalhan dan meminta rapat mempertahankan penggunaan dana untuk kebutuhan kemanusiaan penerima bantuan.",
+      "Memisahkan dana pendukung usulan agar penyaluran nya dapat dilakukan sesual pilihan masing-masing penyumbang."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme): Anti-Radikalisme — Menangkal Intoleransi, Prasangka, Hoaks & Ujaran Kebencian.\n⚡ Rumus Cepat Skor 5: Rumus Emas Skor 5 Anti-Radikalisme: (1) JANGAN diam membiarkan & JANGAN menyebar ulang; (2) Tolak tegas namun tenang berbasis bukti/data/sumber resmi; (3) Edukasi santun & laporkan ke kanal/admin berwenang!\n✅ Urutan Bobot [C(5) > D(4) > B(3) > A(2) > E(1)] & Alasan: Opsi C (\"Menolakpengallhandanmengusulkanpenyaluranmelalullembagaterverihkaslsesualtujuanbantuanyangdiumumkan.\") meraih Skor 5. C mendapat skor 5 karena menolak pengalihan sekaligus mengarahkan dana melalui penerima penyaluran yang dapat diperiksa.",
+    "scores": {
+      "C": 5,
+      "D": 4,
+      "B": 3,
+      "A": 2,
+      "E": 1
+    }
+  },
+  {
+    "id": "cpns-skd43-q110",
+    "packageId": "paket-skd43",
+    "num": 110,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-43",
+    "question": "Anda menjadi pembina kelompok pelajar. Seorang anggota mulai memuji pelaku penyerangan dalam konten kisah kriminal dan menyebut kekerasan pantas dilakukan kepada kelompok yang dibencinya. Belum ada ancaman konkret yang ia sampaikan. Sikap Anda adalah (Anti Radikalisme)",
+    "options": [
+      "Memintanya berhenti membagikan konten tersebut agar anggota laln tidak mengikuti pandangan serupa.",
+      "Mengalihkannya menjadi penanggung jawab kegiatan positif agar perhatian terhadap konten kekerasan berkurang.",
+      "Membahas pernyataan nya dalam pertemuan kelompok agarla memperoleh tanggapan dari teman-temanseuslanya.",
+      "Mengajaknya berdialog secara pribadi mengenal korban kekerasan dan alasan pandangannya mulai berubah.",
+      "Mengajaknya berdialog secara pribadi dan mengoordinasikan pendampingan dengan guru konseling sesual kebutuhannya."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme): Anti-Radikalisme — Menangkal Intoleransi, Prasangka, Hoaks & Ujaran Kebencian.\n⚡ Rumus Cepat Skor 5: Rumus Emas Skor 5 Anti-Radikalisme: (1) JANGAN diam membiarkan & JANGAN menyebar ulang; (2) Tolak tegas namun tenang berbasis bukti/data/sumber resmi; (3) Edukasi santun & laporkan ke kanal/admin berwenang!\n✅ Urutan Bobot [E(5) > D(4) > A(3) > B(2) > C(1)] & Alasan: Opsi E (\"Mengajaknya berdialog secara pribadi dan mengoordinasikan pendampingan dengan guru konseling sesual kebutuhannya.\") meraih Skor 5. E mendapat skor 5 karena membuka komunikasi pribadi dan menyediakan tindak lanjut melalui pihak yang mampu mendampingi.",
+    "scores": {
+      "E": 5,
+      "D": 4,
+      "A": 3,
+      "B": 2,
+      "C": 1
     }
   }
 ];

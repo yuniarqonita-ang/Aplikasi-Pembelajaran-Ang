@@ -29,7 +29,7 @@ window.formatMathFractions = function(text) {
 };
 
 // ===================================================================
-// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v33.0)
+// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v34.0)
 // ===================================================================
 window.forceAppUpdate = async function() {
   if (window.sfx && typeof window.sfx.playSuccess === "function") {
@@ -69,14 +69,14 @@ window.forceAppUpdate = async function() {
       const regs = await navigator.serviceWorker.getRegistrations();
       await Promise.all(regs.map(r => r.unregister()));
     }
-    localStorage.setItem('kodi_app_cache_version', 'v33.0');
+    localStorage.setItem('kodi_app_cache_version', 'v34.0');
     sessionStorage.clear();
   } catch (err) {
     console.warn("Purge cache warning:", err);
   }
 
   setTimeout(() => {
-    window.location.href = window.location.pathname + '?v=20261203-v33.0&t=' + Date.now();
+    window.location.href = window.location.pathname + '?v=20261203-v34.0&t=' + Date.now();
   }, 900);
 };
 
@@ -6138,16 +6138,16 @@ window.addEventListener("DOMContentLoaded", () => {
     if (typeof window.renderPdfStudio === "function") window.renderPdfStudio();
   }, 100);
 
-  // Auto-purge old caches if version is not v33.0
+  // Auto-purge old caches if version is not v34.0
   const lastVer = localStorage.getItem('kodi_app_cache_version');
-  if (lastVer !== 'v33.0') {
-    localStorage.setItem('kodi_app_cache_version', 'v33.0');
+  if (lastVer !== 'v34.0') {
+    localStorage.setItem('kodi_app_cache_version', 'v34.0');
     if ('caches' in window) {
       caches.keys().then(keys => {
-        const oldKeys = keys.filter(k => k !== 'kodi-it-academy-v33.0');
+        const oldKeys = keys.filter(k => k !== 'kodi-it-academy-v34.0');
         if (oldKeys.length > 0) {
           Promise.all(oldKeys.map(k => caches.delete(k))).then(() => {
-            console.log('Old caches purged automatically on startup for v33.0!');
+            console.log('Old caches purged automatically on startup for v34.0!');
           });
         }
       });
@@ -9179,6 +9179,9 @@ function renderAdminPanelPage() {
         <button type="button" onclick="setAdminSubTab('files')" style="padding: 10px 16px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; border: ${activeSub === 'files' ? '2px solid #f59e0b' : '1px solid rgba(255,255,255,0.15)'}; background: ${activeSub === 'files' ? 'linear-gradient(135deg, #d97706, #f59e0b)' : 'rgba(15, 23, 42, 0.8)'}; color: #fff;">
           📦 4. Pusat Semua File (.xlsx / .docx) & Backup
         </button>
+        <button type="button" onclick="setAdminSubTab('firebase_vip')" style="padding: 10px 16px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; border: ${activeSub === 'firebase_vip' ? '2px solid #fbbf24' : '1px solid rgba(251,191,36,0.4)'}; background: ${activeSub === 'firebase_vip' ? 'linear-gradient(135deg, #ea580c, #f59e0b)' : 'rgba(15, 23, 42, 0.85)'}; color: #fff;">
+          🔥 5. Pengguna, Voucher VIP &amp; Firebase Gratis
+        </button>
       </div>
     </div>
 
@@ -9589,6 +9592,13 @@ function renderAdminPanelPage() {
           </a>
         </div>
       </div>
+    ` : ''}
+
+    <!-- =====================================================================
+         SUB-TAB 5: LAPORAN PENGGUNA, VOUCHER VIP & SETUP FIREBASE GRATIS
+         ===================================================================== -->
+    ${activeSub === 'firebase_vip' ? `
+      ${typeof window.renderFirebaseAdminTab === 'function' ? window.renderFirebaseAdminTab() : '<div style="padding:20px;color:#fbbf24;">Modul Firebase &amp; Voucher VIP sedang dimuat...</div>'}
     ` : ''}
   `;
 }

@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Ganti email di bawah ini sesuai email Google Admin utama Anda!
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.email in ['yuniarqonita@gmail.com']
+      );
+    }
+
+    // 1. Data Profil & Riwayat Privat Setiap Pengguna (100% terisolasi per akun!)
+    match /users/{userId} {
+      // Hanya pemilik akun atau Admin yang boleh membaca
+      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
+
+      // Pemilik akun boleh membuat profil awalnya (plan awal wajib 'free' kecuali admin)
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && (request.resource.data.plan == 'free' || isAdmin());
+
+      // Pemilik akun boleh update riwayat/mastery miliknya sendiri,
+      // atau upgrade ke 'vip' HANYA jika menyertakan voucherUsed yang valid;
+      // Admin boleh ubah status plan user mana pun secara langsung!
+      allow update: if isAdmin() || (
+        request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.plan != 'admin'
+        && (
+          request.resource.data.plan == resource.data.plan
+          || (
+            request.resource.data.plan == 'vip'
+            && request.resource.data.voucherUsed is string
+            && exists(/databases/$(database)/documents/vouchers/$(request.resource.data.voucherUsed))
+            && get(/databases/$(database)/documents/vouchers/$(request.resource.data.voucherUsed)).data.active == true
+          )
+        )
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // 2. Koleksi Kode Voucher VIP
+    match /vouchers/{code} {
+      // User yang sudah login boleh mengecek satu kode voucher saat menukarkannya
+      allow get: if request.auth != null;
+      // Hanya Admin yang boleh melihat seluruh daftar voucher & membuat/menghapus voucher
+      allow list, create, delete: if isAdmin();
+      // User yang login boleh menaikkan usedCount tepat +1 saat menukarkan voucher aktif
+      allow update: if isAdmin() || (
+        request.auth != null
+        && resource.data.active == true
+        && resource.data.usedCount < resource.data.maxUses
+        && request.resource.data.usedCount == resource.data.usedCount + 1
+        && request.resource.data.code == resource.data.code
+        && request.resource.data.maxUses == resource.data.maxUses
+        && request.resource.data.active == resource.data.active
+      );
+    }
+
+    // 3. Pengaturan Global Aplikasi (Harga, WA, Mode Gerbang VIP)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -129,28 +129,67 @@
     adaptiveSize: 15
   };
 
-  // Load saved history, seen question IDs, & cumulative mastery
-  try {
-    const savedHist = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
-    if (Array.isArray(savedHist)) cpnsState.history = savedHist;
-    const savedSeen = JSON.parse(localStorage.getItem(STORAGE_SEEN_KEY) || "[]");
-    if (Array.isArray(savedSeen)) cpnsState.seenIds = savedSeen;
-    const savedMastery = JSON.parse(localStorage.getItem(STORAGE_MASTERY_KEY) || "{}");
-    if (savedMastery && typeof savedMastery === "object" && !Array.isArray(savedMastery)) {
-      cpnsState.mastery = savedMastery;
-    }
-    if (!CPNS_FORMASI_RULES[cpnsState.formasiKey]) cpnsState.formasiKey = "umum";
-  } catch (e) {
-    console.warn("CPNS storage load warning:", e);
+  function getScopedStorageKey(baseKey) {
+    const pref = (typeof window.kodiGetUserStoragePrefix === "function") ? window.kodiGetUserStoragePrefix() : "";
+    return pref ? `${pref}${baseKey}` : baseKey;
   }
+
+  function loadScopedCpnsData(cloudData) {
+    try {
+      if (cloudData && typeof cloudData === "object") {
+        const hasCloudHist = Array.isArray(cloudData.history) && cloudData.history.length > 0;
+        const hasCloudMastery = cloudData.mastery && typeof cloudData.mastery === "object" && Object.keys(cloudData.mastery).length > 0;
+        const hasCloudSeen = Array.isArray(cloudData.seenIds) && cloudData.seenIds.length > 0;
+
+        const localHist = JSON.parse(localStorage.getItem(getScopedStorageKey(STORAGE_HISTORY_KEY)) || "[]");
+        const localSeen = JSON.parse(localStorage.getItem(getScopedStorageKey(STORAGE_SEEN_KEY)) || "[]");
+        const localMastery = JSON.parse(localStorage.getItem(getScopedStorageKey(STORAGE_MASTERY_KEY)) || "{}");
+
+        cpnsState.history = hasCloudHist ? cloudData.history : (Array.isArray(localHist) ? localHist : []);
+        cpnsState.seenIds = hasCloudSeen ? cloudData.seenIds : (Array.isArray(localSeen) ? localSeen : []);
+        cpnsState.mastery = hasCloudMastery ? cloudData.mastery : ((localMastery && typeof localMastery === "object" && !Array.isArray(localMastery)) ? localMastery : {});
+      } else {
+        const savedHist = JSON.parse(localStorage.getItem(getScopedStorageKey(STORAGE_HISTORY_KEY)) || "[]");
+        cpnsState.history = Array.isArray(savedHist) ? savedHist : [];
+        const savedSeen = JSON.parse(localStorage.getItem(getScopedStorageKey(STORAGE_SEEN_KEY)) || "[]");
+        cpnsState.seenIds = Array.isArray(savedSeen) ? savedSeen : [];
+        const savedMastery = JSON.parse(localStorage.getItem(getScopedStorageKey(STORAGE_MASTERY_KEY)) || "{}");
+        cpnsState.mastery = (savedMastery && typeof savedMastery === "object" && !Array.isArray(savedMastery)) ? savedMastery : {};
+      }
+      if (!CPNS_FORMASI_RULES[cpnsState.formasiKey]) cpnsState.formasiKey = "umum";
+    } catch (e) {
+      console.warn("CPNS storage load warning:", e);
+    }
+  }
+
+  // Load initial saved history, seen question IDs, & cumulative mastery
+  loadScopedCpnsData(null);
+
+  // Called by firebase_auth_vip.js whenever user logs in, switches account, or logs out!
+  window.cpnsReloadUserScope = function(cloudData) {
+    cpnsState.lastResult = null;
+    if (cpnsState.view === "result") cpnsState.view = "hub";
+    loadScopedCpnsData(cloudData || null);
+    if (typeof window.renderCpnsStudio === "function") window.renderCpnsStudio();
+  };
 
   function saveCpnsStorage() {
     try {
-      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(cpnsState.history.slice(-25)));
-      localStorage.setItem(STORAGE_SEEN_KEY, JSON.stringify(cpnsState.seenIds.slice(-700)));
-      localStorage.setItem(STORAGE_MASTERY_KEY, JSON.stringify(cpnsState.mastery || {}));
+      const histSlice = cpnsState.history.slice(-25);
+      const seenSlice = cpnsState.seenIds.slice(-700);
+      const masteryObj = cpnsState.mastery || {};
+      localStorage.setItem(getScopedStorageKey(STORAGE_HISTORY_KEY), JSON.stringify(histSlice));
+      localStorage.setItem(getScopedStorageKey(STORAGE_SEEN_KEY), JSON.stringify(seenSlice));
+      localStorage.setItem(getScopedStorageKey(STORAGE_MASTERY_KEY), JSON.stringify(masteryObj));
       localStorage.setItem(STORAGE_FONT_KEY, cpnsState.fontStyle);
       localStorage.setItem(STORAGE_FORMASI_KEY, cpnsState.formasiKey);
+      if (typeof window.kodiSyncCpnsProgress === "function") {
+        window.kodiSyncCpnsProgress({
+          history: histSlice,
+          mastery: masteryObj,
+          seenIds: seenSlice
+        });
+      }
     } catch (e) {
       console.warn("CPNS storage save warning:", e);
     }
@@ -846,6 +885,10 @@
 
   window.cpnsStartPackage = function(packageId, mode) {
     if (window.sfx) sfx.playClick();
+    if (typeof window.kodiCanAccessPackage === "function" && !window.kodiCanAccessPackage(packageId)) {
+      if (typeof window.openKodiAuthModal === "function") window.openKodiAuthModal("voucher");
+      return;
+    }
     const bank = window.CPNS_QUESTION_BANK || [];
     const pkg = (window.CPNS_PACKAGES || []).find(p => p.id === packageId);
     if (!pkg) return;
@@ -2228,7 +2271,13 @@
     const miniMin = Math.round(28 * formasi.scaleFactor);
     const activeHub = cpnsState.hubTab || "tryout";
 
+    const hasVip = typeof window.kodiHasVipAccess === "function" ? window.kodiHasVipAccess() : true;
+    const totalNotesCount = Object.keys(window.CPNS_STUDY_MATERIALS || {}).length;
+
     return `
+      <!-- AKUN PRIVAT & KODE VOUCHER VIP BAR -->
+      ${typeof window.renderCpnsAccountBar === "function" ? window.renderCpnsAccountBar() : ""}
+
       <!-- COMPACT APP-STYLE CPNS HEADER STRIP -->
       <div class="cpns-app-top-card">
         <div class="cpns-app-top-row">
@@ -2274,9 +2323,15 @@
           <span>🧠 TIU: <strong>${formasi.pgTIU > 0 ? `PG ≥ ${formasi.pgTIU}` : "Kompetitif"}</strong></span>
           <span>🤝 TKP: <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 166" : "Maks 225"}</strong></span>
           <span>⏱️ Durasi: <strong>${formasi.durationFullMin} Menit</strong></span>
-          <a class="cpns-sn-pdf-pill" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
-            📥 PDF Ringkasan (${Object.keys(window.CPNS_STUDY_MATERIALS || {}).length} Hal)
-          </a>
+          ${hasVip ? `
+            <a class="cpns-sn-pdf-pill" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
+              📥 PDF Ringkasan (${totalNotesCount} Hal)
+            </a>
+          ` : `
+            <button type="button" class="cpns-sn-pdf-pill vip-lock" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
+              🔒 PDF Ringkasan ${totalNotesCount} Hal (VIP)
+            </button>
+          `}
           <button type="button" class="cpns-mini-link-btn" onclick="cpnsSetHubTab('formasi')">Ganti Formasi ▸</button>
         </div>
 
@@ -2284,12 +2339,20 @@
           ${packages.map(pkg => {
             const isFull110 = pkg.id !== "paket-jadasn";
             const fullDur = isFull110 ? formasi.durationFullMin : Math.round(25 * formasi.scaleFactor);
+            const canOpen = typeof window.kodiCanAccessPackage === "function" ? window.kodiCanAccessPackage(pkg.id) : true;
+            const isFreePkg = ["paket-28", "paket-jadasn"].includes(pkg.id);
+            const accessBadge = canOpen
+              ? (isFreePkg ? `<span class="cpns-access-tag free">🆓 GRATIS</span>` : `<span class="cpns-access-tag vip-open">👑 VIP TERBUKA</span>`)
+              : `<span class="cpns-access-tag vip-locked">🔒 KHUSUS VIP</span>`;
             return `
-              <div class="cpns-package-card">
-                <div class="cpns-pkg-head" style="background: ${pkg.color};">
-                  <div class="cpns-pkg-icon">${pkg.icon}</div>
+              <div class="cpns-package-card ${canOpen ? '' : 'is-vip-locked'}">
+                <div class="cpns-pkg-head" style="background: ${pkg.color || 'linear-gradient(135deg, #2563eb, #7c3aed)'};">
+                  <div class="cpns-pkg-icon">${pkg.icon || '🏛️'}</div>
                   <div class="cpns-pkg-meta">
-                    <span class="cpns-pkg-badge">${pkg.badge}</span>
+                    <div class="cpns-pkg-badge-row">
+                      <span class="cpns-pkg-badge">${pkg.badge}</span>
+                      ${accessBadge}
+                    </div>
                     <h4>${escapeHtml(pkg.title)}</h4>
                     <p>${escapeHtml(pkg.subtitle)}</p>
                   </div>
@@ -2301,36 +2364,45 @@
                     <span>🔒 Tanpa Kunci</span>
                   </div>
 
-                  <div class="cpns-pkg-primary-btns">
-                    <button type="button" class="cpns-btn-start full" onclick="cpnsStartPackage('${pkg.id}', 'full')">
-                      🏛️ ${isFull110 ? `Full CAT (110 Soal • ${fullDur}m)` : `Mulai Tryout (25 Soal • ${fullDur}m)`}
-                    </button>
-                    ${isFull110 ? `
-                      <button type="button" class="cpns-btn-start mini" onclick="cpnsStartPackage('${pkg.id}', 'mini')">
-                        ⚡ Mini (30 Soal • ${miniMin}m)
+                  ${canOpen ? `
+                    <div class="cpns-pkg-primary-btns">
+                      <button type="button" class="cpns-btn-start full" onclick="cpnsStartPackage('${pkg.id}', 'full')">
+                        🏛️ ${isFull110 ? `Full CAT (110 Soal • ${fullDur}m)` : `Mulai Tryout (25 Soal • ${fullDur}m)`}
                       </button>
-                    ` : ""}
-                  </div>
-
-                  ${isFull110 ? `
-                    <div class="cpns-subtest-quick-row">
-                      <span class="sub-quick-label">Per subtes:</span>
-                      <button type="button" class="cpns-sub-pill twk" onclick="cpnsStartPackage('${pkg.id}', 'TWK')">🇮🇩 TWK (30)</button>
-                      <button type="button" class="cpns-sub-pill tiu" onclick="cpnsStartPackage('${pkg.id}', 'TIU')">🧠 TIU (35)</button>
-                      <button type="button" class="cpns-sub-pill tkp" onclick="cpnsStartPackage('${pkg.id}', 'TKP')">🤝 TKP (45)</button>
+                      ${isFull110 ? `
+                        <button type="button" class="cpns-btn-start mini" onclick="cpnsStartPackage('${pkg.id}', 'mini')">
+                          ⚡ Mini (30 Soal • ${miniMin}m)
+                        </button>
+                      ` : ""}
                     </div>
-                  ` : ""}
 
-                  ${pkg.pdfFile ? `
-                    <a class="cpns-pdf-dl-btn" href="${escapeHtml(pkg.pdfFile)}" download>
-                      <span class="cpns-pdf-dl-ico">📥</span>
-                      <span class="cpns-pdf-dl-txt">
-                        <strong>Download PDF Paket Ini</strong>
-                        <small>Soal &amp; Pilihan A–E dulu ➔ Pembahasan Lengkap di Belakang</small>
-                      </span>
-                      <span class="cpns-pdf-dl-tag">PDF</span>
-                    </a>
-                  ` : ""}
+                    ${isFull110 ? `
+                      <div class="cpns-subtest-quick-row">
+                        <span class="sub-quick-label">Per subtes:</span>
+                        <button type="button" class="cpns-sub-pill twk" onclick="cpnsStartPackage('${pkg.id}', 'TWK')">🇮🇩 TWK (30)</button>
+                        <button type="button" class="cpns-sub-pill tiu" onclick="cpnsStartPackage('${pkg.id}', 'TIU')">🧠 TIU (35)</button>
+                        <button type="button" class="cpns-sub-pill tkp" onclick="cpnsStartPackage('${pkg.id}', 'TKP')">🤝 TKP (45)</button>
+                      </div>
+                    ` : ""}
+
+                    ${pkg.pdfFile ? `
+                      <a class="cpns-pdf-dl-btn" href="${escapeHtml(pkg.pdfFile)}" download>
+                        <span class="cpns-pdf-dl-ico">📥</span>
+                        <span class="cpns-pdf-dl-txt">
+                          <strong>Download PDF Paket Ini</strong>
+                          <small>Soal &amp; Pilihan A–E dulu ➔ Pembahasan Lengkap di Belakang</small>
+                        </span>
+                        <span class="cpns-pdf-dl-tag">PDF</span>
+                      </a>
+                    ` : ""}
+                  ` : `
+                    <div class="cpns-vip-lock-box">
+                      <p>👑 Paket 110 Soal CAT + PDF Pembahasan Rumus Cepat ini khusus akun <strong>VIP</strong>. Punya kode voucher dari teman/admin? Buka gratis sekarang!</p>
+                      <button type="button" class="cpns-btn-unlock-vip" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
+                        🎟️ Masukkan Kode Voucher VIP untuk Membuka
+                      </button>
+                    </div>
+                  `}
                 </div>
               </div>
             `;
@@ -2875,9 +2947,15 @@
         <!-- SUB-HALAMAN 2: SMART NOTES PAGE-FLIPPER (1 HALAMAN PER LAYAR — ZERO SCROLL PANJANG!) -->
         <div class="cpns-sn-pdf-banner">
           <span>📓 <strong>Smart Notes CPNS 2026/2027 Lengkap</strong> — siap dibaca offline &amp; dicetak!</span>
-          <a class="cpns-sn-pdf-btn" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
-            📥 Download 1 PDF Lengkap (${Object.keys(materials).length} Hal)
-          </a>
+          ${(typeof window.kodiHasVipAccess === "function" && !window.kodiHasVipAccess()) ? `
+            <button type="button" class="cpns-sn-pdf-btn vip-lock" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
+              🔒 Buka PDF Lengkap (${Object.keys(materials).length} Hal) dengan VIP
+            </button>
+          ` : `
+            <a class="cpns-sn-pdf-btn" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
+              📥 Download 1 PDF Lengkap (${Object.keys(materials).length} Hal)
+            </a>
+          `}
         </div>
         <div class="cpns-book-flipper-bar">
           <button type="button" class="cpns-nav-btn" onclick="cpnsSetResultNoteIdx(${noteIdx - 1})" ${noteIdx <= 0 ? 'disabled' : ''}>
@@ -3097,14 +3175,24 @@
     const cntTIU = allEntries.filter(([, m]) => m.subtest === "TIU").length;
     const cntTKP = allEntries.filter(([, m]) => m.subtest === "TKP").length;
 
+    const hasVip = typeof window.kodiHasVipAccess === "function" ? window.kodiHasVipAccess() : true;
+    const currentPageNum = currentEntry ? (currentEntry[1].pageNum || (curIdx + 1)) : 1;
+    const canReadCurrentNote = typeof window.kodiCanAccessSmartNote === "function" ? window.kodiCanAccessSmartNote(currentPageNum) : true;
+
     return `
       <div class="cpns-app-top-card">
         <div class="cpns-result-topbar" style="margin-bottom: 10px;">
           <button type="button" class="cpns-nav-btn" onclick="cpnsGoView('hub')">⬅️ Hub CPNS</button>
           <span class="cpns-hero-pill">📓 SMART NOTES CPNS 2027 (${entries.length} Hal)</span>
-          <a class="cpns-sn-pdf-btn" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
-            📥 Download 1 PDF Lengkap (${allEntries.length} Hal)
-          </a>
+          ${hasVip ? `
+            <a class="cpns-sn-pdf-btn" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
+              📥 Download 1 PDF Lengkap (${allEntries.length} Hal)
+            </a>
+          ` : `
+            <button type="button" class="cpns-sn-pdf-btn vip-lock" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
+              🔒 PDF Lengkap ${allEntries.length} Hal (VIP)
+            </button>
+          `}
           ${renderFontBar()}
         </div>
 
@@ -3137,9 +3225,11 @@
           </button>
           <div class="cpns-flipper-center">
             <select class="cpns-topic-jump-select" onchange="cpnsSetMaterialPage(Number(this.value))">
-              ${entries.map(([k, m], idx) => `
-                <option value="${idx}" ${idx === curIdx ? 'selected' : ''}>Hal. ${m.pageNum || (idx + 1)} • [${m.subtest}] ${escapeHtml(m.ribbonTitle || m.title)}</option>
-              `).join("")}
+              ${entries.map(([k, m], idx) => {
+                const pNum = m.pageNum || (idx + 1);
+                const lockedMark = (typeof window.kodiCanAccessSmartNote === "function" && !window.kodiCanAccessSmartNote(pNum)) ? "🔒 " : "";
+                return `<option value="${idx}" ${idx === curIdx ? 'selected' : ''}>${lockedMark}Hal. ${pNum} • [${m.subtest}] ${escapeHtml(m.ribbonTitle || m.title)}</option>`;
+              }).join("")}
             </select>
           </div>
           <button type="button" class="cpns-nav-btn primary" onclick="cpnsSetMaterialPage(${curIdx + 1})" ${curIdx >= entries.length - 1 ? 'disabled' : ''}>
@@ -3148,7 +3238,18 @@
         </div>
 
         <div class="sn-sheets-stack">
-          ${renderMaterialCard(currentEntry[0], currentEntry[1], null)}
+          ${canReadCurrentNote ? renderMaterialCard(currentEntry[0], currentEntry[1], null) : `
+            <div class="cpns-surface-card cpns-note-vip-wall">
+              <div style="font-size: 3rem; margin-bottom: 8px;">👑🔒</div>
+              <h3 class="cpns-surface-title">Smart Notes Hal. ${currentPageNum}: ${escapeHtml(currentEntry[1].ribbonTitle || currentEntry[1].title)}</h3>
+              <p class="cpns-surface-sub" style="max-width: 520px; margin: 8px auto 16px;">
+                Halaman 1–10 terbuka <strong>GRATIS</strong> untuk semua pengunjung. Untuk membuka seluruh <strong>${allEntries.length} Halaman Smart Notes</strong> beserta PDF siap cetak, aktifkan <strong>Kode Voucher VIP</strong> di akunmu!
+              </p>
+              <button type="button" class="cpns-btn-unlock-vip" style="max-width: 340px; margin: 0 auto;" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
+                🎟️ Tukar Kode Voucher VIP Sekarang ▶
+              </button>
+            </div>
+          `}
         </div>
       ` : `<div class="cpns-empty-review">Tidak ada halaman Smart Notes yang cocok dengan pencarianmu.</div>`}
     `;
