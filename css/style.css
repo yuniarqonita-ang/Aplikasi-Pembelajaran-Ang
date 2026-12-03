@@ -14828,7 +14828,10 @@ body.light-theme .cpns-score-hero .cms-pill.true { border-color: #0284c7 !import
   border: 1.5px solid #fb923c;
   background: rgba(234, 88, 12, 0.25);
   color: #ffedd5;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+  line-height: 1.3;
 }
 .rev-honesty-btn.active {
   background: #047857;
@@ -15118,6 +15121,118 @@ body.light-theme .cpns-zone-empty-muted {
   .cpns-cat-table tbody td {
     padding: 7px 9px;
   }
+}
+
+/* =====================================================================
+   v33.0 STRUCTURED 3-PART EXPLANATION BLOCKS (HIGH CONTRAST DARK & LIGHT!)
+   ===================================================================== */
+.rev-exp-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #fde68a;
+  letter-spacing: 0.2px;
+}
+.exp-structured {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.exp-block {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border-left: 4px solid #6366f1;
+  background: rgba(15, 23, 42, 0.62);
+  line-height: 1.5;
+}
+.exp-block-head {
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-bottom: 3px;
+  letter-spacing: 0.15px;
+}
+.exp-block-body {
+  font-size: 0.88rem;
+  color: #f1f5f9;
+}
+.exp-block-concept {
+  border-left-color: #38bdf8;
+  background: rgba(12, 74, 110, 0.36);
+}
+.exp-block-concept .exp-block-head { color: #7dd3fc; }
+
+.exp-block-formula {
+  border-left-color: #f59e0b;
+  background: rgba(120, 53, 15, 0.42);
+}
+.exp-block-formula .exp-block-head { color: #fde047; }
+
+.exp-block-apply {
+  border-left-color: #10b981;
+  background: rgba(6, 78, 59, 0.42);
+}
+.exp-block-apply .exp-block-head { color: #6ee7b7; }
+
+.exp-block-note {
+  border-left-color: #a78bfa;
+  background: rgba(76, 29, 149, 0.35);
+}
+.exp-block-note .exp-block-head { color: #ddd6fe; }
+
+/* Crisp Light Mode Overrides for Structured Explanations */
+body.light-theme .rev-exp-title {
+  color: #1e3a8a !important;
+}
+body.light-theme .exp-block {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left-width: 4px !important;
+}
+body.light-theme .exp-block-body {
+  color: #0f172a !important;
+}
+body.light-theme .exp-block-concept {
+  background: #f0f9ff !important;
+  border-color: #bae6fd !important;
+  border-left-color: #0284c7 !important;
+}
+body.light-theme .exp-block-concept .exp-block-head { color: #0369a1 !important; }
+
+body.light-theme .exp-block-formula {
+  background: #fffbeb !important;
+  border-color: #fde68a !important;
+  border-left-color: #d97706 !important;
+}
+body.light-theme .exp-block-formula .exp-block-head { color: #92400e !important; }
+
+body.light-theme .exp-block-apply {
+  background: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+  border-left-color: #059669 !important;
+}
+body.light-theme .exp-block-apply .exp-block-head { color: #065f46 !important; }
+
+body.light-theme .exp-block-note {
+  background: #f5f3ff !important;
+  border-color: #ddd6fe !important;
+  border-left-color: #7c3aed !important;
+}
+body.light-theme .exp-block-note .exp-block-head { color: #5b21b6 !important; }
+
+.exp-math-chip {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.85em;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(251, 191, 36, 0.22);
+  color: #fef08a;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+body.light-theme .exp-math-chip {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #f59e0b !important;
 }
 
 

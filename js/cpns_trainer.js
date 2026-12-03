@@ -197,6 +197,36 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatInlineRich(escaped) {
+    return escaped
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code class="exp-math-chip">$1</code>');
+  }
+
+  function formatExplanationHtml(raw) {
+    const txt = String(raw || "").trim();
+    if (!txt) return "";
+    const lines = txt.split(/\n+/).map(l => l.trim()).filter(Boolean);
+    const hasStructured = lines.length > 1 || /^(🎯|⚡|✅|📌|🏆)/.test(lines[0] || "");
+    if (!hasStructured) {
+      return `<div class="exp-plain">${formatInlineRich(escapeHtml(txt))}</div>`;
+    }
+    return `<div class="exp-structured">${lines.map(line => {
+      let cls = "exp-block-info";
+      if (line.startsWith("🎯")) cls = "exp-block-concept";
+      else if (line.startsWith("⚡")) cls = "exp-block-formula";
+      else if (line.startsWith("✅") || line.startsWith("🏆")) cls = "exp-block-apply";
+      else if (line.startsWith("📌")) cls = "exp-block-note";
+      const colonIdx = line.indexOf(":");
+      if (colonIdx > 0 && colonIdx < 54) {
+        const head = line.slice(0, colonIdx);
+        const body = line.slice(colonIdx + 1).trim();
+        return `<div class="exp-block ${cls}"><div class="exp-block-head">${escapeHtml(head)}</div><div class="exp-block-body">${formatInlineRich(escapeHtml(body))}</div></div>`;
+      }
+      return `<div class="exp-block ${cls}"><div class="exp-block-body">${formatInlineRich(escapeHtml(line))}</div></div>`;
+    }).join("")}</div>`;
+  }
+
   // Always HH:MM:SS for official CAT BKN realtime display
   function formatTimeHMS(sec) {
     const s = Math.max(0, Math.floor(sec));
@@ -3013,7 +3043,8 @@
                   </div>
 
                   <div class="rev-explanation">
-                    <strong>💡 Pembahasan:</strong> ${escapeHtml(q.explanation)}
+                    <div class="rev-exp-title">💡 Pembahasan &amp; Rumus Cepat:</div>
+                    ${formatExplanationHtml(q.explanation)}
                     ${q.explanationImageSrc ? `
                       <div class="cpns-diagram-stage cpns-img-stage" style="margin-top: 10px;">
                         <img src="${escapeHtml(q.explanationImageSrc)}" alt="Ilustrasi Pembahasan" class="cpns-question-img" loading="lazy" />

@@ -22,6 +22,7 @@ PACKAGE_FILENAMES = {
     "paket-skd39": "Tryout_5_Try_Out_SKD_39_110_Soal.pdf",
     "paket-skd40": "Tryout_6_Try_Out_SKD_40_110_Soal.pdf",
     "paket-skd41": "Tryout_7_Try_Out_SKD_41_110_Soal.pdf",
+    "paket-skd42": "Tryout_8_Try_Out_SKD_42_110_Soal.pdf",
 }
 
 SMART_NOTES_FILENAME = "Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf"
@@ -32,6 +33,35 @@ def esc(s):
             .replace("<", "&lt;")
             .replace(">", "&gt;")
             .replace('"', "&quot;"))
+
+def format_inline_rich_pdf(escaped):
+    s = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', escaped)
+    s = re.sub(r'`([^`]+)`', r'<code class="pdf-math-chip">\1</code>', s)
+    return s
+
+def format_pdf_explanation(raw):
+    txt = str(raw or "").strip()
+    if not txt:
+        return ""
+    lines = [ln.strip() for ln in re.split(r'\n+', txt) if ln.strip()]
+    is_struct = len(lines) > 1 or bool(re.match(r'^(🎯|⚡|✅|📌|🏆)', lines[0]))
+    if not is_struct:
+        return f'<div class="expl-body">{format_inline_rich_pdf(esc(txt))}</div>'
+    blocks = []
+    for ln in lines:
+        cls = "eb-info"
+        if ln.startswith("🎯"): cls = "eb-concept"
+        elif ln.startswith("⚡"): cls = "eb-formula"
+        elif ln.startswith("✅") or ln.startswith("🏆"): cls = "eb-apply"
+        elif ln.startswith("📌"): cls = "eb-note"
+        cidx = ln.find(":")
+        if 0 < cidx < 54:
+            head = esc(ln[:cidx])
+            body = format_inline_rich_pdf(esc(ln[cidx + 1:].strip()))
+            blocks.append(f'<div class="expl-blk {cls}"><span class="eb-lbl">{head}:</span> {body}</div>')
+        else:
+            blocks.append(f'<div class="expl-blk {cls}">{format_inline_rich_pdf(esc(ln))}</div>')
+    return f'<div class="expl-structured">{"".join(blocks)}</div>'
 
 def highlight_critical(s):
     e = esc(s)
@@ -202,7 +232,7 @@ def load_cpns_data():
 # =========================================================================
 # 1. BUILD MASTER SMART NOTES PDF — 100% IDENTICAL TO SPIRAL NOTEBOOK WEB UI!
 # =========================================================================
-def build_smart_notes_html(mats, pkgs):
+def build_smart_notes_html(mats, pkgs, total_questions=0):
     ordered = sorted(mats.items(), key=lambda kv: kv[1].get("pageNum", 99))
     clip_colors = ["blue", "amber", "green"]
     flow_colors = ["yellow", "blue", "green"]
@@ -855,63 +885,63 @@ def build_smart_notes_html(mats, pkgs):
   /* SPIRAL COVER PAGE (CRISP PURE WHITE, DENSE, ZERO BLANK GAP!) */
   .cover-sheet .sn-page-body {{
     justify-content: flex-start;
-    gap: 12px;
-    padding: 16px 17px;
+    gap: 8px;
+    padding: 13px 16px;
   }}
   .cover-hero-box {{
     text-align: center;
-    padding: 16px 18px;
-    border-radius: 16px;
+    padding: 12px 16px;
+    border-radius: 14px;
     background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 52%, #fefce8 100%);
     border: 2px solid #6366f1;
   }}
   .cover-hero-box h1 {{
-    margin: 7px 0 6px;
-    font-size: 20pt;
+    margin: 5px 0 4px;
+    font-size: 18.5pt;
     font-weight: 900;
     color: #1e1b4b;
-    line-height: 1.2;
+    line-height: 1.18;
   }}
   .cover-hero-box p {{
     margin: 0;
-    font-size: 9.2pt;
+    font-size: 8.7pt;
     color: #334155;
     font-weight: 600;
-    line-height: 1.45;
+    line-height: 1.4;
   }}
   .cover-pg-grid {{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
+    gap: 8px;
   }}
   .cover-pg-card {{
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
     border-top: 3.5px solid #4338ca;
     border-radius: 10px;
-    padding: 10px 10px;
+    padding: 7px 9px;
     text-align: center;
   }}
   .cover-pg-card.twk {{ border-top-color: #dc2626; }}
   .cover-pg-card.tiu {{ border-top-color: #0284c7; }}
   .cover-pg-card.tkp {{ border-top-color: #059669; }}
-  .cover-pg-card strong {{ display: block; font-size: 11pt; color: #0f172a; margin-bottom: 2px; }}
-  .cover-pg-card span {{ font-size: 8pt; color: #475569; font-weight: 600; }}
+  .cover-pg-card strong {{ display: block; font-size: 10.2pt; color: #0f172a; margin-bottom: 1.5px; }}
+  .cover-pg-card span {{ font-size: 7.7pt; color: #475569; font-weight: 600; }}
   .toc-grid {{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 6.5px;
-    margin-top: 6px;
+    gap: 4.5px 6px;
+    margin-top: 4px;
   }}
   .toc-chip {{
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     background: #ffffff;
-    border: 1.3px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 6.5px 8px;
-    font-size: 8.1pt;
+    border: 1.2px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 4.5px 7px;
+    font-size: 7.7pt;
     color: #0f172a;
     font-weight: 600;
   }}
@@ -919,15 +949,15 @@ def build_smart_notes_html(mats, pkgs):
     background: #eef2ff;
     color: #312e81;
     font-weight: 900;
-    padding: 2px 7px;
-    border-radius: 6px;
+    padding: 1.5px 6px;
+    border-radius: 5px;
     white-space: nowrap;
   }}
   .toc-sub {{
     font-weight: 900;
-    font-size: 7.2pt;
-    padding: 2px 6px;
-    border-radius: 5px;
+    font-size: 6.9pt;
+    padding: 1.5px 5px;
+    border-radius: 4px;
     color: #ffffff;
     flex-shrink: 0;
   }}
@@ -940,15 +970,15 @@ def build_smart_notes_html(mats, pkgs):
     white-space: nowrap;
   }}
   .cover-foot-strip {{
-    margin-top: 6px;
+    margin-top: 4px;
     text-align: center;
-    font-size: 8.6pt;
+    font-size: 8.2pt;
     font-weight: 800;
     color: #312e81;
-    padding: 9px 12px;
+    padding: 7px 10px;
     background: #f8fafc;
     border: 1.5px dashed #6366f1;
-    border-radius: 10px;
+    border-radius: 9px;
   }}
 </style>
 </head>
@@ -966,7 +996,7 @@ def build_smart_notes_html(mats, pkgs):
             <span class="sn-pill-sub sn-pill-tkp">TKP</span>
           </div>
           <h1>✦ Buku Pintar Ringkasan Materi SKD CPNS ✦</h1>
-          <p>Edisi Lengkap <strong>{len(ordered)} Halaman Utuh (Tanpa Pemotongan Materi!)</strong> • Mencakup 100% Konsep, Bank Pasal UUD 1945, Rumus Kilat TIU, Poin Wajib Hafal, Trik Carcep &amp; Pola Skor 5 TKP untuk Seluruh <strong>{len(pkgs)} Paket Tryout (685 Soal)</strong>!</p>
+          <p>Edisi Lengkap <strong>{len(ordered)} Halaman Utuh (Tanpa Pemotongan Materi!)</strong> • Mencakup 100% Konsep, Bank Pasal UUD 1945, Rumus Cepat Umum TIU, Poin Wajib Hafal, Trik Carcep &amp; Pola Skor 5 TKP untuk Seluruh <strong>{len(pkgs)} Paket Tryout ({total_questions} Soal)</strong>!</p>
         </div>
 
         <div class="cover-pg-grid">
@@ -1090,7 +1120,7 @@ def build_tryout_html(pkg, questions):
               {ans_badge}
             </div>
             {expl_img_html}
-            <div class="expl-body">{esc(q.get("explanation",""))}</div>
+            {format_pdf_explanation(q.get("explanation",""))}
           </article>
         ''')
 
@@ -1184,6 +1214,18 @@ def build_tryout_html(pkg, questions):
   .ans-tag {{ background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-weight: 800; font-size: 8.3pt; padding: 1.5px 8px; border-radius: 5px; }}
   .tkp-weights {{ font-size: 8pt; color: #475569; font-weight: 600; }}
   .expl-body {{ font-size: 9.4pt; color: #1e293b; text-align: justify; margin-top: 4px; }}
+  .expl-structured {{ display: flex; flex-direction: column; gap: 4.5px; margin-top: 5px; }}
+  .expl-blk {{ font-size: 9.15pt; line-height: 1.46; color: #1e293b; padding: 4.5px 8px; border-radius: 5px; border-left: 3px solid #64748b; background: #f8fafc; text-align: justify; }}
+  .expl-blk .eb-lbl {{ font-weight: 800; color: #0f172a; }}
+  .expl-blk.eb-concept {{ background: #f0f9ff; border-left-color: #0284c7; }}
+  .expl-blk.eb-concept .eb-lbl {{ color: #0369a1; }}
+  .expl-blk.eb-formula {{ background: #fffbeb; border-left-color: #d97706; }}
+  .expl-blk.eb-formula .eb-lbl {{ color: #92400e; }}
+  .expl-blk.eb-apply {{ background: #ecfdf5; border-left-color: #059669; }}
+  .expl-blk.eb-apply .eb-lbl {{ color: #065f46; }}
+  .expl-blk.eb-note {{ background: #f5f3ff; border-left-color: #7c3aed; }}
+  .expl-blk.eb-note .eb-lbl {{ color: #5b21b6; }}
+  .pdf-math-chip {{ font-family: 'Consolas', 'Courier New', monospace; font-size: 8.5pt; font-weight: 700; padding: 0.5px 4px; border-radius: 4px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }}
   .expl-img .q-img {{ max-height: 175px; }}
 </style>
 </head>
@@ -1329,7 +1371,7 @@ def main():
             print(f"  [OK] {out_pdf_path.name} ({len(pdf_bytes)//1024} KB)")
 
         # 1. Master Spiral-Notebook Smart Notes PDF (1 file utuh!)
-        render_html_to_pdf(build_smart_notes_html(mats, pkgs), PDF_OUT_DIR / SMART_NOTES_FILENAME)
+        render_html_to_pdf(build_smart_notes_html(mats, pkgs, total_questions=len(bank)), PDF_OUT_DIR / SMART_NOTES_FILENAME)
 
         # 2. All Tryout PDFs (auto-picks pdfFile basename for any future package!)
         for pkg in pkgs:
