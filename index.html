@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Dancing+Script:wght@700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261203-v34.0">
+  <link rel="stylesheet" href="css/style.css?v=20261203-v35.0">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
 </head>
 <body>
@@ -60,7 +60,7 @@
       </button>
       <button class="nav-tab drawer-nav-item highlight-cpns" data-tab="cpns" onclick="switchTab('cpns'); closeNavDrawer();">
         <span class="nav-icon">🏛️</span>
-        <span class="nav-label">CPNS SKD 2026/2027 (905)</span>
+        <span class="nav-label">CPNS SKD 2026/2027 (1.015)</span>
       </button>
       <button class="nav-tab drawer-nav-item highlight-pdf" data-tab="pdf-studio" onclick="switchTab('pdf-studio'); closeNavDrawer();">
         <span class="nav-icon">📄</span>
@@ -122,7 +122,7 @@
 
     <div class="drawer-footer">
       <button type="button" id="btn-force-update" class="drawer-update-btn" onclick="forceAppUpdate()">
-        🔄 Perbarui ke Versi v34.0
+        🔄 Perbarui ke Versi v35.0
       </button>
     </div>
   </aside>
@@ -182,7 +182,7 @@
               🛠️ Master Admin Panel
             </button>
             <button type="button" class="more-dd-item accent" onclick="forceAppUpdate(); closeMoreMenu();">
-              🔄 Update Aplikasi v34.0
+              🔄 Update Aplikasi v35.0
             </button>
           </div>
         </div>
@@ -193,7 +193,7 @@
     <div id="app-update-banner" class="app-update-banner" style="display: none;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
         <span class="update-banner-text">
-          ✨ <strong>Versi Baru (v34.0) Tersedia!</strong> Paket Baru <strong>Try Out SKD 43 (Total 905 Soal • 9 Paket CAT • 10 PDF)</strong>, <strong>Akun Privat &amp; Kode Voucher VIP</strong>, <strong>Firebase Spark Plan Gratis</strong>, &amp; <strong>Smart Notes 36 Halaman Utuh</strong>!
+          ✨ <strong>Versi Baru (v35.0) Tersedia!</strong> Paket Baru <strong>Try Out SKD 44 (Total 1.015 Soal • 10 Paket CAT • 11 PDF)</strong>, <strong>Pembayaran VIP Ramah Kantong (Rp29rb / QRIS / Rekening)</strong>, <strong>Kunci Download PDF</strong>, &amp; <strong>Smart Notes 39 Halaman Utuh</strong>!
         </span>
         <button class="btn-update-now" onclick="forceAppUpdate()">Perbarui Sekarang ⚡</button>
       </div>
@@ -394,7 +394,7 @@
         <div style="text-align: center; padding: 42px 20px; color: #fde047;">
           <div style="font-size: 2.8rem; margin-bottom: 10px;">🏛️</div>
           <h3 style="font-size: 1.25rem; font-weight: 900; margin-bottom: 8px;">Memuat Studio Tryout SKD CPNS 2026/2027...</h3>
-          <p style="font-size: 0.9rem; color: #cbd5e1; max-width: 500px; margin: 0 auto 16px;">Menyiapkan 905 soal HOTS (TWK, TIU, TKP), 36 halaman Smart Notes warna-warni, 10 file PDF siap download, serta akun privat &amp; kode voucher VIP.</p>
+          <p style="font-size: 0.9rem; color: #cbd5e1; max-width: 500px; margin: 0 auto 16px;">Menyiapkan 1.015 soal HOTS (TWK, TIU, TKP), 39 halaman Smart Notes warna-warni, 11 file PDF siap download, serta pembayaran VIP &amp; kode voucher.</p>
           <button type="button" class="btn-primary" onclick="if(window.renderCpnsStudio) renderCpnsStudio();" style="padding: 10px 22px; border-radius: 999px;">Buka Studio CPNS Sekarang ⚡</button>
         </div>
       </div>
@@ -454,31 +454,31 @@
   </nav>
 
   <!-- Local Offline-First PDF Engine Libraries (Zero Watermark, 100% Client-Side!) -->
-  <script src="js/vendor/pdf-lib.min.js?v=20261203-v34.0"></script>
-  <script src="js/vendor/pdf.min.js?v=20261203-v34.0"></script>
+  <script src="js/vendor/pdf-lib.min.js?v=20261203-v35.0"></script>
+  <script src="js/vendor/pdf.min.js?v=20261203-v35.0"></script>
 
   <!-- Firebase Gratis (Spark Plan) + Sistem Akun Privat & Kode Voucher VIP -->
-  <script src="js/firebase_config.js?v=20261203-v34.0"></script>
-  <script src="js/firebase_auth_vip.js?v=20261203-v34.0"></script>
+  <script src="js/firebase_config.js?v=20261203-v35.0"></script>
+  <script src="js/firebase_auth_vip.js?v=20261203-v35.0"></script>
 
   <!-- Scripts with Cache Buster v34.0 -->
-  <script src="js/sfx.js?v=20261203-v34.0"></script>
-  <script src="js/speech.js?v=20261203-v34.0"></script>
-  <script src="js/dictionary.js?v=20261203-v34.0"></script>
-  <script src="js/levels.js?v=20261203-v34.0"></script>
-  <script src="js/sql_trainer.js?v=20261203-v34.0"></script>
-  <script src="js/code_trainer.js?v=20261203-v34.0"></script>
-  <script src="js/english_trainer.js?v=20261203-v34.0"></script>
-  <script src="js/sentence_builder.js?v=20261203-v34.0"></script>
-  <script src="js/excel_trainer.js?v=20261203-v34.0"></script>
-  <script src="js/shortcut_trainer.js?v=20261203-v34.0"></script>
-  <script src="js/it_tech_trainer.js?v=20261203-v34.0"></script>
-  <script src="js/math_trainer.js?v=20261203-v34.0"></script>
-  <script src="js/ihsaniyah_math.js?v=20261203-v34.0"></script>
-  <script src="js/cpns_data.js?v=20261203-v34.0"></script>
-  <script src="js/cpns_trainer.js?v=20261203-v34.0"></script>
-  <script src="js/pdf_studio.js?v=20261203-v34.0"></script>
-  <script src="js/ai_tutor.js?v=20261203-v34.0"></script>
-  <script src="js/app.js?v=20261203-v34.0"></script>
+  <script src="js/sfx.js?v=20261203-v35.0"></script>
+  <script src="js/speech.js?v=20261203-v35.0"></script>
+  <script src="js/dictionary.js?v=20261203-v35.0"></script>
+  <script src="js/levels.js?v=20261203-v35.0"></script>
+  <script src="js/sql_trainer.js?v=20261203-v35.0"></script>
+  <script src="js/code_trainer.js?v=20261203-v35.0"></script>
+  <script src="js/english_trainer.js?v=20261203-v35.0"></script>
+  <script src="js/sentence_builder.js?v=20261203-v35.0"></script>
+  <script src="js/excel_trainer.js?v=20261203-v35.0"></script>
+  <script src="js/shortcut_trainer.js?v=20261203-v35.0"></script>
+  <script src="js/it_tech_trainer.js?v=20261203-v35.0"></script>
+  <script src="js/math_trainer.js?v=20261203-v35.0"></script>
+  <script src="js/ihsaniyah_math.js?v=20261203-v35.0"></script>
+  <script src="js/cpns_data.js?v=20261203-v35.0"></script>
+  <script src="js/cpns_trainer.js?v=20261203-v35.0"></script>
+  <script src="js/pdf_studio.js?v=20261203-v35.0"></script>
+  <script src="js/ai_tutor.js?v=20261203-v35.0"></script>
+  <script src="js/app.js?v=20261203-v35.0"></script>
 </body>
 </html>

@@ -2272,7 +2272,10 @@
     const activeHub = cpnsState.hubTab || "tryout";
 
     const hasVip = typeof window.kodiHasVipAccess === "function" ? window.kodiHasVipAccess() : true;
+    const canDownloadPdf = typeof window.kodiCanDownloadPdf === "function" ? window.kodiCanDownloadPdf() : hasVip;
+    const payCfg = typeof window.kodiGetPaymentSummary === "function" ? window.kodiGetPaymentSummary() : { vipPrice: 29000, pdfSinglePrice: 10000, smartNotesPdfPrice: 15000 };
     const totalNotesCount = Object.keys(window.CPNS_STUDY_MATERIALS || {}).length;
+    const fmtRp = n => "Rp" + (Number(n) || 0).toLocaleString("id-ID");
 
     return `
       <!-- AKUN PRIVAT & KODE VOUCHER VIP BAR -->
@@ -2323,13 +2326,13 @@
           <span>🧠 TIU: <strong>${formasi.pgTIU > 0 ? `PG ≥ ${formasi.pgTIU}` : "Kompetitif"}</strong></span>
           <span>🤝 TKP: <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 166" : "Maks 225"}</strong></span>
           <span>⏱️ Durasi: <strong>${formasi.durationFullMin} Menit</strong></span>
-          ${hasVip ? `
+          ${canDownloadPdf ? `
             <a class="cpns-sn-pdf-pill" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
               📥 PDF Ringkasan (${totalNotesCount} Hal)
             </a>
           ` : `
-            <button type="button" class="cpns-sn-pdf-pill vip-lock" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
-              🔒 PDF Ringkasan ${totalNotesCount} Hal (VIP)
+            <button type="button" class="cpns-sn-pdf-pill vip-lock" onclick="if(window.kodiOpenPaymentForPdf) kodiOpenPaymentForPdf('Master PDF Smart Notes (${totalNotesCount} Hal Utuh)', ${Number(payCfg.smartNotesPdfPrice || 15000)})">
+              📥 PDF Ringkasan ${totalNotesCount} Hal (${fmtRp(payCfg.smartNotesPdfPrice || 15000)} / VIP)
             </button>
           `}
           <button type="button" class="cpns-mini-link-btn" onclick="cpnsSetHubTab('formasi')">Ganti Formasi ▸</button>
@@ -2342,8 +2345,9 @@
             const canOpen = typeof window.kodiCanAccessPackage === "function" ? window.kodiCanAccessPackage(pkg.id) : true;
             const isFreePkg = ["paket-28", "paket-jadasn"].includes(pkg.id);
             const accessBadge = canOpen
-              ? (isFreePkg ? `<span class="cpns-access-tag free">🆓 GRATIS</span>` : `<span class="cpns-access-tag vip-open">👑 VIP TERBUKA</span>`)
+              ? (isFreePkg ? `<span class="cpns-access-tag free">🆓 LATIHAN GRATIS</span>` : `<span class="cpns-access-tag vip-open">👑 VIP TERBUKA</span>`)
               : `<span class="cpns-access-tag vip-locked">🔒 KHUSUS VIP</span>`;
+            const safePkgTitle = escapeHtml(pkg.title).replace(/'/g, "\\'");
             return `
               <div class="cpns-package-card ${canOpen ? '' : 'is-vip-locked'}">
                 <div class="cpns-pkg-head" style="background: ${pkg.color || 'linear-gradient(135deg, #2563eb, #7c3aed)'};">
@@ -2385,7 +2389,7 @@
                       </div>
                     ` : ""}
 
-                    ${pkg.pdfFile ? `
+                    ${pkg.pdfFile ? (canDownloadPdf ? `
                       <a class="cpns-pdf-dl-btn" href="${escapeHtml(pkg.pdfFile)}" download>
                         <span class="cpns-pdf-dl-ico">📥</span>
                         <span class="cpns-pdf-dl-txt">
@@ -2394,13 +2398,27 @@
                         </span>
                         <span class="cpns-pdf-dl-tag">PDF</span>
                       </a>
-                    ` : ""}
+                    ` : `
+                      <button type="button" class="cpns-pdf-dl-btn vip-pay-gate" onclick="if(window.kodiOpenPaymentForPdf) kodiOpenPaymentForPdf('PDF ${safePkgTitle}', ${Number(payCfg.pdfSinglePrice || 10000)})">
+                        <span class="cpns-pdf-dl-ico">📥</span>
+                        <span class="cpns-pdf-dl-txt">
+                          <strong>Download PDF Paket Ini</strong>
+                          <small>Buka lewat VIP All-In ${fmtRp(payCfg.vipPrice || 29000)} (${packages.length + 1} PDF) / Eceran ${fmtRp(payCfg.pdfSinglePrice || 10000)} / Voucher</small>
+                        </span>
+                        <span class="cpns-pdf-dl-tag gold">🔒 PDF</span>
+                      </button>
+                    `) : ""}
                   ` : `
                     <div class="cpns-vip-lock-box">
-                      <p>👑 Paket 110 Soal CAT + PDF Pembahasan Rumus Cepat ini khusus akun <strong>VIP</strong>. Punya kode voucher dari teman/admin? Buka gratis sekarang!</p>
-                      <button type="button" class="cpns-btn-unlock-vip" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
-                        🎟️ Masukkan Kode Voucher VIP untuk Membuka
-                      </button>
+                      <p>👑 Paket 110 Soal CAT + PDF Pembahasan Rumus Cepat ini khusus <strong>VIP</strong>. Buka SEMUA ${packages.length} Paket &amp; ${packages.length + 1} PDF hanya <strong>${fmtRp(payCfg.vipPrice || 29000)}</strong> (sekali bayar) atau pakai Kode Voucher!</p>
+                      <div class="cpns-vip-lock-btns">
+                        <button type="button" class="cpns-btn-buy-vip" onclick="if(window.kodiOpenPaymentForPdf) kodiOpenPaymentForPdf('${safePkgTitle}', ${Number(payCfg.pdfSinglePrice || 10000)})">
+                          💳 Beli VIP (${fmtRp(payCfg.vipPrice || 29000)}) / PDF (${fmtRp(payCfg.pdfSinglePrice || 10000)})
+                        </button>
+                        <button type="button" class="cpns-btn-unlock-vip" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
+                          🎟️ Punya Kode Voucher Gratis? Tukar di Sini
+                        </button>
+                      </div>
                     </div>
                   `}
                 </div>
@@ -2947,9 +2965,9 @@
         <!-- SUB-HALAMAN 2: SMART NOTES PAGE-FLIPPER (1 HALAMAN PER LAYAR — ZERO SCROLL PANJANG!) -->
         <div class="cpns-sn-pdf-banner">
           <span>📓 <strong>Smart Notes CPNS 2026/2027 Lengkap</strong> — siap dibaca offline &amp; dicetak!</span>
-          ${(typeof window.kodiHasVipAccess === "function" && !window.kodiHasVipAccess()) ? `
-            <button type="button" class="cpns-sn-pdf-btn vip-lock" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
-              🔒 Buka PDF Lengkap (${Object.keys(materials).length} Hal) dengan VIP
+          ${(typeof window.kodiCanDownloadPdf === "function" && !window.kodiCanDownloadPdf()) ? `
+            <button type="button" class="cpns-sn-pdf-btn vip-lock" onclick="if(window.kodiOpenPaymentForPdf) kodiOpenPaymentForPdf('Master PDF Smart Notes (${Object.keys(materials).length} Hal Utuh)', (window.kodiGetPaymentSummary ? kodiGetPaymentSummary().smartNotesPdfPrice : 15000))">
+              📥 Download 1 PDF Lengkap (${Object.keys(materials).length} Hal • VIP/Bayar)
             </button>
           ` : `
             <a class="cpns-sn-pdf-btn" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
@@ -3176,6 +3194,8 @@
     const cntTKP = allEntries.filter(([, m]) => m.subtest === "TKP").length;
 
     const hasVip = typeof window.kodiHasVipAccess === "function" ? window.kodiHasVipAccess() : true;
+    const canDownloadPdf = typeof window.kodiCanDownloadPdf === "function" ? window.kodiCanDownloadPdf() : hasVip;
+    const payCfg = typeof window.kodiGetPaymentSummary === "function" ? window.kodiGetPaymentSummary() : { vipPrice: 29000, smartNotesPdfPrice: 15000 };
     const currentPageNum = currentEntry ? (currentEntry[1].pageNum || (curIdx + 1)) : 1;
     const canReadCurrentNote = typeof window.kodiCanAccessSmartNote === "function" ? window.kodiCanAccessSmartNote(currentPageNum) : true;
 
@@ -3184,13 +3204,13 @@
         <div class="cpns-result-topbar" style="margin-bottom: 10px;">
           <button type="button" class="cpns-nav-btn" onclick="cpnsGoView('hub')">⬅️ Hub CPNS</button>
           <span class="cpns-hero-pill">📓 SMART NOTES CPNS 2027 (${entries.length} Hal)</span>
-          ${hasVip ? `
+          ${canDownloadPdf ? `
             <a class="cpns-sn-pdf-btn" href="downloads/cpns/Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf" download>
               📥 Download 1 PDF Lengkap (${allEntries.length} Hal)
             </a>
           ` : `
-            <button type="button" class="cpns-sn-pdf-btn vip-lock" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
-              🔒 PDF Lengkap ${allEntries.length} Hal (VIP)
+            <button type="button" class="cpns-sn-pdf-btn vip-lock" onclick="if(window.kodiOpenPaymentForPdf) kodiOpenPaymentForPdf('Master PDF Smart Notes (${allEntries.length} Hal Utuh)', ${Number(payCfg.smartNotesPdfPrice || 15000)})">
+              📥 Download PDF ${allEntries.length} Hal (Rp${(Number(payCfg.smartNotesPdfPrice || 15000)).toLocaleString("id-ID")} / VIP)
             </button>
           `}
           ${renderFontBar()}
@@ -3245,9 +3265,14 @@
               <p class="cpns-surface-sub" style="max-width: 520px; margin: 8px auto 16px;">
                 Halaman 1–10 terbuka <strong>GRATIS</strong> untuk semua pengunjung. Untuk membuka seluruh <strong>${allEntries.length} Halaman Smart Notes</strong> beserta PDF siap cetak, aktifkan <strong>Kode Voucher VIP</strong> di akunmu!
               </p>
-              <button type="button" class="cpns-btn-unlock-vip" style="max-width: 340px; margin: 0 auto;" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
-                🎟️ Tukar Kode Voucher VIP Sekarang ▶
-              </button>
+              <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="cpns-btn-buy-vip" style="max-width: 280px;" onclick="if(window.kodiOpenPaymentForPdf) kodiOpenPaymentForPdf('Smart Notes Lengkap (${allEntries.length} Hal Utuh)', ${Number(payCfg.smartNotesPdfPrice || 15000)})">
+                  💳 Beli VIP All-In (Rp${(Number(payCfg.vipPrice || 29000)).toLocaleString("id-ID")})
+                </button>
+                <button type="button" class="cpns-btn-unlock-vip" style="max-width: 280px;" onclick="if(window.openKodiAuthModal) openKodiAuthModal('voucher')">
+                  🎟️ Tukar Kode Voucher VIP
+                </button>
+              </div>
             </div>
           `}
         </div>

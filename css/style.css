@@ -15982,3 +15982,217 @@ body.light-theme .fadm-wa-form input {
   border-color: #94a3b8 !important;
 }
 body.light-theme .fadm-steps code { background: #fef3c7 !important; color: #92400e !important; }
+
+/* ============================================================================
+   v35.0 — PEMBAYARAN VIP, QRIS, TRANSFER REKENING, & PDF DOWNLOAD GATE
+   High-Contrast Dark & Light Mode (Zero Clash on Mobile & Desktop!)
+   ============================================================================ */
+.cab-btn.pay {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+}
+.kvip-tabs.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+.kvip-pay-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.kvip-pay-context {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 0.82rem;
+  color: #e0f2fe;
+}
+.kvip-pay-plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 500px) {
+  .kvip-pay-plans { grid-template-columns: 1fr; }
+}
+.kvip-plan-card {
+  position: relative;
+  text-align: left;
+  border-radius: 13px;
+  padding: 11px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 2px solid rgba(148, 163, 184, 0.35);
+  color: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.kvip-plan-card:hover { transform: translateY(-1px); }
+.kvip-plan-card.selected {
+  border-color: #fbbf24;
+  background: rgba(245, 158, 11, 0.16);
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
+}
+.kpc-ribbon {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #0f172a;
+}
+.kpc-ribbon.sub {
+  background: #38bdf8;
+  color: #0f172a;
+}
+.kvip-plan-card strong { font-size: 0.88rem; color: #ffffff; }
+.kpc-price-row { display: flex; align-items: baseline; gap: 6px; margin: 2px 0; }
+.kpc-strike { font-size: 0.76rem; color: #94a3b8; text-decoration: line-through; }
+.kpc-price { font-size: 1.25rem; font-weight: 900; color: #fde047; }
+.kvip-plan-card small { font-size: 0.74rem; color: #cbd5e1; line-height: 1.38; }
+
+.kvip-pay-method-box {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1.5px solid rgba(148, 163, 184, 0.32);
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.kpm-head { font-size: 0.82rem; font-weight: 900; color: #7dd3fc; }
+.kpm-qris-card {
+  text-align: center;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 11px;
+  padding: 10px;
+}
+.kpm-qris-lbl { font-size: 0.76rem; font-weight: 900; color: #0f172a; margin-bottom: 6px; }
+.kpm-qris-img { max-width: 210px; width: 100%; height: auto; border-radius: 8px; border: 1.5px solid #cbd5e1; display: block; margin: 0 auto 6px; }
+.kpm-bank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+.kpm-bank-name { display: block; font-size: 0.74rem; color: #7dd3fc; font-weight: 800; }
+.kpm-bank-acc { display: block; font-size: 1.05rem; font-weight: 900; color: #fde047; letter-spacing: 0.8px; margin: 2px 0; }
+.kpm-bank-row small { font-size: 0.75rem; color: #e2e8f0; }
+.kvip-copy-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  background: #38bdf8;
+  color: #0f172a;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.kpm-ewallet-row {
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.65);
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+.kvip-pay-note { margin: 0; font-size: 0.76rem; color: #cbd5e1; line-height: 1.45; }
+.kvip-pay-actions { display: flex; flex-direction: column; gap: 7px; }
+.kvip-wa-btn.full { display: block; width: 100%; box-sizing: border-box; text-align: center; padding: 11px 14px; border-radius: 10px; font-size: 0.85rem; }
+
+/* Package Card Dual Lock Buttons & Gated PDF Button */
+.cpns-vip-lock-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cpns-btn-buy-vip {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+.cpns-pdf-dl-btn.vip-pay-gate {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cpns-pdf-dl-tag.gold {
+  background: #fbbf24 !important;
+  color: #0f172a !important;
+}
+
+/* Admin Payment Settings Form */
+.fadm-pay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.fadm-pay-grid label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+.fadm-pay-grid input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 0.84rem;
+}
+.fadm-qris-upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.fadm-qris-prev {
+  width: 130px;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #fbbf24;
+  background: #ffffff;
+  padding: 4px;
+}
+
+/* Light Theme Overrides for v35.0 Payment & QRIS UI */
+body.light-theme .kvip-pay-context { background: #eff6ff !important; border-color: #3b82f6 !important; color: #1e3a8a !important; }
+body.light-theme .kvip-plan-card { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+body.light-theme .kvip-plan-card.selected { background: #fffbeb !important; border-color: #f59e0b !important; }
+body.light-theme .kvip-plan-card strong { color: #0f172a !important; }
+body.light-theme .kpc-price { color: #b45309 !important; }
+body.light-theme .kpc-strike { color: #64748b !important; }
+body.light-theme .kvip-plan-card small,
+body.light-theme .kvip-pay-note { color: #334155 !important; }
+body.light-theme .kvip-pay-method-box { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+body.light-theme .kpm-head { color: #0369a1 !important; }
+body.light-theme .kpm-bank-row { background: #ffffff !important; border-color: #cbd5e1 !important; }
+body.light-theme .kpm-bank-name { color: #0369a1 !important; }
+body.light-theme .kpm-bank-acc { color: #b45309 !important; }
+body.light-theme .kpm-bank-row small,
+body.light-theme .kpm-ewallet-row { color: #1e293b !important; background: #ffffff !important; }
+body.light-theme .fadm-pay-grid label { color: #334155 !important; }
+body.light-theme .fadm-pay-grid input { background: #f8fafc !important; color: #0f172a !important; border-color: #94a3b8 !important; }

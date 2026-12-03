@@ -24,6 +24,7 @@ PACKAGE_FILENAMES = {
     "paket-skd41": "Tryout_7_Try_Out_SKD_41_110_Soal.pdf",
     "paket-skd42": "Tryout_8_Try_Out_SKD_42_110_Soal.pdf",
     "paket-skd43": "Tryout_9_Try_Out_SKD_43_110_Soal.pdf",
+    "paket-skd44": "Tryout_10_Try_Out_SKD_44_110_Soal.pdf",
 }
 
 SMART_NOTES_FILENAME = "Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf"
@@ -912,69 +913,69 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
     font-weight: 600;
   }}
 
-  /* SPIRAL COVER PAGE (CRISP PURE WHITE, DENSE, ZERO BLANK GAP — FITS 36 TOC ITEMS ON PAGE 1!) */
+  /* SPIRAL COVER PAGE (CRISP PURE WHITE, DENSE, ZERO BLANK GAP — FITS 39+ TOC ITEMS ON PAGE 1!) */
   .cover-sheet .sn-page-body {{
     justify-content: flex-start;
-    gap: 6.5px;
-    padding: 10px 15px;
+    gap: 5.5px;
+    padding: 9px 14px;
   }}
   .cover-hero-box {{
     text-align: center;
-    padding: 9px 14px;
+    padding: 8px 13px;
     border-radius: 14px;
     background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 52%, #fefce8 100%);
     border: 2px solid #6366f1;
   }}
   .cover-hero-box h1 {{
-    margin: 4px 0 3px;
-    font-size: 17.5pt;
+    margin: 3px 0 2px;
+    font-size: 16.5pt;
     font-weight: 900;
     color: #1e1b4b;
-    line-height: 1.15;
+    line-height: 1.14;
   }}
   .cover-hero-box p {{
     margin: 0;
-    font-size: 8.3pt;
+    font-size: 8.0pt;
     color: #334155;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.32;
   }}
   .cover-pg-grid {{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
+    gap: 6px;
   }}
   .cover-pg-card {{
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
     border-top: 3.5px solid #4338ca;
     border-radius: 10px;
-    padding: 5.5px 8px;
+    padding: 4.5px 7px;
     text-align: center;
   }}
   .cover-pg-card.twk {{ border-top-color: #dc2626; }}
   .cover-pg-card.tiu {{ border-top-color: #0284c7; }}
   .cover-pg-card.tkp {{ border-top-color: #059669; }}
-  .cover-pg-card strong {{ display: block; font-size: 9.8pt; color: #0f172a; margin-bottom: 1px; }}
-  .cover-pg-card span {{ font-size: 7.4pt; color: #475569; font-weight: 600; }}
+  .cover-pg-card strong {{ display: block; font-size: 9.4pt; color: #0f172a; margin-bottom: 1px; }}
+  .cover-pg-card span {{ font-size: 7.2pt; color: #475569; font-weight: 600; }}
   .toc-grid {{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 3.6px 5.5px;
-    margin-top: 3px;
+    gap: 3.1px 5px;
+    margin-top: 2px;
   }}
   .toc-chip {{
     display: flex;
     align-items: center;
-    gap: 4.5px;
+    gap: 4px;
     background: #ffffff;
-    border: 1.2px solid #cbd5e1;
-    border-radius: 6.5px;
-    padding: 3.4px 6.5px;
-    font-size: 7.25pt;
+    border: 1.1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 2.8px 6px;
+    font-size: 7.0pt;
     color: #0f172a;
     font-weight: 600;
-    line-height: 1.22;
+    line-height: 1.18;
   }}
   .toc-hal {{
     background: #eef2ff;
