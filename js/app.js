@@ -29,7 +29,7 @@ window.formatMathFractions = function(text) {
 };
 
 // ===================================================================
-// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v35.2)
+// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v35.3)
 // ===================================================================
 window.forceAppUpdate = async function() {
   if (window.sfx && typeof window.sfx.playSuccess === "function") {

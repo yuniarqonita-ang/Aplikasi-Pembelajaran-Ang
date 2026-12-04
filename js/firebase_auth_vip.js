@@ -248,7 +248,7 @@
     const container = document.getElementById(`tab-${tabId}`);
     if (!container) return;
     const pCfg = getPaymentConfig();
-    const lynkUrl = (pCfg.lynkVipUrl || "https://lynk.id/yuniarang").trim();
+    const lynkUrl = (pCfg.lynkVipUrl || "https://lynk.id/yuniarang/n927v4r0gp27").trim();
     let gate = container.querySelector(".kodi-fullapp-vip-gate");
     if (!gate) {
       gate = document.createElement("div");
@@ -882,7 +882,7 @@
     const waPayUrl = waNum ? `https://wa.me/${waNum}?text=${waPayText}` : "";
     const waVoucherUrl = waNum ? `https://wa.me/${waNum}?text=${waVoucherText}` : "";
 
-    const lynkVipUrl = (pCfg.lynkVipUrl || "https://lynk.id/yuniarang").trim();
+    const lynkVipUrl = (pCfg.lynkVipUrl || "https://lynk.id/yuniarang/n927v4r0gp27").trim();
     const lynkSingleUrl = (pCfg.lynkSingleUrl || lynkVipUrl).trim();
     const activeLynkUrl = selPlan === "single" ? lynkSingleUrl : lynkVipUrl;
 
@@ -1304,7 +1304,7 @@
     const vipPrice = Math.max(1000, parseInt(document.getElementById("adm-pay-vip")?.value || "29000", 10));
     const pdfSinglePrice = Math.max(1000, parseInt(document.getElementById("adm-pay-single")?.value || "10000", 10));
     const smartNotesPdfPrice = Math.max(1000, parseInt(document.getElementById("adm-pay-sn")?.value || "15000", 10));
-    const lynkVipUrl = (document.getElementById("adm-pay-lynk-vip")?.value || "https://lynk.id/yuniarang").trim();
+    const lynkVipUrl = (document.getElementById("adm-pay-lynk-vip")?.value || "https://lynk.id/yuniarang/n927v4r0gp27").trim();
     const lynkSingleUrl = (document.getElementById("adm-pay-lynk-single")?.value || lynkVipUrl).trim();
     const notifyEmail = (document.getElementById("adm-pay-email")?.value || "yuniarqonita@gmail.com").trim();
     const bankName = (document.getElementById("adm-pay-bank")?.value || "").trim();
@@ -1566,11 +1566,11 @@
               <div class="fadm-pay-grid">
                 <div>
                   <label>🔗 Link Checkout Lynk.id (VIP ALL-IN):</label>
-                  <input type="url" id="adm-pay-lynk-vip" value="${esc(pCfg.lynkVipUrl || "https://lynk.id/yuniarang")}" placeholder="https://lynk.id/yuniarang/..." required />
+                  <input type="url" id="adm-pay-lynk-vip" value="${esc(pCfg.lynkVipUrl || "https://lynk.id/yuniarang/n927v4r0gp27")}" placeholder="https://lynk.id/yuniarang/..." required />
                 </div>
                 <div>
                   <label>🔗 Link Checkout Lynk.id (Eceran PDF):</label>
-                  <input type="url" id="adm-pay-lynk-single" value="${esc(pCfg.lynkSingleUrl || "https://lynk.id/yuniarang")}" placeholder="https://lynk.id/yuniarang/..." />
+                  <input type="url" id="adm-pay-lynk-single" value="${esc(pCfg.lynkSingleUrl || "https://lynk.id/yuniarang/n927v4r0gp27")}" placeholder="https://lynk.id/yuniarang/..." />
                 </div>
                 <div>
                   <label>📧 Email Notifikasi Admin:</label>

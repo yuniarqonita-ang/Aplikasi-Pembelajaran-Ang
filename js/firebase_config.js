@@ -55,8 +55,8 @@ window.KODI_PAYMENT_CONFIG = {
   vipNormalPrice: 99000,     // Harga coret pembanding
   pdfSinglePrice: 10000,     // Harga eceran 1 PDF Tryout (110 Soal + Pembahasan Rumus Cepat)
   smartNotesPdfPrice: 15000, // Harga eceran 1 Master PDF Ringkasan Smart Notes (39 Halaman Utuh)
-  lynkVipUrl: "https://lynk.id/yuniarang",       // Link Checkout Otomatis Lynk.id untuk VIP ALL-IN (bisa diperbarui ke link blok produk spesifik di Admin Panel!)
-  lynkSingleUrl: "https://lynk.id/yuniarang",    // Link Checkout Otomatis Lynk.id untuk Eceran PDF
+  lynkVipUrl: "https://lynk.id/yuniarang/n927v4r0gp27",       // Link Produk Langsung Lynk.id (VIP ALL-IN Rp29.000 — Otomatis 24 Jam!)
+  lynkSingleUrl: "https://lynk.id/yuniarang/n927v4r0gp27",    // Link Checkout Otomatis Lynk.id
   bankName: "SeaBank",       // Bank penerima cadangan (0% potongan, tanpa WA -> upload bukti di web + notif email!)
   bankAccount: "901442864654",
   bankHolder: "YUNIAR QONITA",
