@@ -334,6 +334,9 @@
         }
       } catch (_) {}
     }
+    if (typeof window.renderHomeDashboard === "function") {
+      try { window.renderHomeDashboard(); } catch (_) {}
+    }
     if (typeof window.renderCpnsStudio === "function") {
       try { window.renderCpnsStudio(); } catch (_) {}
     }

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Dancing+Script:wght@700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261204-v35.3">
+  <link rel="stylesheet" href="css/style.css?v=20261204-v36.0">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
 </head>
 <body>
@@ -182,7 +182,7 @@
               🛠️ Master Admin Panel
             </button>
             <button type="button" class="more-dd-item accent" onclick="forceAppUpdate(); closeMoreMenu();">
-              🔄 Update Aplikasi v35.0
+              🔄 Update Aplikasi v36.0
             </button>
           </div>
         </div>
@@ -193,52 +193,85 @@
     <div id="app-update-banner" class="app-update-banner" style="display: none;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
         <span class="update-banner-text">
-          ✨ <strong>Versi Baru (v35.0) Tersedia!</strong> Paket Baru <strong>Try Out SKD 44 (Total 1.015 Soal • 10 Paket CAT • 11 PDF)</strong>, <strong>Pembayaran VIP Ramah Kantong (Rp29rb / QRIS / Rekening)</strong>, <strong>Kunci Download PDF</strong>, &amp; <strong>Smart Notes 39 Halaman Utuh</strong>!
+          ✨ <strong>Versi Baru (v36.0) Tersedia!</strong> <strong>Beranda Super-App Baru</strong> (CPNS 1.015 Soal, Studio PDF 4-in-1, English, Excel/Word, SQL, Coding &amp; MTK dalam 1 layar rapi!) + <strong>Checkout Otomatis 24 Jam via Lynk.id</strong>!
         </span>
         <button class="btn-update-now" onclick="forceAppUpdate()">Perbarui Sekarang ⚡</button>
       </div>
     </div>
 
-    <!-- Kodi 3D Clay Mascot Hero Banner (Ditampilkan khusus di Beranda agar halaman lain langsung fokus & bebas scroll!) -->
-    <section id="kodi-hero-section" class="kodi-hero-card">
-      <div class="kodi-character-wrap" title="Klik Karakter untuk Berganti Avatar &amp; Dengerin Lelucon IT!" onclick="cycleKodiAvatar()">
-        <img id="kodi-avatar-img" src="assets/illustrations/3d_tiles/tile_3d_01.png" class="kodi-character-3d" alt="Kodi 3D Clay Mascot" />
-        <span class="avatar-change-hint">🔄 Ganti Karakter</span>
-      </div>
-
-      <div class="kodi-speech-bubble">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
-          <div class="kodi-speaker-name" id="kodi-speaker-name">🤖 Kodi - Sahabat Koding &amp; IT Kamu</div>
-          <button class="btn-secondary kodi-gal-btn" onclick="openKodiAvatarGallery()">
-            🎨 Galeri 31 Karakter Clay
-          </button>
-        </div>
-        <div id="kodi-msg" class="kodi-message-text">
-          Halo temanku! Kenalin, namaku Kodi! Gunakan tombol menu <strong>☰</strong> di pojok kiri atas atau bilah bawah untuk langsung berpindah antar halaman CPNS, Studio PDF 1.000 Foto, Koding, SQL, &amp; English tanpa perlu scroll jauh!
-        </div>
-        <div id="kodi-subtip" class="kodi-subtip">
-          💡 <span>Klik avatar 3D Kodi untuk berganti dari 31 karakter clay unik &amp; mendengarkan tips seru!</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 1: PETA PETUALANGAN ================= -->
+    <!-- ================= TAB 1: BERANDA SUPER-APP HUB ================= -->
     <main id="tab-adventure" class="tab-content active">
-      <div class="section-title-wrap">
-        <h2 class="section-title">🗺️ Misi Pembelajaran Berbasis Proyek (PBL)</h2>
-        <div class="visual-mission-flow">
-          <div class="flow-step-item active">🎯 1. Pilih Bab & Kasus Proyek</div>
-          <span class="flow-arrow-sep">➔</span>
-          <div class="flow-step-item">🍼 2. Nalar Bayi & Arsitektur PC</div>
-          <span class="flow-arrow-sep">➔</span>
-          <div class="flow-step-item">🛠️ 3. Pecahkan Studi Kasus</div>
-          <span class="flow-arrow-sep">➔</span>
-          <div class="flow-step-item">⭐ 4. Raih Bintang & Buka Level Baru</div>
+      <!-- Sleek Super-App Welcome Hero (Compact, App-Like, Zero Endless Scroll!) -->
+      <section id="kodi-hero-section" class="home-super-hero">
+        <div class="hsh-top">
+          <div class="hsh-brand">
+            <div class="hsh-avatar-btn" title="Klik untuk ganti dari 31 Karakter Clay 3D!" onclick="cycleKodiAvatar()">
+              <img id="kodi-avatar-img" src="assets/illustrations/3d_tiles/tile_3d_01.png" alt="Kodi 3D Avatar" />
+              <span class="hsh-av-dot">🔄</span>
+            </div>
+            <div class="hsh-greet">
+              <span class="hsh-eyebrow" id="kodi-speaker-name">✨ AKADEMI KODI • SUPER-APP BELAJAR &amp; CPNS</span>
+              <h2 class="hsh-title" id="home-dynamic-greeting">Siap Belajar &amp; Lolos Target Hari Ini? 🚀</h2>
+              <p class="hsh-msg" id="kodi-msg">Semua modul belajar CPNS, Studio PDF 1.000 Foto, English, Excel, SQL, Coding &amp; Matematika kini tersusun rapi — tinggal 1 klik!</p>
+            </div>
+          </div>
+          <div class="hsh-quick-tools">
+            <div id="home-vip-slot" class="hsh-vip-slot"></div>
+            <button type="button" class="hsh-mini-gal-btn" onclick="openKodiAvatarGallery()" title="Pilih dari 31 Karakter 3D">
+              🎨 31 Avatar
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Quest Cards Container -->
-      <div id="quest-grid-container" class="quest-grid"></div>
+        <div id="kodi-subtip" class="hsh-subtip-bar">
+          💡 <span>Pilih kategori di bawah atau langsung ketuk kartu studio favoritmu — tidak perlu scroll panjang!</span>
+        </div>
+
+        <div class="hsh-kpi-strip">
+          <div class="hsh-kpi k1" onclick="switchTab('cpns')">
+            <strong>1.015</strong><span>Soal SKD CPNS</span>
+          </div>
+          <div class="hsh-kpi k2" onclick="switchTab('cpns')">
+            <strong>11 PDF</strong><span>Materi &amp; Tryout</span>
+          </div>
+          <div class="hsh-kpi k3" onclick="switchTab('pdf-studio')">
+            <strong>4-in-1</strong><span>Studio PDF Pro</span>
+          </div>
+          <div class="hsh-kpi k4" onclick="setHomeCategory('all')">
+            <strong>12+</strong><span>Modul &amp; Lab</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- App-Style Category Switcher Pills -->
+      <nav class="home-cat-bar" aria-label="Kategori Beranda">
+        <button type="button" class="home-cat-pill active" data-hcat="all" onclick="setHomeCategory('all')">🌟 Semua Menu</button>
+        <button type="button" class="home-cat-pill" data-hcat="cpns-pdf" onclick="setHomeCategory('cpns-pdf')">🏛️ CPNS &amp; PDF</button>
+        <button type="button" class="home-cat-pill" data-hcat="lang-office" onclick="setHomeCategory('lang-office')">🗣️ Bahasa &amp; Kantor</button>
+        <button type="button" class="home-cat-pill" data-hcat="it-math" onclick="setHomeCategory('it-math')">💻 IT, Koding &amp; MTK</button>
+        <button type="button" class="home-cat-pill" data-hcat="pbl" onclick="setHomeCategory('pbl')">🗺️ Petualangan PBL</button>
+      </nav>
+
+      <!-- Dynamic Super-App Bento Grid -->
+      <div id="home-superapp-grid" class="home-bento-wrap"></div>
+
+      <!-- Classic Project-Based Learning Adventure Panel (Cleanly tucked under 'Petualangan PBL' tab!) -->
+      <div id="home-pbl-panel" class="home-pbl-panel" style="display: none;">
+        <div class="section-title-wrap">
+          <h2 class="section-title">🗺️ Misi Pembelajaran Berbasis Proyek (PBL)</h2>
+          <div class="visual-mission-flow">
+            <div class="flow-step-item active">🎯 1. Pilih Bab &amp; Kasus Proyek</div>
+            <span class="flow-arrow-sep">➔</span>
+            <div class="flow-step-item">🍼 2. Nalar Bayi &amp; Arsitektur PC</div>
+            <span class="flow-arrow-sep">➔</span>
+            <div class="flow-step-item">🛠️ 3. Pecahkan Studi Kasus</div>
+            <span class="flow-arrow-sep">➔</span>
+            <div class="flow-step-item">⭐ 4. Raih Bintang &amp; Buka Level Baru</div>
+          </div>
+        </div>
+        <!-- Quest Cards Container -->
+        <div id="quest-grid-container" class="quest-grid"></div>
+      </div>
     </main>
 
     <!-- ================= TAB: STUDIO KODING MANUAL (100 TANTANGAN) ================= -->
@@ -454,31 +487,31 @@
   </nav>
 
   <!-- Local Offline-First PDF Engine Libraries (Zero Watermark, 100% Client-Side!) -->
-  <script src="js/vendor/pdf-lib.min.js?v=20261204-v35.3"></script>
-  <script src="js/vendor/pdf.min.js?v=20261204-v35.3"></script>
+  <script src="js/vendor/pdf-lib.min.js?v=20261204-v36.0"></script>
+  <script src="js/vendor/pdf.min.js?v=20261204-v36.0"></script>
 
   <!-- Firebase Gratis (Spark Plan) + Sistem Akun Privat & Kode Voucher VIP -->
-  <script src="js/firebase_config.js?v=20261204-v35.3"></script>
-  <script src="js/firebase_auth_vip.js?v=20261204-v35.3"></script>
+  <script src="js/firebase_config.js?v=20261204-v36.0"></script>
+  <script src="js/firebase_auth_vip.js?v=20261204-v36.0"></script>
 
   <!-- Scripts with Cache Buster v34.0 -->
-  <script src="js/sfx.js?v=20261204-v35.3"></script>
-  <script src="js/speech.js?v=20261204-v35.3"></script>
-  <script src="js/dictionary.js?v=20261204-v35.3"></script>
-  <script src="js/levels.js?v=20261204-v35.3"></script>
-  <script src="js/sql_trainer.js?v=20261204-v35.3"></script>
-  <script src="js/code_trainer.js?v=20261204-v35.3"></script>
-  <script src="js/english_trainer.js?v=20261204-v35.3"></script>
-  <script src="js/sentence_builder.js?v=20261204-v35.3"></script>
-  <script src="js/excel_trainer.js?v=20261204-v35.3"></script>
-  <script src="js/shortcut_trainer.js?v=20261204-v35.3"></script>
-  <script src="js/it_tech_trainer.js?v=20261204-v35.3"></script>
-  <script src="js/math_trainer.js?v=20261204-v35.3"></script>
-  <script src="js/ihsaniyah_math.js?v=20261204-v35.3"></script>
-  <script src="js/cpns_data.js?v=20261204-v35.3"></script>
-  <script src="js/cpns_trainer.js?v=20261204-v35.3"></script>
-  <script src="js/pdf_studio.js?v=20261204-v35.3"></script>
-  <script src="js/ai_tutor.js?v=20261204-v35.3"></script>
-  <script src="js/app.js?v=20261204-v35.3"></script>
+  <script src="js/sfx.js?v=20261204-v36.0"></script>
+  <script src="js/speech.js?v=20261204-v36.0"></script>
+  <script src="js/dictionary.js?v=20261204-v36.0"></script>
+  <script src="js/levels.js?v=20261204-v36.0"></script>
+  <script src="js/sql_trainer.js?v=20261204-v36.0"></script>
+  <script src="js/code_trainer.js?v=20261204-v36.0"></script>
+  <script src="js/english_trainer.js?v=20261204-v36.0"></script>
+  <script src="js/sentence_builder.js?v=20261204-v36.0"></script>
+  <script src="js/excel_trainer.js?v=20261204-v36.0"></script>
+  <script src="js/shortcut_trainer.js?v=20261204-v36.0"></script>
+  <script src="js/it_tech_trainer.js?v=20261204-v36.0"></script>
+  <script src="js/math_trainer.js?v=20261204-v36.0"></script>
+  <script src="js/ihsaniyah_math.js?v=20261204-v36.0"></script>
+  <script src="js/cpns_data.js?v=20261204-v36.0"></script>
+  <script src="js/cpns_trainer.js?v=20261204-v36.0"></script>
+  <script src="js/pdf_studio.js?v=20261204-v36.0"></script>
+  <script src="js/ai_tutor.js?v=20261204-v36.0"></script>
+  <script src="js/app.js?v=20261204-v36.0"></script>
 </body>
 </html>

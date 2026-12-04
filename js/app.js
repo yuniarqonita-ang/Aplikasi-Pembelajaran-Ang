@@ -29,7 +29,7 @@ window.formatMathFractions = function(text) {
 };
 
 // ===================================================================
-// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v35.3)
+// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v36.0)
 // ===================================================================
 window.forceAppUpdate = async function() {
   if (window.sfx && typeof window.sfx.playSuccess === "function") {
@@ -378,7 +378,9 @@ function switchTab(tabName) {
     window.kodiClearAllTabVipGates();
   }
 
-  if (tabName === 'sql-trainer') {
+  if (tabName === 'adventure') {
+    if (typeof window.renderHomeDashboard === 'function') window.renderHomeDashboard();
+  } else if (tabName === 'sql-trainer') {
     renderSqlTrainer();
     setKodiSpeech(
       "Selamat datang di Studio Tes SQL & Output! Di sini kita bedah soal tabel dan tebak hasil koding khas tes perusahaan teknologi & manufaktur modern!",
@@ -6192,8 +6194,8 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   setKodiSpeech(
-    "Halo temanku! Kenalin, namaku Kodi 🤖! Di sini kita bakal belajar Koding, IT Support, SQL Tabel, dan English Speaking buat persiapan tes kerja!",
-    "Pilih tab di atas untuk mulai berlatih!"
+    "Semua modul SKD CPNS (1.015 soal & 11 PDF), Studio PDF 1.000 Foto, English/IELTS/TOEFL, Excel/Word, SQL, Coding & Matematika kini tersusun rapi di Beranda!",
+    "Ketuk kategori atau kartu studio di bawah untuk langsung belajar — tanpa perlu scroll panjang!"
   );
 });
 
@@ -9695,3 +9697,299 @@ window.addEventListener("resize", () => {
     window.drawAllMatchingLines && window.drawAllMatchingLines(q, ans.matchedPairs || {});
   }
 });
+
+// ============================================================================
+// v36.0 SUPER-APP BERANDA HUB (Modern, App-Like, Zero Endless Scroll, Dark & Light!)
+// ============================================================================
+window._homeActiveCategory = window._homeActiveCategory || "all";
+
+window.openCpnsSmartNotesFromHome = function () {
+  switchTab("cpns");
+  if (typeof window.cpnsGoView === "function") {
+    try { window.cpnsGoView("materials"); } catch (_) {}
+  }
+};
+
+window.openPdfToolFromHome = function (toolKey) {
+  switchTab("pdf-studio");
+  if (typeof window.pdfStudioSetTool === "function") {
+    try { window.pdfStudioSetTool(toolKey); } catch (_) {}
+  }
+};
+
+window.setHomeCategory = function (cat) {
+  if (window.sfx && typeof sfx.playClick === "function") sfx.playClick();
+  window._homeActiveCategory = cat || "all";
+  document.querySelectorAll(".home-cat-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.hcat === window._homeActiveCategory);
+  });
+  renderHomeDashboard();
+};
+
+window.renderHomeDashboard = function () {
+  const grid = document.getElementById("home-superapp-grid");
+  const pblPanel = document.getElementById("home-pbl-panel");
+  const vipSlot = document.getElementById("home-vip-slot");
+  const greetEl = document.getElementById("home-dynamic-greeting");
+  if (!grid) return;
+
+  const isVip = typeof window.kodiHasVipAccess === "function" ? window.kodiHasVipAccess() : false;
+  const isAdm = typeof window.kodiIsAdminUser === "function" ? window.kodiIsAdminUser() : false;
+  const activeUser = typeof window.kodiGetActiveUser === "function" ? window.kodiGetActiveUser() : null;
+  const pCfg = typeof window.kodiGetPaymentSummary === "function" ? window.kodiGetPaymentSummary() : { vipPrice: 29000 };
+
+  // Dynamic Greeting by Time of Day
+  if (greetEl) {
+    const h = new Date().getHours();
+    const waktu = h < 11 ? "Selamat Pagi" : (h < 15 ? "Selamat Siang" : (h < 18 ? "Selamat Sore" : "Selamat Malam"));
+    const who = activeUser && activeUser.displayName ? activeUser.displayName.split(" ")[0] : "Pejuang Sukses";
+    greetEl.textContent = `${waktu}, ${who}! 🚀`;
+  }
+
+  // Live VIP / Account Status Chip in Hero
+  if (vipSlot) {
+    if (isAdm) {
+      vipSlot.innerHTML = `
+        <button type="button" class="hsh-vip-btn active" onclick="if(window.setAdminSubTab) setAdminSubTab('firebase_vip'); switchTab('admin-panel');">
+          🛡️ Admin Panel
+        </button>
+      `;
+    } else if (isVip) {
+      vipSlot.innerHTML = `
+        <button type="button" class="hsh-vip-btn active" onclick="openKodiAuthModal('auth')">
+          👑 VIP ALL-IN Aktif
+        </button>
+      `;
+    } else {
+      const rp = "Rp" + Number(pCfg.vipPrice || 29000).toLocaleString("id-ID");
+      vipSlot.innerHTML = `
+        <button type="button" class="hsh-vip-btn buy" onclick="openKodiAuthModal('payment')">
+          ⚡ Buka VIP (${rp})
+        </button>
+        <button type="button" class="hsh-vip-btn voucher" onclick="openKodiAuthModal('voucher')">
+          🎟️ Voucher
+        </button>
+      `;
+    }
+  }
+
+  const cat = window._homeActiveCategory || "all";
+  if (cat === "pbl") {
+    grid.style.display = "none";
+    if (pblPanel) pblPanel.style.display = "";
+    if (typeof renderQuests === "function") {
+      try { renderQuests(); } catch (_) {}
+    }
+    return;
+  }
+
+  if (pblPanel) pblPanel.style.display = "none";
+  grid.style.display = "";
+
+  const vipBadge = (isFreeTrial) => {
+    if (isVip) return `<span class="hb-tag open">✨ TERBUKA</span>`;
+    return isFreeTrial
+      ? `<span class="hb-tag free">🆓 COBA GRATIS</span>`
+      : `<span class="hb-tag vip">👑 VIP</span>`;
+  };
+
+  const pkgCount = (window.CPNS_PACKAGES || []).length || 10;
+  const qTotal = (window.CPNS_QUESTION_BANK || []).length || 1015;
+  const notesCount = Object.keys(window.CPNS_STUDY_MATERIALS || {}).length || 39;
+
+  const showCpnsPdf = (cat === "all" || cat === "cpns-pdf");
+  const showLangOff = (cat === "all" || cat === "lang-office");
+  const showItMath = (cat === "all" || cat === "it-math");
+
+  let html = "";
+
+  // FLAGSHIP SPOTLIGHT ROW (CPNS + Studio PDF Pro!)
+  if (showCpnsPdf) {
+    html += `
+      <div class="hb-spotlight-row">
+        <article class="hb-featured cpns">
+          <div class="hbf-head">
+            <span class="hbf-ico">🏛️</span>
+            <div class="hbf-badges">
+              <span class="hb-tag hot">🔥 TERPOPULER 2026/2027</span>
+              ${vipBadge(true)}
+            </div>
+          </div>
+          <h3>Studio SKD CPNS 2026/2027</h3>
+          <p><strong>${pkgCount} Paket Tryout CAT (${qTotal.toLocaleString("id-ID")} Soal)</strong> TWK, TIU &amp; TKP lengkap dengan Timer BKN, 50 Tabel HTML tajam, Pembahasan Rumus Cepat, <strong>${notesCount} Hal Smart Notes</strong> &amp; <strong>${pkgCount + 1} File PDF</strong>!</p>
+          <div class="hbf-actions">
+            <button type="button" class="hbf-btn primary" onclick="switchTab('cpns')">🚀 Mulai Tryout CAT</button>
+            <button type="button" class="hbf-btn ghost" onclick="openCpnsSmartNotesFromHome()">📓 Smart Notes (${notesCount} Hal)</button>
+          </div>
+        </article>
+
+        <article class="hb-featured pdf">
+          <div class="hbf-head">
+            <span class="hbf-ico">📄</span>
+            <div class="hbf-badges">
+              <span class="hb-tag pro">⚡ 4-IN-1 REALTIME</span>
+              ${vipBadge(true)}
+            </div>
+          </div>
+          <h3>Studio PDF &amp; Gambar Pro</h3>
+          <p>Gabung hingga <strong>1.000 Gambar ➔ 1 PDF</strong>, kompres PDF &amp; foto massal, gabung banyak PDF lossless, hingga <strong>Editor PDF Realtime</strong> — 100% lokal tanpa watermark!</p>
+          <div class="hbf-micro-pills">
+            <button type="button" onclick="openPdfToolFromHome('img2pdf')">🖼️ 1.000 Foto ➔ PDF</button>
+            <button type="button" onclick="openPdfToolFromHome('compress')">🗜️ Kompres</button>
+            <button type="button" onclick="openPdfToolFromHome('merge')">🔗 Gabung PDF</button>
+            <button type="button" onclick="openPdfToolFromHome('edit')">✏️ Edit PDF</button>
+          </div>
+        </article>
+      </div>
+    `;
+  }
+
+  // COMPACT SUPER-APP MODULE TILES (2-Col Mobile / 3-Col Desktop!)
+  const tiles = [];
+
+  if (showLangOff) {
+    tiles.push(
+      {
+        accent: "violet",
+        ico: "🗣️",
+        title: "Studio English Pro",
+        meta: "1.300+ Latihan • Audio US/UK",
+        desc: "Speaking Wawancara Kerja (500 soal), Kosakata, IELTS Academic & TOEFL iBT.",
+        badge: vipBadge(false),
+        onclick: "switchTab('english-trainer')"
+      },
+      {
+        accent: "emerald",
+        ico: "📊",
+        title: "Game Rumus Excel",
+        meta: "105 Tantangan + Statistik",
+        desc: "Praktik langsung rumus kantor (VLOOKUP, IF, SUMIFS) di spreadsheet interaktif.",
+        badge: vipBadge(false),
+        onclick: "switchTab('excel-trainer')"
+      },
+      {
+        accent: "teal",
+        ico: "📁",
+        title: "Brankas File Excel",
+        meta: "12 File .xlsx + 53 Shortcut",
+        desc: "Unduh 12 template nyata (Akuntansi, Slip Gaji, Stok) & pintasan cepat Excel.",
+        badge: vipBadge(false),
+        onclick: "switchTab('shortcut-excel')"
+      },
+      {
+        accent: "sky",
+        ico: "📝",
+        title: "Brankas Dokumen Word",
+        meta: "8 File .docx + 45 Shortcut",
+        desc: "Template CV ATS, Surat Dinas Pemkot, Proposal & pintasan rapi dokumen Word.",
+        badge: vipBadge(false),
+        onclick: "switchTab('shortcut-word')"
+      }
+    );
+  }
+
+  if (showItMath) {
+    tiles.push(
+      {
+        accent: "indigo",
+        ico: "🗄️",
+        title: "Studio Tes SQL",
+        meta: "Kueri & Output Realtime",
+        desc: "Latihan soal tes kerja SQL database lengkap dengan tabel & hasil output instan.",
+        badge: vipBadge(false),
+        onclick: "switchTab('sql-trainer')"
+      },
+      {
+        accent: "amber",
+        ico: "💻",
+        title: "Studio Koding Manual",
+        meta: "100 Tantangan • 6 Bahasa",
+        desc: "Praktik ngetik kode HTML/CSS, JavaScript, Python, Java & C# plus uji otomatis.",
+        badge: vipBadge(false),
+        onclick: "switchTab('code-trainer')"
+      },
+      {
+        accent: "rose",
+        ico: "🖥️",
+        title: "Lab IT & Jaringan",
+        meta: "100 Soal CompTIA & CCNA",
+        desc: "Tantangan hardware, jaringan Network+, Cisco CCNA, Security+ & automasi.",
+        badge: vipBadge(false),
+        onclick: "switchTab('it-tech-trainer')"
+      },
+      {
+        accent: "cyan",
+        ico: "📐",
+        title: "Matematika Cambridge",
+        meta: "100 Soal • Math Pad",
+        desc: "Kurikulum Cambridge Checkpoint & IGCSE bilingual lengkap Nalar Bayi Kodi.",
+        badge: vipBadge(false),
+        onclick: "switchTab('math-trainer')"
+      },
+      {
+        accent: "pink",
+        ico: "🎒",
+        title: "MTK SD Ihsaniyah",
+        meta: "27 Soal Visual Interaktif",
+        desc: "Formative Test 2 & Division Stories lengkap simulasi & rekap nilai guru.",
+        badge: vipBadge(false),
+        onclick: "switchTab('ihsaniyah-test')"
+      },
+      {
+        accent: "slate",
+        ico: "📖",
+        title: "Kamus Bayi IT",
+        meta: "Istilah Simpel & Cepat",
+        desc: "Terjemahan santai istilah komputer, jaringan, & pemrograman yang mudah dipahami.",
+        badge: vipBadge(false),
+        onclick: "switchTab('dictionary')"
+      }
+    );
+  }
+
+  if (cat === "all") {
+    tiles.push({
+      accent: "orange",
+      ico: "🗺️",
+      title: "Misi Petualangan PBL",
+      meta: "Level Proyek & Bintang",
+      desc: "Buka seluruh peta misi petualangan koding berbasis proyek klasik Akademi Kodi.",
+      badge: `<span class="hb-tag free">🎮 KLASIK</span>`,
+      onclick: "setHomeCategory('pbl')"
+    });
+  }
+
+  if (tiles.length) {
+    html += `
+      <div class="hb-section-lbl">
+        <span>${cat === "all" ? "✨ Semua Studio & Modul Belajar" : (cat === "lang-office" ? "🗣️ Bahasa Inggris & Produktivitas Kantor" : "💻 Pemrograman, Jaringan & Matematika")}</span>
+        <small>Ketuk kartu untuk langsung membuka</small>
+      </div>
+      <div class="hb-tiles-grid">
+        ${tiles.map(t => `
+          <button type="button" class="hb-tile accent-${t.accent}" onclick="${t.onclick}">
+            <div class="hbt-top">
+              <span class="hbt-ico">${t.ico}</span>
+              ${t.badge}
+            </div>
+            <strong class="hbt-title">${t.title}</strong>
+            <span class="hbt-meta">${t.meta}</span>
+            <p class="hbt-desc">${t.desc}</p>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  grid.innerHTML = html;
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => setTimeout(() => {
+    if (typeof window.renderHomeDashboard === "function") window.renderHomeDashboard();
+  }, 60));
+} else {
+  setTimeout(() => {
+    if (typeof window.renderHomeDashboard === "function") window.renderHomeDashboard();
+  }, 60);
+}
