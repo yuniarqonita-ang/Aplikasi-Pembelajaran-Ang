@@ -57,10 +57,19 @@ service cloud.firestore {
       );
     }
 
-    // 3. Pengaturan Global Aplikasi (Harga, WA, Mode Gerbang VIP)
+    // 3. Pengaturan Global Aplikasi (Harga, Link Lynk.id, Rekening, Mode Gerbang VIP)
     match /settings/{docId} {
       allow read: if true;
       allow write: if isAdmin();
+    }
+
+    // 4. Pengajuan Konfirmasi Pembayaran Tanpa WA (Upload Bukti di Website -> 1-Klik ACC Admin)
+    match /payment_requests/{reqId} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
     }
   }
 }

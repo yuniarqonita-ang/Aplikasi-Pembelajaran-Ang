@@ -395,6 +395,10 @@
   };
 
   window.pdfImgConvertToPdf = async function () {
+    if (typeof window.kodiCanUsePdfTools === 'function' && !window.kodiCanUsePdfTools()) {
+      if (typeof window.kodiOpenPaymentForFeature === 'function') window.kodiOpenPaymentForFeature('Konversi hingga 1.000 Gambar ➔ 1 PDF (Studio PDF Pro)');
+      return;
+    }
     const st = pdfStudioState.img2pdf;
     if (st.busy || !st.items.length) return;
     if (!window.PDFLib) {
@@ -586,6 +590,10 @@
   };
 
   window.pdfCompRunPdf = async function () {
+    if (typeof window.kodiCanUsePdfTools === 'function' && !window.kodiCanUsePdfTools()) {
+      if (typeof window.kodiOpenPaymentForFeature === 'function') window.kodiOpenPaymentForFeature('Kompres Ukuran PDF Realtime (Studio PDF Pro)');
+      return;
+    }
     const st = pdfStudioState.compress;
     if (st.busy || !st.pdfFile) return;
     if (!window.pdfjsLib || !window.PDFLib) {
@@ -728,6 +736,10 @@
   };
 
   window.pdfCompRunImages = async function () {
+    if (typeof window.kodiCanUsePdfTools === 'function' && !window.kodiCanUsePdfTools()) {
+      if (typeof window.kodiOpenPaymentForFeature === 'function') window.kodiOpenPaymentForFeature('Kompres Gambar Massal (Studio PDF Pro)');
+      return;
+    }
     const st = pdfStudioState.compress;
     if (st.imgBusy || !st.imgFiles.length) return;
     st.imgBusy = true;
@@ -876,6 +888,10 @@
   };
 
   window.pdfMergeRun = async function () {
+    if (typeof window.kodiCanUsePdfTools === 'function' && !window.kodiCanUsePdfTools()) {
+      if (typeof window.kodiOpenPaymentForFeature === 'function') window.kodiOpenPaymentForFeature('Gabung Banyak PDF Lossless (Studio PDF Pro)');
+      return;
+    }
     const st = pdfStudioState.merge;
     if (st.busy || st.files.length < 2) return;
     st.busy = true;
@@ -1447,6 +1463,10 @@
 
   // Export Edited PDF Permanently with pdf-lib!
   window.pdfEditExportPdf = async function () {
+    if (typeof window.kodiCanUsePdfTools === 'function' && !window.kodiCanUsePdfTools()) {
+      if (typeof window.kodiOpenPaymentForFeature === 'function') window.kodiOpenPaymentForFeature('Simpan & Ekspor Editor PDF Realtime (Studio PDF Pro)');
+      return;
+    }
     const ed = pdfStudioState.edit;
     if (ed.busy || !ed.loaded || !ed.pages.length) return;
     ed.busy = true;

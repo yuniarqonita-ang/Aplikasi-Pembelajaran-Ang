@@ -16196,3 +16196,199 @@ body.light-theme .kpm-bank-row small,
 body.light-theme .kpm-ewallet-row { color: #1e293b !important; background: #ffffff !important; }
 body.light-theme .fadm-pay-grid label { color: #334155 !important; }
 body.light-theme .fadm-pay-grid input { background: #f8fafc !important; color: #0f172a !important; border-color: #94a3b8 !important; }
+
+/* ============================================================================
+   v35.2 — 24/7 LYNK.ID AUTOMATIC CHECKOUT, MAGIC AUTO-UNLOCK & FULL-APP VIP GATE
+   ============================================================================ */
+.kvip-auto24-box {
+  background: rgba(16, 185, 129, 0.13);
+  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  border-radius: 13px;
+  padding: 11px 13px;
+}
+.ka24-head {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #6ee7b7;
+  margin-bottom: 6px;
+}
+.ka24-steps {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.77rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+.ka24-steps li { margin-bottom: 4px; }
+.ka24-steps strong { color: #fde047; }
+
+.kvip-lynk-btn {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #059669 0%, #10b981 55%, #0ea5e9 100%);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.kvip-lynk-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+.fadm-magic-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1.5px solid rgba(52, 211, 153, 0.4);
+  border-radius: 11px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.fadm-magic-box strong { display: block; font-size: 0.78rem; color: #6ee7b7; margin-bottom: 3px; }
+.fadm-magic-url {
+  display: block;
+  font-size: 0.76rem;
+  color: #fde047;
+  word-break: break-all;
+}
+
+.kodi-fullapp-vip-gate {
+  max-width: 640px;
+  margin: 18px auto 32px;
+  padding: 0 12px;
+}
+.kfv-card {
+  background: rgba(15, 23, 42, 0.94);
+  border: 2px solid rgba(250, 204, 21, 0.5);
+  border-radius: 20px;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+.kfv-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b, #eab308);
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+.kfv-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.32rem;
+  color: #ffffff;
+}
+.kfv-sub {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+.kfv-price-box {
+  background: rgba(250, 204, 21, 0.12);
+  border: 1.5px solid rgba(250, 204, 21, 0.45);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.kfv-strike {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+  margin-right: 8px;
+}
+.kfv-price {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #fde047;
+}
+.kfv-price-box small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #e2e8f0;
+}
+.kfv-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+.kfv-perks li {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 8px 11px;
+  line-height: 1.45;
+}
+.kfv-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kfv-foot {
+  margin: 12px 0 0;
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.kodi-magic-vip-toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  width: min(92vw, 440px);
+}
+.kmvt-inner {
+  background: linear-gradient(135deg, #065f46, #0f766e);
+  border: 2px solid #34d399;
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: #ffffff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+.kmvt-inner strong { display: block; font-size: 0.94rem; margin-bottom: 4px; color: #fde047; }
+.kmvt-inner p { margin: 0 0 10px; font-size: 0.8rem; color: #ecfdf5; line-height: 1.45; }
+.kmvt-inner button {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  background: #fde047;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+/* Light Theme High-Contrast Overrides for v35.2 */
+body.light-theme .kvip-auto24-box { background: #ecfdf5 !important; border-color: #10b981 !important; }
+body.light-theme .ka24-head { color: #047857 !important; }
+body.light-theme .ka24-steps { color: #1e293b !important; }
+body.light-theme .ka24-steps strong { color: #b45309 !important; }
+body.light-theme .fadm-magic-box { background: #ecfdf5 !important; border-color: #10b981 !important; }
+body.light-theme .fadm-magic-box strong { color: #047857 !important; }
+body.light-theme .fadm-magic-url { color: #0369a1 !important; }
+body.light-theme .kfv-card { background: #ffffff !important; border-color: #f59e0b !important; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1) !important; }
+body.light-theme .kfv-card h2 { color: #0f172a !important; }
+body.light-theme .kfv-sub,
+body.light-theme .kfv-price-box small,
+body.light-theme .kfv-foot { color: #334155 !important; }
+body.light-theme .kfv-price-box { background: #fffbeb !important; border-color: #f59e0b !important; }
+body.light-theme .kfv-price { color: #b45309 !important; }
+body.light-theme .kfv-perks li { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }

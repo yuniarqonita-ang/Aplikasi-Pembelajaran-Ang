@@ -14,6 +14,20 @@
   const LOCAL_CONFIG_OVERRIDE_KEY = "kodi_fb_config_override_v1";
   const LOCAL_SETTINGS_OVERRIDE_KEY = "kodi_vip_settings_override_v1";
   const LOCAL_PAYMENT_OVERRIDE_KEY = "kodi_payment_config_override_v1";
+  const LOCAL_MAGIC_VIP_KEY = "kodi_magic_vip_pass_v1";
+
+  function getMagicVipPass() {
+    const p = loadJson(LOCAL_MAGIC_VIP_KEY, null);
+    return (p && typeof p === "object" && p.code) ? p : null;
+  }
+
+  function saveMagicVipPass(code, source) {
+    saveJson(LOCAL_MAGIC_VIP_KEY, {
+      code: String(code || "").toUpperCase(),
+      source: source || "voucher",
+      activatedAt: new Date().toISOString()
+    });
+  }
 
   function formatRupiah(num) {
     const n = Math.max(0, Number(num) || 0);
@@ -162,6 +176,7 @@
     const cfg = getVipSettings();
     if (!cfg.vipGateEnabled) return true;
     if (isCurrentUserAdmin()) return true;
+    if (getMagicVipPass()) return true;
     if (!state.user) return false;
     return ["vip", "pro", "admin"].includes(state.user.plan);
   }
@@ -187,6 +202,18 @@
     return hasVipAccess();
   };
 
+  window.kodiCanUsePdfTools = function () {
+    const cfg = getVipSettings();
+    if (cfg.gatePdfStudioTools === false) return true;
+    return hasVipAccess();
+  };
+
+  window.kodiCanAccessFullApp = function () {
+    const cfg = getVipSettings();
+    if (cfg.fullAppVipGate === false) return true;
+    return hasVipAccess();
+  };
+
   window.kodiGetPaymentSummary = function () {
     return getPaymentConfig();
   };
@@ -197,10 +224,84 @@
     state.modalOpen = true;
     state.modalTab = "payment";
     state.selectedPayPlan = "vip";
-    state.requestedItemTitle = itemTitle || "File PDF CPNS Lengkap";
+    state.hideSinglePlan = false;
+    state.requestedItemTitle = itemTitle || "File PDF CPNS & Akses VIP ALL-IN";
     state.requestedItemPrice = Number(singlePrice) || pCfg.pdfSinglePrice || 10000;
     state.statusMsg = null;
     renderAuthModalDOM();
+  };
+
+  window.kodiOpenPaymentForFeature = function (featureTitle) {
+    if (window.sfx) sfx.playClick();
+    const pCfg = getPaymentConfig();
+    state.modalOpen = true;
+    state.modalTab = "payment";
+    state.selectedPayPlan = "vip";
+    state.hideSinglePlan = true;
+    state.requestedItemTitle = featureTitle || "Akses Penuh Seluruh Fitur Aplikasi";
+    state.requestedItemPrice = pCfg.vipPrice || 29000;
+    state.statusMsg = null;
+    renderAuthModalDOM();
+  };
+
+  window.kodiRenderTabVipGate = function (tabId, title, subtitle) {
+    const container = document.getElementById(`tab-${tabId}`);
+    if (!container) return;
+    const pCfg = getPaymentConfig();
+    const lynkUrl = (pCfg.lynkVipUrl || "https://lynk.id/yuniarang").trim();
+    let gate = container.querySelector(".kodi-fullapp-vip-gate");
+    if (!gate) {
+      gate = document.createElement("div");
+      gate.className = "kodi-fullapp-vip-gate";
+      container.prepend(gate);
+    }
+    Array.from(container.children).forEach(ch => {
+      if (ch !== gate) ch.style.display = "none";
+    });
+    gate.style.display = "";
+    gate.innerHTML = `
+      <div class="kfv-card">
+        <span class="kfv-pill">👑 FITUR VIP ALL-IN • OTOMATIS AKTIF 24 JAM</span>
+        <h2>🔒 ${esc(title || "Modul Premium Akademi Kodi")}</h2>
+        <p class="kfv-sub">${esc(subtitle || "Buka modul ini beserta seluruh koleksi CPNS, 11 PDF, Studio PDF Pro, dan semua kelas interaktif hanya dengan 1 kali bayar selamanya!")}</p>
+
+        <div class="kfv-price-box">
+          <span class="kfv-strike">${formatRupiah(pCfg.vipNormalPrice || 99000)}</span>
+          <strong class="kfv-price">${formatRupiah(pCfg.vipPrice || 29000)}</strong>
+          <small>Sekali bayar selamanya • Tanpa langganan bulanan • Aktif detik itu juga!</small>
+        </div>
+
+        <ul class="kfv-perks">
+          <li>🏛️ <strong>10 Paket Tryout CAT CPNS</strong> (1.015 Soal + Rumus Cepat) &amp; <strong>39 Hal Smart Notes</strong></li>
+          <li>📥 <strong>Download SEMUA 11 File PDF</strong> (10 PDF Tryout + 1 Master Smart Notes 40 Hal)</li>
+          <li>📄 <strong>Studio PDF Pro Unlimited:</strong> 1.000 Gambar ➔ PDF, Kompres PDF, Gabung PDF, &amp; Edit PDF Realtime</li>
+          <li>🚀 <strong>Semua Modul Belajar:</strong> English/IELTS/TOEFL, SQL, Coding, Excel &amp; Word (20 File), IT Tech, MTK &amp; AI Tutor</li>
+        </ul>
+
+        <div class="kfv-actions">
+          <a href="${esc(lynkUrl)}" target="_blank" rel="noopener" class="kvip-lynk-btn full">
+            ⚡ Bayar Otomatis 24 Jam via Lynk.id (${formatRupiah(pCfg.vipPrice || 29000)})
+          </a>
+          <button type="button" class="kvip-btn gold full" onclick="openKodiAuthModal('voucher')">
+            🎟️ Sudah Bayar / Punya Kode Voucher? Aktifkan Sekarang ▶
+          </button>
+          <button type="button" class="kvip-btn primary full" onclick="kodiOpenPaymentForFeature('${esc(title || "Akses Penuh Aplikasi")}')">
+            ℹ️ Lihat Cara Bayar Otomatis (QRIS • DANA • GoPay • Bank)
+          </button>
+        </div>
+        <p class="kfv-foot">⚡ Terverifikasi otomatis 24 jam via Lynk.id (tanpa perlu kirim bukti ke WA &amp; tanpa menunggu admin ACC!).</p>
+      </div>
+    `;
+  };
+
+  window.kodiClearAllTabVipGates = function () {
+    document.querySelectorAll(".kodi-fullapp-vip-gate").forEach(gate => {
+      const parent = gate.parentElement;
+      gate.remove();
+      if (parent) {
+        Array.from(parent.children).forEach(ch => { ch.style.display = ""; });
+      }
+    });
   };
 
   window.kodiSelectPayPlan = function (planKey) {
@@ -221,8 +322,23 @@
   };
 
   function refreshAppViews() {
+    if (hasVipAccess() && typeof window.kodiClearAllTabVipGates === "function") {
+      try {
+        const hadGate = !!document.querySelector(".kodi-fullapp-vip-gate");
+        window.kodiClearAllTabVipGates();
+        if (hadGate && typeof window.switchTab === "function") {
+          const activePane = document.querySelector(".tab-content.active");
+          if (activePane && activePane.id && activePane.id.startsWith("tab-")) {
+            window.switchTab(activePane.id.slice(4));
+          }
+        }
+      } catch (_) {}
+    }
     if (typeof window.renderCpnsStudio === "function") {
       try { window.renderCpnsStudio(); } catch (_) {}
+    }
+    if (typeof window.renderPdfStudio === "function" && document.getElementById("tab-pdf-studio")?.classList.contains("active")) {
+      try { window.renderPdfStudio(); } catch (_) {}
     }
     if (typeof window.renderAdminPanelPage === "function" && document.getElementById("tab-admin-panel")?.classList.contains("active")) {
       try { window.renderAdminPanelPage(); } catch (_) {}
@@ -340,6 +456,17 @@
         await userRef.set(profile);
       }
 
+      const magicPass = getMagicVipPass();
+      if (magicPass && !isAdm && profile.plan === "free") {
+        profile.plan = "vip";
+        profile.voucherUsed = magicPass.code;
+        userRef.set({
+          plan: "vip",
+          voucherUsed: magicPass.code,
+          vipActivatedAt: magicPass.activatedAt || new Date().toISOString()
+        }, { merge: true }).catch(() => {});
+      }
+
       state.user = profile;
       if (typeof window.cpnsReloadUserScope === "function") {
         window.cpnsReloadUserScope({
@@ -367,6 +494,11 @@
       }
     } catch (err) {
       console.warn("Firestore profile read warning:", err);
+      const magicPass = getMagicVipPass();
+      if (magicPass && !isAdm && profile.plan === "free") {
+        profile.plan = "vip";
+        profile.voucherUsed = magicPass.code;
+      }
       state.user = profile;
     }
     refreshAppViews();
@@ -557,6 +689,7 @@
       await state.auth.signOut().catch(() => {});
     }
     localStorage.removeItem(LOCAL_SESSION_KEY);
+    localStorage.removeItem(LOCAL_MAGIC_VIP_KEY);
     state.user = null;
     state.statusMsg = null;
     if (typeof window.cpnsReloadUserScope === "function") {
@@ -579,8 +712,20 @@
     }
 
     if (!state.user) {
-      state.statusMsg = { type: "info", text: "Silakan Masuk / Daftar akun terlebih dahulu (10 detik) agar status 👑 VIP tersimpan permanen di akunmu!" };
-      state.modalTab = "auth";
+      // Allow instant 24/7 VIP activation via valid voucher/Lynk code EVEN BEFORE login so paid buyers at 3 AM are NEVER blocked!
+      const knownDefaults = (window.KODI_DEFAULT_VOUCHERS || []).concat(getLocalVouchers());
+      const found = knownDefaults.find(item => item && item.active !== false && String(item.code || "").toUpperCase() === rawCode);
+      if (found) {
+        saveMagicVipPass(rawCode, "voucher-instant");
+        if (window.sfx) sfx.playSuccess();
+        state.statusMsg = {
+          type: "ok",
+          text: `🎉 BERHASIL! Kode ${rawCode} aktif — SEMUA 10 Paket CPNS, 11 PDF, Studio PDF Pro & seluruh modul belajar SEKARANG TERBUKA PENUH! (Opsional: klik tab Masuk/Google agar tersimpan di semua HP.)`
+        };
+        refreshAppViews();
+        return;
+      }
+      state.statusMsg = { type: "err", text: "❌ Kode voucher tidak ditemukan. Periksa kembali huruf besar & tanda hubungnya (contoh: VIP-LYNK-2026 atau TEMAN-ANG-2026)!" };
       renderAuthModalDOM();
       return;
     }
@@ -731,21 +876,25 @@
 
     const waNum = (cfg.whatsappNumber || "").replace(/[^0-9]/g, "");
     const waPayText = encodeURIComponent(
-      `Halo Admin! Saya ingin aktivasi ${chosenLabel}.\nEmail akun saya: ${u ? u.email : "(belum login)"}\nNominal transfer: ${formatRupiah(chosenAmt)}\nBerikut saya lampirkan bukti transfer/QRIS ya:`
+      `Halo Admin! Saya ingin aktivasi ${chosenLabel}.\nEmail akun saya: ${u ? u.email : "(belum login)"}\nNominal transfer: ${formatRupiah(chosenAmt)}`
     );
-    const waVoucherText = encodeURIComponent(`Halo Admin! Saya ingin meminta kode voucher VIP CPNS untuk akun saya (${u ? u.email : "belum login"}).`);
+    const waVoucherText = encodeURIComponent(`Halo Admin! Saya ingin meminta kode voucher VIP untuk akun saya (${u ? u.email : "belum login"}).`);
     const waPayUrl = waNum ? `https://wa.me/${waNum}?text=${waPayText}` : "";
     const waVoucherUrl = waNum ? `https://wa.me/${waNum}?text=${waVoucherText}` : "";
+
+    const lynkVipUrl = (pCfg.lynkVipUrl || "https://lynk.id/yuniarang").trim();
+    const lynkSingleUrl = (pCfg.lynkSingleUrl || lynkVipUrl).trim();
+    const activeLynkUrl = selPlan === "single" ? lynkSingleUrl : lynkVipUrl;
 
     const hasBank = !!(pCfg.bankAccount && pCfg.bankAccount.trim());
     const hasEwallet = !!(pCfg.ewalletInfo && pCfg.ewalletInfo.trim());
     const hasQris = !!(pCfg.qrisImageSrc && pCfg.qrisImageSrc.trim());
 
     const modalTitle =
-      state.modalTab === "payment" ? "💳 Pembayaran & Akses PDF / VIP" :
-      state.modalTab === "voucher" ? "🎟️ Tukar Kode Voucher VIP" :
-      state.modalTab === "auth" ? "👤 Akun Privat Pejuang CPNS" :
-      "👑 Manfaat Akun VIP CPNS";
+      state.modalTab === "payment" ? "⚡ Bayar Otomatis 24 Jam & VIP ALL-IN" :
+      state.modalTab === "voucher" ? "🎟️ Aktifkan Kode Akses / Voucher VIP" :
+      state.modalTab === "auth" ? "👤 Akun Privat Akademi Kodi" :
+      "👑 Manfaat VIP ALL-IN Seluruh Aplikasi";
 
     root.innerHTML = `
       <div class="kvip-backdrop" onclick="if(event.target===this) closeKodiAuthModal()">
@@ -789,77 +938,61 @@
 
               <div class="kvip-pay-plans">
                 <button type="button" class="kvip-plan-card best ${selPlan === 'vip' ? 'selected' : ''}" onclick="kodiSelectPayPlan('vip')">
-                  <span class="kpc-ribbon">⭐ PALING HEMAT • REKOMENDASI</span>
-                  <strong>👑 VIP ALL-IN SELAMANYA</strong>
+                  <span class="kpc-ribbon">⭐ PALING HEMAT • OTOMATIS 24 JAM</span>
+                  <strong>👑 VIP ALL-IN SELAMANYA (SELURUH APLIKASI!)</strong>
                   <div class="kpc-price-row">
                     <span class="kpc-strike">${formatRupiah(pCfg.vipNormalPrice || 99000)}</span>
                     <span class="kpc-price">${formatRupiah(pCfg.vipPrice || 29000)}</span>
                   </div>
-                  <small>Buka <strong>SEMUA ${pkgCount} Paket CAT (${totalQ.toLocaleString("id-ID")} Soal)</strong>, <strong>${notesCount} Hal Smart Notes</strong>, &amp; <strong>Download SEMUA ${totalPdfs} PDF</strong> (sekali bayar!)</small>
+                  <small>Buka <strong>SEMUA ${pkgCount} Paket CPNS (${totalQ.toLocaleString("id-ID")} Soal)</strong>, <strong>${notesCount} Hal Smart Notes</strong>, <strong>Download SEMUA ${totalPdfs} PDF</strong>, <strong>Studio PDF Pro (1.000 Gambar/Kompres/Gabung/Edit)</strong>, serta <strong>English, SQL, Excel/Word, Coding, MTK &amp; AI Tutor</strong>!</small>
                 </button>
 
+                ${!state.hideSinglePlan ? `
                 <button type="button" class="kvip-plan-card ${selPlan === 'single' ? 'selected' : ''}" onclick="kodiSelectPayPlan('single')">
-                  <span class="kpc-ribbon sub">📥 ECERAN 1 PDF</span>
+                  <span class="kpc-ribbon sub">📥 ECERAN 1 FILE PDF</span>
                   <strong>${esc(state.requestedItemTitle ? "File PDF Pilihan Ini" : "Download 1 File PDF")}</strong>
                   <div class="kpc-price-row">
                     <span class="kpc-price">${formatRupiah(singleAmt)}</span>
                   </div>
-                  <small>Khusus 1 file PDF pilihanmu. Tambah sedikit saja sudah dapat <strong>SEMUA ${totalPdfs} PDF + ${pkgCount} Tryout CAT</strong> di paket VIP!</small>
+                  <small>Khusus 1 produk satuan. Tambah sedikit saja sudah dapat <strong>VIP ALL-IN SEMUA ${totalPdfs} PDF + SEMUA FITUR APLIKASI</strong> selamanya!</small>
                 </button>
-              </div>
-
-              <div class="kvip-pay-method-box">
-                <div class="kpm-head">🏦 Metode Pembayaran (Semua E-Wallet &amp; Bank)</div>
-
-                ${hasQris ? `
-                  <div class="kpm-qris-card">
-                    <div class="kpm-qris-lbl">📱 Scan QRIS (GoPay • DANA • OVO • ShopeePay • M-Banking)</div>
-                    <img src="${esc(pCfg.qrisImageSrc)}" alt="QRIS Pembayaran Resmi" class="kpm-qris-img" />
-                    <small>Nominal transfer: <strong>${formatRupiah(chosenAmt)}</strong></small>
-                  </div>
-                ` : ""}
-
-                ${hasBank ? `
-                  <div class="kpm-bank-row">
-                    <div>
-                      <span class="kpm-bank-name">🏦 Transfer Bank ${esc(pCfg.bankName || "Resmi")}</span>
-                      <strong class="kpm-bank-acc">${esc(pCfg.bankAccount)}</strong>
-                      <small>a.n. <strong>${esc(pCfg.bankHolder || "Admin Akademi Kodi")}</strong> • Nominal: <strong>${formatRupiah(chosenAmt)}</strong></small>
-                    </div>
-                    <button type="button" class="kvip-copy-btn" onclick="kodiCopyText('${esc(pCfg.bankAccount)}', 'No. Rekening ${esc(pCfg.bankName)}')">📋 Salin</button>
-                  </div>
-                ` : ""}
-
-                ${hasEwallet ? `
-                  <div class="kpm-ewallet-row">
-                    <span>📱 <strong>E-Wallet:</strong> ${esc(pCfg.ewalletInfo)}</span>
-                  </div>
-                ` : ""}
-
-                ${(!hasQris && !hasBank && !hasEwallet) ? `
-                  <div class="kvip-alert info" style="margin-bottom:0;">
-                    💳 <strong>Pembayaran via QRIS &amp; Transfer Rekening siap digunakan!</strong><br>
-                    Admin belum mengisi nomor rekening / QRIS di halaman ini. Silakan hubungi Admin untuk info rekening atau tukarkan <strong>Kode Voucher VIP</strong> jika kamu sudah punya!
-                  </div>
                 ` : ""}
               </div>
 
-              <p class="kvip-pay-note">${esc(pCfg.paymentNote)}</p>
+              <div class="kvip-auto24-box">
+                <div class="ka24-head">🤖 100% OTOMATIS 24 JAM — TANPA WA &amp; TANPA TUNGGU ADMIN!</div>
+                <ol class="ka24-steps">
+                  <li>Klik tombol <strong>Bayar Otomatis via Lynk.id</strong> di bawah (terima <strong>QRIS, DANA, GoPay, OVO, ShopeePay, BCA, BRI, Mandiri, BNI, SeaBank</strong>).</li>
+                  <li><strong>1 detik setelah bayar lunas</strong>, kamu langsung menerima <strong>Link Aktivasi Otomatis &amp; Kode Akses</strong> di layar + emailmu (aktif bahkan saat jam 2 pagi!).</li>
+                  <li>Klik link aktivasinya (atau masukkan kode di tab <strong>🎟️ Voucher</strong>) ➔ <strong>SEMUA PDF &amp; FITUR LANGSUNG TERBUKA DETIK ITU JUGA!</strong></li>
+                </ol>
+              </div>
 
               <div class="kvip-pay-actions">
-                ${waPayUrl ? `
-                  <a href="${esc(waPayUrl)}" target="_blank" rel="noopener" class="kvip-wa-btn full">
-                    💬 Kirim Bukti Transfer (${formatRupiah(chosenAmt)}) via WhatsApp Admin
-                  </a>
-                ` : `
-                  <button type="button" class="kvip-btn primary full" onclick="alert('Silakan simpan bukti transfer sebesar ${formatRupiah(chosenAmt)} dan kirimkan ke Admin untuk mendapatkan Kode Voucher VIP!')">
-                    ✅ Saya Sudah Transfer ${formatRupiah(chosenAmt)} (Konfirmasi ke Admin)
-                  </button>
-                `}
+                <a href="${esc(activeLynkUrl)}" target="_blank" rel="noopener" class="kvip-lynk-btn full">
+                  ⚡ Bayar Otomatis 24 Jam via Lynk.id (${formatRupiah(chosenAmt)})
+                </a>
                 <button type="button" class="kvip-btn gold full" onclick="setKodiModalTab('voucher')">
-                  🎟️ Sudah Punya Kode Voucher Gratis/VIP? Tukar di Sini ▶
+                  🎟️ Sudah Bayar / Punya Kode Voucher? Aktifkan di Sini ▶
                 </button>
+                ${waPayUrl ? `
+                  <a href="${esc(waPayUrl)}" target="_blank" rel="noopener" class="kvip-wa-btn full" style="opacity:0.9;">
+                    💬 Bantuan Admin via WhatsApp (Opsional)
+                  </a>
+                ` : ""}
               </div>
+
+              ${hasQris ? `
+                <div class="kvip-pay-method-box">
+                  <div class="kpm-head">📱 QRIS Langsung (Alternatif)</div>
+                  <div class="kpm-qris-card">
+                    <img src="${esc(pCfg.qrisImageSrc)}" alt="QRIS Pembayaran Resmi" class="kpm-qris-img" />
+                    <small>Nominal: <strong>${formatRupiah(chosenAmt)}</strong></small>
+                  </div>
+                </div>
+              ` : ""}
+
+              <p class="kvip-pay-note">📧 Bukti pembayaran &amp; notifikasi transaksi tercatat otomatis via Lynk.id ke email pembeli dan Admin (<strong>${esc(pCfg.notifyEmail || "yuniarqonita@gmail.com")}</strong>).</p>
             </div>
           ` : state.modalTab === "auth" ? (
             u ? `
@@ -1159,7 +1292,11 @@
   };
 
   window.kodiAdminTogglePdfGate = function (enabled) {
-    saveVipSettingsOverride({ gateAllPdfDownloads: !!enabled });
+    saveVipSettingsOverride({ gateAllPdfDownloads: !!enabled, gatePdfStudioTools: !!enabled });
+  };
+
+  window.kodiAdminToggleFullAppGate = function (enabled) {
+    saveVipSettingsOverride({ fullAppVipGate: !!enabled });
   };
 
   window.kodiAdminSavePaymentSettings = function (ev) {
@@ -1167,14 +1304,16 @@
     const vipPrice = Math.max(1000, parseInt(document.getElementById("adm-pay-vip")?.value || "29000", 10));
     const pdfSinglePrice = Math.max(1000, parseInt(document.getElementById("adm-pay-single")?.value || "10000", 10));
     const smartNotesPdfPrice = Math.max(1000, parseInt(document.getElementById("adm-pay-sn")?.value || "15000", 10));
+    const lynkVipUrl = (document.getElementById("adm-pay-lynk-vip")?.value || "https://lynk.id/yuniarang").trim();
+    const lynkSingleUrl = (document.getElementById("adm-pay-lynk-single")?.value || lynkVipUrl).trim();
+    const notifyEmail = (document.getElementById("adm-pay-email")?.value || "yuniarqonita@gmail.com").trim();
     const bankName = (document.getElementById("adm-pay-bank")?.value || "").trim();
     const bankAccount = (document.getElementById("adm-pay-acc")?.value || "").trim();
     const bankHolder = (document.getElementById("adm-pay-holder")?.value || "").trim();
-    const ewalletInfo = (document.getElementById("adm-pay-ewallet")?.value || "").trim();
     const waNum = (document.getElementById("adm-pay-wa")?.value || "").trim();
-    savePaymentConfigOverride({ vipPrice, pdfSinglePrice, smartNotesPdfPrice, bankName, bankAccount, bankHolder, ewalletInfo });
-    if (waNum !== undefined) saveVipSettingsOverride({ whatsappNumber: waNum });
-    alert("✅ Pengaturan Harga, Rekening & WhatsApp pembayaran berhasil disimpan!");
+    savePaymentConfigOverride({ vipPrice, pdfSinglePrice, smartNotesPdfPrice, lynkVipUrl, lynkSingleUrl, notifyEmail, bankName, bankAccount, bankHolder });
+    if (waNum !== undefined) saveVipSettingsOverride({ whatsappNumber: waNum, notificationEmail: notifyEmail });
+    alert("✅ Pengaturan Checkout Otomatis Lynk.id, Harga & Email Notifikasi berhasil disimpan & disinkronkan ke Cloud!");
   };
 
   window.kodiAdminUploadQris = function (inputEl) {
@@ -1296,7 +1435,11 @@
             </label>
             <label class="fadm-gate-toggle">
               <input type="checkbox" ${cfg.gateAllPdfDownloads !== false ? "checked" : ""} onchange="kodiAdminTogglePdfGate(this.checked)" />
-              <span>📥 Kunci Semua Download PDF (Bayar/VIP)</span>
+              <span>📥 Kunci Download &amp; Studio PDF Pro</span>
+            </label>
+            <label class="fadm-gate-toggle">
+              <input type="checkbox" ${cfg.fullAppVipGate !== false ? "checked" : ""} onchange="kodiAdminToggleFullAppGate(this.checked)" />
+              <span>🚀 Kunci Semua Modul (English, SQL, Excel, MTK)</span>
             </label>
             <button type="button" class="kvip-btn primary" onclick="kodiAdminRefreshData()">🔄 Refresh</button>
           </div>
@@ -1408,11 +1551,31 @@
           </div>
         ` : sub === "payment" ? `
           <div class="fadm-panel">
-            <h4>💳 Pengaturan Harga Ramah Kantong, Rekening Bank &amp; QRIS</h4>
-            <p class="fadm-desc">Semua dana dari pembeli masuk <strong>100% langsung ke rekeningmu (0% potongan!)</strong>. Dengan 1 gambar QRIS (GoPay Merchant / DANA Bisnis / BCA / BRImo), pembeli bisa bayar lewat e-wallet &amp; bank apa saja!</p>
+            <h4>⚡ Pengaturan Pembayaran Otomatis 24 Jam (Lynk.id + Auto-Unlock Tanpa WA!)</h4>
+            <p class="fadm-desc">Pembeli bayar via <strong>Lynk.id</strong> (QRIS, DANA, GoPay, OVO, ShopeePay, Transfer Bank) ➔ <strong>notifikasi otomatis masuk ke emailmu</strong> &amp; pembeli langsung dapat <strong>Link Auto-Unlock 1-Klik</strong> untuk download semua PDF &amp; buka semua fitur detik itu juga bahkan saat kamu tidur!</p>
+
+            <div class="fadm-magic-box">
+              <div>
+                <strong>🔗 Link Auto-Unlock 1-Klik untuk Dimasukkan ke Produk Digital Lynk.id:</strong>
+                <code class="fadm-magic-url">https://yuniarqonita-ang.github.io/Aplikasi-Pembelajaran-Ang/?vip=VIP-LYNK-2026</code>
+              </div>
+              <button type="button" class="kvip-copy-btn" onclick="kodiCopyText('https://yuniarqonita-ang.github.io/Aplikasi-Pembelajaran-Ang/?vip=VIP-LYNK-2026', 'Link Auto-Unlock VIP')">📋 Salin Link</button>
+            </div>
 
             <form onsubmit="kodiAdminSavePaymentSettings(event)" class="fadm-pay-form">
               <div class="fadm-pay-grid">
+                <div>
+                  <label>🔗 Link Checkout Lynk.id (VIP ALL-IN):</label>
+                  <input type="url" id="adm-pay-lynk-vip" value="${esc(pCfg.lynkVipUrl || "https://lynk.id/yuniarang")}" placeholder="https://lynk.id/yuniarang/..." required />
+                </div>
+                <div>
+                  <label>🔗 Link Checkout Lynk.id (Eceran PDF):</label>
+                  <input type="url" id="adm-pay-lynk-single" value="${esc(pCfg.lynkSingleUrl || "https://lynk.id/yuniarang")}" placeholder="https://lynk.id/yuniarang/..." />
+                </div>
+                <div>
+                  <label>📧 Email Notifikasi Admin:</label>
+                  <input type="email" id="adm-pay-email" value="${esc(pCfg.notifyEmail || "yuniarqonita@gmail.com")}" placeholder="yuniarqonita@gmail.com" />
+                </div>
                 <div>
                   <label>👑 Harga VIP ALL-IN (Rp):</label>
                   <input type="number" id="adm-pay-vip" value="${Number(pCfg.vipPrice || 29000)}" min="1000" step="1000" />
@@ -1426,24 +1589,20 @@
                   <input type="number" id="adm-pay-sn" value="${Number(pCfg.smartNotesPdfPrice || 15000)}" min="1000" step="1000" />
                 </div>
                 <div>
-                  <label>🏦 Nama Bank (BCA / BRI / Mandiri / SeaBank):</label>
-                  <input type="text" id="adm-pay-bank" value="${esc(pCfg.bankName || "")}" placeholder="Contoh: BCA / SeaBank / BRI" />
+                  <label>🏦 Rekening Pencairan (Bank):</label>
+                  <input type="text" id="adm-pay-bank" value="${esc(pCfg.bankName || "SeaBank")}" placeholder="SeaBank" />
                 </div>
                 <div>
-                  <label>🔢 Nomor Rekening:</label>
-                  <input type="text" id="adm-pay-acc" value="${esc(pCfg.bankAccount || "")}" placeholder="Contoh: 1234567890" />
+                  <label>🔢 Nomor Rekening Pencairan:</label>
+                  <input type="text" id="adm-pay-acc" value="${esc(pCfg.bankAccount || "901442864654")}" placeholder="901442864654" />
                 </div>
                 <div>
                   <label>👤 Atas Nama Rekening:</label>
-                  <input type="text" id="adm-pay-holder" value="${esc(pCfg.bankHolder || "")}" placeholder="Contoh: Yuniar Qonita" />
+                  <input type="text" id="adm-pay-holder" value="${esc(pCfg.bankHolder || "YUNIAR QONITA")}" placeholder="YUNIAR QONITA" />
                 </div>
                 <div>
-                  <label>📱 E-Wallet (DANA / GoPay / ShopeePay):</label>
-                  <input type="text" id="adm-pay-ewallet" value="${esc(pCfg.ewalletInfo || "")}" placeholder="Contoh: DANA/GoPay: 0812-3456-7890" />
-                </div>
-                <div>
-                  <label>💬 Nomor WhatsApp Konfirmasi Bukti Bayar:</label>
-                  <input type="text" id="adm-pay-wa" value="${esc(cfg.whatsappNumber || "")}" placeholder="6281234567890 (tanpa +)" />
+                  <label>💬 Nomor WhatsApp (Kosongkan agar Tanpa WA!):</label>
+                  <input type="text" id="adm-pay-wa" value="${esc(cfg.whatsappNumber || "")}" placeholder="Kosongkan untuk full otomatis tanpa WA" />
                 </div>
               </div>
               <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1509,10 +1668,60 @@
     `;
   };
 
+  function showMagicUnlockToast(code) {
+    let t = document.getElementById("kodi-magic-vip-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "kodi-magic-vip-toast";
+      t.className = "kodi-magic-vip-toast";
+      document.body.appendChild(t);
+    }
+    t.innerHTML = `
+      <div class="kmvt-inner">
+        <strong>🎉 Akses 👑 VIP ALL-IN Aktif Otomatis! (${esc(code)})</strong>
+        <p>Seluruh 10 Paket CPNS (1.015 Soal), 11 File PDF, Studio PDF Pro, &amp; Semua Modul Belajar kini TERBUKA PENUH untukmu!</p>
+        <button type="button" onclick="this.closest('#kodi-magic-vip-toast').remove()">Mulai Belajar &amp; Download PDF 🚀</button>
+      </div>
+    `;
+    setTimeout(() => { try { t.remove(); } catch (_) {} }, 12000);
+  }
+
+  function checkMagicVipUrlParam() {
+    try {
+      const params = new URLSearchParams(window.location.search || "");
+      const raw = (params.get("vip") || params.get("voucher") || "").trim().toUpperCase().replace(/\s+/g, "");
+      if (!raw) return;
+      const allKnown = (window.KODI_DEFAULT_VOUCHERS || []).concat(getLocalVouchers());
+      const valid = allKnown.find(v => v && v.active !== false && String(v.code || "").toUpperCase() === raw);
+      if (valid) {
+        saveMagicVipPass(raw, "magic-url");
+        if (window.history && typeof window.history.replaceState === "function") {
+          params.delete("vip");
+          params.delete("voucher");
+          const qStr = params.toString();
+          const cleanUrl = window.location.pathname + (qStr ? "?" + qStr : "") + (window.location.hash || "");
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+        if (window.sfx && typeof sfx.playSuccess === "function") {
+          try { sfx.playSuccess(); } catch (_) {}
+        }
+        setTimeout(() => {
+          refreshAppViews();
+          showMagicUnlockToast(raw);
+        }, 120);
+      }
+    } catch (_) {}
+  }
+
+  function bootAuthVipSystem() {
+    checkMagicVipUrlParam();
+    initFirebaseIfConfigured();
+  }
+
   // Auto-initialize once DOM is ready
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(initFirebaseIfConfigured, 40));
+    document.addEventListener("DOMContentLoaded", () => setTimeout(bootAuthVipSystem, 40));
   } else {
-    setTimeout(initFirebaseIfConfigured, 40);
+    setTimeout(bootAuthVipSystem, 40);
   }
 })();

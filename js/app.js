@@ -29,7 +29,7 @@ window.formatMathFractions = function(text) {
 };
 
 // ===================================================================
-// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v35.1)
+// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v35.2)
 // ===================================================================
 window.forceAppUpdate = async function() {
   if (window.sfx && typeof window.sfx.playSuccess === "function") {
@@ -366,6 +366,17 @@ function switchTab(tabName) {
   }
 
   window.scrollTo({ top: 0, behavior: 'instant' });
+
+  // Global VIP ALL-IN Gate untuk seluruh modul belajar selain Beranda, Trial CPNS, Preview Studio PDF, & Admin Panel
+  const freeEntryTabs = ['adventure', 'cpns', 'pdf-studio', 'admin-panel'];
+  if (!freeEntryTabs.includes(tabName) && typeof window.kodiCanAccessFullApp === 'function' && !window.kodiCanAccessFullApp()) {
+    if (typeof window.kodiRenderTabVipGate === 'function') {
+      window.kodiRenderTabVipGate(tabName, meta.title, meta.sub);
+    }
+    return;
+  } else if (typeof window.kodiClearAllTabVipGates === 'function') {
+    window.kodiClearAllTabVipGates();
+  }
 
   if (tabName === 'sql-trainer') {
     renderSqlTrainer();
