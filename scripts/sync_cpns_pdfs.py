@@ -79,7 +79,7 @@ def img_data_uri(rel_path):
         return None
     b64 = base64.b64encode(p.read_bytes()).decode("ascii")
     ext = p.suffix.lower().lstrip(".")
-    mime = "image/jpeg" if ext in ("jpg", "jpeg") else "image/png"
+    mime = "image/svg+xml" if ext == "svg" else ("image/jpeg" if ext in ("jpg", "jpeg") else "image/png")
     return f"data:{mime};base64,{b64}"
 
 def render_pdf_table(td):
@@ -962,7 +962,7 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
   .toc-grid {{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2.5px 5px;
+    gap: 2.2px 5px;
     margin-top: 2px;
   }}
   .toc-chip {{
@@ -970,13 +970,13 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
     align-items: center;
     gap: 4px;
     background: #ffffff;
-    border: 1.1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 2.2px 5.5px;
-    font-size: 6.75pt;
+    border: 1px solid #cbd5e1;
+    border-radius: 5.5px;
+    padding: 1.9px 5px;
+    font-size: 6.5pt;
     color: #0f172a;
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.12;
   }}
   .toc-hal {{
     background: #eef2ff;
@@ -1410,8 +1410,14 @@ def main():
             return
 
         # 2. All Tryout PDFs (auto-picks pdfFile basename for any future package!)
+        only_pkg = None
+        for arg in os.sys.argv[1:]:
+            if arg.startswith("--pkg="):
+                only_pkg = arg.split("=", 1)[1]
         for pkg in pkgs:
             pid = pkg["id"]
+            if only_pkg and pid != only_pkg:
+                continue
             fname = PACKAGE_FILENAMES.get(pid) or (Path(pkg["pdfFile"]).name if pkg.get("pdfFile") else f"{pid}.pdf")
             qs = sorted([q for q in bank if q.get("packageId") == pid], key=lambda q: q.get("num", 999))
             if not qs: continue

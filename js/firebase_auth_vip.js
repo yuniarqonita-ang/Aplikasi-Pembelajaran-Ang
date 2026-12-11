@@ -109,7 +109,7 @@
       freePackageIds: ["paket-28", "paket-jadasn"],
       freeSmartNotesLimit: 10,
       whatsappNumber: "",
-      proPriceLabel: "Akses VIP Penuh (10 Paket CAT • 1.015 Soal • 11 PDF)",
+      proPriceLabel: "Akses VIP Penuh (12 Paket CAT • 1.205 Soal • 48 Smart Notes • 13 PDF • Klinik AI 2026)",
       promoNote: "Punya kode voucher dari teman/admin? Tukarkan langsung agar akunmu berubah jadi 👑 VIP Gratis!"
     };
     const ov = loadJson(LOCAL_SETTINGS_OVERRIDE_KEY, {});
@@ -272,7 +272,7 @@
         </div>
 
         <ul class="kfv-perks">
-          <li>🏛️ <strong>10 Paket Tryout CAT CPNS</strong> (1.015 Soal + Rumus Cepat) &amp; <strong>39 Hal Smart Notes</strong></li>
+          <li>🏛️ <strong>12 Paket Tryout CAT CPNS</strong> (1.205 Soal Resmi 2026 + Rumus Cepat) &amp; <strong>48 Hal Smart Notes</strong></li>
           <li>📥 <strong>Download SEMUA 11 File PDF</strong> (10 PDF Tryout + 1 Master Smart Notes 40 Hal)</li>
           <li>📄 <strong>Studio PDF Pro Unlimited:</strong> 1.000 Gambar ➔ PDF, Kompres PDF, Gabung PDF, &amp; Edit PDF Realtime</li>
           <li>🚀 <strong>Semua Modul Belajar:</strong> English/IELTS/TOEFL, SQL, Coding, Excel &amp; Word (20 File), IT Tech, MTK &amp; AI Tutor</li>
@@ -764,7 +764,7 @@
         state.user.plan = "vip";
         state.user.voucherUsed = rawCode;
         if (window.sfx) sfx.playSuccess();
-        state.statusMsg = { type: "ok", text: `🎉 SELAMAT! Kode ${rawCode} berhasil ditukar! Seluruh 10 Paket CAT (1.015 Soal), 39 Hal Smart Notes & 11 PDF sekarang TERBUKA PENUH!` };
+        state.statusMsg = { type: "ok", text: `🎉 SELAMAT! Kode ${rawCode} berhasil ditukar! Seluruh 12 Paket CAT (1.205 Soal), 48 Hal Smart Notes & 13 PDF sekarang TERBUKA PENUH!` };
         refreshAppViews();
       } catch (err) {
         state.statusMsg = { type: "err", text: "❌ " + (err.message || "Gagal menukar kode voucher.") };
@@ -1682,7 +1682,7 @@
     t.innerHTML = `
       <div class="kmvt-inner">
         <strong>🎉 Akses 👑 VIP ALL-IN Aktif Otomatis! (${esc(code)})</strong>
-        <p>Seluruh 10 Paket CPNS (1.015 Soal), 11 File PDF, Studio PDF Pro, &amp; Semua Modul Belajar kini TERBUKA PENUH untukmu!</p>
+        <p style="color:#ffffff !important;">Seluruh 12 Paket CPNS (1.205 Soal Resmi 2026), 13 File PDF, 48 Smart Notes, Studio PDF Pro, &amp; Semua Modul Belajar kini TERBUKA PENUH untukmu!</p>
         <button type="button" onclick="this.closest('#kodi-magic-vip-toast').remove()">Mulai Belajar &amp; Download PDF 🚀</button>
       </div>
     `;

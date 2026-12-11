@@ -1104,7 +1104,12 @@
     if (window.sfx) sfx.playClick();
     const materials = window.CPNS_STUDY_MATERIALS || {};
     const keys = Object.keys(materials);
-    const idx = keys.indexOf(topicName);
+    const topicAliases = {
+      "Verbal - Penalaran Induktif": "Trik Al Faiz: Kuantitatif Linear, 3 Data & Induktif",
+      "Numerik - Berhitung": "Trik Al Faiz: Kuantitatif Linear, 3 Data & Induktif"
+    };
+    const resolvedKey = materials[topicName] ? topicName : (topicAliases[topicName] || topicName);
+    const idx = keys.indexOf(resolvedKey);
     cpnsState.materialSubtestFilter = "all";
     cpnsState.materialSearch = "";
     cpnsState.materialPageIdx = idx >= 0 ? idx : 0;

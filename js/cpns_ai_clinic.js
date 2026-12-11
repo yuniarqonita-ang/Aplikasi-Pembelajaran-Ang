@@ -244,6 +244,46 @@
               answer: rel
             };
           }
+        },
+        {
+          id: "pk-linear-bkn",
+          tag: "POLA 9 • GAYA ASLI AL FAIZ / BKN!",
+          title: "Opsi Pertidaksamaan & Persamaan Linear (2X > 3Y, 3X = 4Y, aX − bY = 0)",
+          formula: "Hitung X & Y sederhana dulu (atau kali KPK penyebut bila A = B) ➔ substitusi langsung ke opsi aX vs bY!",
+          when: "Opsi jawaban BKN tidak sekadar X > Y / X < Y, melainkan berbentuk 2X = Y, 3X < 2Y, 5A < 3B, atau 55x − 18y = 0!",
+          simulate() {
+            const x = pick([12, 18, 24, 30, 36]);
+            const y = pick([8, 12, 15, 20, 21]);
+            const lhs = 2 * x, rhs = 3 * y;
+            const rel = lhs > rhs ? "2X > 3Y" : (lhs < rhs ? "2X < 3Y" : "2X = 3Y");
+            return {
+              soal: `Diketahui setelah disederhanakan diperoleh X = ${x} dan Y = ${y}. Bagaimana hubungan 2X dan 3Y?`,
+              steps: `Jangan menebak dari X vs Y saja! Langsung substitusi ke koefisien opsi: 2X = 2 × ${x} = ${lhs}, sedangkan 3Y = 3 × ${y} = ${rhs}. Bandingkan ${lhs} vs ${rhs} ➔ ${rel}!`,
+              answer: rel
+            };
+          }
+        },
+        {
+          id: "pk-3data-2026",
+          tag: "POLA 10 • 🆕 KISI-KISI BARU 2026!",
+          title: "Perbandingan 3 Data Kuantitatif (X, Y, Z — KepmenPAN-RB 674/2026)",
+          formula: "Ubah X, Y, Z ke angka sederhana (persen / selisih kuadrat / kali silang berpasangan) ➔ urutkan terkecil ke terbesar!",
+          when: "KepmenPAN-RB No. 674/2026 resmi menyebut 'dua ATAU TIGA data kuantitatif' — tabel berisi 3 kolom X, Y, Z atau P, Q, R!",
+          simulate() {
+            const p = pick([20, 25, 30, 35, 40]);
+            const base = pick([40, 60, 80]);
+            const xVal = (p * base) / 100;
+            const n = pick([6, 7, 8, 9, 10]);
+            const yVal = (n + 1) * (n + 1) - n * n; // = 2n + 1
+            const zVal = pick([12, 16, 18, 22, 24]);
+            const arr = [{ k: "X", v: xVal }, { k: "Y", v: yVal }, { k: "Z", v: zVal }].sort((a, b) => a.v - b.v);
+            const chain = arr.map((it, idx) => idx === 0 ? it.k : (it.v === arr[idx - 1].v ? ` = ${it.k}` : ` < ${it.k}`)).join("");
+            return {
+              soal: `Tiga kuantitas: X = ${p}% dari ${base}; Y = ${n + 1}² − ${n}²; Z = ${zVal}. Urutkan dari terkecil ke terbesar!`,
+              steps: `Hitung kilat tiap kolom: X = ${p}% × ${base} = ${fmtNum(xVal)}; Y = (${n + 1}−${n})(${n + 1}+${n}) = ${yVal}; Z = ${zVal}. Urutkan nilainya (${arr.map(i => `${i.k}=${fmtNum(i.v)}`).join(", ")})!`,
+              answer: chain
+            };
+          }
         }
       ]
     },
@@ -526,26 +566,100 @@
       ]
     },
 
-    "Figural & Spasial": {
+    "Verbal - Penalaran Induktif": {
       subtest: "TIU",
-      headline: "Ceklist 5 Detik Figural & Spasial (Analogi, Serial, Ketidaksamaan & Kubus)",
-      intro: "Soal Figural bukan soal seni — ia mengikuti 5 aturan geometris baku! Cek berurutan dari yang paling cepat dilihat mata!",
+      headline: "🆕 Penalaran Induktif (Kisi-Kisi Resmi Baru KepmenPAN-RB 674/2026!)",
+      intro: "KepmenPAN-RB No. 674/2026 resmi memasukkan Penalaran Induktif: membaca pola tren dari serangkaian fakta atau tabel multi-kolom untuk menarik generalisasi yang paling berpeluang benar!",
       traps: [
-        "🔥 Cek 1 elemen kecil dulu (misal: titik hitam atau panah) — jangan melihat seluruh gambar sekaligus!",
-        "🔥 Jaring Kubus: Sisi yang SELANG 1 KOTAK pada garis lurus PASTI BERHADAPAN (TIDAK PERNAH bisa tampil bersamaan di 1 sudut pandang kubus)!",
-        "🔥 Pola XOR / Superposisi: Gambar 1 + Gambar 2 = Gambar 3 (elemen sama hilang, elemen beda tetap muncul)!"
+        "🔥 Coret opsi yang melompat terlalu ekstrem ('SEMUA di dunia pasti...', 'SATU-SATUNYA faktor...')! Generalisasi induktif selalu proporsional ('cenderung...', 'berperan kuat...').",
+        "🔥 Pada soal Tabel Tren (Al Faiz Tema 11), BACA PERTANYAAN DULU — lalu kelompokkan data ke kubu yang ditanya (misal sebelum 08.00 vs setelah 10.00)!",
+        "🔥 Jangan pernah memilih opsi yang bertentangan dengan 1 saja fakta yang tertulis di teks/tabel!"
       ],
       formulas: [
         {
-          id: "fig-5cek",
-          tag: "CEKLIST 5 DETIK",
-          title: "Urutan Scan Mata Wajib untuk Semua Soal Figural",
-          formula: "1) Rotasi (45°/90°/180° CW/CCW) ➔ 2) Pencerminan ➔ 3) Jumlah Elemen (+1/−1) ➔ 4) Warna Hitam↔Putih ➔ 5) Superposisi/XOR",
-          when: "Berlaku untuk Serial Gambar, Analogi Gambar, Matriks 3×3, dan Ketidaksamaan.",
+          id: "vpi-tabel",
+          tag: "TRIK #1 • TABEL & TREN 2026",
+          title: "Rumus 15 Detik Generalisasi Data Tabel & Rangkaian Fakta",
+          formula: "1) Cek Definisi Kubu di Soal ➔ 2) Total Tiap Kubu / Cek Selisih Maks ➔ 3) Pilih Simpulan Payung Proporsional!",
+          when: "Muncul tabel data bulanan/jam atau 3–4 fakta terpisah lalu ditanya kecenderungan / kesimpulan paling berpeluang benar.",
+          simulate() {
+            const a1 = rInt(15, 30), a2 = rInt(20, 35), b1 = rInt(35, 55), b2 = rInt(40, 60);
+            return {
+              soal: `Data survei waktu datang: Datang awal (<08.00) = ${a1} + ${a2} orang; Datang siang (>10.00) = ${b1} + ${b2} orang. Kecenderungan induktifnya?`,
+              steps: `Jumlahkan kubu awal = ${a1 + a2} orang vs kubu siang = ${b1 + b2} orang. Karena ${b1 + b2} jauh lebih besar dari ${a1 + a2}, responden cenderung datang lebih siang (>10.00)!`,
+              answer: `Cenderung datang siang (${b1 + b2} vs ${a1 + a2} orang)`
+            };
+          }
+        }
+      ]
+    },
+
+    "Numerik - Berhitung": {
+      subtest: "TIU",
+      headline: "Trik Hitung Kilat Al Faiz — Pecahan Campuran, Coret Ruas & KABATAKU!",
+      intro: "Sesuai KepmenPAN-RB 674/2026 (Numerik: Berhitung), soal hitung sederhana sering menjebak lewat pecahan campuran dan urutan operasi! Kuasai 2 trik wajib Al Faiz ini!",
+      traps: [
+        "🔥 Prioritas KABATAKU: Kurung ➔ Pangkat/Akar ➔ Kali & Bagi urut dari KIRI ➔ Tambah & Kurang! (JANGAN tambah dulu sebelum kali/bagi!)",
+        "🔥 Bagi dengan pecahan = KALI BALIK! Contoh: 16 ÷ (1/2) = 16 × 2 = 32 (BUKAN 8)!",
+        "🔥 Pasangkan pecahan berpenyebut sama (misal 12½ − 3½ = 9) agar tidak perlu menghitung desimal panjang!"
+      ],
+      formulas: [
+        {
+          id: "nb-coret",
+          tag: "AL FAIZ HUBUNGAN CINTA",
+          title: "Aturan Coret 1 Ruas vs Beda Ruas + Pecahan Senama",
+          formula: "1 Ruas: Coret Atas↔Bawah   |   Beda Ruas (a/b = c/d): Coret Atas↔Atas & Bawah↔Bawah!",
+          when: "Menyederhanakan pembagian/perkalian pecahan campuran atau perbandingan senilai tanpa kalkulator.",
+          simulate() {
+            const k = pick([12, 16, 20, 24, 32]);
+            const half = pick([2, 4]);
+            const m = pick([3, 5, 7]);
+            const res = (k * half * m) / 5;
+            return {
+              soal: `Hitung cepat: ${k} ÷ (1/${half}) × (${m}/5) = ...`,
+              steps: `Bagi pecahan = kali balik! Kerjakan dari KIRI: ${k} × ${half} = ${k * half}. Lalu kalikan (${m}/5): (${k * half} × ${m}) ÷ 5 = ${k * half * m} ÷ 5 = ${fmtNum(res)}!`,
+              answer: fmtNum(res)
+            };
+          }
+        }
+      ]
+    },
+
+    "Figural & Spasial": {
+      subtest: "TIU",
+      headline: "🆕 Master Figural 2026 — Penalaran Matriks 3×3 (9 Kotak), Serial & Analogi!",
+      intro: "KepmenPAN-RB 674/2026 resmi menetapkan 3 jenis Figural: Serial, Analogi, dan PENALARAN MATRIKS (9 Kotak)! Kuasai 4 Hukum Matriks Al Faiz & Ceklist 5 Detik berikut!",
+      traps: [
+        "🔥 MATRIKS 3×3 (BARU 2026!): Scan 4 hukum berurutan: (1) Distribusi/Sudoku (tiap baris & kolom 3 simbol beda), (2) Superposisi K1 + K2 = K3, (3) XOR (garis sama HILANG!), (4) Progresi titik/rotasi!",
+        "🔥 Cek 1 elemen kecil dulu (panah / titik hitam / warna pusat) — langsung eliminasi 3 dari 5 opsi salah dalam 5 detik!",
+        "🔥 Pada Figural Analogi (A : B :: C : ?), cek arah putar 90° Searah (CW) vs Berlawanan (CCW) dan pertukaran bangun dalam↔luar + inversi warna!"
+      ],
+      formulas: [
+        {
+          id: "fig-matriks2026",
+          tag: "🆕 KISI-KISI 2026 • MATRIKS 9 KOTAK",
+          title: "4 Hukum Sakti Penalaran Matriks 3×3 (Al Faiz Tema 8)",
+          formula: "1) Sudoku Baris-Kolom  |  2) Gabung K1+K2=K3  |  3) XOR (Sama Hilang!)  |  4) Hitung Titik/Rotasi per Baris",
+          when: "Menghadapi soal gambar 9 kotak (matriks 3×3) dengan kotak kanan-bawah bertanda tanya (?).",
           simulate() {
             const samples = [
-              { soal: "Ketidaksamaan (Cari 1 gambar beda dari 5 gambar rotasi):", steps: "Pilih 1 tanda khas (misal bendera/panah). Putar searah jarum jam di kepala: 4 gambar adalah hasil ROTASI murni, sedangkan 1 gambar yang beda adalah hasil PENCERMINAN (terbalik kiri-kanan)!", answer: "Cari 1 gambar hasil pencerminan!" },
-              { soal: "Jaring-jaring Kubus (6 sisi):", steps: "Tandai 3 pasang sisi berhadapan (selang 1 kotak lurus atau pola huruf Z). Langsung CORET setiap opsi kubus yang menampakkan sepasang sisi berhadapan secara bersamaan!", answer: "Coret opsi dengan sisi berhadapan!" }
+              { soal: "Matriks 3×3 Domino: Baris 1 (5/6, 4/4, 3/2); Baris 2 (4/5, 3/3, 2/1); Baris 3 (3/5, 2/3, ?).", steps: "Pisahkan hitungan ATAS dan BAWAH! Tiap geser kanan: ATAS berkurang 1 (3 ➔ 2 ➔ 1) dan BAWAH berkurang 2 (5 ➔ 3 ➔ 1)!", answer: "Domino Atas 1, Bawah 1!" },
+              { soal: "Matriks 3×3 Garis (XOR): Baris 3 punya Persegi penuh (4 sisi) + bentuk '└' (Kiri & Bawah).", steps: "Hukum XOR: garis yang SAMA saling menghapus! Garis Kiri & Bawah bertumpuk lalu HILANG, menyisakan garis ATAS & KANAN ('┐')!", answer: "Bentuk '┐' (Atas + Kanan)" },
+              { soal: "Matriks 3×3 Distribusi: Setiap baris wajib punya (↑, ↓, →/←) dan garis (1, 2, 3). Baris 3 punya (↓, 3) & (→, 2).", steps: "Yang belum muncul di Baris 3 adalah panah ATAS (↑) dan 1 garis bawah — selesai dalam 4 detik tanpa bingung!", answer: "Panah Atas (↑) + 1 Garis" }
+            ];
+            return pick(samples);
+          }
+        },
+        {
+          id: "fig-5cek",
+          tag: "SERIAL & ANALOGI 5 DETIK",
+          title: "Urutan Scan Mata Wajib untuk Serial & Analogi Figural",
+          formula: "1) Rotasi (45°/90°/180° CW/CCW) ➔ 2) Dalam↔Luar ➔ 3) Jumlah Elemen (+1/−1) ➔ 4) Warna Hitam↔Putih",
+          when: "Berlaku untuk Figural Serial (4 langkah berurutan) dan Figural Analogi (A : B :: C : ?).",
+          simulate() {
+            const samples = [
+              { soal: "Analogi: Persegi Putih Besar + Segitiga Hitam Kecil ➔ Segitiga Hitam Besar + Persegi Putih Kecil.", steps: "Pola: bangun DALAM membesar jadi bangun LUAR (tetap hitam), bangun LUAR mengecil masuk ke DALAM (tetap putih)! Terapkan persis ke gambar C!", answer: "Tukar Dalam↔Luar + Pertahankan/Inversi Warna!" },
+              { soal: "Serial 4 langkah: Panah ↑(1 titik) ➔ →(2 titik) ➔ ↓(3 titik) ➔ ?.", steps: "Lacak 2 elemen: Panah putar 90° searah jarum jam (↑ ➔ → ➔ ↓ ➔ ←), titik +1 (1 ➔ 2 ➔ 3 ➔ 4)!", answer: "Panah ← dengan 4 titik!" }
             ];
             return pick(samples);
           }
@@ -612,6 +726,8 @@
   function getClinicProfile(topicName) {
     if (FORMULA_LIBRARY[topicName]) return FORMULA_LIBRARY[topicName];
     const t = String(topicName || "").toLowerCase();
+    if (t.includes("induktif")) return FORMULA_LIBRARY["Verbal - Penalaran Induktif"];
+    if (t.includes("berhitung")) return FORMULA_LIBRARY["Numerik - Berhitung"];
     if (t.includes("kuantitatif")) return FORMULA_LIBRARY["Numerik - Perbandingan Kuantitatif"];
     if (t.includes("cerita")) return FORMULA_LIBRARY["Numerik - Soal Cerita"];
     if (t.includes("analogi")) return FORMULA_LIBRARY["Verbal - Analogi"];
@@ -776,7 +892,7 @@
   ];
 
   function genPerbandinganKuantitatif(patternIdx) {
-    const p = patternIdx != null ? patternIdx % 10 : rInt(0, 9);
+    const p = patternIdx != null ? patternIdx % 12 : rInt(0, 11);
 
     if (p === 0) {
       // Persen komutatif / hampir komutatif
@@ -1021,21 +1137,78 @@
       };
     }
 
-    // p === 9: Akar √a + √b vs √(a + b) (√a + √b SELALU > √(a + b) untuk a,b > 0!)
-    const a = pick([9, 16, 25, 36]);
-    const b = pick([16, 25, 36, 49]);
+    if (p === 9) {
+      // Akar √a + √b vs √(a + b) (√a + √b SELALU > √(a + b) untuk a,b > 0!)
+      const a = pick([9, 16, 25, 36]);
+      const b = pick([16, 25, 36, 49]);
+      return {
+        patternId: p,
+        subtest: "TIU",
+        topic: "Numerik - Perbandingan Kuantitatif",
+        question: `Tanpa kalkulator, tentukan hubungan kuantitas X dan Y pada tabel berikut!`,
+        tableData: { headers: ["X", "Y"], rows: [[`√${a} + √${b}`, `√(${a} + ${b})`]] },
+        options: XY_OPTIONS,
+        answer: "A",
+        explanation:
+          `🎯 Inti Konsep: Ketaksamaan penjumlahan bentuk akar.\n` +
+          `⚡ Rumus Cepat Umum: Untuk semua bilangan positif a, b > 0, PASTI berlaku √a + √b > √(a + b) (karena jika dikuadratkan, ruas kiri punya tambahan +2√(ab))!\n` +
+          `✅ Langkah & Kunci: X = ${Math.sqrt(a)} + ${Math.sqrt(b)} = ${Math.sqrt(a) + Math.sqrt(b)}, sedangkan Y = √${a + b} ≈ ${fmtNum(Math.sqrt(a + b))}. PASTI X > Y! Kunci: A.`
+      };
+    }
+
+    if (p === 10) {
+      // Gaya Al Faiz / BKN: Opsi Pertidaksamaan & Persamaan Linear (2X > 3Y, 3X = 2Y, dsb.)!
+      const x1 = pick([12, 16, 18, 24, 30]);
+      const addX = pick([4, 6, 8]);
+      const xVal = x1 + addX;
+      const y1 = pick([10, 12, 15, 18]);
+      const subY = pick([2, 3, 4]);
+      const yVal = y1 - subY;
+      // Compute exact true relation among linear options!
+      const lhs2 = 2 * xVal, rhs3 = 3 * yVal;
+      const ansText = lhs2 > rhs3 ? "2X > 3Y" : (lhs2 < rhs3 ? "2X < 3Y" : "2X = 3Y");
+      const allOpts = ["2X > 3Y", "2X < 3Y", "2X = 3Y", "X = Y", "Hubungan X dan Y tidak dapat ditentukan"];
+      const ansIdx = allOpts.indexOf(ansText);
+      const ans = "ABCDE"[ansIdx];
+      return {
+        patternId: p,
+        subtest: "TIU",
+        topic: "Numerik - Perbandingan Kuantitatif",
+        question: `Perhatikan tabel kuantitas X dan Y bergaya CAT BKN / Al Faiz berikut! Manakah hubungan linear yang BENAR?`,
+        tableData: { headers: ["X", "Y"], rows: [[`${x1} + ${addX}`, `${y1} − ${subY}`]] },
+        options: allOpts,
+        answer: ans,
+        explanation:
+          `🎯 Inti Konsep: Perbandingan Kuantitatif opsi linear (Al Faiz Tema 2 — Gaya Asli CAT BKN!).\n` +
+          `⚡ Rumus Cepat Umum: Cari nilai X dan Y dulu, lalu uji langsung ke koefisien opsi (2X vs 3Y)!\n` +
+          `✅ Langkah & Kunci: X = ${xVal} dan Y = ${yVal}. Hitung 2X = ${lhs2} dan 3Y = ${rhs3}. Maka ${ansText}! Kunci: ${ans}.`
+      };
+    }
+
+    // p === 11: 🆕 KISI-KISI 2026: Perbandingan 3 Data Kuantitatif (X, Y, Z)!
+    const pct = pick([20, 25, 30, 40]);
+    const base = pick([50, 60, 80]);
+    const xVal = (pct * base) / 100;
+    const nSq = pick([6, 7, 8, 9]);
+    const yVal = (nSq + 1) * (nSq + 1) - nSq * nSq; // odd: 13, 15, 17, 19
+    let zVal = pick([10, 14, 21, 26]);
+    while (zVal === xVal || zVal === yVal) zVal += 2;
+    const items = [{ k: "X", v: xVal }, { k: "Y", v: yVal }, { k: "Z", v: zVal }].sort((a, b) => a.v - b.v);
+    const correctChain = `${items[0].k} < ${items[1].k} < ${items[2].k}`;
+    const perms = ["X < Y < Z", "X < Z < Y", "Y < X < Z", "Y < Z < X", "Z < X < Y", "Z < Y < X"].filter(s => s !== correctChain);
+    const sh3 = shuffleOpts(correctChain, perms.slice(0, 4));
     return {
       patternId: p,
       subtest: "TIU",
       topic: "Numerik - Perbandingan Kuantitatif",
-      question: `Tanpa kalkulator, tentukan hubungan kuantitas X dan Y pada tabel berikut!`,
-      tableData: { headers: ["X", "Y"], rows: [[`√${a} + √${b}`, `√(${a} + ${b})`]] },
-      options: XY_OPTIONS,
-      answer: "A",
+      question: `🆕 [Kisi-Kisi 2026: 3 Data Kuantitatif!] Perhatikan nilai X, Y, dan Z pada tabel berikut! Urutan yang benar dari terkecil ke terbesar adalah...`,
+      tableData: { headers: ["X", "Y", "Z"], rows: [[`${pct}% dari ${base}`, `${nSq + 1}² − ${nSq}²`, `${zVal}`]] },
+      options: sh3.options,
+      answer: sh3.answer,
       explanation:
-        `🎯 Inti Konsep: Ketaksamaan penjumlahan bentuk akar.\n` +
-        `⚡ Rumus Cepat Umum: Untuk semua bilangan positif a, b > 0, PASTI berlaku √a + √b > √(a + b) (karena jika dikuadratkan, ruas kiri punya tambahan +2√(ab))!\n` +
-        `✅ Langkah & Kunci: X = ${Math.sqrt(a)} + ${Math.sqrt(b)} = ${Math.sqrt(a) + Math.sqrt(b)}, sedangkan Y = √${a + b} ≈ ${fmtNum(Math.sqrt(a + b))}. PASTI X > Y! Kunci: A.`
+        `🎯 Inti Konsep: Perbandingan 3 Data Kuantitatif (KepmenPAN-RB No. 674/2026!).\n` +
+        `⚡ Rumus Cepat Umum: Sederhanakan tiap kolom pakai rumus kilat (persen & selisih kuadrat (a−b)(a+b)), lalu urutkan terkecil ➔ terbesar!\n` +
+        `✅ Langkah & Kunci: X = ${fmtNum(xVal)}, Y = (${nSq + 1}−${nSq})(${nSq + 1}+${nSq}) = ${yVal}, Z = ${zVal}. Urutan: ${items.map(i => `${i.k}(${fmtNum(i.v)})`).join(" < ")} ➔ ${correctChain}. Kunci: ${sh3.answer}.`
     };
   }
 
@@ -1642,10 +1815,12 @@
   const ALL_CLINIC_TOPICS = [
     "Numerik - Perbandingan Kuantitatif",
     "Numerik - Soal Cerita",
+    "Numerik - Berhitung",
     "Numerik - Deret Angka",
-    "Verbal - Analogi",
+    "Verbal - Penalaran Induktif",
     "Verbal - Silogisme",
     "Verbal - Penalaran Analitis",
+    "Verbal - Analogi",
     "Figural & Spasial",
     "Pilar Negara (NKRI)",
     "Bahasa Indonesia",

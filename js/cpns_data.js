@@ -198,6 +198,23 @@ window.CPNS_PACKAGES = [
       "TKP": 0
     },
     "pdfFile": "downloads/cpns/Tryout_11_Drill_Intensif_Numerik_Verbal_NKRI_80_Soal.pdf"
+  },
+  {
+    "id": "paket-resmi-2026",
+    "title": "Paket Tryout 12 — Resmi SKD CPNS 2026 (KepmenPAN-RB 674)",
+    "subtitle": "Kisi-Kisi Baru 2026: Induktif, 3 Data X-Y-Z & Matriks 3×3 (Al Faiz • JadiASN • Pustaka Cerdas)",
+    "badge": "110 Soal • Edisi 2026",
+    "color": "linear-gradient(135deg, #2563eb, #06b6d4)",
+    "icon": "🏛️",
+    "durationFull": 100,
+    "durationMini": 30,
+    "passingGrade": {
+      "TWK": 65,
+      "TIU": 80,
+      "TKP": 166
+    },
+    "maxScore": 550,
+    "pdfFile": "downloads/cpns/Tryout_12_Resmi_SKD_CPNS_2026_KepmenPANRB_674_110_Soal.pdf"
   }
 ];
 
@@ -3678,6 +3695,231 @@ window.CPNS_STUDY_MATERIALS = {
     ],
     "carcep": "Deteksi kalimat tidak efektif dalam 3 detik: cari kata kembar ('Meskipun...tetapi', 'Para...sekalian', 'Agar supaya') atau preposisi di awal kalimat ('Bagi semua peserta...')!",
     "penting": "Ideologi terbuka TIDAK berarti kelima sila Pancasila boleh diganti — yang fleksibel adalah penjabaran kebijakan & penerapannya sesuai perkembangan zaman!"
+  },
+  "Kisi-Kisi Resmi 2026 (KepmenPAN-RB 674)": {
+    "pageNum": 46,
+    "subtest": "TWK",
+    "title": "Kisi-Kisi & Passing Grade Resmi SKD CPNS 2026 (KepmenPAN-RB 674/2026)",
+    "ribbonTitle": "Kisi-Kisi & Passing Grade Resmi 2026 (KepmenPAN-RB 674)",
+    "sectionATitle": "A. 3 Perubahan Penting Kisi-Kisi Resmi SKD 2026 vs 2024!",
+    "sectionAIntro": "Ditetapkan 20 November 2026 (Menteri PANRB Rini Widyantini, merujuk PermenPAN-RB No. 18/2026 & UU 20/2023 ASN). Wajib tahu 3 pembaruan besar TIU & TWK berikut!",
+    "clipboards": [
+      {
+        "icon": "🆕",
+        "title": "TIU Verbal: Induktif!",
+        "text": "Kisi-kisi resmi 2026 memuat: (a) Silogisme, (b) PENALARAN INDUKTIF (baca pola, tren tabel & generalisasi fakta), dan (c) Analitis!"
+      },
+      {
+        "icon": "📊",
+        "title": "Kuantitatif 2–3 Data",
+        "text": "Numerik resmi 2026: Berhitung, Deret, Soal Cerita, & Perbandingan Kuantitatif dari DUA ATAU TIGA data (X-Y & X-Y-Z) + opsi linear!"
+      },
+      {
+        "icon": "🧩",
+        "title": "Figural: Matriks 3×3!",
+        "text": "Figural resmi 2026: (a) Serial, (b) Analogi, dan (c) PENALARAN MATRIKS (9 Kotak multi-perspektif — bukan lagi sekadar ketidaksamaan)!"
+      }
+    ],
+    "flowLabel": "Nilai Ambang Batas Resmi SKD 2026 (Lampiran II KepmenPAN-RB 674/2026):",
+    "flowSteps": [
+      {
+        "icon": "🏛️",
+        "label": "Umum (100 Mnt):",
+        "text": "TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 166 (Total 110 soal, Max 550)."
+      },
+      {
+        "icon": "🎓",
+        "label": "Cum Laude/Diaspora:",
+        "text": "Kumulatif SKD ≥ 311 DAN nilai TIU paling rendah ≥ 85!"
+      },
+      {
+        "icon": "♿",
+        "label": "Disabilitas / Papua:",
+        "text": "Kumulatif ≥ 286 & TIU ≥ 60 (Netra durasi 130 Menit!)."
+      }
+    ],
+    "sectionBTitle": "B. Aturan Pakai Ulang Nilai SKD 2024 & Format 110 Soal",
+    "sectionBIntro": "Pahami syarat penggunaan nilai SKD periode 2024 dan komposisi soal resmi CAT BKN 2026 agar strategi belajarmu tepat sasaran!",
+    "sectionBSub": "Empat Ketentuan Wajib Tahu KepmenPAN-RB 674/2026",
+    "arrowPoints": [
+      {
+        "icon": "🔁",
+        "label": "Nilai SKD 2024",
+        "text": "Boleh dipakai di 2026 jika NIK sama, jenjang pendidikan sama, lulus administrasi 2026, & penuhi PG 2026 (jika ikut SKD 2026 ➔ nilai 2026 yang berlaku!)."
+      },
+      {
+        "icon": "🏛️",
+        "label": "TWK (30 Soal)",
+        "text": "Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka), & Bahasa Indonesia!"
+      },
+      {
+        "icon": "🤝",
+        "label": "TKP (45 Soal)",
+        "text": "Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK (beretika!), Profesionalisme, & Anti Radikalisme (Skor 1–5, tak jawab = 0)."
+      },
+      {
+        "icon": "🎯",
+        "label": "Peringkat ke SKB",
+        "text": "Peserta yang lulus PG SKD berhak lanjut ke SKB maksimal 3× jumlah kebutuhan jabatan berdasarkan peringkat terbaik!"
+      }
+    ],
+    "wajibHafal": [
+      "Fokus Pengadaan PNS 2026: SDM prioritas Presiden sesuai Asta Cita dalam RPJMN 2025–2029 (Perpres No. 12/2025).",
+      "Batas usia umum: 18–35 tahun (khusus Dokter Spesialis, Dokter Pendidik Klinis, & Dosen/Peneliti/Perekayasa S3 maksimal 40 tahun).",
+      "SKB CAT BKN: 90 menit (120 menit netra), 80 soal (dominan hitungan) atau 100 soal (non-hitungan), benar +5 salah 0!"
+    ],
+    "carcep": "Kejar skor aman di atas PG: target TWK ≥ 95, TIU ≥ 120, TKP ≥ 190 (Total ≥ 405) agar aman masuk top 3× formasi ke tahap SKB!",
+    "penting": "Jangan pakai buku lama 2019–2020 untuk kisi-kisi TWK/TKP/Passing Grade! Fokuskan buku lama hanya untuk latihan hitung dasar, dan gunakan KepmenPAN-RB 674/2026 sebagai kompas utama!"
+  },
+  "Trik Al Faiz: Kuantitatif Linear, 3 Data & Induktif": {
+    "pageNum": 47,
+    "subtest": "TIU",
+    "title": "Trik Al Faiz: Kuantitatif Opsi Linear, 3 Data (X-Y-Z) & Induktif",
+    "ribbonTitle": "Trik Al Faiz: Kuantitatif Linear, 3 Data & Induktif",
+    "sectionATitle": "A. Menguasai Gaya Asli CAT BKN (Al Faiz Tema 2 & 11)",
+    "sectionAIntro": "Di ujian asli CAT BKN 2026, opsi X vs Y sering berbentuk persamaan/pertidaksamaan linear (3X < 2Y, 2A − 5B ≤ 0) dan membandingkan 3 kuantitas (X, Y, Z)!",
+    "clipboards": [
+      {
+        "icon": "✂️",
+        "title": "Coret 1 vs Beda Ruas",
+        "text": "Al Faiz Hubungan Cinta: 1 RUAS boleh coret Atas↔Bawah; BEDA RUAS (dipisah '=') boleh coret Atas↔Atas & Bawah↔Bawah!"
+      },
+      {
+        "icon": "📐",
+        "title": "Uji Opsi Linear aX vs bY",
+        "text": "Hitung dulu nilai X & Y sederhana, lalu uji 2X, 3X, 2Y ke opsi! Jika A = B berbentuk pecahan, kalikan SEMUA dengan KPK penyebut!"
+      },
+      {
+        "icon": "🔢",
+        "title": "3 Kuantitas (X, Y, Z)",
+        "text": "Jangan hitung manual besar! Ubah ke angka sederhana (persen, selisih kuadrat, kali silang berpasangan) lalu urutkan dari terkecil!"
+      }
+    ],
+    "flowLabel": "Alur 15 Detik Penalaran Induktif & Soal Tabel (Kisi-Kisi Baru 2026!):",
+    "flowSteps": [
+      {
+        "icon": "❓",
+        "label": "1. Baca Pertanyaan Dulu:",
+        "text": "Jangan baca seluruh sel tabel! Cek apa yang dicari (selisih maks / tren / syarat)."
+      },
+      {
+        "icon": "📊",
+        "label": "2. Jumlahkan per Kubu:",
+        "text": "Pada tabel tren (misal <08.00 vs >10.00), total tiap kubu lalu lihat mana dominan!"
+      },
+      {
+        "icon": "🛡️",
+        "label": "3. Coret Opsi Ekstrem:",
+        "text": "Penalaran induktif memilih generalisasi 'cenderung/paling mungkin', BUKAN klaim mutlak di luar data!"
+      }
+    ],
+    "sectionBTitle": "B. Empat Trik Kilat Anti-Terjebak Berhitung & Tabel",
+    "sectionBIntro": "Pola kesalahan paling sering di soal pecahan campuran, angka negatif, dan syarat tabel CAT BKN!",
+    "sectionBSub": "Empat Kunci Cepat Al Faiz & Kisi-Kisi 2026",
+    "arrowPoints": [
+      {
+        "icon": "➖",
+        "label": "Awas Bilangan Negatif!",
+        "text": "Jika A = −5 dan B = 4, maka 5A = −25 dan 3B = 12 ➔ 5A < 3B! Jangan terkecoh besar angkanya tanpa melihat tanda minus!"
+      },
+      {
+        "icon": "🧩",
+        "label": "Pasangkan Penyebut",
+        "text": "Pada 12½ + 48×1½ − 3½, gabung dulu (12½ − 3½ = 9) dan hitung kali (48×3/2 = 72) ➔ 9 + 72 = 81 tanpa koma!"
+      },
+      {
+        "icon": "🚫",
+        "label": "Eliminasi Tabel Bansos",
+        "text": "Pada tabel multi-syarat (misal ≤3jt & ≥3 orang), cari 1 orang pelanggar lalu langsung CORET semua opsi yang memuat nama itu!"
+      },
+      {
+        "icon": "🔄",
+        "label": "Konversi Satuan!",
+        "text": "Al Faiz Tema 7: 338.000 m = 338 km (= 2 × 169 km)! Selalu cek satuan meter vs km & menit vs jam sebelum menghitung!"
+      }
+    ],
+    "wajibHafal": [
+      "Urutan Operasi Hitung (KABATAKU): (1) Tanda Kurung ➔ (2) Pangkat/Akar ➔ (3) Kali & Bagi urut dari KIRI ➔ (4) Tambah & Kurang!",
+      "Pada A = B pecahan (misal 4x − 1/5 y = 1/3 x + y), kali KPK(5,3)=15 ➔ 60x − 3y = 5x + 15y ➔ 55x − 18y = 0!",
+      "Soal Induktif wacana 3–4 fakta: pilih simpulan payung yang merangkum SEMUA fakta tanpa menambah asumsi luar!"
+    ],
+    "carcep": "Ketemu opsi linear X vs Y (seperti 3X < 2Y atau 2A − 5B ≤ 0)? Tulis dulu nilai X = ... dan Y = ... di kertas buram, lalu substitusi angka itu ke opsi — akurat 100% dalam 10 detik!",
+    "penting": "Pada soal tabel diskon supermarket, jangan hitung 5 produk semua! Langsung hitung 2–3 produk berharga asli terendah dulu untuk menghemat 30 detik!"
+  },
+  "Master Figural Penalaran Matriks 3x3 (2026)": {
+    "pageNum": 48,
+    "subtest": "TIU",
+    "title": "Master Figural Penalaran Matriks 3×3 (9 Kotak — Kisi-Kisi 2026!)",
+    "ribbonTitle": "Master Figural Penalaran Matriks 3×3 (9 Kotak 2026!)",
+    "sectionATitle": "A. 4 Pola Wajib Keluar Penalaran Matriks 3×3 (Al Faiz Tema 8)",
+    "sectionAIntro": "KepmenPAN-RB 674/2026 resmi memasukkan 'Penalaran Matriks' (Figural 9 Kotak)! Jangan panik melihat 9 gambar — 95% soal hanya memakai 4 hukum ini!",
+    "clipboards": [
+      {
+        "icon": "🎲",
+        "title": "1. Distribusi / Sudoku",
+        "text": "Setiap baris & kolom WAJIB memuat tepat 3 bentuk/arah berbeda (misal ↑, ↓, → dan garis 1, 2, 3) tanpa ada yang dobel!"
+      },
+      {
+        "icon": "➕",
+        "title": "2. Superposisi (K1+K2)",
+        "text": "Kolom 3 adalah GABUNGAN tumpang-tindih Kolom 1 + Kolom 2 (contoh: Segi Enam + Silang '×' = Segi Enam bersilang '×')!"
+      },
+      {
+        "icon": "⚡",
+        "title": "3. Operasi XOR (Coret!)",
+        "text": "Gabung K1 & K2: garis/elemen yang SAMA saling menghapus (hilang!), sedangkan garis yang BEDA tetap muncul di K3!"
+      }
+    ],
+    "flowLabel": "Ceklist 10 Detik Menjawab Figural Matriks 3×3, Serial & Analogi:",
+    "flowSteps": [
+      {
+        "icon": "👀",
+        "label": "1. Cek Baris ➔ Kolom:",
+        "text": "Scan kiri-ke-kanan dulu! Jika tak ketemu, scan atas-ke-bawah atau diagonal."
+      },
+      {
+        "icon": "🔬",
+        "label": "2. Pecah 1 Elemen:",
+        "text": "Lacak 1 detail saja dulu (panah/jumlah titik/warna) ➔ langsung coret 3 opsi salah!"
+      },
+      {
+        "icon": "🧭",
+        "label": "3. Cek Arah Putar:",
+        "text": "Bedakan 90° Searah (CW) vs Berlawanan (CCW) & cek inversi hitam↔putih!"
+      }
+    ],
+    "sectionBTitle": "B. Pola Progresi, Rotasi & Analogi Figural 2026",
+    "sectionBIntro": "Gabungkan 4 hukum Matriks dengan strategi cepat Figural Serial & Analogi untuk menyapu bersih 8–10 soal Figural di CAT BKN!",
+    "sectionBSub": "Empat Rahasia Nilai Sempurna Figural 2026",
+    "arrowPoints": [
+      {
+        "icon": "📉",
+        "label": "Pola Progresi Domino",
+        "text": "Hitung angka/titik bagian ATAS dan BAWAH terpisah per baris (misal atas −1, bawah −2) — sangat sering muncul di matriks 9 kotak!"
+      },
+      {
+        "icon": "🔄",
+        "label": "Rotasi & Lapisan",
+        "text": "Di Figural Serial, lacak 2 hal sekaligus: sudut putaran (45°/90° CW atau CCW) dan pengurangan/penambahan lapisan + warna selang-seling!"
+      },
+      {
+        "icon": "🔁",
+        "label": "Analogi Dalam↔Luar",
+        "text": "Pada A : B :: C : ?, cek apakah bangun dalam membesar ke luar & bangun luar mengecil ke dalam disertai tukar warna hitam↔putih!"
+      },
+      {
+        "icon": "✂️",
+        "label": "Eliminasi Cepat!",
+        "text": "Jangan menggambar ulang seluruh gambar jawaban di kepala! Begitu 1 fitur pasti ketemu (misal warna pusat PUTIH), langsung eliminasi opsi bertentangan!"
+      }
+    ],
+    "wajibHafal": [
+      "Urutan deteksi Matriks 3×3 tercepat: (1) Sudoku/Distribusi ➔ (2) Gabung K1+K2 ➔ (3) XOR (sama hilang) ➔ (4) Hitung titik/garis (+1/−1/−2) ➔ (5) Rotasi!",
+      "Pada matriks huruf (seperti L-N-W / T-H-E / X-F-?), jangan cuma lihat abjad — sering kali polanya adalah JUMLAH GARIS LURUS penyusun huruf (2, 3, 4 garis)!",
+      "Untuk setiap soal Figural, maksimal 25–35 detik agar sisa waktu cukup melimpah untuk Soal Cerita dan Penalaran Analitis!"
+    ],
+    "carcep": "Ketemu Matriks 9 Kotak yang ramai? Tutup matamu dari gambar utuh, fokus hanya pada 1 panah atau 1 titik — cocokkan baris 1 & 2, maka 3 dari 5 opsi langsung gugur dalam 5 detik!",
+    "penting": "Pada Figural Analogi, perhatikan arah rotasi (CW vs CCW)! Penguji selalu memasang hasil rotasi arah terbalik sebagai opsi pengecoh A atau B!"
   }
 };
 
@@ -28934,5 +29176,2618 @@ window.CPNS_QUESTION_BANK = [
     ],
     "answer": "C",
     "explanation": "🎯 Inti Konsep: Menghapus stereotip/ejekan budaya di lingkungan kerja.\n⚡ Trik Cepat Membedakan Opsi: Opsi terbaik Bhinneka Tunggal Ika selalu tegas menolak perendahan identitas budaya dengan cara santun & menjaga ruang kerja inklusif!\n✅ Langkah & Kunci: Menegur santun dan membangun interaksi setara menjaga harmoni keberagaman tanpa memaksa asimilasi. Kunci: C."
+  },
+  {
+    "id": "cpns-resmi2026-q1",
+    "packageId": "paket-resmi-2026",
+    "num": 1,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "SKD-2026",
+    "question": "Keragaman adat istiadat, bahasa daerah, dan budaya di Indonesia sangat tinggi. Dalam perspektif nasionalisme modern Indonesia, bagaimana keragaman budaya tersebut memengaruhi semangat nasionalisme?",
+    "options": [
+      "Keberagaman budaya memperkaya kebudayaan nasional tetapi tidak berkaitan dengan persatuan bangsa.",
+      "Keberagaman budaya hanya berdampak positif apabila seluruh tradisi daerah diseragamkan oleh pemerintah pusat.",
+      "Keberagaman budaya menumbuhkan sikap saling menghargai, toleransi, dan memperkuat persatuan nasional dalam identitas bersama.",
+      "Keberagaman budaya otomatis menimbulkan perpecahan sehingga perlu dibatasi ruang ekspresinya.",
+      "Keberagaman budaya tidak memiliki pengaruh apa pun terhadap pembangunan karakter kebangsaan."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Nasionalisme inklusif (KepmenPAN-RB 674/2026 & Al Faiz Tema 4).\n⚡ Trik Cepat: Nasionalisme Indonesia bersifat terbuka dan menghargai keberagaman — coret opsi penyeragaman paksa atau apatis!\n✅ Kunci: C. Penghargaan terhadap keberagaman justru memperkokoh toleransi dan persatuan nasional."
+  },
+  {
+    "id": "cpns-resmi2026-q2",
+    "packageId": "paket-resmi-2026",
+    "num": 2,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "SKD-2026",
+    "question": "Sarekat Dagang Islam yang didirikan oleh H. Samanhudi di Solo pada tahun 1911 menjadi salah satu tonggak awal pergerakan nasional. Strategi utama organisasi tersebut dalam membangun kekuatan bangsa dilakukan melalui bidang...",
+    "options": [
+      "Ekonomi dengan melindungi dan memperkuat daya saing pedagang lokal terhadap monopoli kolonial.",
+      "Militer dengan membentuk laskar bersenjata bawah tanah di seluruh Pulau Jawa.",
+      "Pendidikan formal dengan mendirikan sekolah kedokteran bagi kaum pribumi.",
+      "Diplomasi luar negeri dengan mengirim utusan tetap ke Liga Bangsa-Bangsa.",
+      "Kesenian tradisional dengan menyeragamkan pertunjukan rakyat di keraton."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Pergerakan nasional bidang ekonomi (Al Faiz Tema 4).\n⚡ Trik Cepat: Kata kunci 'Dagang' pada SDI (H. Samanhudi, 1911) = penguatan kemandirian ekonomi pedagang pribumi/batik lokal!\n✅ Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q3",
+    "packageId": "paket-resmi-2026",
+    "num": 3,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "SKD-2026",
+    "question": "Kebijakan pengadaan ASN 2026 diarahkan untuk mendukung visi Indonesia Emas dan prioritas pembangunan nasional RPJMN 2025–2029. Sikap nasionalisme seorang CPNS saat menghadapi penempatan di daerah terdepan, terluar, dan tertinggal (3T) adalah...",
+    "options": [
+      "Meminta pemindahan ke kota besar segera setelah menerima SK pengangkatan.",
+      "Menjalankan tugas secara profesional sambil membantu inovasi pelayanan publik agar masyarakat 3T merasakan kehadiran negara.",
+      "Menjalani masa tugas seadanya sampai memenuhi syarat minimal mutasi.",
+      "Mengutamakan pembangunan bagi kelompok masyarakat yang berasal dari suku yang sama dengannya.",
+      "Menolak penempatan karena keterbatasan fasilitas komunikasi dan transportasi."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Aktualisasi nasionalisme & komitmen pemerataan NKRI (KepmenPAN-RB 674/2026).\n⚡ Trik Cepat: Nasionalisme ASN = bersedia ditempatkan di seluruh NKRI dan menghadirkan pelayanan terbaik di mana pun bertugas!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q4",
+    "packageId": "paket-resmi-2026",
+    "num": 4,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Wawasan Kebangsaan",
+    "difficulty": "SKD-2026",
+    "question": "Paham yang secara berlebihan mengagungkan daerah, tradisi, atau identitas kelompok asalnya sendiri sejak lahir sehingga menghambat objektivitas pelayanan publik dikenal sebagai...",
+    "options": [
+      "Chauvinisme",
+      "Primordialisme",
+      "Sekularisme",
+      "Kosmopolitanisme",
+      "Pluralisme"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pembeda istilah hambatan nasionalisme (Pustaka Cerdas & TWK BKN).\n⚡ Trik Cepat: Primordialisme = ikatan bawaan sejak lahir (suku/daerah/tradisi asal); Chauvinisme = cinta tanah air sempit/merendahkan bangsa lain; Etnosentrisme = menilai budaya lain pakai standar sukunya sendiri.\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q5",
+    "packageId": "paket-resmi-2026",
+    "num": 5,
+    "subtest": "TWK",
+    "topic": "Integritas & Anti-Korupsi",
+    "difficulty": "SKD-2026",
+    "question": "Panitia seleksi penerimaan pegawai di sebuah instansi ditawari hadiah bernilai besar oleh kerabat salah satu peserta agar meloloskan berkas yang tidak memenuhi syarat akreditasi. Sikap yang paling mencerminkan integritas sesuai UU No. 20 Tahun 2023 dan KepmenPAN-RB 674/2026 adalah...",
+    "options": [
+      "Menerima hadiah sebagai tanda silaturahmi namun tetap menilai berkas secara objektif.",
+      "Menolak tegas pemberian tersebut, memproses seleksi secara objektif sesuai ketentuan, dan melaporkan upaya gratifikasi melalui saluran resmi instansi.",
+      "Mengalihkan penilaian berkas tersebut kepada rekan lain tanpa mencatat adanya upaya pemberian hadiah.",
+      "Meloloskan berkas pada tahap administrasi agar kerabat tidak tersinggung, lalu membiarkannya gugur di tahap CAT.",
+      "Menunda pengumuman hasil administrasi sampai kerabat melengkapi dokumen secara tidak resmi."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Integritas — keselarasan pikiran, perkataan, sikap, dan tindakan bebas KKN.\n⚡ Trik Cepat: Rumus Emas Integritas: TOLAK TEGAS + PROSES OBJEKTIF + LAPORKAN gratifikasi (UPG/KPK)!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q6",
+    "packageId": "paket-resmi-2026",
+    "num": 6,
+    "subtest": "TWK",
+    "topic": "Integritas & Anti-Korupsi",
+    "difficulty": "SKD-2026",
+    "question": "Seorang bendahara kegiatan menemukan selisih lebih sisa anggaran perjalanan dinas yang secara administratif bisa ditutup menggunakan kuitansi fiktif agar penyerapan anggaran terlihat 100%. Tindakan berintegritas yang tepat adalah...",
+    "options": [
+      "Membuat kuitansi tambahan untuk kegiatan rapat internal agar serapan anggaran unit mendapat nilai maksimal.",
+      "Membagikan sisa dana secara merata kepada seluruh anggota tim yang bekerja lembur.",
+      "Menyetorkan kembali seluruh sisa anggaran yang tidak terpakai ke kas negara sesuai realisasi pengeluaran yang sah.",
+      "Menyimpan sisa anggaran di rekening pribadi sebagai dana darurat kegiatan bulan berikutnya.",
+      "Meminta persetujuan lisan rekan kerja untuk membelikan perlengkapan kantor tanpa bukti transaksi."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Akuntabilitas keuangan negara & pencegahan korupsi administratif.\n⚡ Trik Cepat: Sisa anggaran riil WAJIB dikembalikan ke kas negara; kuitansi fiktif apa pun tujuannya tetap tindak pidana korupsi!\n✅ Kunci: C."
+  },
+  {
+    "id": "cpns-resmi2026-q7",
+    "packageId": "paket-resmi-2026",
+    "num": 7,
+    "subtest": "TWK",
+    "topic": "Integritas & Anti-Korupsi",
+    "difficulty": "SKD-2026",
+    "question": "Dalam menyusun laporan kinerja instansi, atasan menyarankan agar data keluhan masyarakat yang belum terselesaikan tidak dicantumkan supaya citra lembaga tetap baik. Respons pegawai yang berintegritas dan beretika adalah...",
+    "options": [
+      "Langsung menghapus data keluhan demi mematuhi perintah atasan tanpa catatan.",
+      "Menyampaikan secara santun disertai data bahwa pelaporan transparan justru menjadi dasar perbaikan layanan dan menjaga akuntabilitas instansi.",
+      "Membocorkan konflik internal tersebut ke media sosial pribadi sebelum berdiskusi dengan atasan.",
+      "Menolak menyusun laporan dan meminta rekan lain menggantikan tugasnya.",
+      "Membuat dua versi laporan berbeda: satu untuk publik dan satu lagi untuk arsip pribadi."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Kejujuran pelaporan publik & keteguhan moral ASN.\n⚡ Trik Cepat: Jangan tunduk pada manipulasi data, tetapi sampaikan argumen objektif secara santun dan konstruktif berbasis aturan!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q8",
+    "packageId": "paket-resmi-2026",
+    "num": 8,
+    "subtest": "TWK",
+    "topic": "Integritas & Anti-Korupsi",
+    "difficulty": "SKD-2026",
+    "question": "Salah satu prinsip dasar penyelenggaraan pengadaan ASN 2026 dalam KepmenPAN-RB No. 674 Tahun 2026 adalah objektif, transparan, dan akuntabel. Wujud integritas peserta seleksi terhadap prinsip tersebut adalah...",
+    "options": [
+      "Menggunakan jasa pihak ketiga yang menjanjikan kelulusan karena memiliki kenalan di panitia.",
+      "Menghafalkan kisi-kisi resmi, berlatih mandiri secara jujur, dan mematuhi seluruh tata tertib CAT BKN tanpa kecurangan.",
+      "Mencari bocoran soal ujian dari sesi sebelumnya di grup percakapan tertutup.",
+      "Memalsukan surat keterangan akreditasi program studi agar dapat melamar formasi cum laude.",
+      "Mengajukan lamaran pada dua instansi ASN berbeda secara bersamaan dengan identitas berbeda."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Integritas personal & kepatuhan aturan seleksi (KepmenPAN-RB 674/2026 melarang pelanggaran seleksi dalam 3 tahun terakhir).\n⚡ Trik Cepat: Integritas dimulai dari diri sendiri — jujur, patuh prosedur, dan bebas kecurangan!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q9",
+    "packageId": "paket-resmi-2026",
+    "num": 9,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "SKD-2026",
+    "question": "Seorang analis data di kementerian menemukan celah keamanan pada sistem portal pelayanan publik yang berpotensi membocorkan data kependudukan warga. Tindakan cepatnya menutup celah dan melaporkan insiden kepada tim keamanan siber mencerminkan nilai dasar Bela Negara berupa...",
+    "options": [
+      "Kesadaran berbangsa dan bernegara serta kemampuan awal bela negara sesuai profesinya untuk menjaga keselamatan bangsa.",
+      "Kewajiban militer bersenjata yang hanya berlaku bagi komponen utama pertahanan.",
+      "Upaya mencari penghargaan pribadi di luar tugas pokok jabatannya.",
+      "Tindakan melampaui kewenangan karena urusan keamanan hanya menjadi tugas aparat kepolisian.",
+      "Bentuk persaingan antarunit kerja untuk menunjukkan keunggulan teknis."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: 5 Nilai Dasar Bela Negara (KepmenPAN-RB 674/2026: sesuai peran, tanggung jawab, dan peraturan).\n⚡ Trik Cepat: Bela Negara non-fisik di era modern dilakukan lewat keahlian profesi masing-masing (keamanan siber, anti-hoaks, layanan publik tangguh)!\n✅ Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q10",
+    "packageId": "paket-resmi-2026",
+    "num": 10,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "SKD-2026",
+    "question": "Di tengah maraknya konten provokatif yang mengadu domba masyarakat menjelang agenda strategis nasional, wujud aktualisasi nilai Bela Negara 'kesetiaan pada Pancasila sebagai ideologi negara' bagi generasi muda dan ASN adalah...",
+    "options": [
+      "Memblokir seluruh akses internet warga agar tidak membaca berita apa pun.",
+      "Memverifikasi kebenaran informasi sebelum membagikan, serta menyebarkan narasi literasi digital yang menyejukkan dan mempersatukan.",
+      "Ikut menyebarkan konten provokatif disertai komentar emosional agar cepat viral.",
+      "Bersikap acuh tak acuh karena isu digital tidak berdampak pada kehidupan nyata.",
+      "Menyerang akun pribadi pihak yang berbeda pendapat dengan kata-kata kasar."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Ketahanan ideologi & informasi sebagai bagian Bela Negara non-militer.\n⚡ Trik Cepat: Cek fakta (literasi digital) + narasi pemersatu = wujud nyata Bela Negara di ruang siber!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q11",
+    "packageId": "paket-resmi-2026",
+    "num": 11,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "SKD-2026",
+    "question": "Berdasarkan Pasal 30 ayat (2) UUD NRI Tahun 1945, usaha pertahanan dan keamanan negara dilaksanakan melalui Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata) yang menempatkan...",
+    "options": [
+      "TNI dan Polri sebagai kekuatan utama, serta rakyat sebagai kekuatan pendukung.",
+      "Rakyat sebagai kekuatan utama, serta TNI dan Polri sebagai kekuatan pendukung.",
+      "TNI sebagai kekuatan tunggal pertahanan tanpa melibatkan komponen masyarakat sipil.",
+      "Pemerintah daerah sebagai pemegang komando tertinggi operasi militer.",
+      "Lembaga swasta internasional sebagai mitra pengamanan wilayah perbatasan."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Pasal 30 ayat (2) UUD NRI 1945 (Sishankamrata).\n⚡ Trik Cepat: Hafal pasangan wajib: Kekuatan UTAMA = TNI & Polri; Kekuatan PENDUKUNG = Rakyat!\n✅ Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q12",
+    "packageId": "paket-resmi-2026",
+    "num": 12,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "SKD-2026",
+    "question": "Program penguatan kemandirian pangan dan energi nasional yang melibatkan petani, peneliti, dan aparatur pemerintah merupakan bentuk Bela Negara dalam dimensi...",
+    "options": [
+      "Ketahanan ekonomi dan kemandirian bangsa untuk mengurangi kerentanan terhadap krisis global.",
+      "Mobilisasi wajib militer penuh bagi seluruh pekerja sektor pertanian.",
+      "Pembatasan total seluruh hubungan perdagangan luar negeri Indonesia.",
+      "Pengalihan seluruh lahan pertanian menjadi kawasan industri berat.",
+      "Penghapusan peran pemerintah daerah dalam distribusi bahan pangan."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Bela Negara multidimensi (ekonomi, pangan, energi, siber).\n⚡ Trik Cepat: Kemandirian pangan & energi = ketahanan nasional agar bangsa berdaulat dan tahan guncangan global!\n✅ Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q13",
+    "packageId": "paket-resmi-2026",
+    "num": 13,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "SKD-2026",
+    "question": "Apabila suatu peraturan perundang-undangan yang dibentuk bertentangan dengan nilai-nilai luhur Pancasila, peraturan tersebut secara filosofis dan yuridis dapat dibatalkan. Hal ini menegaskan kedudukan Pancasila sebagai...",
+    "options": [
+      "Sumber dari segala sumber hukum negara dan batu uji (grundnorm) bagi seluruh peraturan di Indonesia.",
+      "Peraturan teknis pelaksana setingkat peraturan pemerintah.",
+      "Dokumen sejarah yang hanya berlaku pada masa awal kemerdekaan.",
+      "Kesepakatan sementara yang dapat diganti sesuai hasil pemilu setiap lima tahun.",
+      "Pedoman etika non-formal yang tidak berkaitan dengan sistem hukum nasional."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Kedudukan Pancasila sebagai Sumber dari Segala Sumber Hukum (UU 12/2011 & Pustaka Cerdas).\n⚡ Trik Cepat: Pancasila = staatsfundamentalnorm / sumber dari segala sumber hukum -> semua UU/PP/Perda wajib selaras dengannya!\n✅ Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q14",
+    "packageId": "paket-resmi-2026",
+    "num": 14,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "SKD-2026",
+    "question": "Seorang warga memiliki lahan di pinggir jalan umum dan menolak menggunakannya untuk aktivitas yang mencemari saluran air bersama karena menyadari hak milik memiliki fungsi sosial. Sikap tersebut mencerminkan pengamalan Pancasila terutama...",
+    "options": [
+      "Sila Pertama Pancasila",
+      "Sila Kedua Pancasila",
+      "Sila Ketiga Pancasila",
+      "Sila Keempat Pancasila",
+      "Sila Kelima Pancasila"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Butir pengamalan Sila ke-5 Pancasila (tidak menggunakan hak milik untuk hal yang merugikan kepentingan umum — Pustaka Cerdas).\n⚡ Trik Cepat: Kata kunci 'hak milik tidak merugikan kepentingan umum / fungsi sosial / keadilan sosial' = PASTI Sila Kelima!\n✅ Kunci: E."
+  },
+  {
+    "id": "cpns-resmi2026-q15",
+    "packageId": "paket-resmi-2026",
+    "num": 15,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "SKD-2026",
+    "question": "Dalam sidang perumusan dasar negara 1 Juni 1945, Ir. Soekarno mengusulkan lima asas yang kemudian diperas menjadi Trisila (Sosio-nasionalisme, Sosio-demokrasi, dan Ketuhanan) hingga Ekasila yaitu...",
+    "options": [
+      "Gotong royong",
+      "Musyawarah adat",
+      "Kedaulatan terpusat",
+      "Kemandirian ekonomi",
+      "Persamaan derajat"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Sejarah perumusan Pancasila 1 Juni 1945 (Pustaka Cerdas Hal. 6).\n⚡ Trik Cepat: Hafalan wajib 1 Juni 1945: Pancasila -> Trisila -> Ekasila = GOTONG ROYONG!\n✅ Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q16",
+    "packageId": "paket-resmi-2026",
+    "num": 16,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "SKD-2026",
+    "question": "Dalam praktik ketatanegaraan Indonesia pasca-amandemen UUD NRI 1945, konsep pemisahan kekuasaan Trias Politica tidak diterapkan secara kaku (murni), melainkan menganut pembagian kekuasaan dengan mekanisme checks and balances. Contoh nyatanya adalah...",
+    "options": [
+      "Pembentukan undang-undang dilakukan oleh DPR bersama Presiden untuk mendapat persetujuan bersama.",
+      "Presiden berhak membubarkan DPR sewaktu-waktu apabila RUU tidak disetujui.",
+      "Mahkamah Agung dapat mengubah isi Pembukaan UUD NRI Tahun 1945.",
+      "MPR memiliki wewenang mengadili perkara pidana korupsi tingkat kasasi.",
+      "BPK menetapkan besaran tarif pajak nasional tanpa persetujuan undang-undang."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Pembagian kekuasaan & Pasal 20 ayat (2) UUD NRI 1945 (Pustaka Cerdas).\n⚡ Trik Cepat: Bukti Trias Politica tak murni di RI: Legislatif (DPR) & Eksekutif (Presiden) membahas & menyetujui UU BERSAMA!\n✅ Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q17",
+    "packageId": "paket-resmi-2026",
+    "num": 17,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "SKD-2026",
+    "question": "Pembukaan UUD NRI Tahun 1945 memuat cita-cita negara, tujuan nasional, bentuk negara Republik yang berkedaulatan rakyat, serta rumusan dasar negara Pancasila secara lengkap pada...",
+    "options": [
+      "Alinea Pertama",
+      "Alinea Kedua",
+      "Alinea Ketiga",
+      "Alinea Keempat",
+      "Pasal Aturan Tambahan"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Makna 4 Alinea Pembukaan UUD NRI 1945.\n⚡ Trik Cepat: Alinea 1 = anti penjajahan; Alinea 2 = perjuangan & cita merdeka-bersatu-berdaulat-adil-makmur; Alinea 3 = rahmat Allah; Alinea 4 = tujuan negara + UUD + Republik berkedaulatan rakyat + 5 Sila Pancasila!\n✅ Kunci: D."
+  },
+  {
+    "id": "cpns-resmi2026-q18",
+    "packageId": "paket-resmi-2026",
+    "num": 18,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD NRI 1945)",
+    "difficulty": "SKD-2026",
+    "question": "Ketentuan mengenai pengubahan pasal-pasal UUD NRI Tahun 1945 diatur dalam Pasal 37. Khusus mengenai bentuk Negara Kesatuan Republik Indonesia, Pasal 37 ayat (5) menegaskan bahwa...",
+    "options": [
+      "Dapat diubah apabila diusulkan oleh minimal dua pertiga anggota MPR.",
+      "Dapat diubah melalui referendum nasional dengan persetujuan Presiden.",
+      "Khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan.",
+      "Hanya dapat diubah apabila disetujui oleh seluruh DPRD provinsi.",
+      "Dapat disesuaikan menjadi negara serikat dalam keadaan darurat ekonomi."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Pasal 37 ayat (5) UUD NRI 1945 (Klausul final bentuk NKRI).\n⚡ Trik Cepat: Pasal 37(5) = harga mati: Bentuk NKRI TIDAK DAPAT dilakukan perubahan!\n✅ Kunci: C."
+  },
+  {
+    "id": "cpns-resmi2026-q19",
+    "packageId": "paket-resmi-2026",
+    "num": 19,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "difficulty": "SKD-2026",
+    "question": "Pembinaan wawasan kebangsaan dan ketahanan nasional dalam rangka memantapkan pengamalan Pancasila, pelaksanaan UUD 1945, pelestarian Bhinneka Tunggal Ika, serta pemeliharaan keutuhan NKRI menurut UU No. 23 Tahun 2014 termasuk kategori urusan pemerintahan...",
+    "options": [
+      "Absolut",
+      "Umum",
+      "Konkuren pilihan",
+      "Swadaya daerah",
+      "Otonomi khusus semata"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Klasifikasi Urusan Pemerintahan UU No. 23 Tahun 2014 (Pasal 9 & Pasal 25 — Pustaka Cerdas).\n⚡ Trik Cepat: Bedakan 3 jenis urusan UU 23/2014: (1) ABSOLUT = 6 urusan Pusat (PO-PER-KE-YUS-MON-AG); (2) KONKUREN = dibagi Pusat-Daerah (wajib & pilihan); (3) UMUM = kewenangan Presiden yg dilaksanakan kepala daerah (pembinaan wawasan kebangsaan, kerukunan, keutuhan NKRI)!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q20",
+    "packageId": "paket-resmi-2026",
+    "num": 20,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "difficulty": "SKD-2026",
+    "question": "Seorang aparatur negara yang menyusun kebijakan pembangunan transportasi selalu memastikan keterhubungan antar-pulau dari barat hingga timur agar tidak terjadi ketimpangan harga logistik. Prinsip yang diimplementasikan aparatur tersebut adalah...",
+    "options": [
+      "Wawasan Nusantara — memandang wilayah darat, laut, dan udara NKRI sebagai satu kesatuan politik, ekonomi, dan sosial budaya yang utuh.",
+      "Sentralisasi absolut yang menghapus kewenangan pemerintah daerah.",
+      "Regionalisme yang memprioritaskan provinsi berpenduduk terbanyak saja.",
+      "Eksklusivisme ekonomi wilayah pesisir terhadap wilayah pegunungan.",
+      "Isolasionisme maritim untuk menutup pelabuhan dari perdagangan antarprovinsi."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Wawasan Nusantara & Pasal 25A UUD NRI 1945 (Pustaka Cerdas Hal. 39).\n⚡ Trik Cepat: Kata kunci 'satu kesatuan utuh wilayah nusantara / konektivitas antarpulau / kesatuan ekonomi NKRI' = Wawasan Nusantara!\n✅ Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q21",
+    "packageId": "paket-resmi-2026",
+    "num": 21,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "difficulty": "SKD-2026",
+    "question": "Di masyarakat multikultur seperti Indonesia, keberadaan berbagai organisasi dan kelompok dengan latar belakang kepentingan berbeda tidak harus melemahkan negara. Keberagaman kepentingan tersebut justru dapat memperkokoh persatuan NKRI apabila...",
+    "options": [
+      "Persatuan, kesatuan, dan kepentingan bangsa tetap diutamakan di atas kepentingan golongan.",
+      "Setiap kelompok memaksakan kepentingannya melalui tekanan sepihak.",
+      "Kelompok minoritas dilarang menyampaikan aspirasi dalam forum publik.",
+      "Seluruh organisasi masyarakat dibubarkan agar tidak ada perbedaan pendapat.",
+      "Kepentingan daerah selalu didahulukan meski bertentangan dengan undang-undang nasional."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Persatuan NKRI dalam masyarakat majemuk (Al Faiz Tema 4 Hal. 62).\n⚡ Trik Cepat: Kunci NKRI multikultur = kepentingan bangsa & kesatuan tetap di atas kepentingan golongan!\n✅ Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q22",
+    "packageId": "paket-resmi-2026",
+    "num": 22,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "SKD-2026",
+    "question": "Sebuah dinas pelayanan publik menyediakan loket informasi dalam Bahasa Indonesia baku sekaligus layanan penerjemah bahasa daerah dan akses ramah disabilitas bagi warga lanjut usia di wilayah pedalaman. Praktik ini mencerminkan nilai Bhinneka Tunggal Ika karena...",
+    "options": [
+      "Menghapus penggunaan Bahasa Indonesia sebagai bahasa resmi negara.",
+      "Menjamin akses pelayanan yang setara sambil menghormati keberagaman latar belakang bahasa dan kebutuhan warga.",
+      "Memberikan keistimewaan eksklusif hanya kepada satu kelompok budaya tertentu.",
+      "Memisahkan warga berdasarkan asal daerah dalam antrean pelayanan.",
+      "Mengurangi standar operasional prosedur demi mempercepat pelayanan."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Bhinneka Tunggal Ika inklusif dalam pelayanan publik.\n⚡ Trik Cepat: Bahasa nasional tetap dipakai + akomodasi bahasa daerah & disabilitas = persatuan tanpa diskriminasi!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q23",
+    "packageId": "paket-resmi-2026",
+    "num": 23,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "SKD-2026",
+    "question": "Semboyan 'Bhinneka Tunggal Ika' diambil dari kitab Sutasoma karangan Mpu Tantular pada masa Kerajaan Majapahit. Makna filosofis utamanya dalam kehidupan berbangsa dan bernegara modern adalah...",
+    "options": [
+      "Perbedaan suku, agama, ras, dan budaya harus dilebur menjadi satu budaya tunggal yang seragam.",
+      "Meskipun berbeda-beda latar belakang budaya, agama, dan daerah, pada hakikatnya bangsa Indonesia tetap satu kesatuan yang utuh.",
+      "Setiap daerah berhak memisahkan diri apabila memiliki perbedaan bahasa daerah.",
+      "Keragaman budaya hanya relevan untuk sektor pariwisata, bukan kehidupan bernegara.",
+      "Kesatuan hanya berlaku dalam bidang ekonomi, sedangkan sosial budaya berjalan sendiri-sendiri."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Makna autentik Bhinneka Tunggal Ika (Empat Konsensus Kebangsaan 2026).\n⚡ Trik Cepat: Berbeda-beda tetapi tetap satu — BUKAN penyeragaman paksa dan BUKAN perpecahan!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q24",
+    "packageId": "paket-resmi-2026",
+    "num": 24,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "SKD-2026",
+    "question": "Ketika muncul perbedaan pendapat mengenai menu konsumsi dan jadwal istirahat ibadah dalam rapat lintas daerah di instansi pemerintah, sikap yang mencerminkan Bhinneka Tunggal Ika adalah...",
+    "options": [
+      "Menetapkan jadwal rapat tanpa jeda agar semua peserta cepat selesai.",
+      "Menyusun jadwal yang mengakomodasi waktu ibadah seluruh peserta dan menyediakan pilihan konsumsi yang inklusif bagi semua.",
+      "Meminta peserta yang memiliki kebutuhan khusus membawa perlengkapan sendiri di luar ruang rapat.",
+      "Mengikuti kebiasaan mayoritas semata tanpa mendengarkan masukan peserta lain.",
+      "Membatalkan rapat lintas daerah dan menggantinya dengan surat edaran sepihak."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Toleransi aktif & akomodasi keberagaman di lingkungan kerja ASN.\n⚡ Trik Cepat: Cari solusi inklusif yang menghormati kebutuhan semua pihak secara setara!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q25",
+    "packageId": "paket-resmi-2026",
+    "num": 25,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "SKD-2026",
+    "question": "Bacalah paragraf berikut! '(1) Transformasi layanan publik berbasis digital di berbagai instansi daerah terus dipercepat untuk memangkas waktu tunggu warga. (2) Namun, percepatan aplikasi saja tidak cukup apabila tidak dibarengi pendampingan bagi kelompok rentan dan lansia. (3) Oleh karena itu, pendekatan layanan hibrida yang memadukan sistem daring dan loket bantuan tatap muka menjadi kunci keberhasilan reformasi birokrasi inklusif.' Gagasan utama paragraf tersebut adalah...",
+    "options": [
+      "Seluruh loket layanan tatap muka di daerah harus segera ditutup.",
+      "Layanan hibrida yang memadukan sistem digital dan loket tatap muka menjadi kunci reformasi birokrasi inklusif.",
+      "Masyarakat lansia tidak perlu menggunakan layanan administrasi pemerintah.",
+      "Aplikasi pelayanan publik selalu mengalami gangguan teknis di daerah.",
+      "Reformasi birokrasi hanya membutuhkan penambahan jumlah aplikasi baru."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Gagasan utama paragraf induktif (Al Faiz Tema 7 & EYD V).\n⚡ Trik Cepat: Cari penanda simpulan payung 'Oleh karena itu...' di kalimat terakhir (paragraf induktif) -> kalimat (3) merangkum kalimat (1) & (2)!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q26",
+    "packageId": "paket-resmi-2026",
+    "num": 26,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "SKD-2026",
+    "question": "Manakah di antara kalimat berikut yang merupakan KALIMAT EFEKTIF sesuai kaidah Bahasa Indonesia baku (EYD V)?",
+    "options": [
+      "Bagi seluruh peserta seleksi CPNS wajib membawa kartu ujian asli saat memasuki ruang CAT.",
+      "Meskipun hujan turun dengan sangat deras, tetapi para peserta tetap datang tepat waktu.",
+      "Seluruh peserta seleksi CPNS wajib membawa kartu ujian asli dan KTP elektronik saat memasuki ruang CAT.",
+      "Untuk mempersingkat waktu, maka rapat evaluasi anggaran segera kita mulai sekarang juga.",
+      "Para hadirin sekalian dimohon agar supaya segera menempati kursi yang telah disediakan."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Kalimat efektif (Al Faiz Tema 8 & Pustaka Cerdas Menyunting Kalimat).\n⚡ Trik Cepat: Coret jebakan klasik: A ('Bagi...' merusak subjek), B ('Meskipun...tetapi' ganda), D ('Untuk...maka' ganda), E ('Para...sekalian' + 'agar supaya' pleonasme) -> C bersih & efektif!\n✅ Kunci: C."
+  },
+  {
+    "id": "cpns-resmi2026-q27",
+    "packageId": "paket-resmi-2026",
+    "num": 27,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "SKD-2026",
+    "question": "Kelompok kata berikut ini yang SELURUHNYA merupakan bentuk BAKU menurut KBBI Edisi VI adalah...",
+    "options": [
+      "apotik, praktek, resiko, analisa",
+      "apotek, praktik, risiko, analisis",
+      "apotek, praktek, risiko, analisa",
+      "apotik, praktik, resiko, analisis",
+      "apotek, praktik, resiko, teoretis"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Kata baku KBBI Edisi VI (Pustaka Cerdas Menyunting Kata).\n⚡ Trik Cepat: Hafalan wajib BKN: apotEk (bukan apotik), praktIk (bukan praktek), rIsiko (bukan resiko), analisIs (bukan analisa)!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q28",
+    "packageId": "paket-resmi-2026",
+    "num": 28,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "SKD-2026",
+    "question": "Penggunaan tanda baca koma (,) yang TEPAT sesuai kaidah EYD Edisi V terdapat pada kalimat...",
+    "options": [
+      "Pegawai itu tetap bekerja dengan teliti, meskipun batas waktu pelaporan sangat singkat.",
+      "Ia menyatakan, bahwa seluruh dokumen pengadaan telah diverifikasi secara objektif.",
+      "Tim pengawas tidak hanya memeriksa laporan keuangan, melainkan juga meninjau mutu layanan lapangan.",
+      "Pelayanan publik di kecamatan tersebut meningkat pesat, karena seluruh prosedur kini transparan.",
+      "Jika seluruh berkas sudah lengkap maka, pemohon dapat langsung mengambil surat keterangan."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Aturan tanda koma EYD V (konjungsi intrakalimat).\n⚡ Trik Cepat: Koma WAJIB sebelum 'tetapi / melainkan / sedangkan'; koma DILARANG sebelum 'meskipun / bahwa / karena' bila anak kalimat di belakang, dan DILARANG setelah 'maka'!\n✅ Kunci: C."
+  },
+  {
+    "id": "cpns-resmi2026-q29",
+    "packageId": "paket-resmi-2026",
+    "num": 29,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "SKD-2026",
+    "question": "Penulisan huruf kapital yang BENAR sesuai EYD Edisi V untuk nama geografi dan jabatan terdapat pada kalimat...",
+    "options": [
+      "Kapal patroli itu berlayar ke arah Selatan melintasi selat Sunda.",
+      "Kapal patroli itu berlayar ke arah selatan melintasi Selat Sunda.",
+      "Gubernur jawa tengah meresmikan jembatan di kabupaten Tegal.",
+      "Para peserta berasal dari pulau Jawa dan pulau Sumatra bagian Utara.",
+      "Rapat dipimpin oleh Presiden republik Indonesia di istana Negara."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Huruf kapital geografi & jabatan EYD V.\n⚡ Trik Cepat: Arah mata angin tanpa nama tempat ('ke arah selatan') = HURUF KECIL; nama diri geografi ('Selat Sunda') = KAPITAL!\n✅ Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q30",
+    "packageId": "paket-resmi-2026",
+    "num": 30,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "SKD-2026",
+    "question": "Perhatikan kalimat tidak logis berikut: 'Setelah memeriksa seluruh dokumen pelamar, hasil verifikasi segera diumumkan.' Perbaikan agar kalimat tersebut memiliki subjek logis dan efektif adalah...",
+    "options": [
+      "Setelah memeriksa seluruh dokumen pelamar, panitia segera mengumumkan hasil verifikasi.",
+      "Setelah memeriksa seluruh dokumen pelamar, maka hasil verifikasi segera diumumkan.",
+      "Bagi panitia setelah memeriksa seluruh dokumen pelamar, hasil verifikasi diumumkan.",
+      "Setelah seluruh dokumen pelamar diperiksa oleh, panitia hasil verifikasi diumumkan.",
+      "Hasil verifikasi segera memeriksa seluruh dokumen pelamar untuk diumumkan."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Perbaikan anak kalimat menggantung (pelaku induk kalimat harus sama dengan pelaku anak kalimat aktif).\n⚡ Trik Cepat: Anak kalimat aktif 'Setelah memeriksa...' WAJIB diikuti subjek pelakunya ('panitia'), bukan objeknya ('hasil verifikasi')!\n✅ Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q31",
+    "packageId": "paket-resmi-2026",
+    "num": 31,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "SKD-2026",
+    "question": "Semua peserta yang memenuhi Nilai Ambang Batas SKD berhak masuk pemeringkatan SKB. Sebagian pelamar di instansi X adalah peserta yang memenuhi Nilai Ambang Batas SKD. Kesimpulan yang paling tepat adalah...",
+    "options": [
+      "Semua pelamar di instansi X berhak masuk pemeringkatan SKB.",
+      "Sebagian pelamar di instansi X berhak masuk pemeringkatan SKB.",
+      "Tidak ada pelamar di instansi X yang berhak masuk pemeringkatan SKB.",
+      "Semua yang berhak masuk pemeringkatan SKB berasal dari instansi X.",
+      "Sebagian peserta yang lulus SKB bukan pelamar instansi X."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Silogisme Kuantor 'Semua + Sebagian' (KepmenPAN-RB 674/2026 & JadiASN).\n⚡ Rumus Cepat Umum: Jika 1 premis 'Semua' dan 1 premis 'Sebagian', maka kesimpulan WAJIB menggunakan kuantor 'Sebagian' dan coret istilah tengah yang sama!\n✅ Langkah & Kunci: Coret 'peserta yang memenuhi Nilai Ambang Batas SKD' -> Sebagian pelamar di instansi X berhak masuk pemeringkatan SKB. Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q32",
+    "packageId": "paket-resmi-2026",
+    "num": 32,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "SKD-2026",
+    "question": "Jika seorang pelamar CPNS menggunakan nilai SKD tahun 2024, maka ia tidak dapat mengikuti ujian SKD tahun 2026. Raka mengikuti ujian SKD tahun 2026. Kesimpulan yang sah secara logika adalah...",
+    "options": [
+      "Raka menggunakan nilai SKD tahun 2024.",
+      "Raka tidak menggunakan nilai SKD tahun 2024.",
+      "Raka pasti dinyatakan lulus tahap SKB.",
+      "Raka belum pernah mendaftar CPNS pada tahun 2024.",
+      "Tidak dapat ditarik kesimpulan apa pun."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Modus Tollens dengan Metode Panah (JadiASN Hal. 236 & KepmenPAN-RB 674/2026).\n⚡ Rumus Cepat Umum: P ➔ Q dan ~Q ⟹ ~P (ingkaran akibat membatalkan sebab!).\n✅ Langkah & Kunci: P = pakai nilai 2024, Q = tidak ikut SKD 2026. Diketahui ~Q (Raka ikut SKD 2026) ➔ ~P (Raka tidak menggunakan nilai SKD 2024). Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q33",
+    "packageId": "paket-resmi-2026",
+    "num": 33,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "SKD-2026",
+    "question": "Pernyataan yang EKUIVALEN (setara secara logika) dengan kalimat 'Jika sistem antrean digital aktif, maka waktu tunggu pelayanan menurun' adalah...",
+    "options": [
+      "Jika waktu tunggu pelayanan menurun, maka sistem antrean digital aktif.",
+      "Jika sistem antrean digital tidak aktif, maka waktu tunggu pelayanan tidak menurun.",
+      "Jika waktu tunggu pelayanan tidak menurun, maka sistem antrean digital tidak aktif.",
+      "Sistem antrean digital aktif dan waktu tunggu pelayanan tidak menurun.",
+      "Waktu tunggu pelayanan menurun hanya jika seluruh loket ditutup."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Ekuivalensi Implikasi = Kontraposisi (P ➔ Q ≡ ~Q ➔ ~P).\n⚡ Rumus Cepat Umum: Balik posisi kiri-kanan lalu negasikan keduanya! Awas jebakan invers (~P ➔ ~Q) dan konvers (Q ➔ P) — keduanya TIDAK setara!\n✅ Langkah & Kunci: Kontraposisi dari (Aktif ➔ Menurun) adalah (~Menurun ➔ ~Aktif). Kunci: C."
+  },
+  {
+    "id": "cpns-resmi2026-q34",
+    "packageId": "paket-resmi-2026",
+    "num": 34,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "SKD-2026",
+    "question": "Ingkaran (negasi) yang tepat dari pernyataan 'Semua pegawai hadir tepat waktu dan membawa kartu identitas' adalah...",
+    "options": [
+      "Semua pegawai tidak hadir tepat waktu dan tidak membawa kartu identitas.",
+      "Ada pegawai yang tidak hadir tepat waktu atau tidak membawa kartu identitas.",
+      "Tidak ada pegawai yang hadir tepat waktu maupun membawa kartu identitas.",
+      "Sebagian pegawai hadir tepat waktu dan membawa kartu identitas.",
+      "Semua pegawai tidak hadir tepat waktu atau membawa kartu identitas."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Negasi Kuantor + Hukum De Morgan: ~(∀x, P ∧ Q) ≡ ∃x, (~P ∨ ~Q).\n⚡ Rumus Cepat Umum: Negasi 'Semua' ➔ 'Ada/Sebagian'; Negasi 'DAN' ➔ 'ATAU'; negasikan kedua sifatnya!\n✅ Langkah & Kunci: 'Ada pegawai yang tidak hadir tepat waktu ATAU tidak membawa kartu identitas'. Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q35",
+    "packageId": "paket-resmi-2026",
+    "num": 35,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Induktif",
+    "difficulty": "SKD-2026",
+    "question": "Tabel berikut menunjukkan data waktu makan pagi pelajar di sebuah sekolah. Jika makan sebelum pukul 08.00 dianggap makan lebih awal dan makan setelah pukul 10.00 dianggap makan terlambat, generalisasi tren induktif yang PALING TEPAT berdasarkan data tabel adalah...",
+    "options": [
+      "Pelajar Kelas 8 cenderung makan lebih awal.",
+      "Pelajar Kelas 9 cenderung makan lebih awal.",
+      "Pelajar Kelas 8 dan Kelas 9 sama-sama cenderung makan terlambat.",
+      "Pelajar Kelas 8 cenderung makan tepat waktu antara pukul 08.00–10.00.",
+      "Jumlah pelajar Kelas 9 yang makan lebih awal lebih banyak daripada yang makan terlambat."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Penalaran Induktif — mengidentifikasi tren dominan dari data terpisah (Kisi-Kisi Baru KepmenPAN-RB 674/2026 & Al Faiz Tema 11 Hal. 323!).\n⚡ Rumus Cepat Umum: Kelompokkan angka ke 2 kubu yang didefinisikan soal (<08.00 vs >10.00), lalu bandingkan totalnya untuk menarik kecenderungan dominan!\n✅ Langkah & Kunci: Sebelum 08.00 (06.00+07.00): Kelas 8 = 20+35 = 55; Kelas 9 = 25+30 = 55. Setelah 10.00 (11.00+12.00+13.00): Kelas 8 = 30+50+25 = 105; Kelas 9 = 25+60+30 = 115. Keduanya jauh lebih besar di >10.00 ➔ Kelas 8 dan 9 sama-sama cenderung makan terlambat! Kunci: C.",
+    "tableData": {
+      "headers": [
+        "Jam Makan",
+        "Kelas 8 (orang)",
+        "Kelas 9 (orang)"
+      ],
+      "rows": [
+        [
+          "06.00",
+          "20",
+          "25"
+        ],
+        [
+          "07.00",
+          "35",
+          "30"
+        ],
+        [
+          "08.00",
+          "40",
+          "35"
+        ],
+        [
+          "09.00",
+          "15",
+          "20"
+        ],
+        [
+          "10.00",
+          "10",
+          "15"
+        ],
+        [
+          "11.00",
+          "30",
+          "25"
+        ],
+        [
+          "12.00",
+          "50",
+          "60"
+        ],
+        [
+          "13.00",
+          "25",
+          "30"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-resmi2026-q36",
+    "packageId": "paket-resmi-2026",
+    "num": 36,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Induktif",
+    "difficulty": "SKD-2026",
+    "question": "Perhatikan tabel rata-rata penjualan bulanan produk merek X berikut! Pada bulan apakah terjadi selisih terbesar antara penjualan Tipe Elektronik dan Tipe Peralatan Rumah Tangga, sekaligus apa pola dominan sepanjang periode Januari–Agustus?",
+    "options": [
+      "Bulan Mei; penjualan Peralatan Rumah Tangga selalu unggul di setiap bulan.",
+      "Bulan April; secara umum penjualan Tipe Elektronik lebih dominan dibanding Peralatan Rumah Tangga (unggul di 7 dari 8 bulan).",
+      "Bulan Agustus; penjualan kedua tipe terus menurun dari Januari hingga Agustus.",
+      "Bulan Februari; selisih penjualan selalu konstan 20 unit setiap bulan.",
+      "Bulan Juli; penjualan Tipe Elektronik hanya unggul pada semester kedua."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Penalaran Induktif — memindai selisih maksimum & generalisasi tren 8 bulan (Al Faiz Tema 11 Hal. 323).\n⚡ Rumus Cepat Umum: Hitung cepat |Elektronik − RT| tiap baris: Jan=35, Feb=15, Mar=20, Apr=85 (!), Mei=30, Jun=15, Jul=15, Agt=20!\n✅ Langkah & Kunci: Selisih terbesar terjadi pada Bulan April (345 − 260 = 85 unit), dan Elektronik unggul di 7 dari 8 bulan (hanya Mei yang kalah). Kunci: B.",
+    "tableData": {
+      "headers": [
+        "Bulan",
+        "Tipe Elektronik",
+        "Tipe Peralatan Rumah Tangga"
+      ],
+      "rows": [
+        [
+          "Januari",
+          "320",
+          "285"
+        ],
+        [
+          "Februari",
+          "290",
+          "275"
+        ],
+        [
+          "Maret",
+          "310",
+          "290"
+        ],
+        [
+          "April",
+          "345",
+          "260"
+        ],
+        [
+          "Mei",
+          "300",
+          "330"
+        ],
+        [
+          "Juni",
+          "325",
+          "310"
+        ],
+        [
+          "Juli",
+          "355",
+          "340"
+        ],
+        [
+          "Agustus",
+          "370",
+          "350"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-resmi2026-q37",
+    "packageId": "paket-resmi-2026",
+    "num": 37,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Induktif",
+    "difficulty": "SKD-2026",
+    "question": "Dalam 4 kabupaten berbeda yang baru menerapkan layanan perizinan satu pintu daring dan pendampingan loket: (1) Kabupaten A menurunkan waktu terbit izin dari 14 hari menjadi 3 hari; (2) Kabupaten B mencatat penurunan pengaduan pungli sebesar 72%; (3) Kabupaten C menaikkan kepuasan masyarakat dari 68% menjadi 91%; (4) Kabupaten D meningkatkan jumlah UMKM berizin resmi dua kali lipat. Generalisasi induktif yang PALING BERPELUANG BENAR dari rangkaian fakta tersebut adalah...",
+    "options": [
+      "Semua kabupaten di seluruh dunia pasti memiliki masalah pungli.",
+      "Penerapan layanan perizinan satu pintu daring disertai pendampingan cenderung meningkatkan efisiensi, transparansi, dan kepuasan publik.",
+      "Kabupaten D merupakan daerah dengan pertumbuhan ekonomi tertinggi di Indonesia.",
+      "Layanan tatap muka tidak lagi dibutuhkan di keempat kabupaten tersebut.",
+      "Penurunan waktu terbit izin hanya mungkin terjadi jika jumlah pegawai dikurangi."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Penalaran Induktif — merumuskan prinsip umum yang proporsional (KepmenPAN-RB 674/2026).\n⚡ Rumus Cepat Umum: Coret opsi yang melompat terlalu ekstrem ('semua di dunia', 'tertinggi di Indonesia', atau menentang fakta soal seperti membuang pendampingan loket)! Pilih generalisasi berhati-hati ('cenderung...') yang merangkum keempat fakta!\n✅ Langkah & Kunci: Keempat fakta menunjukkan dampak positif layanan satu pintu daring + pendampingan pada efisiensi, transparansi, & kepuasan publik. Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q38",
+    "packageId": "paket-resmi-2026",
+    "num": 38,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Induktif",
+    "difficulty": "SKD-2026",
+    "question": "Hasil pemantauan 5 bulan terakhir pada layanan bus kota menunjukkan: setiap kali jadwal keberangkatan terlambat lebih dari 15 menit pada jam berangkat kerja, jumlah penumpang minggu berikutnya turun rata-rata 12%; sebaliknya, saat ketepatan waktu di atas 95% selama dua minggu berturut-turut, jumlah penumpang naik 9% meski tarif tidak berubah. Perkiraan induktif yang PALING MUNGKIN benar adalah...",
+    "options": [
+      "Penurunan tarif adalah satu-satunya faktor yang memengaruhi minat penumpang bus kota.",
+      "Keandalan dan ketepatan waktu jadwal bus berperan kuat dalam menjaga dan meningkatkan minat penumpang.",
+      "Penumpang bus kota tidak peduli terhadap keterlambatan pada jam kerja.",
+      "Jika tarif bus digratiskan, keterlambatan 30 menit tidak akan menurunkan penumpang.",
+      "Jumlah penumpang bus kota selalu turun 12% setiap awal bulan."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Penalaran Induktif — identifikasi hubungan sebab-akibat/korelasi terkuat dari pola berulang.\n⚡ Rumus Cepat Umum: Lihat variabel yang konsisten menggerakkan hasil di kedua arah (terlambat -> turun; tepat waktu tanpa ubah tarif -> naik)!\n✅ Langkah & Kunci: Pola berulang membuktikan ketepatan waktu berpengaruh kuat terhadap minat penumpang. Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q39",
+    "packageId": "paket-resmi-2026",
+    "num": 39,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "SKD-2026",
+    "question": "Perhatikan tabel calon penerima bantuan sosial berikut! Syarat mutlak penerima bantuan adalah memiliki pendapatan bulanan MAKSIMAL Rp3.000.000 DAN memiliki MINIMAL 3 anggota keluarga. Kelompok calon yang SELURUHNYA memenuhi syarat adalah...",
+    "options": [
+      "Ali, Citra, dan Dedi",
+      "Budi, Eka, dan Gani",
+      "Ali, Citra, dan Fina",
+      "Citra, Dedi, dan Gani",
+      "Eka, Fina, dan Hilda"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Penalaran Analitis — filter multi-syarat dari tabel (Al Faiz Tema 11 Hal. 321 — Soal Asli TIU CPNS!).\n⚡ Rumus Cepat Umum: Langsung CORET nama pelanggar syarat di opsi! Budi (3,2jt > 3jt ➔ coret B), Dedi (4,8jt ➔ coret A & D), Eka (2 anggota < 3 ➔ coret E). Tersisa C dalam 8 detik!\n✅ Langkah & Kunci: Yang memenuhi (≤ Rp3.000.000 & ≥ 3 anggota): Ali (2,5jt; 4), Citra (1,8jt; 5), Fina (3,0jt; 4), Gani (2,0jt; 3). Opsi yang seluruhnya valid adalah Ali, Citra, dan Fina. Kunci: C.",
+    "tableData": {
+      "headers": [
+        "Nama",
+        "Usia",
+        "Pendapatan Bulanan (Rp)",
+        "Anggota Keluarga"
+      ],
+      "rows": [
+        [
+          "Ali",
+          "45",
+          "2.500.000",
+          "4"
+        ],
+        [
+          "Budi",
+          "30",
+          "3.200.000",
+          "3"
+        ],
+        [
+          "Citra",
+          "35",
+          "1.800.000",
+          "5"
+        ],
+        [
+          "Dedi",
+          "50",
+          "4.800.000",
+          "6"
+        ],
+        [
+          "Eka",
+          "28",
+          "2.300.000",
+          "2"
+        ],
+        [
+          "Fina",
+          "40",
+          "3.000.000",
+          "4"
+        ],
+        [
+          "Gani",
+          "33",
+          "2.000.000",
+          "3"
+        ],
+        [
+          "Hilda",
+          "38",
+          "3.500.000",
+          "5"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-resmi2026-q40",
+    "packageId": "paket-resmi-2026",
+    "num": 40,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "SKD-2026",
+    "question": "Lima peserta (P, Q, R, S, T) mengikuti wawancara berurutan pada sesi 1 sampai sesi 5. Diketahui: (1) T diwawancarai pada sesi terakhir (sesi 5); (2) Q diwawancarai tepat sebelum S; (3) R diwawancarai tepat sebelum P; (4) S selesai diwawancarai sebelum R dimulai. Siapakah yang diwawancarai pada sesi 1?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Penalaran Analitis — pengurutan 2 blok menempel dengan syarat urutan blok.\n⚡ Rumus Cepat Umum: Kunci posisi mutlak (Sesi 5 = T), ikat 2 blok menempel [Q–S] dan [R–P], lalu pakai syarat 'S sebelum R' untuk mengunci urutan tunggal!\n✅ Langkah & Kunci: Karena S < R, blok [Q–S] wajib mendahului [R–P] ➔ Urutan mutlak: 1=Q, 2=S, 3=R, 4=P, 5=T. Sesi 1 = Q! Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q41",
+    "packageId": "paket-resmi-2026",
+    "num": 41,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "SKD-2026",
+    "question": "Enam pegawai (A, B, C, D, E, F) duduk mengelilingi meja bundar dengan 6 kursi berjarak sama. Diketahui: (1) A duduk berhadapan langsung dengan D; (2) B duduk di sebelah kanan A; (3) C duduk berhadapan dengan E. Siapakah yang pasti duduk berhadapan dengan B?",
+    "options": [
+      "A",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Penalaran Analitis — Meja Bundar 6 Kursi (3 Pasang Berhadapan).\n⚡ Rumus Cepat Umum: Pada meja bundar 6 kursi ada TEPAT 3 pasang saling berhadapan! Begitu 2 pasang sudah ketemu (A↔D dan C↔E), 2 orang terakhir PASTI saling berhadapan!\n✅ Langkah & Kunci: Pasangan 1 = A↔D, Pasangan 2 = C↔E. Tersisa B dan F ➔ B PASTI berhadapan dengan F! Kunci: E."
+  },
+  {
+    "id": "cpns-resmi2026-q42",
+    "packageId": "paket-resmi-2026",
+    "num": 42,
+    "subtest": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "SKD-2026",
+    "question": "Hasil dari 16 ÷ (1/2) × 1 2/5 adalah...",
+    "options": [
+      "11,2",
+      "22,4",
+      "32,8",
+      "44,8",
+      "56,0"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Urutan operasi hitung campuran & pembagian pecahan (Al Faiz Tema 2 Hal. 152).\n⚡ Rumus Cepat Umum: Bagi dengan pecahan = KALI BALIK! Kerjakan perkalian & pembagian urut dari KIRI ke KANAN!\n✅ Langkah & Kunci: 16 ÷ (1/2) = 16 × 2 = 32. Lalu 32 × 1 2/5 = 32 × (7/5) = 224 ÷ 5 = 44,8! Kunci: D."
+  },
+  {
+    "id": "cpns-resmi2026-q43",
+    "packageId": "paket-resmi-2026",
+    "num": 43,
+    "subtest": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "SKD-2026",
+    "question": "Hasil dari 12 1/2 + 48 × 1 1/2 − 3 1/2 adalah...",
+    "options": [
+      "78",
+      "80",
+      "81",
+      "84",
+      "90"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Prioritas KABATAKU & pengelompokan pecahan senama (Al Faiz Tema 2 Hal. 152).\n⚡ Rumus Cepat Umum: Dahulukan perkalian (48 × 3/2 = 72), lalu pasangkan pecahan penyebut sama (12 1/2 − 3 1/2 = 9) agar tanpa koma!\n✅ Langkah & Kunci: 48 × (3/2) = 72; (12 1/2 − 3 1/2) = 9. Total = 72 + 9 = 81! Kunci: C."
+  },
+  {
+    "id": "cpns-resmi2026-q44",
+    "packageId": "paket-resmi-2026",
+    "num": 44,
+    "subtest": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "SKD-2026",
+    "question": "Nilai dari 27 1/4 − 20 + 34 ÷ 4 1/4 adalah...",
+    "options": [
+      "12,25",
+      "14,50",
+      "15,25",
+      "16,75",
+      "18,25"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Pembagian pecahan campuran jadi bilangan bulat mulus (Al Faiz Hal. 154).\n⚡ Rumus Cepat Umum: Ubah pembagi 4 1/4 = 17/4, lalu coret langsung 34 ÷ 17 = 2!\n✅ Langkah & Kunci: 34 ÷ (17/4) = 34 × (4/17) = 2 × 4 = 8. Kemudian 27,25 − 20 + 8 = 7,25 + 8 = 15,25! Kunci: C."
+  },
+  {
+    "id": "cpns-resmi2026-q45",
+    "packageId": "paket-resmi-2026",
+    "num": 45,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "SKD-2026",
+    "question": "Tentukan dua angka berikutnya pada deret: 4, 7, 12, 19, 28, ..., ...",
+    "options": [
+      "37, 48",
+      "39, 52",
+      "38, 50",
+      "39, 50",
+      "41, 56"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Deret bertingkat (selisih bilangan ganjil berurutan).\n⚡ Rumus Cepat Umum: Cek selisih antar-suku: +3, +5, +7, +9 ➔ berikutnya PASTI +11 dan +13!\n✅ Langkah & Kunci: 28 + 11 = 39; 39 + 13 = 52. Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q46",
+    "packageId": "paket-resmi-2026",
+    "num": 46,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "SKD-2026",
+    "question": "Tentukan dua angka berikutnya pada deret larik ganda: 80, 12, 72, 24, 64, 36, ..., ...",
+    "options": [
+      "56, 48",
+      "58, 48",
+      "56, 44",
+      "54, 48",
+      "60, 48"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Deret 2 larik loncat 1 (turun-naik bergantian).\n⚡ Rumus Cepat Umum: Pisahkan suku ganjil (80, 72, 64, ... pola −8) dan suku genap (12, 24, 36, ... pola +12)!\n✅ Langkah & Kunci: Ganjil berikutnya = 64 − 8 = 56; Genap berikutnya = 36 + 12 = 48. Kunci: A."
+  },
+  {
+    "id": "cpns-resmi2026-q47",
+    "packageId": "paket-resmi-2026",
+    "num": 47,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret Angka",
+    "difficulty": "SKD-2026",
+    "question": "Tentukan angka yang tepat mengisi tanda tanya: 3, 6, 9, 15, 24, 39, ?",
+    "options": [
+      "54",
+      "60",
+      "63",
+      "66",
+      "72"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Deret Fibonacci (tiap suku = jumlah 2 suku sebelumnya).\n⚡ Rumus Cepat Umum: Jika selisih tak konstan namun U1 + U2 = U3 (3+6=9, 6+9=15, 9+15=24, 15+24=39), langsung jumlahkan 2 angka terakhir!\n✅ Langkah & Kunci: 24 + 39 = 63. Kunci: C."
+  },
+  {
+    "id": "cpns-resmi2026-q48",
+    "packageId": "paket-resmi-2026",
+    "num": 48,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "SKD-2026",
+    "question": "Perhatikan nilai X dan Y pada tabel berikut (gaya CAT BKN). Manakah hubungan linear yang BENAR antara kuantitas X dan Y?",
+    "options": [
+      "2X = Y",
+      "3X = 4Y",
+      "Hubungan X dan Y tidak dapat ditentukan",
+      "3X < 2Y",
+      "2X > 3Y"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Perbandingan Kuantitatif opsi persamaan/pertidaksamaan linear (Al Faiz Tema 2 Hal. 152 — Soal Asli BKN!).\n⚡ Rumus Cepat Umum: Sederhanakan pecahan berpenyebut sama dulu, lalu uji langsung ke bentuk rasio X : Y!\n✅ Langkah & Kunci: X = (−3/2 + 11/2) + 8×4 = 8/2 + 32 = 4 + 32 = 36. Y = (−9/2 + 3/2) + 3×8 = −6/2 + 24 = −3 + 24 = 21. Cek opsi: 2X = 72 vs 3Y = 63 ➔ 72 > 63 (2X > 3Y BENAR!). Cek lain: 2X=Y (72≠21), 3X=4Y (108≠84), 3X<2Y (108<42 salah). Kunci: E.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "−3/2 + 11/2 + 8 × 4",
+          "−9/2 + 3/2 + 3 × 8"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-resmi2026-q49",
+    "packageId": "paket-resmi-2026",
+    "num": 49,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "SKD-2026",
+    "question": "Diketahui nilai x = 4 dan y = 4/5. Berdasarkan tabel nilai A dan B berikut, hubungan manakah yang BENAR?",
+    "options": [
+      "3A = B",
+      "A = 2B",
+      "Hubungan A dan B tidak dapat ditentukan",
+      "5A > 3B",
+      "5A < 3B"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Substitusi pecahan + uji pertidaksamaan bertanda negatif (Al Faiz Hal. 153 — Soal Asli BKN!).\n⚡ Rumus Cepat Umum: Coret penyebut langsung saat substitusi (3/4 × 4 = 3; 10 × 4/5 = 8), lalu hati-hati pada bilangan NEGATIF (makin besar angkanya, makin KECIL nilainya)!\n✅ Langkah & Kunci: A = (3/4)(4) − 10(4/5) = 3 − 8 = −5. B = (6/3)(4) − 5(4/5) = 8 − 4 = 4. Cek opsi: 5A = −25, 3B = 12 ➔ −25 < 12, maka 5A < 3B BENAR! Kunci: E.",
+    "tableData": {
+      "headers": [
+        "A",
+        "B"
+      ],
+      "rows": [
+        [
+          "(3/4)x − 10y",
+          "(6/3)x − 5y"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-resmi2026-q50",
+    "packageId": "paket-resmi-2026",
+    "num": 50,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "SKD-2026",
+    "question": "Diketahui nilai A SAMA DENGAN nilai B (A = B). Berdasarkan tabel berikut, hubungan manakah yang PASTI benar antara x dan y?",
+    "options": [
+      "55x − 18y > 0",
+      "55x − 36y > 0",
+      "Hubungan x dan y tidak dapat ditentukan",
+      "55x − 18y = 0",
+      "55x − 36y = 0"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Mengubah persamaan pecahan dua variabel A = B ke bentuk linear bulat (Al Faiz Hal. 153!).\n⚡ Rumus Cepat Umum: Kalikan SELURUH persamaan dengan KPK penyebut (KPK dari 5 dan 3 adalah 15) agar semua pecahan langsung hilang dalam 1 langkah!\n✅ Langkah & Kunci: 4x − (1/5)y = (1/3)x + y ➔ kali 15: 60x − 3y = 5x + 15y ➔ pindahkan ke kiri: 55x − 18y = 0! Kunci: D.",
+    "tableData": {
+      "headers": [
+        "A",
+        "B"
+      ],
+      "rows": [
+        [
+          "4x − (1/5)y",
+          "(1/3)x + y"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-resmi2026-q51",
+    "packageId": "paket-resmi-2026",
+    "num": 51,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "SKD-2026",
+    "question": "🆕 [Kisi-Kisi 2026: Perbandingan 3 Data Kuantitatif!] Perhatikan nilai tiga kuantitas X, Y, dan Z pada tabel berikut! Urutan hubungan yang BENAR dari terkecil ke terbesar adalah...",
+    "options": [
+      "X < Y < Z",
+      "Y < X < Z",
+      "Z < X < Y",
+      "X < Z < Y",
+      "Z < Y < X"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Perbandingan 3 Data Kuantitatif X, Y, Z (KepmenPAN-RB No. 674 Tahun 2026 Lampiran I Huruf F.1.b.2.c!).\n⚡ Rumus Cepat Umum: Samakan semua ke desimal/persen mudah atau kali silang berpasangan (X vs Z, Z vs Y) — jangan menebak dari besar angka pembilang saja!\n✅ Langkah & Kunci: X = 35% × 40 = 14; Y = 7/4 × 10 = 17,5; Z = 25² − 22² = (25−22)(25+22)? Tunggu, cek Z di tabel: Z = 8² − 7² = (8−7)(8+7) = 15! Maka 14 < 15 < 17,5 ➔ X < Z < Y! Kunci: D.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "rows": [
+        [
+          "35% dari 40",
+          "7/4 × 10",
+          "8² − 7²"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-resmi2026-q52",
+    "packageId": "paket-resmi-2026",
+    "num": 52,
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "difficulty": "SKD-2026",
+    "question": "🆕 [Kisi-Kisi 2026: Perbandingan 3 Data Kuantitatif!] Sebuah proyek selesai oleh 12 pekerja dalam 15 hari. Perhatikan tiga kuantitas P, Q, dan R pada tabel berikut! Hubungan yang tepat antara P, Q, dan R adalah...",
+    "options": [
+      "P = Q < R",
+      "P < Q < R",
+      "R < P < Q",
+      "Q < P = R",
+      "P = R < Q"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Perbandingan 3 Data Kuantitatif berbasis berbalik nilai & diskon efektif (KepmenPAN-RB 674/2026!).\n⚡ Rumus Cepat Umum: Hitung masing-masing dengan rumus kilat: P = (12×15)/9; Q = 20% dari 100; R = diskon efektif (atau nilai pembanding langsung)!\n✅ Langkah & Kunci: P = (12 × 15) ÷ 9 = 180 ÷ 9 = 20. Q = 40% dari 50 = 20. R = (2 × 30 × 20) ÷ (30 + 20) = 1.200 ÷ 50 = 24. Jadi P = Q = 20 < R = 24 ➔ P = Q < R! Kunci: A.",
+    "tableData": {
+      "headers": [
+        "P",
+        "Q",
+        "R"
+      ],
+      "rows": [
+        [
+          "Hari selesai oleh 9 pekerja",
+          "40% dari 50",
+          "Kecepatan rata-rata pergi 30 & pulang 20"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-resmi2026-q53",
+    "packageId": "paket-resmi-2026",
+    "num": 53,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "SKD-2026",
+    "question": "Sebuah bus mampu menempuh jarak sejauh 169 km dengan bahan bakar sebanyak 13 liter. Berapakah liter bahan bakar minimal yang diperlukan jika bus tersebut harus menempuh jarak sejauh 338.000 meter?",
+    "options": [
+      "13 liter",
+      "20 liter",
+      "26 liter",
+      "30 liter",
+      "36 liter"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Perbandingan senilai + jebakan satuan meter ➔ kilometer (Al Faiz Tema 7 Hal. 238!).\n⚡ Rumus Cepat Umum: SAMAKAN SATUAN dulu (÷ 1.000 untuk m ➔ km), lalu lihat kelipatan langsungnya!\n✅ Langkah & Kunci: 338.000 m = 338 km. Perhatikan 338 km = 2 × 169 km! Karena senilai, bensin juga 2× lipat ➔ 2 × 13 = 26 liter! Kunci: C."
+  },
+  {
+    "id": "cpns-resmi2026-q54",
+    "packageId": "paket-resmi-2026",
+    "num": 54,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "SKD-2026",
+    "question": "Perhatikan tabel daftar harga promo spesial makanan di sebuah supermarket berikut! Jika harga bayar PALING MURAH setelah diskon paling diminati pembeli, produk makanan manakah yang paling diminati?",
+    "options": [
+      "Cokelat",
+      "Kue",
+      "Permen",
+      "Roti",
+      "Es Krim"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Aritmetika diskon pada tabel (Al Faiz Tema 11 Hal. 321!).\n⚡ Rumus Cepat Umum: Harga Bayar = Harga Asli × (100% − %Diskon). Cari kandidat harga asli terendah dulu (Permen 30rb, Roti 40rb, Cokelat 50rb) agar hemat waktu!\n✅ Langkah & Kunci: Permen = 30.000 × 75% = Rp22.500; Roti = 40.000 × 90% = Rp36.000; Cokelat = 50.000 × 80% = Rp40.000; Es Krim = 70.000 × 70% = Rp49.000; Kue = 80.000 × 85% = Rp68.000. Termurah = Permen! Kunci: C.",
+    "tableData": {
+      "headers": [
+        "Produk Makanan",
+        "(%) Diskon",
+        "Harga Asli (Rp)"
+      ],
+      "rows": [
+        [
+          "Cokelat",
+          "20",
+          "50.000"
+        ],
+        [
+          "Kue",
+          "15",
+          "80.000"
+        ],
+        [
+          "Permen",
+          "25",
+          "30.000"
+        ],
+        [
+          "Roti",
+          "10",
+          "40.000"
+        ],
+        [
+          "Es Krim",
+          "30",
+          "70.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-resmi2026-q55",
+    "packageId": "paket-resmi-2026",
+    "num": 55,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "SKD-2026",
+    "question": "Suatu proyek pembangunan gedung ditargetkan selesai dalam 45 hari oleh 20 pekerja. Setelah dikerjakan selama 15 hari, proyek terhenti selama 6 hari karena pasokan material terlambat. Berapa TAMBAHAN pekerja minimal agar proyek selesai tepat waktu?",
+    "options": [
+      "4 orang",
+      "5 orang",
+      "6 orang",
+      "8 orang",
+      "10 orang"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Proyek Terhenti (Rumus Universal Berlaku Semua Angka).\n⚡ Rumus Cepat Umum: Tambahan = (P_awal × Hari_Terhenti) ÷ (Target − Sudah_Kerja − Hari_Terhenti)!\n✅ Langkah & Kunci: Sisa hari = 45 − 15 − 6 = 24 hari. Tambahan = (20 × 6) ÷ 24 = 120 ÷ 24 = 5 orang! Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q56",
+    "packageId": "paket-resmi-2026",
+    "num": 56,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "SKD-2026",
+    "question": "Sebanyak 8 mesin cetak mampu menghasilkan 480 buku dalam waktu 6 hari. Berapakah banyak buku yang dapat dihasilkan oleh 10 mesin yang sama dalam waktu 9 hari?",
+    "options": [
+      "720 buku",
+      "800 buku",
+      "840 buku",
+      "900 buku",
+      "960 buku"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Perbandingan 3 Variabel — Rumus S-O-W (Subjek–Objek–Waktu).\n⚡ Rumus Cepat Umum: Objek₁ ÷ (Subjek₁ × Waktu₁) = Objek₂ ÷ (Subjek₂ × Waktu₂) — selalu taruh OBJEK/HASIL di atas!\n✅ Langkah & Kunci: 480 ÷ (8 × 6) = O₂ ÷ (10 × 9) ➔ 480 ÷ 48 = O₂ ÷ 90 ➔ 10 = O₂ ÷ 90 ➔ O₂ = 900 buku! Kunci: D."
+  },
+  {
+    "id": "cpns-resmi2026-q57",
+    "packageId": "paket-resmi-2026",
+    "num": 57,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "SKD-2026",
+    "question": "Mobil A berangkat dari Kota P pukul 07.00 dengan kecepatan 60 km/jam. Pukul 07.30, Mobil B berangkat dari kota dan arah yang sama dengan kecepatan 75 km/jam untuk menyusul Mobil A. Pukul berapakah Mobil B tepat menyusul Mobil A?",
+    "options": [
+      "09.00",
+      "09.30",
+      "10.00",
+      "10.30",
+      "11.00"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Susul-Menyusul beda jam berangkat.\n⚡ Rumus Cepat Umum: t_susul = (v_depan × Δt_duluan) ÷ (v_belakang − v_depan), lalu tambahkan ke jam berangkat kendaraan BELAKANG!\n✅ Langkah & Kunci: Δt = 30 menit = 0,5 jam. Jarak duluan = 60 × 0,5 = 30 km. t = 30 ÷ (75 − 60) = 30 ÷ 15 = 2 jam. Pukul menyusul = 07.30 + 2 jam = 09.30! Kunci: B."
+  },
+  {
+    "id": "cpns-resmi2026-q58",
+    "packageId": "paket-resmi-2026",
+    "num": 58,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "SKD-2026",
+    "question": "🆕 [Kisi-Kisi 2026: Figural Penalaran Matriks 3×3!] Perhatikan pola gambar pada matriks 9 kotak berikut! Pilihlah gambar yang tepat untuk mengisi kotak bertanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Penalaran Matriks 3×3 — Pola Distribusi/Sudoku Baris & Kolom (KepmenPAN-RB 674/2026 & Al Faiz Tema 8 Hal. 253!).\n⚡ Rumus Cepat Umum: Pisahkan elemen! Di setiap baris & kolom WAJIB muncul tepat 1 panah horizontal (→/←), 1 panah atas (↑), 1 panah bawah (↓) DAN pasangan garis bawah (1, 2, 3) tanpa berulang!\n✅ Langkah & Kunci: Baris 3 sudah punya (↓, 3 garis) dan (→, 2 garis). Maka kotak (?) WAJIB panah atas (↑) dengan 1 garis bawah ➔ Gambar B! Kunci: B.",
+    "imageSrc": "assets/cpns_skd2026/q58_stem.svg",
+    "optionImages": [
+      "assets/cpns_skd2026/q58_A.svg",
+      "assets/cpns_skd2026/q58_B.svg",
+      "assets/cpns_skd2026/q58_C.svg",
+      "assets/cpns_skd2026/q58_D.svg",
+      "assets/cpns_skd2026/q58_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-resmi2026-q59",
+    "packageId": "paket-resmi-2026",
+    "num": 59,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "SKD-2026",
+    "question": "🆕 [Kisi-Kisi 2026: Figural Penalaran Matriks 3×3!] Tentukan gambar yang paling tepat melengkapi kotak (?) pada matriks 9 kotak berikut!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Penalaran Matriks 3×3 — Pola Superposisi/Gabungan (Kolom 1 + Kolom 2 = Kolom 3 — Al Faiz Tema 8 Hal. 256!).\n⚡ Rumus Cepat Umum: Cek operasi tiap baris dari kiri ke kanan: Baris 1 (Belah Ketupat + '+' = Belah Ketupat berisi '+'); Baris 2 (Persegi + '×' = Persegi berisi '×')!\n✅ Langkah & Kunci: Baris 3 = Segi Enam + '×' ➔ Segi Enam yang berisi garis silang '×' = Gambar B! Kunci: B.",
+    "imageSrc": "assets/cpns_skd2026/q59_stem.svg",
+    "optionImages": [
+      "assets/cpns_skd2026/q59_A.svg",
+      "assets/cpns_skd2026/q59_B.svg",
+      "assets/cpns_skd2026/q59_C.svg",
+      "assets/cpns_skd2026/q59_D.svg",
+      "assets/cpns_skd2026/q59_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-resmi2026-q60",
+    "packageId": "paket-resmi-2026",
+    "num": 60,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "SKD-2026",
+    "question": "🆕 [Kisi-Kisi 2026: Figural Penalaran Matriks 3×3!] Perhatikan jumlah titik bagian atas dan bawah domino pada matriks 3×3 berikut! Gambar manakah yang tepat menggantikan tanda tanya (?)?",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Penalaran Matriks 3×3 — Pola Progresi Angka Baris (Al Faiz Tema 8 Hal. 254!).\n⚡ Rumus Cepat Umum: Hitung perubahan titik ATAS dan BAWAH secara terpisah dari kiri ke kanan di setiap baris!\n✅ Langkah & Kunci: Setiap geser ke kanan: titik ATAS berkurang 1 (Baris 1: 5-4-3; Baris 2: 4-3-2; Baris 3: 3-2-1) dan titik BAWAH berkurang 2 (Baris 1: 6-4-2; Baris 2: 5-3-1; Baris 3: 5-3-1). Maka (?) = Atas 1, Bawah 1 ➔ Gambar A! Kunci: A.",
+    "imageSrc": "assets/cpns_skd2026/q60_stem.svg",
+    "optionImages": [
+      "assets/cpns_skd2026/q60_A.svg",
+      "assets/cpns_skd2026/q60_B.svg",
+      "assets/cpns_skd2026/q60_C.svg",
+      "assets/cpns_skd2026/q60_D.svg",
+      "assets/cpns_skd2026/q60_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-resmi2026-q61",
+    "packageId": "paket-resmi-2026",
+    "num": 61,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "SKD-2026",
+    "question": "🆕 [Kisi-Kisi 2026: Figural Penalaran Matriks 3×3!] Amati operasi garis antar-kolom pada matriks 9 kotak berikut! Manakah gambar yang tepat untuk kotak (?)?",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Penalaran Matriks 3×3 — Operasi XOR (Garis yang SAMA saling menghapus, garis yang BEDA tetap muncul!).\n⚡ Rumus Cepat Umum: Uji Baris 1 (Atas+Kiri XOR Atas+Kanan ➔ garis Atas hilang, tersisa Kiri+Kanan); Baris 2 (Plus XOR Mendatar ➔ Mendatar hilang, tersisa Tegak)!\n✅ Langkah & Kunci: Baris 3 = Persegi penuh (Atas+Bawah+Kiri+Kanan) XOR (Kiri+Bawah) ➔ garis Kiri & Bawah saling menghapus, tersisa ATAS + KANAN (bentuk '┐') = Gambar D! Kunci: D.",
+    "imageSrc": "assets/cpns_skd2026/q61_stem.svg",
+    "optionImages": [
+      "assets/cpns_skd2026/q61_A.svg",
+      "assets/cpns_skd2026/q61_B.svg",
+      "assets/cpns_skd2026/q61_C.svg",
+      "assets/cpns_skd2026/q61_D.svg",
+      "assets/cpns_skd2026/q61_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-resmi2026-q62",
+    "packageId": "paket-resmi-2026",
+    "num": 62,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "SKD-2026",
+    "question": "[Figural Serial] Perhatikan perubahan arah panah, posisi kotak hitam pojok, dan jumlah titik biru secara berurutan berikut! Gambar manakah yang tepat untuk langkah ke-4 (?)?",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Figural Serial — 3 transformasi serentak (Rotasi 90° CW + Geser Pojok CW + Jumlah Titik +1).\n⚡ Rumus Cepat Umum: Lacak 1 per 1 lalu eliminasi cepat: (1) Panah: ↑ ➔ → ➔ ↓ ➔ ←; (2) Kotak hitam: Kiri-Atas ➔ Kanan-Atas ➔ Kanan-Bawah ➔ Kiri-Bawah; (3) Titik biru: 1 ➔ 2 ➔ 3 ➔ 4!\n✅ Langkah & Kunci: Hanya Gambar C yang memuat panah ke kiri (←), kotak hitam di kiri-bawah, dan tepat 4 titik biru. Kunci: C.",
+    "imageSrc": "assets/cpns_skd2026/q62_stem.svg",
+    "optionImages": [
+      "assets/cpns_skd2026/q62_A.svg",
+      "assets/cpns_skd2026/q62_B.svg",
+      "assets/cpns_skd2026/q62_C.svg",
+      "assets/cpns_skd2026/q62_D.svg",
+      "assets/cpns_skd2026/q62_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-resmi2026-q63",
+    "packageId": "paket-resmi-2026",
+    "num": 63,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "SKD-2026",
+    "question": "[Figural Serial] Amati pola perubahan jumlah kotak konsentris dan warna bagian tengah pada urutan gambar berikut! Gambar manakah yang melengkapi kotak (?)?",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Figural Serial — pengurangan lapisan (−1) & warna pusat selang-seling.\n⚡ Rumus Cepat Umum: Cek 2 variabel: Jumlah lapisan = 4 ➔ 3 ➔ 2 ➔ 1; Warna pusat = Hitam ➔ Putih ➔ Hitam ➔ Putih!\n✅ Langkah & Kunci: Langkah ke-4 harus berupa 1 kotak tunggal berpusat PUTIH = Gambar B! Kunci: B.",
+    "imageSrc": "assets/cpns_skd2026/q63_stem.svg",
+    "optionImages": [
+      "assets/cpns_skd2026/q63_A.svg",
+      "assets/cpns_skd2026/q63_B.svg",
+      "assets/cpns_skd2026/q63_C.svg",
+      "assets/cpns_skd2026/q63_D.svg",
+      "assets/cpns_skd2026/q63_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-resmi2026-q64",
+    "packageId": "paket-resmi-2026",
+    "num": 64,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "SKD-2026",
+    "question": "[Figural Analogi] Perhatikan hubungan antara pasangan gambar pertama (kiri), lalu terapkan pola yang sama untuk menentukan gambar pengganti tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Figural Analogi — tukar ukuran luar↔dalam sekaligus inversi warna hitam↔putih.\n⚡ Rumus Cepat Umum: Pola A➔B: bangun dalam kecil hitam (Segitiga) menjadi bangun luar besar hitam, sedangkan bangun luar besar putih (Persegi) masuk ke dalam menjadi kecil putih!\n✅ Langkah & Kunci: Terapkan pada C (Lingkaran putih besar + Belah Ketupat hitam kecil) ➔ Belah Ketupat HITAM besar berisi Lingkaran PUTIH kecil = Gambar D! Kunci: D.",
+    "imageSrc": "assets/cpns_skd2026/q64_stem.svg",
+    "optionImages": [
+      "assets/cpns_skd2026/q64_A.svg",
+      "assets/cpns_skd2026/q64_B.svg",
+      "assets/cpns_skd2026/q64_C.svg",
+      "assets/cpns_skd2026/q64_D.svg",
+      "assets/cpns_skd2026/q64_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-resmi2026-q65",
+    "packageId": "paket-resmi-2026",
+    "num": 65,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "SKD-2026",
+    "question": "[Figural Analogi] Amati transformasi rotasi dan perubahan titik pada pasangan gambar pertama, lalu pilih gambar yang paling sesuai menggantikan tanda tanya (?)!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Figural Analogi — Rotasi 90° berlawanan jarum jam (CCW) + titik berubah dari 1 hitam menjadi 2 putih.\n⚡ Rumus Cepat Umum: Cek arah putaran dulu: huruf L tegak diputar 90° CCW; titik 1 hitam jadi 2 putih! Terapkan pada panah kanan (→) ➔ diputar 90° CCW menjadi panah ATAS (↑) + 2 titik putih di kiri!\n✅ Langkah & Kunci: Opsi A salah arah (CW), B titik masih hitam, C berbalik 180°, D titik cuma 1 ➔ E tepat 100%! Kunci: E.",
+    "imageSrc": "assets/cpns_skd2026/q65_stem.svg",
+    "optionImages": [
+      "assets/cpns_skd2026/q65_A.svg",
+      "assets/cpns_skd2026/q65_B.svg",
+      "assets/cpns_skd2026/q65_C.svg",
+      "assets/cpns_skd2026/q65_D.svg",
+      "assets/cpns_skd2026/q65_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-resmi2026-q66",
+    "packageId": "paket-resmi-2026",
+    "num": 66,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-2026",
+    "question": "Saat bertugas di loket layanan kependudukan menjelang jam istirahat, seorang ibu lansia datang dari desa jauh membawa berkas yang ternyata kurang satu lembar fotokopi KTP. Sikap Anda yang paling tepat adalah...",
+    "options": [
+      "Memintanya pulang dulu dan kembali besok pagi karena jam istirahat hampir tiba.",
+      "Menjelaskan kekurangannya dengan ramah, membantu mengarahkan ke tempat fotokopi terdekat, dan mendahulukan pengecekan begitu ia kembali.",
+      "Memproses berkasnya tanpa syarat fotokopi KTP agar cepat selesai.",
+      "Menyuruh satpam menjelaskan kekurangannya sambil Anda bersiap istirahat.",
+      "Menyarankan agar berkasnya dititipkan pada warga lain di lain hari."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "E": 3,
+      "A": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > E(3) > A(2) > C(1)]: Opsi B ramah, cekatan, tetap patuh SOP kelengkapan berkas, dan empatik membantu warga lansia."
+  },
+  {
+    "id": "cpns-resmi2026-q67",
+    "packageId": "paket-resmi-2026",
+    "num": 67,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-2026",
+    "question": "Antrean pemohon di kantor pelayanan Anda mendadak membeludak karena ada pembaruan jadwal bantuan sosial, sehingga beberapa warga mulai mengeluh kepanasan. Tindakan terbaik Anda adalah...",
+    "options": [
+      "Tetap bekerja di balik meja tanpa menanggapi keluhan karena hal itu di luar tanggung jawab loket.",
+      "Segera berkoordinasi dengan rekan dan pimpinan untuk membuka loket tambahan, membagikan nomor antrean jelas, dan menjelaskan estimasi waktu tunggu secara ramah.",
+      "Meminta warga yang mengeluh meninggalkan ruang tunggu agar suasana kembali tenang.",
+      "Menghentikan pelayanan sementara hingga warga tenang sendiri.",
+      "Memprioritaskan warga yang bersuara paling keras agar tidak menimbulkan keributan."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "E": 3,
+      "D": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > E(3) > D(2) > C(1)]: Opsi B proaktif mengurai antrean, komunikatif, adil, dan berorientasi perbaikan layanan."
+  },
+  {
+    "id": "cpns-resmi2026-q68",
+    "packageId": "paket-resmi-2026",
+    "num": 68,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-2026",
+    "question": "Seorang warga datang dengan nada tinggi karena surat izinnya terlambat terbit dua hari dari estimasi akibat gangguan server pusat. Respons Anda sebagai petugas front office adalah...",
+    "options": [
+      "Menjawab dengan nada tegas bahwa gangguan server bukan kesalahan petugas loket.",
+      "Mendengarkan keluhannya dengan tenang, menyampaikan permohonan maaf secara tulus, mengecek progres riil berkasnya, dan menginformasikan kepastian waktu terbitnya.",
+      "Memintanya menulis surat pengaduan resmi lalu menyuruhnya pulang menunggu kabar.",
+      "Mengalihkan pembicaraan dengan menyalahkan unit IT pusat.",
+      "Membiarkannya berbicara sendiri sampai emosinya reda."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "A": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > A(3) > D(2) > E(1)]: Opsi B empatik, tenang, solutif memberi kepastian status berkas, tidak saling menyalahkan."
+  },
+  {
+    "id": "cpns-resmi2026-q69",
+    "packageId": "paket-resmi-2026",
+    "num": 69,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-2026",
+    "question": "Anda menemukan banyak pemohon sering mengulang pengisian formulir karena petunjuk pada papan informasi terlalu kecil dan memakai istilah teknis birokrasi. Langkah perbaikan berkelanjutan yang paling tepat adalah...",
+    "options": [
+      "Membiarkan saja karena lama-kelamaan masyarakat akan terbiasa.",
+      "Mengusulkan revisi papan informasi dengan bahasa sederhana, ukuran huruf besar, disertai contoh pengisian dan kode QR panduan.",
+      "Menegur pemohon yang salah mengisi formulir agar lebih teliti membaca.",
+      "Mengisikan formulir satu per satu secara manual setiap hari tanpa memperbaiki papan panduan.",
+      "Menunggu hasil survei kepuasan akhir tahun sebelum menyampaikan usulan apa pun."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "E": 3,
+      "A": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > E(3) > A(2) > C(1)]: Opsi B memperbaiki akar masalah secara berkesinambungan dan memudahkan seluruh masyarakat."
+  },
+  {
+    "id": "cpns-resmi2026-q70",
+    "packageId": "paket-resmi-2026",
+    "num": 70,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-2026",
+    "question": "Seorang pengguna layanan penyandang disabilitas tunarungu kesulitan memahami instruksi antrean suara di ruang tunggu. Tindakan Anda sebagai aparatur pelayan publik adalah...",
+    "options": [
+      "Tetap memanggil lewat pengeras suara seperti prosedur biasa agar adil.",
+      "Segera menghampiri dengan ramah, berkomunikasi menggunakan tulisan/isyarat visual yang jelas, serta mengusulkan penambahan layar antrean teks di ruang tunggu.",
+      "Meminta anggota keluarganya saja yang mengurus keperluan administrasi tersebut.",
+      "Menunggu sampai antrean sepi baru melayaninya di akhir jam kerja.",
+      "Menyerahkannya kepada petugas keamanan tanpa penjelasan."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "D": 3,
+      "E": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > D(3) > E(2) > A(1)]: Opsi B langsung membantu inklusif sekaligus mendorong perbaikan sistem aksesibilitas."
+  },
+  {
+    "id": "cpns-resmi2026-q71",
+    "packageId": "paket-resmi-2026",
+    "num": 71,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-2026",
+    "question": "Ketika seorang pemohon yang sudah terbantu merasa sangat puas lalu menyelipkan amplop uang terima kasih di atas meja loket Anda, sikap yang paling tepat adalah...",
+    "options": [
+      "Menerima diam-diam karena itu bentuk keikhlasan warga dan tidak diminta.",
+      "Menolak dengan santun sambil tersenyum, menjelaskan bahwa seluruh pelayanan sudah menjadi kewajiban ASN dan gratis sesuai aturan.",
+      "Menyarankan agar uang tersebut dimasukkan ke kotak kas internal pegawai.",
+      "Menerima lalu menyumbangkannya ke tempat ibadah di luar kantor.",
+      "Menolak dengan nada marah agar pemohon merasa jera."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "D": 3,
+      "C": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > E(4) > D(3) > C(2) > A(1)]: Opsi B tegas menolak gratifikasi tanpa pamrih dengan komunikasi tetap ramah & edukatif."
+  },
+  {
+    "id": "cpns-resmi2026-q72",
+    "packageId": "paket-resmi-2026",
+    "num": 72,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-2026",
+    "question": "Masyarakat di wilayah Anda banyak yang bekerja hingga sore sehingga kesulitan mengakses layanan administrasi pada jam kantor. Sebagai koordinator layanan, inisiatif terbaik Anda adalah...",
+    "options": [
+      "Mempertahankan jam layanan seperti biasa karena jam kerja ASN sudah baku.",
+      "Mengkaji dan mengusulkan layanan pengajuan berkas daring 24 jam serta layanan jemput bola/akhir pekan terjadwal sesuai regulasi instansi.",
+      "Meminta warga mengambil cuti kerja sendiri bila ingin mengurus dokumen.",
+      "Membuka layanan pribadi di rumah Anda di luar sistem resmi instansi.",
+      "Menolak permohonan warga yang datang 10 menit sebelum loket tutup."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "E": 3,
+      "C": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > E(3) > C(2) > D(1)]: Opsi B inovatif memperluas akses layanan publik tetap dalam koridor regulasi resmi."
+  },
+  {
+    "id": "cpns-resmi2026-q73",
+    "packageId": "paket-resmi-2026",
+    "num": 73,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "SKD-2026",
+    "question": "Dalam survei kepuasan masyarakat semester ini, indikator kecepatan pelayanan di unit Anda mendapat skor terendah dibanding indikator lainnya. Langkah awal yang paling tepat Anda lakukan adalah...",
+    "options": [
+      "Menganggap hasil survei tidak akurat karena responden hanya sedikit.",
+      "Memetakan alur kerja untuk menemukan titik hambatan terlama, lalu menyusun perbaikan SOP bersama tim dengan target waktu yang terukur.",
+      "Meminta petugas loket bekerja lebih cepat tanpa mengecek alur birokrasi di belakang meja.",
+      "Mengganti kuesioner survei agar pertanyaan kecepatan tidak lagi muncul.",
+      "Menunggu instruksi dari pimpinan pusat sebelum melakukan evaluasi."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "E": 3,
+      "A": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Pelayanan Publik) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > E(3) > A(2) > D(1)]: Opsi B berbasis data, memperbaiki akar bottleneck secara kolaboratif dan terukur."
+  },
+  {
+    "id": "cpns-resmi2026-q74",
+    "packageId": "paket-resmi-2026",
+    "num": 74,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-2026",
+    "question": "Anda ditugaskan mengoordinasikan proyek integrasi data lintas tiga instansi, namun masing-masing instansi merasa format datanya paling benar. Langkah kolaboratif terbaik Anda adalah...",
+    "options": [
+      "Memaksakan format data instansi Anda karena Anda ditunjuk sebagai koordinator.",
+      "Memfasilitasi rapat teknis bersama untuk menyepakati standar interoperabilitas yang mengakomodasi kebutuhan semua instansi secara objektif.",
+      "Membiarkan tiap instansi memakai format sendiri lalu menggabungkannya manual di akhir tahun.",
+      "Melaporkan dua instansi lainnya ke pimpinan pusat sebagai pihak penghambat.",
+      "Mengundurkan diri dari tugas koordinator karena terlalu banyak perbedaan."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "A": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > A(3) > D(2) > E(1)]: Opsi B membangun konsensus objektif dan mendorong peran aktif semua mitra kerja."
+  },
+  {
+    "id": "cpns-resmi2026-q75",
+    "packageId": "paket-resmi-2026",
+    "num": 75,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-2026",
+    "question": "Seorang rekan dari divisi lain meminta bantuan data untuk laporan strategisnya, padahal pekerjaan rutin Anda juga cukup padat. Sikap yang paling mencerminkan jejaring kerja positif adalah...",
+    "options": [
+      "Menolak langsung karena bukan bagian dari uraian tugas divisi Anda.",
+      "Menyepakati jadwal pengiriman data yang realistis dan segera membagikan data sesuai prosedur agar tugas kedua divisi sama-sama tuntas.",
+      "Mengiyakan permintaan namun tidak kunjung mengirimkan datanya sampai ia lupa.",
+      "Memberikan data mentah acak tanpa keterangan supaya cepat selesai.",
+      "Memintanya membuat surat resmi berjenjang meski data tersebut bersifat terbuka internal."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "D": 3,
+      "A": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > E(4) > D(3) > A(2) > C(1)]: Opsi B kolaboratif, terukur waktu, dan tetap menjaga kualitas hasil kedua pihak."
+  },
+  {
+    "id": "cpns-resmi2026-q76",
+    "packageId": "paket-resmi-2026",
+    "num": 76,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-2026",
+    "question": "Anda baru saja dipindahkan ke unit kerja baru yang sebagian besar anggotanya sudah bekerja bersama selama bertahun-tahun. Cara tercepat membangun jejaring kerja efektif adalah...",
+    "options": [
+      "Menunggu rekan-rekan lama menyapa dan mengajak Anda berdiskusi terlebih dahulu.",
+      "Aktif memperkenalkan diri, mempelajari budaya serta alur kerja tim, mendengarkan pengalaman senior, dan siap berkontribusi positif.",
+      "Langsung mengkritik cara kerja lama tim agar terlihat inovatif.",
+      "Hanya berkomunikasi dengan atasan langsung supaya aman.",
+      "Bekerja sendiri menyelesaikan target pribadi tanpa berinteraksi."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "E": 3,
+      "D": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > E(3) > D(2) > C(1)]: Opsi B adaptif, rendah hati belajar alur tim, dan proaktif membangun sinergi."
+  },
+  {
+    "id": "cpns-resmi2026-q77",
+    "packageId": "paket-resmi-2026",
+    "num": 77,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-2026",
+    "question": "Dalam sebuah forum kerja sama antara pemerintah daerah dan komunitas UMKM lokal, perwakilan komunitas tampak ragu menyampaikan kendala mereka. Sebagai fasilitator ASN, tindakan Anda adalah...",
+    "options": [
+      "Langsung memaparkan program pemerintah hingga selesai tanpa sesi tanya jawab.",
+      "Menciptakan suasana diskusi yang setara dan terbuka, memancing masukan secara ramah, serta mencatat setiap aspirasi sebagai bahan tindak lanjut.",
+      "Meminta mereka mengirimkan kritik secara tertulis setelah acara berakhir saja.",
+      "Menunjuk satu peserta secara mendadak dengan nada tegas agar berani bicara.",
+      "Menganggap keheningan mereka sebagai tanda bahwa semua program sudah sempurna."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "A": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > A(3) > D(2) > E(1)]: Opsi B mendorong partisipasi aktif mitra eksternal secara inklusif dan konstruktif."
+  },
+  {
+    "id": "cpns-resmi2026-q78",
+    "packageId": "paket-resmi-2026",
+    "num": 78,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-2026",
+    "question": "Dua rekan satu tim Anda berselisih paham soal pembagian tugas hingga menghambat tenggat proyek bersama. Sebagai anggota tim yang peduli kolaborasi, Anda akan...",
+    "options": [
+      "Berpihak pada rekan yang paling dekat secara personal dengan Anda.",
+      "Mengajak keduanya berdiskusi tenang secara objektif, memetakan beban kerja secara adil sesuai keahlian masing-masing, dan mengembalikan fokus pada tujuan tim.",
+      "Diam saja karena merasa konflik antarrekan bukan urusan Anda.",
+      "Mengerjakan seluruh bagian proyek sendirian agar tidak perlu berdebat.",
+      "Membicarakan pertengkaran mereka di grup luar kantor."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "C": 3,
+      "A": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > C(3) > A(2) > E(1)]: Opsi B menjadi jembatan mediasi objektif demi tercapainya target organisasi bersama."
+  },
+  {
+    "id": "cpns-resmi2026-q79",
+    "packageId": "paket-resmi-2026",
+    "num": 79,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-2026",
+    "question": "Instansi Anda diundang mengikuti pameran inovasi pelayanan publik tingkat nasional bersama kementerian dan pemda lain. Sikap terbaik Anda saat mewakili instansi adalah...",
+    "options": [
+      "Hanya menjaga stan instansi sendiri tanpa berinteraksi dengan peserta lain.",
+      "Aktif berbagi praktik baik instansi sekaligus mengunjungi stan lain untuk mempelajari inovasi yang bisa diadaptasi dan menjalin kontak kerja sama.",
+      "Mencari-cari kelemahan stan instansi lain agar instansi sendiri terlihat lebih unggul.",
+      "Datang hanya saat sesi foto pembukaan lalu kembali ke hotel.",
+      "Menolak pertanyaan pengunjung yang bukan berasal dari daerah Anda."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "E": 3,
+      "C": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > E(3) > C(2) > D(1)]: Opsi B memanfaatkan forum eksternal untuk pertukaran ilmu dan memperluas jejaring produktif."
+  },
+  {
+    "id": "cpns-resmi2026-q80",
+    "packageId": "paket-resmi-2026",
+    "num": 80,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "SKD-2026",
+    "question": "Setelah menyelesaikan proyek kerja sama antarunit dengan hasil memuaskan, kebiasaan yang paling efektif untuk memelihara jejaring kerja jangka panjang adalah...",
+    "options": [
+      "Langsung memutus komunikasi sampai ada surat tugas proyek baru tahun depan.",
+      "Menyampaikan apresiasi tulus kepada seluruh kontributor, membagikan dokumentasi hasil bersama, dan menjaga komunikasi profesional secara berkala.",
+      "Mengklaim keberhasilan proyek hanya sebagai prestasi unit Anda dalam laporan.",
+      "Hanya mengucapkan terima kasih kepada pimpinan tanpa menyapa tim pelaksana.",
+      "Menyimpan seluruh file hasil kerja hanya di komputer pribadi."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "A": 3,
+      "C": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Jejaring Kerja) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > A(3) > C(2) > E(1)]: Opsi B merawat kepercayaan jangka panjang melalui apresiasi dan transparansi kolaborasi."
+  },
+  {
+    "id": "cpns-resmi2026-q81",
+    "packageId": "paket-resmi-2026",
+    "num": 81,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-2026",
+    "question": "Anda ditempatkan di daerah yang memiliki adat istiadat dan tata krama lokal sangat berbeda dari daerah asal Anda. Langkah pertama terbaik agar diterima masyarakat adalah...",
+    "options": [
+      "Menghindari kegiatan sosial warga agar tidak salah bersikap.",
+      "Mempelajari norma, bahasa sapaan, dan adat setempat dengan tulus serta menghormati kearifan lokal tanpa kehilangan profesionalisme ASN.",
+      "Meminta warga setempat menyesuaikan kebiasaan mereka dengan cara kerja modern dari kota asal Anda.",
+      "Hanya bergaul dengan sesama pegawai perantau dari daerah yang sama.",
+      "Mengkritik tradisi lokal yang menurut Anda kurang praktis di depan warga."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "A": 3,
+      "C": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Sosial Budaya) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > A(3) > C(2) > E(1)]: Opsi B menghargai keragaman budaya secara aktif dan membangun harmoni sosial."
+  },
+  {
+    "id": "cpns-resmi2026-q82",
+    "packageId": "paket-resmi-2026",
+    "num": 82,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-2026",
+    "question": "Saat jamuan makan bersama di kegiatan dinas lintas provinsi, salah satu rekan memiliki pantangan makanan tertentu karena keyakinan agamanya. Sikap Anda sebagai panitia acara adalah...",
+    "options": [
+      "Memintanya memilih sendiri makanan yang masih aman dari hidangan yang sudah tersedia.",
+      "Memastikan sejak awal tersedia menu yang halal/sesuai keyakinan dan kebutuhan seluruh peserta serta memberi label komposisi yang jelas.",
+      "Menyuruhnya makan di luar lokasi acara agar tidak merepotkan panitia.",
+      "Menganggap hal tersebut urusan pribadi yang tidak perlu dipikirkan panitia.",
+      "Menyarankannya mencoba sedikit makanan yang ada demi menghormati tuan rumah."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "C": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Sosial Budaya) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > C(3) > D(2) > E(1)]: Opsi B antisipatif, menghormati keyakinan setiap peserta, dan menciptakan ruang inklusif."
+  },
+  {
+    "id": "cpns-resmi2026-q83",
+    "packageId": "paket-resmi-2026",
+    "num": 83,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-2026",
+    "question": "Di lingkungan kerja Anda terjadi candaan stereotip mengenai logat bicara salah satu suku yang membuat seorang pegawai baru tampak tidak nyaman. Tindakan Anda adalah...",
+    "options": [
+      "Ikut tersenyum tipis agar tidak dianggap terlalu kaku oleh rekan lama.",
+      "Mengalihkan pembicaraan secara halus lalu mengingatkan rekan dengan santun bahwa keberagaman logat adalah kekayaan budaya yang patut dihargai.",
+      "Membiarkan saja karena menganggap itu sekadar keakraban biasa di kantor.",
+      "Menasihati pegawai baru agar segera menghilangkan logat daerahnya.",
+      "Memarahi rekan-rekan di depan umum dengan kata-kata kasar."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "A": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Sosial Budaya) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > A(3) > D(2) > E(1)]: Opsi B menjaga ruang kerja harmonis, menolak stereotip dengan cara santun dan mendidik."
+  },
+  {
+    "id": "cpns-resmi2026-q84",
+    "packageId": "paket-resmi-2026",
+    "num": 84,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-2026",
+    "question": "Warga di sekitar kantor instansi Anda mengadakan kerja bakti menyambut hari besar daerah setempat yang bertepatan dengan hari libur. Sikap Anda yang paling sesuai dengan nilai sosial budaya ASN adalah...",
+    "options": [
+      "Memilih tetap di rumah karena itu hari libur resmi di luar jam dinas.",
+      "Turut berpartisipasi sesuai kemampuan, berbaur ramah dengan warga sekitar, dan ikut mendukung kebersihan lingkungan bersama.",
+      "Hanya menitipkan sumbangan uang tanpa pernah menyapa warga sekitar.",
+      "Meminta petugas kebersihan kantor saja yang mewakili seluruh pegawai.",
+      "Menutup akses parkir kantor bagi panitia kerja bakti warga."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "D": 3,
+      "A": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Sosial Budaya) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > D(3) > A(2) > E(1)]: Opsi B membangun hubungan sosial positif dan integrasi harmonis antara ASN dan masyarakat."
+  },
+  {
+    "id": "cpns-resmi2026-q85",
+    "packageId": "paket-resmi-2026",
+    "num": 85,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-2026",
+    "question": "Dalam tim proyek yang terdiri atas pegawai lintas generasi (senior mendekati pensiun dan junior lulusan baru), sering muncul perbedaan gaya komunikasi. Sebagai anggota tim, sikap terbaik Anda adalah...",
+    "options": [
+      "Hanya mengikuti gaya komunikasi generasi yang sama dengan Anda.",
+      "Menjembatani komunikasi dengan menghormati pengalaman senior sekaligus membuka ruang ide segar junior dalam bahasa yang saling mudah dipahami.",
+      "Meminta pegawai senior mengalah karena teknologi kini dikuasai generasi muda.",
+      "Meminta pegawai junior cukup mendengarkan tanpa banyak berpendapat.",
+      "Membagi tugas secara terpisah agar senior dan junior tidak perlu berinteraksi."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "A": 3,
+      "C": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Sosial Budaya) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > E(4) > A(3) > C(2) > D(1)]: Opsi B merangkul keberagaman generasi menjadi kekuatan kolaborasi yang harmonis."
+  },
+  {
+    "id": "cpns-resmi2026-q86",
+    "packageId": "paket-resmi-2026",
+    "num": 86,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-2026",
+    "question": "Saat melakukan sosialisasi program kesehatan di desa adat, sebagian tokoh masyarakat masih merasa ragu karena khawatir program bertentangan dengan tradisi setempat. Pendekatan terbaik Anda adalah...",
+    "options": [
+      "Memaksakan pelaksanaan program karena sudah ada surat perintah resmi.",
+      "Berdialog penuh hormat dengan tokoh adat, mendengarkan kekhawatiran mereka, dan menjelaskan manfaat program secara selaras dengan nilai kearifan lokal.",
+      "Membatalkan sosialisasi dan langsung berpindah ke desa lain.",
+      "Menyatakan bahwa tradisi lama sudah ketinggalan zaman di hadapan warga.",
+      "Hanya membagikan brosur lalu segera meninggalkan lokasi."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "C": 3,
+      "A": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Sosial Budaya) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > E(4) > C(3) > A(2) > D(1)]: Opsi B menghormati kearifan lokal sekaligus mengedukasi secara persuasif dan inklusif."
+  },
+  {
+    "id": "cpns-resmi2026-q87",
+    "packageId": "paket-resmi-2026",
+    "num": 87,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "SKD-2026",
+    "question": "Rekan kerja Anda yang berbeda agama sedang mempersiapkan perayaan hari raya besarnya sehingga membutuhkan penyesuaian jadwal piket. Sikap Anda yang paling mencerminkan keharmonisan sosial budaya adalah...",
+    "options": [
+      "Menolak bertukar jadwal karena setiap orang punya urusan masing-masing.",
+      "Bersedia bertukar jadwal piket secara tulus dan tetap profesional agar ia dapat merayakan hari rayanya dengan tenang bersama keluarga.",
+      "Bersedia bertukar jadwal hanya jika ia bersedia menggantikan piket Anda dua kali lipat.",
+      "Meminta atasan saja yang mencari pengganti dari unit lain.",
+      "Menyetujui pertukaran namun mengeluhkannya kepada rekan-rekan lain."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "C": 3,
+      "A": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Sosial Budaya) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > C(3) > A(2) > E(1)]: Opsi B toleransi nyata tanpa pamrih yang mempererat persaudaraan di tempat kerja."
+  },
+  {
+    "id": "cpns-resmi2026-q88",
+    "packageId": "paket-resmi-2026",
+    "num": 88,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-2026",
+    "question": "Instansi Anda baru meluncurkan aplikasi pelaporan kinerja berbasis cloud untuk menggantikan arsip kertas, namun beberapa rekan mengeluh sistemnya rumit. Sikap adaptif Anda adalah...",
+    "options": [
+      "Tetap memakai laporan kertas sampai sistem lama benar-benar dihapus.",
+      "Segera mempelajari fitur aplikasi baru lewat buku panduan, mempraktikkannya dalam tugas harian, dan membuat panduan ringkas untuk membantu rekan yang kesulitan.",
+      "Menunggu pelatihan tatap muka resmi bulan depan sebelum mau membuka aplikasinya.",
+      "Meminta staf magang menginputkan seluruh data Anda ke aplikasi baru.",
+      "Mengusulkan pembatalan aplikasi baru karena dianggap merepotkan."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "A": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > A(3) > D(2) > E(1)]: Opsi B proaktif beradaptasi dengan TIK sekaligus membantu akselerasi tim."
+  },
+  {
+    "id": "cpns-resmi2026-q89",
+    "packageId": "paket-resmi-2026",
+    "num": 89,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-2026",
+    "question": "Anda menerima tautan mencurigakan melalui email kantor yang mengatasnamakan pembaruan data kepegawaian dan meminta Anda memasukkan kata sandi akun SSCASN/SSO instansi. Tindakan yang paling bijak dan etis adalah...",
+    "options": [
+      "Segera mengklik tautan dan mengisi data agar akun tidak diblokir.",
+      "Tidak mengklik tautan, memverifikasi keaslian informasi melalui kanal resmi IT/kepegawaian, lalu melaporkan email phishing tersebut agar rekan lain tidak menjadi korban.",
+      "Meneruskan email tersebut ke grup WhatsApp kantor untuk menanyakan apakah ada yang sudah mencoba mengkliknya.",
+      "Menghapus email tersebut tanpa memberi tahu unit keamanan informasi.",
+      "Membuka tautannya menggunakan ponsel pribadi terlebih dahulu."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "E": 3,
+      "C": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > E(3) > C(2) > A(1)]: Opsi B patuh keamanan siber, mencegah phishing, dan melindungi sistem informasi instansi."
+  },
+  {
+    "id": "cpns-resmi2026-q90",
+    "packageId": "paket-resmi-2026",
+    "num": 90,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-2026",
+    "question": "Saat menggunakan alat kecerdasan buatan (AI) untuk membantu merapikan draf naskah dinas, hal paling penting yang wajib Anda perhatikan sesuai prinsip etika TIK ASN 2026 adalah...",
+    "options": [
+      "Mengunggah dokumen rahasia negara dan data NIK warga langsung ke AI publik agar hasilnya makin rinci.",
+      "Tidak pernah memasukkan data rahasia/pribadi warga ke layanan AI publik serta selalu memverifikasi ulang akurasi fakta, regulasi, dan bahasa hasil draf secara mandiri.",
+      "Menyalin langsung seluruh keluaran AI tanpa membaca ulang karena AI pasti benar.",
+      "Melarang penggunaan teknologi AI sama sekali untuk pekerjaan apa pun.",
+      "Menggunakan akun pribadi tak resmi untuk menyimpan seluruh arsip dinas."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "C": 3,
+      "A": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > C(3) > A(2) > E(1)]: Opsi B memanfaatkan TIK secara bijak, menjaga kerahasiaan data, dan tetap bertanggung jawab penuh."
+  },
+  {
+    "id": "cpns-resmi2026-q91",
+    "packageId": "paket-resmi-2026",
+    "num": 91,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-2026",
+    "question": "Rekan kerja Anda lupa melakukan logout akun sistem informasi keuangan di komputer bersama ruang layanan saat pulang kerja. Tindakan Anda yang paling sesuai dengan etika TIK adalah...",
+    "options": [
+      "Membiarkannya terbuka agar besok ia tidak repot login ulang.",
+      "Segera melakukan logout akunnya tanpa membuka atau mengubah data apa pun, lalu mengingatkannya secara santun agar selalu logout demi keamanan data.",
+      "Melihat-lihat isi transaksi di akunnya sekadar untuk belajar.",
+      "Memotret layarnya dan menyebarkannya di grup kantor sebagai bahan teguran.",
+      "Mematikan listrik ruangan tanpa menyimpan atau menutup sistem dengan benar."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "A": 3,
+      "D": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > E(4) > A(3) > D(2) > C(1)]: Opsi B menjaga keamanan akses sistem, menghormati privasi data, dan mengedukasi santun."
+  },
+  {
+    "id": "cpns-resmi2026-q92",
+    "packageId": "paket-resmi-2026",
+    "num": 92,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-2026",
+    "question": "Dalam rapat koordinasi daring (video conference) dengan instansi pusat, koneksi internet di ruang kerja Anda mendadak tidak stabil. Respons profesional berbasis TIK Anda adalah...",
+    "options": [
+      "Langsung keluar dari rapat tanpa pemberitahuan hingga koneksi pulih sendiri.",
+      "Mematikan kamera sementara untuk menghemat bandwidth, mengirim pesan singkat ke host mengenai kondisi jaringan, serta menyiapkan koneksi cadangan (tethering) agar tetap mengikuti rapat.",
+      "Tetap menyalakan video resolusi tinggi meski suara terus terputus-putus.",
+      "Menyalahkan penyedia jaringan di kolom chat rapat secara berulang.",
+      "Menutup laptop dan meminta notulen rapat dari rekan keesokan harinya."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "C": 3,
+      "A": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > E(4) > C(3) > A(2) > D(1)]: Opsi B tanggap teknis, komunikatif secara etis, dan menjaga kelancaran koordinasi daring."
+  },
+  {
+    "id": "cpns-resmi2026-q93",
+    "packageId": "paket-resmi-2026",
+    "num": 93,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-2026",
+    "question": "Anda diminta mengelola media sosial resmi instansi dan menemukan komentar warga berisi kritik pedas disertai sedikit kekeliruan fakta tentang prosedur layanan. Cara merespons paling etis adalah...",
+    "options": [
+      "Segera menghapus komentar warga tersebut dan memblokir akunnya.",
+      "Membalas secara santun, objektif, dan informatif disertai tautan panduan prosedur resmi tanpa terpancing emosi.",
+      "Membalas dengan sindiran halus agar warganet lain ikut membela instansi.",
+      "Membiarkan komentar tersebut tanpa klarifikasi sama sekali.",
+      "Mengunggah tangkapan layar profil akun warga tersebut untuk mengkritiknya balik."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "A": 3,
+      "C": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > A(3) > C(2) > E(1)]: Opsi B menunjukkan literasi & etika komunikasi digital publik yang transparan dan menenangkan."
+  },
+  {
+    "id": "cpns-resmi2026-q94",
+    "packageId": "paket-resmi-2026",
+    "num": 94,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-2026",
+    "question": "Pekerjaan rekapitulasi laporan bulanan di unit Anda selama ini memakan waktu 3 hari karena dikerjakan manual satu per satu di spreadsheet tanpa rumus otomatis. Langkah pemanfaatan TIK terbaik Anda adalah...",
+    "options": [
+      "Tetap mengerjakan manual agar tidak mengubah kebiasaan yang sudah berjalan lama.",
+      "Merancang templat otomatis memakai rumus/validasi data, mengujinya agar 100% akurat, lalu mengajarkannya kepada rekan satu tim.",
+      "Membuat templat otomatis lalu menyimpannya hanya untuk mempercepat pekerjaan pribadi saja.",
+      "Membeli perangkat lunak bajakan tanpa izin untuk mempercepat proses.",
+      "Mengeluhkan beban kerja manual tanpa mengusulkan perbaikan teknis."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "A": 3,
+      "E": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > A(3) > E(2) > D(1)]: Opsi B memanfaatkan TIK secara legal, akurat, efisien, dan berdampak luas bagi tim."
+  },
+  {
+    "id": "cpns-resmi2026-q95",
+    "packageId": "paket-resmi-2026",
+    "num": 95,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "SKD-2026",
+    "question": "Untuk memudahkan pencarian surat masuk-keluar tahunan, Anda diminta menata arsip digital instansi. Prinsip penataan arsip digital yang paling tepat adalah...",
+    "options": [
+      "Menyimpan seluruh file dalam satu folder besar bernama 'Dokumen' tanpa penamaan baku.",
+      "Menyusun struktur folder rapi berdasarkan tahun dan klasifikasi surat dengan format penamaan standar, pengaturan hak akses aman, serta pencadangan (backup) berkala.",
+      "Menyimpan seluruh arsip resmi hanya di flashdisk pribadi yang dibawa pulang setiap hari.",
+      "Menghapus arsip digital tahun lalu agar kapasitas penyimpanan selalu kosong.",
+      "Membagikan tautan folder arsip internal dalam mode publik siapa saja bisa mengedit."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "C": 3,
+      "E": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Teknologi Informasi & Komunikasi) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > C(3) > E(2) > D(1)]: Opsi B tertib tata kelola arsip digital, aman hak aksesnya, dan siap temu balik cepat."
+  },
+  {
+    "id": "cpns-resmi2026-q96",
+    "packageId": "paket-resmi-2026",
+    "num": 96,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-2026",
+    "question": "Anda mendapat dua tugas mendesak dengan tenggat waktu hampir bersamaan dari atasan langsung dan tim proyek lintas unit. Langkah profesional yang paling tepat adalah...",
+    "options": [
+      "Mengerjakan keduanya secara terburu-buru meski hasilnya penuh kesalahan.",
+      "Memetakan tingkat urgensi dan estimasi waktu, segera mengomunikasikan skala prioritas secara transparan kepada atasan, dan menuntaskan keduanya sesuai jadwal yang disepakati.",
+      "Mengabaikan tugas proyek lintas unit tanpa memberi kabar.",
+      "Menolak tugas kedua secara langsung karena merasa beban kerja sudah cukup.",
+      "Menunda kedua tugas hingga mendekati batas waktu akhir."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "D": 3,
+      "E": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP (Profesionalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > D(3) > E(2) > C(1)]: Opsi B terencana, komunikatif mengelola prioritas, dan berkomitmen menjaga mutu output."
+  },
+  {
+    "id": "cpns-resmi2026-q97",
+    "packageId": "paket-resmi-2026",
+    "num": 97,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-2026",
+    "question": "Saat memeriksa ulang laporan akhir sebelum diserahkan kepada pimpinan, Anda menyadari terdapat kesalahan hitung pada satu tabel yang Anda buat sendiri. Sikap profesional Anda adalah...",
+    "options": [
+      "Tetap menyerahkan laporan karena kecil kemungkinan pimpinan memeriksa tabel secara rinci.",
+      "Segera memperbaiki kekeliruan hitung tersebut, mengecek ulang seluruh angka terkait, dan melaporkannya secara transparan bila memerlukan penyesuaian jadwal singkat.",
+      "Menyalahkan sumber data dari rekan lain sebagai penyebab kesalahan tabel.",
+      "Menghapus tabel tersebut dari laporan agar kesalahan tidak terlihat.",
+      "Meminta rekan lain yang menandatangani draf laporan tersebut."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "C": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Profesionalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > C(3) > D(2) > E(1)]: Opsi B akuntabel, jujur mengakui kekeliruan, dan sigap memastikan akurasi produk kerja."
+  },
+  {
+    "id": "cpns-resmi2026-q98",
+    "packageId": "paket-resmi-2026",
+    "num": 98,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-2026",
+    "question": "Urusan pribadi keluarga yang cukup menyita pikiran sedang Anda hadapi pada pagi hari sebelum memulai jadwal pelayanan penting di kantor. Sikap profesional yang harus Anda tunjukkan adalah...",
+    "options": [
+      "Menceritakan masalah pribadi tersebut kepada setiap warga yang datang agar mereka maklum bila layanan lambat.",
+      "Tetap menjaga fokus, emosi, dan mutu pelayanan di jam kerja serta menyelesaikan urusan pribadi di luar jam kerja atau melalui izin resmi bila memang mendesak.",
+      "Mengambil sikap dingin dan ketus kepada rekan kerja sepanjang hari.",
+      "Meninggalkan loket kerja diam-diam tanpa melapor ke atasan.",
+      "Menunda seluruh berkas hari itu ke keesokan harinya."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "A": 3,
+      "C": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Profesionalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > E(4) > A(3) > C(2) > D(1)]: Opsi B mampu memisahkan urusan pribadi dari tanggung jawab profesional ASN."
+  },
+  {
+    "id": "cpns-resmi2026-q99",
+    "packageId": "paket-resmi-2026",
+    "num": 99,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-2026",
+    "question": "Bidang tugas Anda mengalami pembaruan regulasi teknis terbaru yang cukup kompleks. Cara terbaik menjaga kompetensi profesional Anda adalah...",
+    "options": [
+      "Menunggu orang lain membaca regulasinya lalu menanyakan ringkasannya saja.",
+      "Mempelajari regulasi baru tersebut secara menyeluruh, mencatat perubahan kunci, berdiskusi dengan tim/pembina jabatan fungsional, dan menerapkannya secara konsisten.",
+      "Tetap menggunakan aturan lama karena merasa lebih hafal prosedurnya.",
+      "Hanya membaca bagian sampul dan kesimpulan singkat tanpa mengecek pasal teknis.",
+      "Menyerahkan kasus-kasus yang memakai aturan baru kepada pegawai lain."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "D": 3,
+      "E": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP (Profesionalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > D(3) > E(2) > C(1)]: Opsi B proaktif memperbarui keahlian bidang sesuai standar regulasi terkini."
+  },
+  {
+    "id": "cpns-resmi2026-q100",
+    "packageId": "paket-resmi-2026",
+    "num": 100,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-2026",
+    "question": "Hasil evaluasi kinerja triwulan Anda mendapat catatan konstruktif dari atasan mengenai ketepatan waktu dokumentasi rapat. Respons profesional Anda adalah...",
+    "options": [
+      "Merasa tersinggung karena Anda sudah merasa bekerja lembur setiap minggu.",
+      "Menerima umpan balik dengan terbuka, berterima kasih atas evaluasinya, dan langsung menerapkan sistem pengingat serta templat notulen agar selalu tepat waktu.",
+      "Mencari-cari alasan bahwa keterlambatan disebabkan oleh rekan lain yang lambat mengirim bahan.",
+      "Mengabaikan catatan evaluasi tersebut selama nilai total masih di atas standar.",
+      "Mengurangi partisipasi dalam rapat agar tidak lagi diminta membuat dokumentasi."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "C": 3,
+      "A": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Profesionalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > C(3) > A(2) > E(1)]: Opsi B terbuka pada kritik membangun dan langsung menerjemahkannya ke perbaikan nyata."
+  },
+  {
+    "id": "cpns-resmi2026-q101",
+    "packageId": "paket-resmi-2026",
+    "num": 101,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-2026",
+    "question": "Anda melihat seorang rekan kerja sering menggunakan fasilitas kendaraan dinas di akhir pekan untuk keperluan wisata pribadi keluarga. Sikap profesional Anda adalah...",
+    "options": [
+      "Ikut meminjam kendaraan dinas untuk keperluan pribadi agar terasa adil.",
+      "Mengingatkan rekan tersebut secara pribadi dan santun mengenai aturan penggunaan aset negara, dan bila terus berulang melaporkannya melalui jalur pengawasan resmi.",
+      "Membiarkannya saja selama kendaraan kembali dalam keadaan bersih.",
+      "Menyindirnya di grup pesan singkat kantor agar semua orang tahu.",
+      "Memfoto kendaraan tersebut lalu mengunggahnya ke media sosial pribadi."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "D": 3,
+      "E": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP (Profesionalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > D(3) > E(2) > A(1)]: Opsi B menjaga integritas aset negara secara bijak, beretika, dan sesuai mekanisme."
+  },
+  {
+    "id": "cpns-resmi2026-q102",
+    "packageId": "paket-resmi-2026",
+    "num": 102,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-2026",
+    "question": "Ketika atasan sedang dinas luar kota dan sebuah keputusan operasional rutin mendesak harus segera dijalankan, sikap profesional Anda adalah...",
+    "options": [
+      "Mengambil keputusan strategis di luar kewenangan tanpa koordinasi apa pun.",
+      "Menjalankan langkah operasional sesuai SOP yang berada dalam batas kewenangan Anda, dan segera menghubungi atasan untuk persetujuan terhadap hal yang melampaui kewenangan.",
+      "Menghentikan seluruh pekerjaan unit hingga atasan kembali pekan depan.",
+      "Melempar tanggung jawab pengambilan keputusan kepada pegawai paling junior.",
+      "Menjalankan prosedur secara acak yang penting terlihat sibuk."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "C": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Profesionalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > C(3) > D(2) > E(1)]: Opsi B cekatan dalam koridor kewenangan SOP dan disiplin melapor pada batas otoritas."
+  },
+  {
+    "id": "cpns-resmi2026-q103",
+    "packageId": "paket-resmi-2026",
+    "num": 103,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "SKD-2026",
+    "question": "Anda diminta menjadi pembicara sosialisasi teknis di hadapan peserta lintas instansi dalam waktu 3 hari. Langkah persiapan profesional Anda adalah...",
+    "options": [
+      "Menggunakan salindia lama tanpa memperbarui data agar tidak membuang waktu.",
+      "Menyusun materi yang akurat sesuai regulasi terbaru, menyiapkan studi kasus relevan, berlatih manajemen waktu paparan, dan mengantisipasi pertanyaan peserta.",
+      "Menolak penugasan karena merasa waktu persiapan terlalu singkat.",
+      "Berbicara spontan tanpa bahan tayang supaya terlihat santai.",
+      "Meminta rekan lain menggantikan Anda secara mendadak di hari pelaksanaan."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "D": 3,
+      "C": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Profesionalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > D(3) > C(2) > E(1)]: Opsi B serius menyiapkan kualitas paparan, berbasis data terkini, dan siap menjawab audiens."
+  },
+  {
+    "id": "cpns-resmi2026-q104",
+    "packageId": "paket-resmi-2026",
+    "num": 104,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-2026",
+    "question": "Di grup percakapan lingkungan tempat tinggal Anda, seseorang membagikan pesan berantai yang mengajak warga menolak keberadaan rumah ibadah agama lain serta menuduh pemerintah anti-agama tertentu. Sikap Anda yang paling tepat adalah...",
+    "options": [
+      "Membiarkan saja pesan tersebut agar tidak memicu perdebatan di grup.",
+      "Menolak ajakan intoleran tersebut secara tenang dan santun, meluruskan informasi berdasarkan fakta serta nilai konstitusi, dan mengajak warga menjaga kerukunan.",
+      "Ikut meneruskan pesan tersebut ke grup lain untuk menanyakan kebenarannya.",
+      "Keluar dari grup secara diam-diam tanpa memberikan tanggapan apa pun.",
+      "Membalas dengan umpatan keras dan ancaman pribadi kepada pengirim pesan."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "A": 3,
+      "E": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > D(4) > A(3) > E(2) > C(1)]: Opsi B tegas menolak intoleransi & provokasi secara santun, edukatif, dan menjaga kerukunan."
+  },
+  {
+    "id": "cpns-resmi2026-q105",
+    "packageId": "paket-resmi-2026",
+    "num": 105,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-2026",
+    "question": "Seorang rekan kerja yang baru mengikuti kajian tertutup mulai sering menyebut bahwa Pancasila dan UUD 1945 tidak lagi sah ditaati oleh ASN serta mengajak pegawai lain tidak mengikuti upacara bendera. Langkah Anda adalah...",
+    "options": [
+      "Menganggap pandangan itu kebebasan berpendapat pribadi yang tidak perlu ditanggapi.",
+      "Mengajaknya berdialog secara persuasif tentang komitmen sumpah ASN terhadap Pancasila dan NKRI, serta melaporkan indikasi paparan ideologi anti-Pancasila kepada pimpinan/unit pembinaan kepegawaian.",
+      "Langsung mengucilkannya dari seluruh aktivitas kantor tanpa pernah berbicara dengannya.",
+      "Ikut tidak menghadiri upacara bendera agar menjaga pertemanan.",
+      "Menyebarkan rumor bahwa ia anggota jaringan terlarang ke seluruh kantor tanpa verifikasi."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "A": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > A(3) > D(2) > E(1)]: Opsi B menggabungkan pendekatan persuasif dan pelaporan resmi berwenang sesuai aturan ASN."
+  },
+  {
+    "id": "cpns-resmi2026-q106",
+    "packageId": "paket-resmi-2026",
+    "num": 106,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-2026",
+    "question": "Dalam sebuah diskusi publik mengenai kebijakan daerah, terdapat kelompok yang memaksakan kehendaknya menggunakan ancaman kekerasan bila aspirasinya tidak langsung dipenuhi. Sikap tegas Anda sebagai ASN adalah...",
+    "options": [
+      "Menyetujui seluruh tuntutan mereka seketika demi menghindari keributan.",
+      "Menolak segala bentuk pemaksaan kehendak dan kekerasan, tetap membuka ruang dialog damai sesuai koridor hukum, serta berkoordinasi dengan aparat keamanan bila terjadi ancaman fisik.",
+      "Menutup seluruh saluran aspirasi masyarakat agar tidak ada lagi kritik.",
+      "Membalas ancaman mereka dengan mengumpulkan massa tandingan.",
+      "Mengabaikan tuntutan maupun ancaman tersebut dan meninggalkan lokasi."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "E": 3,
+      "A": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > E(3) > A(2) > D(1)]: Opsi B menolak kekerasan/pemaksaan kehendak sambil menjunjung dialog konstitusional."
+  },
+  {
+    "id": "cpns-resmi2026-q107",
+    "packageId": "paket-resmi-2026",
+    "num": 107,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-2026",
+    "question": "Anda menjadi panitia seleksi kegiatan kepemudaan daerah dan menemukan salah satu narasumber yang diusulkan memiliki rekam jejak digital aktif menyebarkan ujaran kebencian serta paham ekstremisme kekerasan. Keputusan paling tepat adalah...",
+    "options": [
+      "Tetap mengundangnya agar acara mendapat perhatian viral di media sosial.",
+      "Melakukan verifikasi rekam jejak secara objektif, membatalkan usulan narasumber tersebut, dan menggantinya dengan narasumber kompeten yang menjunjung moderasi dan persatuan bangsa.",
+      "Tetap mengundangnya namun memintanya berjanji tidak menyinggung topik sensitif.",
+      "Membatalkan seluruh kegiatan kepemudaan daerah secara sepihak.",
+      "Membiarkan panitia lain memutuskan agar Anda tidak menanggung risiko."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "D": 3,
+      "E": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > D(3) > E(2) > A(1)]: Opsi B berbasis verifikasi objektif, mencegah ruang propaganda ekstremisme, tetap menjalankan program positif."
+  },
+  {
+    "id": "cpns-resmi2026-q108",
+    "packageId": "paket-resmi-2026",
+    "num": 108,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-2026",
+    "question": "Ketika seorang kerabat dekat mulai menunjukkan ketertarikan pada konten daring yang mengagungkan aksi kekerasan atas nama keyakinan, respons paling bijak Anda adalah...",
+    "options": [
+      "Memutuskan hubungan keluarga seketika tanpa mau mendengarkan atau menasihatinya.",
+      "Mendekatinya secara empatik dan terbuka, meluruskan narasi kekerasan dengan nilai keagamaan yang damai serta wawasan kebangsaan, dan melibatkan tokoh moderat/keluarga bila diperlukan.",
+      "Membiarkannya saja karena ia sudah dewasa dan bertanggung jawab sendiri.",
+      "Menertawakan ketertarikannya di depan keluarga besar agar ia merasa malu.",
+      "Ikut menonton konten tersebut supaya bisa memahami tanpa memberikan batasan kritis."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "A": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > C(4) > A(3) > D(2) > E(1)]: Opsi B melakukan pencegahan dini secara empatik, edukatif, dan melibatkan lingkungan pendukung."
+  },
+  {
+    "id": "cpns-resmi2026-q109",
+    "packageId": "paket-resmi-2026",
+    "num": 109,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-2026",
+    "question": "Instansi Anda membuka kolom komentar di portal literasi ASN. Suatu hari muncul akun anonim yang menuliskan propaganda mengajak pegawai memboikot simbol negara dan menolak rekan kerja dari aliran kepercayaan berbeda. Tindakan pengelola yang tepat adalah...",
+    "options": [
+      "Membiarkan komentar tersebut demi menunjukkan kebebasan berpendapat tanpa batas.",
+      "Menurunkan konten ujaran kebencian tersebut sesuai pedoman moderasi, mendokumentasikan bukti untuk laporan tim pengawasan/siber, dan menguatkan edukasi moderasi beragama di instansi.",
+      "Menutup portal literasi ASN secara permanen.",
+      "Membalas akun anonim tersebut dengan perdebatan panjang bernada emosional.",
+      "Menghapus komentar tersebut diam-diam tanpa mencatat bukti insiden."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "A": 3,
+      "C": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > E(4) > A(3) > C(2) > D(1)]: Opsi B sigap memoderasi konten radikal, mendokumentasikan laporan resmi, dan memperkuat edukasi."
+  },
+  {
+    "id": "cpns-resmi2026-q110",
+    "packageId": "paket-resmi-2026",
+    "num": 110,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "SKD-2026",
+    "question": "Dalam sebuah pelatihan prajabatan, muncul perbedaan penafsiran politik yang tajam antarpeserta yang masih berada dalam koridor Pancasila dan UUD 1945. Sikap bijak yang mencerminkan indikator Anti Radikalisme KepmenPAN-RB 674/2026 adalah...",
+    "options": [
+      "Memaksa seluruh peserta memiliki satu pandangan politik yang seragam.",
+      "Menerima perbedaan pandangan yang sah dan tidak bertentangan dengan ideologi bangsa secara dewasa, menjaga netralitas ASN, serta mengutamakan persatuan.",
+      "Menilai peserta yang berbeda pandangan pasti terpapar paham radikal.",
+      "Menolak bekerja satu kelompok dengan peserta yang berbeda pilihan.",
+      "Mengubah sesi pelatihan menjadi kampanye dukungan politik tertentu."
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "C": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP (Anti Radikalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Pilih tindakan proaktif, solutif, berintegritas, taat prosedur, dan berdampak positif bagi pelayanan publik/organisasi.\n✅ Urutan Bobot [B(5) > A(4) > C(3) > D(2) > E(1)]: Opsi B tepat dengan indikator resmi KepmenPAN-RB 674/2026: menerima perbedaan yang tidak bertentangan dengan ideologi bangsa + menjaga netralitas ASN."
   }
 ];
