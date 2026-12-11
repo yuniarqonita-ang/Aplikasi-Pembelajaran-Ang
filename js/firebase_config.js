@@ -45,7 +45,7 @@ window.KODI_VIP_SETTINGS = {
   whatsappNumber: "",
   // Email Admin penerima notifikasi pembayaran otomatis:
   notificationEmail: "yuniarqonita@gmail.com",
-  proPriceLabel: "Akses VIP Penuh (10 Paket CAT • 1.015 Soal • 11 PDF)",
+  proPriceLabel: "Akses VIP Penuh (11 Paket CAT • 1.095 Soal • 45 Smart Notes • 12 PDF • Klinik AI)",
   promoNote: "Punya kode voucher dari teman atau dari pembelian otomatis Lynk.id? Tukarkan langsung agar akunmu berubah jadi 👑 VIP!"
 };
 

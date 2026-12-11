@@ -180,6 +180,24 @@ window.CPNS_PACKAGES = [
       "TKP": 166
     },
     "pdfFile": "downloads/cpns/Tryout_10_Try_Out_SKD_44_110_Soal.pdf"
+  },
+  {
+    "id": "paket-drill-master",
+    "title": "Paket Tryout 11 — Drill Intensif Kelemahan (80 Soal HOTS)",
+    "subtitle": "Khusus Fokus Area Lemah! 20 Perbandingan Kuantitatif X vs Y (20 Tabel HTML), 20 Soal Cerita Rumus Cepat, 15 Verbal (Analogi/Silogisme/Analitis), 15 TWK NKRI, & 10 Bahasa/Pancasila/Bhinneka",
+    "badge": "🧠 DRILL KHUSUS • 80 SOAL",
+    "icon": "⚡",
+    "color": "linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #059669 100%)",
+    "durationFull": 75,
+    "durationMini": 25,
+    "questionCount": 80,
+    "maxScore": 400,
+    "passingGrade": {
+      "TWK": 65,
+      "TIU": 80,
+      "TKP": 0
+    },
+    "pdfFile": "downloads/cpns/Tryout_11_Drill_Intensif_Numerik_Verbal_NKRI_80_Soal.pdf"
   }
 ];
 
@@ -3209,6 +3227,457 @@ window.CPNS_STUDY_MATERIALS = {
     ],
     "carcep": "Trik cepat Skor 5 SKD 44: (1) Ada kabar/cuplikan sensitif ➔ selalu CEK REKAMAN UTUH / SAKSI LANGSUNG dulu; (2) Ada hambatan akses (tuli/sungkan/tanpa benda warisan) ➔ UBAH METODE/FORMAT agar semua ikut setara!",
     "penting": "Pada soal ponsel dinas hilang (#93), ganti password sendiri hanya Skor 4 — MELAPOR SEGERA KE PETUGAS IT adalah Skor 5 karena sesi aplikasi yang masih login & dokumen di perangkat hanya bisa dibekukan tuntas oleh IT!"
+  },
+  "Kitab Rumus Kuantitatif X vs Y": {
+    "pageNum": 40,
+    "subtest": "TIU",
+    "title": "Kitab Rumus Sakti Perbandingan Kuantitatif (X vs Y)",
+    "ribbonTitle": "Kitab Rumus Sakti Perbandingan Kuantitatif (X vs Y)",
+    "sectionATitle": "A. 6 Rumus Universal X vs Y (Berlaku Semua Angka!)",
+    "sectionAIntro": "Jangan hitung manual angka besar! Kuasai 6 pola universal ini untuk menaklukkan Perbandingan Kuantitatif X vs Y dalam 5–15 detik — berlaku untuk angka berapa pun!",
+    "clipboards": [
+      {
+        "icon": "💯",
+        "title": "Persen & Pecahan",
+        "text": "Persen Komutatif: a% × b = b% × a (bandingkan hasil kali saja!). Pecahan: a/b vs c/d ⟺ Kali Silang (a·d vs c·b) syarat penyebut positif!"
+      },
+      {
+        "icon": "⚡",
+        "title": "Aljabar & Akar",
+        "text": "Selisih Kuadrat: a²−b² = (a−b)(a+b). Akar positif: √a + √b SELALU > √(a+b). Pangkat besar: bagi eksponen dengan FPB-nya (2³⁰ vs 3²⁰ ➔ 2³ vs 3²)!"
+      },
+      {
+        "icon": "🏷️",
+        "title": "Diskon & Berbalik",
+        "text": "Diskon Ganda d₁+d₂−(d₁d₂)/100 SELALU < diskon tunggal (d₁+d₂)%. Pekerja↔Hari berbalik nilai: P₁·H₁ = P₂·H₂. Keliling sama: Luas Persegi > Persegi Panjang!"
+      }
+    ],
+    "flowLabel": "Alur 10 Detik Menjawab X vs Y:",
+    "flowSteps": [
+      {
+        "icon": "🔍",
+        "label": "1. Cek Syarat Variabel:",
+        "text": "Ada batas positif (>0) atau bulat? Kalau tidak, waspada jebakan!"
+      },
+      {
+        "icon": "🧪",
+        "label": "2. Uji 4 Angka Sakti:",
+        "text": "Masukkan {0, 1, −2, ½} bila soal berisi huruf/pertidaksamaan!"
+      },
+      {
+        "icon": "🎯",
+        "label": "3. Pilih Hubungan Pasti:",
+        "text": "Jika 2 uji berlawanan (> dan <) ➔ PASTI Tidak Dapat Ditentukan!"
+      }
+    ],
+    "sectionBTitle": "B. 4 Jebakan Maut 'Hubungan X dan Y Tidak Dapat Ditentukan'",
+    "sectionBIntro": "Inilah 4 jebakan paling sering membuat peserta terjebak memilih X > Y atau X = Y padahal jawabannya E (Tidak Dapat Ditentukan)!",
+    "sectionBSub": "Empat Jebakan Wajib Hafal X vs Y",
+    "arrowPoints": [
+      {
+        "icon": "⚠️",
+        "label": "Kuadrat x²=k²",
+        "text": "x² = 49 punya DUA akar (+7 dan −7)! Tanpa syarat x > 0, dibandingkan y = 7 hasilnya bisa X = Y atau X < Y!"
+      },
+      {
+        "icon": "🔄",
+        "label": "a > b ➔ a² vs b²",
+        "text": "Jangan langsung pilih X > Y! Uji a=3, b=1 (9>1) vs a=1, b=−4 (1<16) ➔ hasil berbalik ➔ Tidak Dapat Ditentukan!"
+      },
+      {
+        "icon": "➗",
+        "label": "Pecahan 0 < x < 1",
+        "text": "Untuk pecahan murni (misal x = ½), pangkat tinggi justru MAKIN KECIL: x³ < x² < x < √x!"
+      },
+      {
+        "icon": "✖️",
+        "label": "a · b < 0 / |x|=|y|",
+        "text": "a·b < 0 hanya berarti tanda berlawanan (+/−), BUKAN siapa lebih besar; |x| = |y| bisa x = y atau x = −y!"
+      }
+    ],
+    "wajibHafal": [
+      "Sistem Simetris (3X + 2Y = A dan 2X + 3Y = B): langsung KURANGKAN persamaan ➔ langsung dapat tanda (X − Y) tanpa cari nilai X & Y!",
+      "Harga Awal (Modal): Modal = Harga Jual ÷ (100% + %Untung) atau Harga Akhir ÷ (100% − %Diskon) — JANGAN dikurangi/ditambah langsung dari harga akhir!",
+      "Kebalikan Pecahan: 1/X + 1/Y = (X + Y) ÷ (X·Y), sehingga (X + Y) langsung ketemu dalam 1 perkalian!",
+      "Cek opsi '2X = Y' atau 'X = 2Y' sebelum memilih X < Y atau X > Y agar tidak kehilangan poin mudah!"
+    ],
+    "carcep": "Ketemu soal huruf/pertidaksamaan X vs Y? Langsung tes 2 angka berlawanan (+2 dan −3, atau 2 dan ½) — kalau tanda perbandingan berubah, langsung klik E dalam 8 detik!",
+    "penting": "Jangan pernah menghitung kuadrat ribuan (seperti 204² − 196²) atau membagi pecahan desimal panjang! Selalu ubah ke bentuk (a−b)(a+b) atau Kali Silang!"
+  },
+  "Kitab Rumus Soal Cerita I": {
+    "pageNum": 41,
+    "subtest": "TIU",
+    "title": "Kitab Rumus Sakti Soal Cerita I (Proyek, S-O-W & Kecepatan)",
+    "ribbonTitle": "Kitab Rumus Sakti Soal Cerita I (Proyek, S-O-W & Kecepatan)",
+    "sectionATitle": "A. Tiga Rumus Sakti Pekerjaan & Produktivitas",
+    "sectionAIntro": "Tiga rumus ini menyelesaikan 100% variasi soal Proyek Terhenti, Pompa/Kerja Bersama, dan Perbandingan 3 Variabel (Penjahit–Baju–Hari / Mesin–Botol–Jam)!",
+    "clipboards": [
+      {
+        "icon": "🏗️",
+        "title": "Proyek Terhenti",
+        "text": "Tambahan = (P_awal × Total_Terhenti) ÷ (Target − Sudah_Kerja − Total_Terhenti). Cek soal tanya TAMBAHAN atau TOTAL pekerja!"
+      },
+      {
+        "icon": "⚙️",
+        "title": "Kerja Bersama",
+        "text": "2 pekerja/pompa: t = (A × B) ÷ (A + B) ('Kali dibagi Tambah'). Untuk 3 pekerja: 1/t = 1/A + 1/B + 1/C lalu balik hasilnya!"
+      },
+      {
+        "icon": "🏭",
+        "title": "Rumus S-O-W (3 Var)",
+        "text": "Objek₁ ÷ (Subjek₁ × Waktu₁) = Objek₂ ÷ (Subjek₂ × Waktu₂). Taruh HASIL/OBJEK (baju, botol, buku) di atas!"
+      }
+    ],
+    "flowLabel": "Tiga Rumus Wajib Kecepatan (Jarak–Kecepatan–Waktu):",
+    "flowSteps": [
+      {
+        "icon": "🚗",
+        "label": "1. Berpapasan:",
+        "text": "t = (Jarak − Jarak_Duluan) ÷ (v₁ + v₂). Saling mendekat ➔ kecepatan DIJUMLAH!"
+      },
+      {
+        "icon": "🏎️",
+        "label": "2. Susul-Menyusul:",
+        "text": "t = (v_depan × Δt_selisih) ÷ (v_belakang − v_depan). Searah ➔ DIKURANG!"
+      },
+      {
+        "icon": "🏁",
+        "label": "3. Bolak-Balik:",
+        "text": "v_rata = (2 · v₁ · v₂) ÷ (v₁ + v₂). BUKAN (v₁ + v₂) ÷ 2!"
+      }
+    ],
+    "sectionBTitle": "B. Panduan Anti-Salah Substitusi Semua Angka",
+    "sectionBIntro": "Apa pun nama benda dan angka di soal cerita BKN, cukup masukkan ke slot rumus yang tepat di bawah ini!",
+    "sectionBSub": "Empat Kunci Anti-Terjebak Soal Cerita I",
+    "arrowPoints": [
+      {
+        "icon": "⏱️",
+        "label": "Samakan Satuan!",
+        "text": "Jangan pernah campur menit dengan jam atau meter dengan km! Ubah menit ÷ 60 jadi jam sebelum masuk rumus!"
+      },
+      {
+        "icon": "📅",
+        "label": "2× Libur Proyek",
+        "text": "Jika proyek terhenti 5 hari lalu libur lagi 3 hari, WAJIB jumlahkan Total_Terhenti = 8 hari!"
+      },
+      {
+        "icon": "⏰",
+        "label": "Beda Jam Berangkat",
+        "text": "Pada berpapasan beda jam, hitung dulu jarak yang ditempuh orang ke-1 sendirian, kurangi dari jarak total, lalu t dihitung dari jam orang ke-2!"
+      },
+      {
+        "icon": "📐",
+        "label": "S-O-W Anti Kebalik",
+        "text": "Ingat O di ATAS! Contoh: 6 penjahit (S), 90 baju (O), 5 hari (W) ➔ 90 / (6×5) = O₂ / (S₂×W₂)!"
+      }
+    ],
+    "wajibHafal": [
+      "Berbalik Nilai murni (stok pakan ternak / pekerja tetap): P₁ × H₁ = P₂ × H₂ (kali lurus!).",
+      "Jika jarak sama dan kecepatan bertambah Δv, selisih waktu langsung: Δt = t₁ × (Δv ÷ v₂)!",
+      "Hasil t_gabung kerja bersama PASTI lebih kecil daripada waktu pekerja tercepat (cek logika 2 detik!)."
+    ],
+    "carcep": "Bedakan Papasan vs Susul dalam 1 detik: PAPASAN (saling mendekat) = penyebut (v₁ + v₂); SUSUL (searah) = penyebut (v₂ − v₁)!",
+    "penting": "Pada soal Kecepatan Bolak-Balik (pergi v₁, pulang v₂), penguji PASTI memasang (v₁+v₂)/2 sebagai pengecoh — JANGAN dipilih! Selalu pakai 2·v₁·v₂/(v₁+v₂)!"
+  },
+  "Kitab Rumus Soal Cerita II": {
+    "pageNum": 42,
+    "subtest": "TIU",
+    "title": "Kitab Rumus Sakti Soal Cerita II (Aritmetika, Timbangan & Peluang)",
+    "ribbonTitle": "Kitab Rumus Sakti Soal Cerita II (Aritmetika, Timbangan & Peluang)",
+    "sectionATitle": "A. Aritmetika Sosial, Diskon & Rata-Rata Timbangan",
+    "sectionAIntro": "Kuasai rumus universal Aritmetika Sosial (Diskon, Untung-Rugi, Bruto-Tara-Netto, Bunga Bank) dan Trik Timbangan Rata-Rata Gabungan yang berlaku untuk semua angka!",
+    "clipboards": [
+      {
+        "icon": "🏷️",
+        "title": "Diskon & Modal",
+        "text": "Bayar Diskon Ganda = Awal × (1−d₁%) × (1−d₂%). Cari Harga Awal = Akhir ÷ (1 ± %). Netto = Bruto × (100% − %Tara)!"
+      },
+      {
+        "icon": "⚖️",
+        "title": "Rata-Rata Timbangan",
+        "text": "n₁ : n₂ = |R_gab − R₂| : |R_gab − R₁| (dibalik silang!). Tambah 1 data susulan: Nilai Baru = R_baru + (n_lama × ΔR)!"
+      },
+      {
+        "icon": "🏦",
+        "title": "Bunga Tunggal Bank",
+        "text": "Bunga = Modal × (bulan ÷ 12) × %Bunga_tahun. Jika ditanya lama menabung (bulan): b = (Bunga × 12) ÷ (Modal × %)!"
+      }
+    ],
+    "flowLabel": "Tiga Rumus Wajib Umur, Pecahan Sisa & Kombinasi:",
+    "flowSteps": [
+      {
+        "icon": "🎂",
+        "label": "1. Soal Umur:",
+        "text": "SELISIH UMUR dua orang selalu KONSTAN! 1 bagian = Selisih ÷ Selisih Rasio."
+      },
+      {
+        "icon": "🍰",
+        "label": "2. Sisa Pecahan:",
+        "text": "Bertahap 'dari sisanya': Akhir = Awal × (1−f₁) × (1−f₂)!"
+      },
+      {
+        "icon": "🤝",
+        "label": "3. Jabat & Melingkar:",
+        "text": "Jabat tangan = n(n−1)/2; Meja bundar = (n−1)!; Peluang = n(A)/n(S)."
+      }
+    ],
+    "sectionBTitle": "B. Pembeda Cepat Kombinasi vs Permutasi & Peluang",
+    "sectionBIntro": "Jangan tertukar antara Permutasi dan Kombinasi — cukup tanya 1 kalimat: 'Apakah urutan A–B berbeda dengan B–A?'",
+    "sectionBSub": "Empat Rumus Hitung Cepat Peluang & Rasio",
+    "arrowPoints": [
+      {
+        "icon": "🤝",
+        "label": "Kombinasi (Urutan Bebas)",
+        "text": "Jabat tangan, pilih panitia tanpa jabatan, pilih 2 bola sekaligus ➔ C(n,r) = n! / (r!(n−r)!). Untuk r=2: n(n−1)/2!"
+      },
+      {
+        "icon": "🏆",
+        "label": "Permutasi (Urutan Penting)",
+        "text": "Juara 1-2-3, Ketua–Sekretaris–Bendahara, susun angka PIN ➔ P(n,r) = n! / (n−r)!"
+      },
+      {
+        "icon": "⭕",
+        "label": "Permutasi Siklis",
+        "text": "Duduk mengelilingi meja bundar = (n − 1)! Jika 2 orang wajib bersebelahan: ikat jadi 1 ➔ (n − 2)! × 2!"
+      },
+      {
+        "icon": "🎲",
+        "label": "Peluang & Frekuensi",
+        "text": "P(A) = n(A)/n(S). Peluang komplemen (TIDAK terjadi) = 1 − P(A). Frekuensi Harapan = P(A) × Banyak Percobaan!"
+      }
+    ],
+    "wajibHafal": [
+      "Untung % dan Rugi % SELALU dihitung terhadap HARGA BELI (MODAL), bukan terhadap harga jual!",
+      "Pada Trik Timbangan Rata-Rata Gabungan, kelompok yang rata-ratanya LEBIH DEKAT dengan R_gabungan PASTI punya jumlah anggota LEBIH BANYAK!",
+      "Soal Umur '5 tahun lagi / 3 tahun lalu': selalu cek apakah yang ditanyakan umur SEKARANG atau umur NANTI!"
+    ],
+    "carcep": "Cari nilai 1 siswa susulan dalam 3 detik: Nilai Baru = Rata-rata Baru + (Jumlah Siswa Lama × Kenaikan Rata-rata) — nol perkalian besar!",
+    "penting": "Pada soal diskon ganda 25% + 20%, JANGAN dijumlah menjadi 45%! Kalikan faktor bayarnya: 75% × 80% = 60% (artinya total diskon hanya 40%)!"
+  },
+  "Trik Kilat Verbal & Figural": {
+    "pageNum": 43,
+    "subtest": "TIU",
+    "title": "Trik Kilat Verbal (Analogi, Silogisme, Analitis) & Figural",
+    "ribbonTitle": "Trik Kilat Verbal (Analogi, Silogisme, Analitis) & Figural",
+    "sectionATitle": "A. Rumus Anti-Salah 3 Sub-Topik TIU Verbal",
+    "sectionAIntro": "Verbal bukan sekadar baca cepat — tiap sub-topik punya hukum logika baku yang menjamin jawaban 100% akurat dalam 15–30 detik!",
+    "clipboards": [
+      {
+        "icon": "🔗",
+        "title": "Analogi (1 Arah!)",
+        "text": "Buat 1 kalimat jembatan spesifik KIRI ➔ KANAN ('Arsitek merancang Bangunan'). Urutan & jenis kata opsi WAJIB sejajar!"
+      },
+      {
+        "icon": "🧠",
+        "title": "Silogisme Mutlak",
+        "text": "Coret tengah (P➔Q, Q➔R ⟹ P➔R); Tollens (~Q ⟹ ~P); Hukum Sebagian (1 premis 'Sebagian' ➔ simpulan WAJIB 'Sebagian')!"
+      },
+      {
+        "icon": "📋",
+        "title": "Penalaran Analitis",
+        "text": "Kunci syarat MUTLAK dulu (misal: D=#1, Biologi=15.00), ikat blok menempel [B-C], lalu ELIMINASI opsi dari syarat terpendek!"
+      }
+    ],
+    "flowLabel": "Ceklist 5 Detik Figural & Spasial:",
+    "flowSteps": [
+      {
+        "icon": "🔄",
+        "label": "1. Rotasi & Cermin:",
+        "text": "Lacak 1 ikon kecil (panah/titik). 4 rotasi + 1 cermin = cari yang terbalik!"
+      },
+      {
+        "icon": "➕",
+        "label": "2. Jumlah & Warna:",
+        "text": "Hitung garis/titik (+1/−1) & cek tukar warna hitam↔putih atau pola XOR!"
+      },
+      {
+        "icon": "🎲",
+        "label": "3. Jaring Kubus:",
+        "text": "Sisi selang 1 kotak lurus PASTI berhadapan ➔ coret kubus yang menampilkan keduanya!"
+      }
+    ],
+    "sectionBTitle": "B. Empat Jebakan Terbesar Verbal & Figural di CAT BKN",
+    "sectionBIntro": "Hindari 4 kesalahan fatal ini untuk langsung mendongkrak skor TIU melampaui Passing Grade ≥ 80!",
+    "sectionBSub": "Empat Aturan Emas Verbal & Figural",
+    "arrowPoints": [
+      {
+        "icon": "🚫",
+        "label": "Jebakan ~P ⇏ ~Q",
+        "text": "Dari 'Jika P maka Q' dan '~P' TIDAK BISA disimpulkan '~Q'! Yang sah hanyalah Modus Tollens (~Q ➔ ~P)!"
+      },
+      {
+        "icon": "🔁",
+        "label": "Ekuivalen & Negasi",
+        "text": "Setara (P➔Q) = Kontraposisi (~Q➔~P). Negasi 'Semua A dan B' = 'Ada yang ~A ATAU ~B' (De Morgan)!"
+      },
+      {
+        "icon": "⭕",
+        "label": "Meja Bundar 6 Kursi",
+        "text": "Ada tepat 3 pasang berhadapan! Begitu 2 pasang ketemu (P↔S dan R↔T), 2 orang tersisa PASTI saling berhadapan!"
+      },
+      {
+        "icon": "⬛",
+        "label": "Superposisi / XOR",
+        "text": "Pada matriks 3×3 gambar, cek Baris 1 + Baris 2 = Baris 3: garis sama hilang, garis beda tetap muncul!"
+      }
+    ],
+    "wajibHafal": [
+      "10 Pola Analogi Wajib: Sinonim, Antonim, Sebab→Akibat, Profesi→Alat/Karya, Bahan→Produk, Bagian→Utuh, Tingkatan Intensitas, Tempat, Fungsi, Klasifikasi.",
+      "Jangan pernah membawa asumsi dunia nyata ke soal Silogisme — hanya percaya 100% pada 2 premis yang tertulis!",
+      "Pada Penalaran Analitis 'Urutan Tinggi/Nilai', langsung tulis rantai '>' (Budi > Tono > Rini > Sari > Dani)!"
+    ],
+    "carcep": "Ketemu soal Analitis 'Susunan yang memenuhi syarat adalah...'? JANGAN bikin semua kemungkinan — langsung CORET opsi A–E memakai syarat terpendek!",
+    "penting": "Pada soal Figural Ketidaksamaan, jangan melihat gambar secara utuh sekaligus — fokus pada 1 ujung panah/bendera lalu putar searah jarum jam!"
+  },
+  "Kupas Tuntas Pilar NKRI": {
+    "pageNum": 44,
+    "subtest": "TWK",
+    "title": "Kupas Tuntas Pilar Negara NKRI (Konstitusi, Otonomi & Laut)",
+    "ribbonTitle": "Kupas Tuntas Pilar Negara NKRI (Konstitusi, Otonomi & Laut)",
+    "sectionATitle": "A. 4 Pasal Emas NKRI di UUD NRI 1945",
+    "sectionAIntro": "Seluruh soal TWK Pilar Negara (NKRI) bersumber pada 4 pasal konstitusi + UU No. 23/2014 tentang Pemerintahan Daerah + UNCLOS 1982 berikut ini!",
+    "clipboards": [
+      {
+        "icon": "📜",
+        "title": "Pasal 1(1) & 37(5)",
+        "text": "Pasal 1(1): Negara Indonesia ialah Negara Kesatuan berbentuk Republik. Pasal 37(5): Bentuk NKRI TIDAK DAPAT dilakukan perubahan (final)!"
+      },
+      {
+        "icon": "🏛️",
+        "title": "Pasal 18, 18A & 18B",
+        "text": "18: Otonomi daerah luas. 18A(2): Hubungan keuangan & SDA Pusat–Daerah adil & selaras berdasar UU. 18B(1): Daerah khusus/istimewa (Aceh, DIY, DKI, Papua)!"
+      },
+      {
+        "icon": "🌊",
+        "title": "Pasal 25A & Djuanda",
+        "text": "Pasal 25A: Negara Kepulauan berciri Nusantara diatur UU. Deklarasi Djuanda 13 Des 1957: laut = penghubung utuh NKRI (bukan pemisah)!"
+      }
+    ],
+    "flowLabel": "3 Asas Otonomi Daerah (UU No. 23 Tahun 2014):",
+    "flowSteps": [
+      {
+        "icon": "🏢",
+        "label": "1. Desentralisasi:",
+        "text": "PENYERAHAN urusan Pusat ke daerah otonom untuk diurus sendiri."
+      },
+      {
+        "icon": "👔",
+        "label": "2. Dekonsentrasi:",
+        "text": "PELIMPAHAN sebagian urusan Pusat ke Gubernur sebagai wakil Pusat."
+      },
+      {
+        "icon": "🤝",
+        "label": "3. Tugas Pembantuan:",
+        "text": "PENUGASAN Pusat ke daerah/desa melaksanakan program tertentu."
+      }
+    ],
+    "sectionBTitle": "B. 6 Urusan Absolut Pusat & 3 Batas Laut UNCLOS 1982",
+    "sectionBIntro": "Dua tabel hafalan kilat ini paling sering diujikan dalam bentuk studi kasus pelanggaran Perda dan kedaulatan perairan!",
+    "sectionBSub": "Empat Poin Wajib Hafal Pilar NKRI",
+    "arrowPoints": [
+      {
+        "icon": "🛡️",
+        "label": "6 Urusan Absolut Pusat",
+        "text": "Hafal: 'PO-PER-KE-YUS-MON-AG' = Politik LN, Pertahanan, Keamanan, Yustisi, Moneter & Fiskal Nasional, Agama (Daerah DILARANG bikin aturan sendiri!)"
+      },
+      {
+        "icon": "⚓",
+        "label": "3 Batas Laut UNCLOS",
+        "text": "Laut Teritorial = 12 mil (kedaulatan penuh); Zona Tambahan = 24 mil; ZEE (Zona Ekonomi Eksklusif) = 200 mil (hak berdaulat eksplorasi SDA)!"
+      },
+      {
+        "icon": "🇮🇩",
+        "label": "NKRI vs RIS 1949",
+        "text": "Mosi Integral Natsir (17 Agt 1950) mengembalikan RIS ke NKRI karena federalisme adalah taktik pecah-belah kolonial!"
+      },
+      {
+        "icon": "🛰️",
+        "label": "Perbatasan = Beranda",
+        "text": "Pembangunan PLBN & infrastruktur wilayah 3T/pulau terluar mewujudkan kesatuan ekonomi & kedaulatan beranda depan NKRI!"
+      }
+    ],
+    "wajibHafal": [
+      "Sistem Pemerintahan NKRI (Pasal 4 ayat 1): Presidensial — Presiden adalah Kepala Negara sekaligus Kepala Pemerintahan (tanpa Perdana Menteri).",
+      "Beda Negara Kesatuan vs Federal: Di NKRI kedaulatan tunggal di Pusat & hanya ada 1 UUD; daerah otonom BUKAN negara bagian berdaulat!",
+      "Perda yang melanggar UU nasional / menghambat distribusi pangan antarprovinsi diselesaikan lewat mekanisme evaluasi & uji materiil (MA)!"
+    ],
+    "carcep": "Ketemu soal Perda yang mengatur mata uang/agama/pertahanan/peradilan? Langsung tahu SALAH karena melanggar 6 Urusan Absolut Pusat (PO-PER-KE-YUS-MON-AG)!",
+    "penting": "Jangan tertukar Pasal 18B(1) = Pengakuan Daerah Khusus/Istimewa vs Pasal 18B(2) = Pengakuan Kesatuan Masyarakat Hukum Adat!"
+  },
+  "Panduan Super EYD V & Pancasila": {
+    "pageNum": 45,
+    "subtest": "TWK",
+    "title": "Panduan Super Bahasa Indonesia (EYD V) & Peta 5 Sila",
+    "ribbonTitle": "Panduan Super Bahasa Indonesia (EYD V) & Peta 5 Sila",
+    "sectionATitle": "A. 4 Pilar Soal Bahasa Indonesia di TWK CPNS",
+    "sectionAIntro": "Hafalkan 4 aturan ini untuk mengunci skor maksimal di Bahasa Indonesia TWK (EYD V Badan Bahasa & KBBI Edisi VI)!",
+    "clipboards": [
+      {
+        "icon": "✂️",
+        "title": "Kalimat Efektif",
+        "text": "Anti konjungsi ganda ('Meskipun...tetapi' SALAH!), jangan awali subjek dengan 'Bagi/Untuk/Dalam', & subjek induk wajib pelaku logis!"
+      },
+      {
+        "icon": "📖",
+        "title": "Kata Baku KBBI",
+        "text": "Baku: apotek, praktik, risiko, analisis, teoretis, andal, sahih, debitor, kreditor, nasihat, asas, konkret, amendemen, peranti!"
+      },
+      {
+        "icon": "✏️",
+        "title": "Koma & Kapital EYD V",
+        "text": "Koma WAJIB sebelum 'tetapi/melainkan/sedangkan'; DILARANG sebelum 'karena/bahwa/jika' di belakang. Arah 'ke arah selatan' = KECIL!"
+      }
+    ],
+    "flowLabel": "Peta Cepat Sila 1–5 Pancasila (Anti Tertukar Sila 2 vs Sila 5!):",
+    "flowSteps": [
+      {
+        "icon": "🕊️",
+        "label": "Sila 1 & 2:",
+        "text": "Sila 1 = iman & toleransi ibadah. Sila 2 = MARTABAT, privasi, empati & anti-bully individu!"
+      },
+      {
+        "icon": "🤝",
+        "label": "Sila 3 & 4:",
+        "text": "Sila 3 = persatuan & cinta NKRI. Sila 4 = musyawarah mufakat & hargai aspirasi!"
+      },
+      {
+        "icon": "⚖️",
+        "label": "Sila 5:",
+        "text": "KEADILAN SOSIAL: pemerataan layanan publik, subsidi adil, & keseimbangan hak-kewajiban!"
+      }
+    ],
+    "sectionBTitle": "B. Dimensi Ideologi Terbuka & Pola Paragraf",
+    "sectionBIntro": "Pembeda wajib antara 3 Dimensi Ideologi Terbuka Pancasila dan 3 Letak Gagasan Utama Paragraf!",
+    "sectionBSub": "Empat Pembeda Cepat Bahasa & Pancasila",
+    "arrowPoints": [
+      {
+        "icon": "🌱",
+        "label": "3 Dimensi Ideologi",
+        "text": "Realitas (akar budaya nyata) • Idealitas (cita-cita luhur bangsa) • Fleksibilitas (adaptif zaman TANPA ubah nilai dasar)!"
+      },
+      {
+        "icon": "📊",
+        "label": "3 Tingkatan Nilai",
+        "text": "Nilai Dasar (5 sila tetap) ➔ Instrumental (UUD, UU, PP, Perda) ➔ Praksis (tindakan nyata sehari-hari)!"
+      },
+      {
+        "icon": "📝",
+        "label": "3 Pola Paragraf",
+        "text": "Deduktif (umum di awal #1) • Induktif (simpulan payung di akhir) • Ineratif (simpul sebab→akibat di tengah)!"
+      },
+      {
+        "icon": "🌺",
+        "label": "Bhinneka Tunggal Ika",
+        "text": "Rawat kekhasan budaya + kolaborasi setara! Coret opsi penyeragaman paksa maupun pemisahan kelompok!"
+      }
+    ],
+    "wajibHafal": [
+      "Anak kalimat menggantung: 'Saat meninjau proyek, kerusakan ditemukan' SALAH ➔ Benar: 'Saat meninjau proyek, tim menemukan kerusakan'!",
+      "Kapital geografi EYD V: 'ke arah selatan' (kecil) vs 'Sumatra Selatan / Selat Sunda / Gunung Lawu' (kapital karena nama diri geografi)!",
+      "Beda Sila 2 vs Sila 5: kalau menyangkut martabat/privasi/empati antar-individu = Sila 2; kalau menyangkut pemerataan akses/fasilitas masyarakat luas = Sila 5!"
+    ],
+    "carcep": "Deteksi kalimat tidak efektif dalam 3 detik: cari kata kembar ('Meskipun...tetapi', 'Para...sekalian', 'Agar supaya') atau preposisi di awal kalimat ('Bagi semua peserta...')!",
+    "penting": "Ideologi terbuka TIDAK berarti kelima sila Pancasila boleh diganti — yang fleksibel adalah penjabaran kebijakan & penerapannya sesuai perkembangan zaman!"
   }
 };
 
@@ -26945,5 +27414,1525 @@ window.CPNS_QUESTION_BANK = [
       "B": 2,
       "C": 1
     }
+  },
+  {
+    "id": "cpns-drill11-q1",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Perhatikan nilai kuantitas X dan Y pada tabel berikut! Manakah hubungan yang benar antara X dan Y?",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Sifat komutatif perkalian persen (a% dari b = b% dari a).\n⚡ Rumus Cepat Umum: Coret '%', langsung bandingkan hasil kali pembilangnya: (a × b) vs (b × a) — berlaku untuk semua angka!\n✅ Langkah & Kunci: X = 36% × 75 = (36×75)/100 = 27 dan Y = 75% × 36 = (75×36)/100 = 27. Keduanya identik (X = Y). Kunci: C.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "36% dari 75",
+          "75% dari 36"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q2",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Tanpa mengubah ke bentuk desimal, tentukan hubungan yang tepat antara kuantitas X dan Y berikut!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Membandingkan dua pecahan berbeda penyebut.\n⚡ Rumus Cepat Umum: Trik Kali Silang Kilat: a/b vs c/d ⟺ (a × d) vs (c × b) [syarat b, d > 0]!\n✅ Langkah & Kunci: Kiri (X) = 7 × 13 = 91; Kanan (Y) = 8 × 11 = 88. Karena 91 > 88, maka X > Y. Kunci: A.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "7/11",
+          "8/13"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q3",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui x² = 49 dan y = 7. Berdasarkan tabel berikut, manakah hubungan yang benar antara X dan Y?",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Jebakan akar ganda persamaan kuadrat (x² = k² ➔ x = +k atau x = −k).\n⚡ Rumus Cepat Umum: Jika tidak ada syarat 'x > 0', WAJIB uji nilai positif dan negatif — bila memberi 2 hubungan berbeda (X = Y dan X < Y), jawabannya Tidak Dapat Ditentukan!\n✅ Langkah & Kunci: x bisa +7 (X = Y) atau −7 (X < Y). Karena opsi hanya menyediakan hubungan tunggal, Hubungan X dan Y tidak dapat ditentukan. Kunci: E.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "x",
+          "7"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q4",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui a dan b adalah sembarang bilangan real dengan a > b. Tentukan hubungan antara X dan Y berikut!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Menguji ketidaksamaan kuadrat saat tanda bilangan tidak dibatasi.\n⚡ Rumus Cepat Umum: Uji 4 Angka Sakti {0, 1, −2, ½}! Jika dua contoh memberi hasil berlawanan (> dan <), PASTI Tidak Dapat Ditentukan!\n✅ Langkah & Kunci: Uji 1: a = 3, b = 1 ➔ X = 9 > Y = 1. Uji 2: a = 1, b = −4 ➔ X = 1 < Y = 16. Tanda berbalik ➔ Tidak dapat ditentukan. Kunci: E.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "a²",
+          "b²"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q5",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui X dan Y pada tabel berikut. Manakah hubungan yang benar antara X dan Y?",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pemfaktoran selisih dua kuadrat untuk angka besar.\n⚡ Rumus Cepat Umum: a² − b² = (a − b)(a + b) — berlaku untuk semua bilangan tanpa perlu mengkuadratkan manual!\n✅ Langkah & Kunci: X = (204 − 196)(204 + 196) = 8 × 400 = 3.200. Karena Y = 3.400, maka 3.200 < 3.400 (X < Y). Kunci: B.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "204² − 196²",
+          "3.400"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q6",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Sebuah pekerjaan selesai oleh 15 pekerja dalam 16 hari. Perhatikan tabel X dan Y berikut!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Perbandingan berbalik nilai (pekerja ↔ hari) dalam tabel X vs Y.\n⚡ Rumus Cepat Umum: Rumus lurus P₁ × H₁ = P₂ × H₂ (makin sedikit/banyak pekerja berbalik arah dengan hari).\n✅ Langkah & Kunci: X = (15 × 16) ÷ 12 = 240 ÷ 12 = 20 hari. Dibandingkan Y = 18 hari, maka 20 > 18 (X > Y). Kunci: A.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "Lama pengerjaan oleh 12 pekerja",
+          "18 hari"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q7",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Sebuah jaket memiliki harga awal sama di dua toko. Bandingkan harga BAYAR akhir pada tabel X dan Y berikut!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Perbandingan harga bayar antara diskon tunggal vs diskon bertingkat.\n⚡ Rumus Cepat Umum: Diskon Efektif = d₁ + d₂ − (d₁·d₂)/100 SELALU lebih kecil dari (d₁ + d₂)%, sehingga harga bayar diskon ganda SELALU lebih mahal!\n✅ Langkah & Kunci: Diskon Y = 30 + 20 − (30×20)/100 = 44% (lebih kecil dari 50%). Karena diskon Y lebih kecil, harga bayar Y lebih mahal ➔ X < Y. Kunci: B.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "Harga bayar diskon tunggal 50%",
+          "Harga bayar diskon ganda 30% + 20%"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q8",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui sistem persamaan 3X + 2Y = 34 dan 2X + 3Y = 31. Bagaimana hubungan kuantitas X dan Y?",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Eliminasi langsung selisih (X − Y) pada sistem persamaan linier simetris.\n⚡ Rumus Cepat Umum: Jika koefisien silang (aX + bY = C₁ dan bX + aY = C₂), langsung kurangkan: (a − b)(X − Y) = C₁ − C₂!\n✅ Langkah & Kunci: (3X + 2Y) − (2X + 3Y) = 34 − 31 ➔ X − Y = 3 (positif!). Tanpa perlu mencari nilai masing-masing, PASTI X > Y (aslinya X = 8, Y = 5). Kunci: A.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "Nilai X",
+          "Nilai Y"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q9",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Seorang pedagang menjual sepeda seharga Rp1.500.000 dan sudah memperoleh untung 25%. Tentukan hubungan X dan Y!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Mencari harga beli (modal = 100%) dari harga jual setelah untung.\n⚡ Rumus Cepat Umum: Modal = Harga Jual ÷ (100% + %Untung) — JANGAN dikurangi 25% dari harga jual!\n✅ Langkah & Kunci: X = Rp1.500.000 ÷ 125% = Rp1.500.000 × (4/5) = Rp1.200.000. Karena Y = Rp1.200.000, maka X = Y. Kunci: C.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "Harga beli (modal) sepeda",
+          "Rp1.200.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q10",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui p > 0 dan q adalah bilangan real sembarang. Tentukan hubungan kuantitas X dan Y pada tabel berikut!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Variabel bebas tanpa batas menyebabkan perbandingan tak dapat dipastikan.\n⚡ Rumus Cepat Umum: Hitung selisih (X − Y) lalu uji 2 nilai ekstrem untuk variabel yang tidak dibatasi!\n✅ Langkah & Kunci: X − Y = (4p + q) − (p + 4q) = 3(p − q). Jika p = 2, q = 0 ➔ X > Y; jika p = 2, q = 5 ➔ X < Y. Jadi Hubungan X dan Y tidak dapat ditentukan. Kunci: E.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "4p + q",
+          "p + 4q"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q11",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Persegi P bersisi 15 cm dan Persegi Panjang Q berukuran 19 cm × 11 cm (keliling keduanya sama 60 cm). Bandingkan luas X dan Y!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Sifat luas maksimum persegi dibanding persegi panjang berkeliling sama.\n⚡ Rumus Cepat Umum: Pada keliling sama, Luas Persegi (s²) SELALU > Luas Persegi Panjang ((s+d)(s−d) = s² − d²)!\n✅ Langkah & Kunci: X = 15² = 225 cm², sedangkan Y = 19 × 11 = 209 cm² (selisih tepat 4² = 16). Maka X > Y. Kunci: A.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "Luas Persegi P (s = 15 cm)",
+          "Luas Persegi Panjang Q (19 × 11 cm)"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q12",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Tanpa menggunakan kalkulator, tentukan hubungan antara kuantitas bentuk akar X dan Y berikut!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Ketaksamaan penjumlahan akar bilangan positif.\n⚡ Rumus Cepat Umum: Untuk semua a, b > 0, PASTI berlaku √a + √b > √(a + b) karena (√a + √b)² = a + b + 2√(ab) > a + b!\n✅ Langkah & Kunci: X = √25 + √36 = 5 + 6 = 11, sedangkan Y = √61 (< √64 = 8). PASTI X > Y. Kunci: A.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "√25 + √36",
+          "√(25 + 36)"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q13",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui bilangan bulat a dan b memenuhi syarat a × b < 0. Tentukan hubungan kuantitas X dan Y berikut!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Syarat hasil kali negatif (a·b < 0) hanya berarti tanda a dan b berlawanan (+ dan −), bukan siapa yang lebih besar!\n⚡ Rumus Cepat Umum: Uji dua pasangan bertukar tanda: (a = +2, b = −3) dan (a = −3, b = +2)!\n✅ Langkah & Kunci: Jika a = +2, b = −3 ➔ X > Y. Jika a = −3, b = +2 ➔ X < Y. Karena bisa terbalik, Hubungan X dan Y tidak dapat ditentukan. Kunci: E.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q14",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui himpunan data nilai: {6, 8, 8, 10, 18}. Bandingkan nilai rata-rata (X) dan median (Y) pada tabel berikut!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Perbandingan Mean (rata-rata) vs Median (nilai tengah) pada data ber-outlier tinggi.\n⚡ Rumus Cepat Umum: Mean = Jumlah ÷ Banyak data; Median = data tepat di tengah setelah diurutkan. Outlier besar selalu menarik Mean ke atas!\n✅ Langkah & Kunci: X (Mean) = (6+8+8+10+18) ÷ 5 = 50 ÷ 5 = 10. Y (Median, data ke-3) = 8. Maka 10 > 8 (X > Y). Kunci: A.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "Rata-rata (Mean)",
+          "Nilai Tengah (Median)"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q15",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Bandingkan bilangan berpangkat besar X dan Y pada tabel berikut tanpa menghitung hasil penuhnya!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Membandingkan pangkat besar dengan menyamakan pangkat (FPB eksponen).\n⚡ Rumus Cepat Umum: Bagi kedua pangkat dengan FPB eksponennya: a^(m·k) vs b^(n·k) ⟺ a^m vs b^n!\n✅ Langkah & Kunci: FPB(30, 20) = 10 ➔ bagi pangkat dengan 10: X ➔ 2³ = 8, sedangkan Y ➔ 3² = 9. Karena 8 < 9, maka 2³⁰ < 3²⁰ (X < Y). Kunci: B.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "2³⁰",
+          "3²⁰"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q16",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui perbandingan A : B = 2 : 3 dan B : C = 4 : 5 dengan jumlah A + B + C = 70. Tentukan hubungan X dan Y!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Menyatukan rasio berantai (A : B dan B : C) memakai KPK variabel perantara (B).\n⚡ Rumus Cepat Umum: Samakan nilai B dengan KPK(3, 4) = 12 ➔ A:B:C = (2×4) : (3×4) : (5×3) = 8 : 12 : 15!\n✅ Langkah & Kunci: Total rasio = 8 + 12 + 15 = 35 bagian = 70 ➔ 1 bagian = 2. Maka C = 15 × 2 = 30. Karena Y = 30, maka X = Y. Kunci: C.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "Nilai C",
+          "30"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q17",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui 0 < x < 1 (x pecahan positif antara 0 dan 1). Tentukan hubungan kuantitas X dan Y berikut!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Sifat unik bilangan pecahan murni (0 < x < 1): makin tinggi pangkatnya, nilainya makin KECIL!\n⚡ Rumus Cepat Umum: Substitusi angka uji ½! Untuk 0 < x < 1, PASTI x³ < x² < x < √x!\n✅ Langkah & Kunci: Uji x = ½ ➔ X = (½)² = ¼ = 0,25, sedangkan Y = ½ = 0,50. Karena 0,25 < 0,50, PASTI X < Y. Kunci: B.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "x²",
+          "x"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q18",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui 1/X + 1/Y = 7/12 dan X × Y = 12 dengan X, Y > 0. Bandingkan nilai (X + Y) dengan 8!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Menyederhanakan penjumlahan kebalikan 1/X + 1/Y = (X + Y) / (X·Y).\n⚡ Rumus Cepat Umum: Ingat identitas wajib: 1/X + 1/Y = (X + Y) ÷ (X·Y) ➔ langsung dapat (X + Y) = (1/X + 1/Y) × (X·Y)!\n✅ Langkah & Kunci: (X + Y) = (7/12) × 12 = 7. Bandingkan dengan Y_kolom = 8 ➔ 7 < 8 (X < Y). Kunci: B.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "Nilai (X + Y)",
+          "8"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q19",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Sebuah mobil menempuh 180 km dalam 3 jam. Bandingkan waktu tempuh X untuk jarak 270 km (kecepatan tetap) dengan Y!",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Perbandingan senilai jarak & waktu plus identifikasi hubungan kelipatan 2X = Y.\n⚡ Rumus Cepat Umum: t₂ = (S₂ / S₁) × t₁; cek apakah Y tepat 2× lipat X sebelum memilih X < Y!\n✅ Langkah & Kunci: Kecepatan = 180 ÷ 3 = 60 km/jam ➔ X = 270 ÷ 60 = 4,5 jam. Karena Y = 9 jam = 2 × 4,5 jam, hubungan paling spesifik adalah 2X = Y! Kunci: D.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "Waktu tempuh 270 km",
+          "9 jam"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q20",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Perbandingan Kuantitatif",
+    "question": "Diketahui |x| = |y| dengan x dan y bilangan real bukan nol. Manakah hubungan yang pasti benar antara X dan Y?",
+    "options": [
+      "X > Y",
+      "X < Y",
+      "X = Y",
+      "2X = Y",
+      "Hubungan X dan Y tidak dapat ditentukan"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Nilai mutlak sama (|x| = |y|) berarti x = y ATAU x = −y.\n⚡ Rumus Cepat Umum: Uji 2 pasangan: (x = 5, y = 5 ➔ X = Y) dan (x = 5, y = −5 ➔ X > Y) dan (x = −5, y = 5 ➔ X < Y)!\n✅ Langkah & Kunci: Karena ketiga kemungkinan (X > Y, X < Y, X = Y) sama-sama mungkin terjadi, maka Hubungan X dan Y tidak dapat ditentukan. Kunci: E.",
+    "tableData": {
+      "headers": [
+        "X",
+        "Y"
+      ],
+      "rows": [
+        [
+          "x",
+          "y"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cpns-drill11-q21",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Suatu proyek pembangunan jembatan direncanakan selesai dalam 40 hari oleh 24 pekerja. Setelah bekerja 10 hari, pekerjaan terhenti 6 hari akibat banjir. Berapa pekerja TAMBAHAN agar proyek selesai tepat waktu?",
+    "options": [
+      "4 orang",
+      "6 orang",
+      "8 orang",
+      "10 orang",
+      "30 orang"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Soal klasik proyek terhenti menghitung pekerja tambahan.\n⚡ Rumus Cepat Umum: Tambahan = (P_awal × Hari_Terhenti) ÷ (Target − Sudah_Kerja − Hari_Terhenti).\n✅ Langkah & Kunci: Sisa hari kerja = 40 − 10 − 6 = 24 hari. Tambahan = (24 × 6) ÷ 24 = 6 orang! (Awas jebakan 30 orang = total pekerja!). Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q22",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Sebuah pekerjaan ditargetkan selesai dalam 36 hari oleh 16 pekerja. Setelah berjalan 12 hari, proyek libur 5 hari lalu libur lagi 3 hari karena kendala pasokan. Berapa TOTAL pekerja yang harus bekerja pada sisa waktu agar tepat jadwal?",
+    "options": [
+      "8 orang",
+      "16 orang",
+      "20 orang",
+      "24 orang",
+      "28 orang"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Proyek terhenti 2 kali yang menanyakan TOTAL pekerja (bukan tambahan!).\n⚡ Rumus Cepat Umum: Jumlahkan SEMUA hari terhenti (L = L₁ + L₂), cari Tambahan = (P × L) ÷ Sisa_Hari, lalu TOTAL = P_awal + Tambahan!\n✅ Langkah & Kunci: L = 5 + 3 = 8 hari; Sisa hari = 36 − 12 − 8 = 16 hari. Tambahan = (16 × 8) ÷ 16 = 8 orang ➔ Total = 16 + 8 = 24 orang. Kunci: D."
+  },
+  {
+    "id": "cpns-drill11-q23",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Pompa A dapat mengisi tangki air hingga penuh dalam 15 menit, sedangkan Pompa B dalam 10 menit. Jika keduanya dinyalakan bersamaan, berapa menit tangki penuh?",
+    "options": [
+      "5 menit",
+      "6 menit",
+      "7,5 menit",
+      "8 menit",
+      "12,5 menit"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Kerja bersama 2 pompa/mesin.\n⚡ Rumus Cepat Umum: t_gabung = (A × B) ÷ (A + B) ('Kali dibagi Tambah') — berlaku untuk semua angka!\n✅ Langkah & Kunci: t = (15 × 10) ÷ (15 + 10) = 150 ÷ 25 = 6 menit. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q24",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Tiga tukang (A, B, C) masing-masing mampu mengecat sebuah aula sendiri dalam 6 jam, 12 jam, dan 4 jam. Jika ketiganya bekerja bersama, berapa jam aula selesai dicat?",
+    "options": [
+      "1,5 jam",
+      "2 jam",
+      "2,5 jam",
+      "3 jam",
+      "4 jam"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Kerja bersama 3 subjek.\n⚡ Rumus Cepat Umum: 1/t = 1/A + 1/B + 1/C (samakan penyebut pakai KPK lalu balik hasilnya!).\n✅ Langkah & Kunci: 1/t = 1/6 + 1/12 + 1/4 = (2 + 1 + 3)/12 = 6/12 = 1/2 ➔ t = 2 jam. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q25",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Di sebuah konveksi, 6 penjahit dapat membuat 90 kemeja dalam 5 hari. Berapa kemeja yang dapat dibuat oleh 10 penjahit dalam 4 hari?",
+    "options": [
+      "100 kemeja",
+      "110 kemeja",
+      "120 kemeja",
+      "135 kemeja",
+      "150 kemeja"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Perbandingan 3 variabel (Subjek–Objek–Waktu).\n⚡ Rumus Cepat Umum: Rumus Sakti S-O-W ➔ Objek₁ ÷ (Subjek₁ × Waktu₁) = Objek₂ ÷ (Subjek₂ × Waktu₂)!\n✅ Langkah & Kunci: 90 ÷ (6 × 5) = O₂ ÷ (10 × 4) ➔ 3 = O₂ ÷ 40 ➔ O₂ = 3 × 40 = 120 kemeja. Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q26",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Sebanyak 8 mesin cetak mampu mencetak 2.400 buku dalam 6 jam. Jika pabrik ingin mencetak 4.500 buku dalam 5 jam, berapa mesin yang dibutuhkan?",
+    "options": [
+      "12 mesin",
+      "15 mesin",
+      "16 mesin",
+      "18 mesin",
+      "20 mesin"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Mencari jumlah subjek (mesin) pada perbandingan 3 variabel.\n⚡ Rumus Cepat Umum: Pakai 1 rumus sama: O₁ ÷ (S₁·W₁) = O₂ ÷ (S₂·W₂)!\n✅ Langkah & Kunci: 2.400 ÷ (8 × 6) = 4.500 ÷ (S₂ × 5) ➔ 50 = 900 ÷ S₂ ➔ S₂ = 900 ÷ 50 = 18 mesin. Kunci: D."
+  },
+  {
+    "id": "cpns-drill11-q27",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Jarak Kota A ke Kota B adalah 330 km. Pukul 08.00 mobil A berangkat dari A ke B dengan kecepatan 50 km/jam, dan pukul 08.00 mobil B berangkat dari B ke A dengan kecepatan 60 km/jam. Pukul berapa mereka berpapasan?",
+    "options": [
+      "10.30",
+      "11.00",
+      "11.15",
+      "11.30",
+      "12.00"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Kecepatan berpapasan berangkat pada waktu bersamaan.\n⚡ Rumus Cepat Umum: t_papas = Jarak ÷ (v₁ + v₂).\n✅ Langkah & Kunci: t = 330 ÷ (50 + 60) = 330 ÷ 110 = 3 jam ➔ 08.00 + 3 jam = 11.00. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q28",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Jarak dua kota adalah 290 km. Bus A berangkat dari Kota X pukul 07.00 (50 km/jam). Mobil B berangkat dari Kota Y pukul 08.00 (70 km/jam) menuju Kota X. Pukul berapa keduanya berpapasan?",
+    "options": [
+      "09.30",
+      "10.00",
+      "10.30",
+      "11.00",
+      "11.30"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Berpapasan dengan jam berangkat BERBEDA!\n⚡ Rumus Cepat Umum: t_papas (dari jam berangkat ke-2) = (Jarak_Total − Jarak_Duluan) ÷ (v₁ + v₂)!\n✅ Langkah & Kunci: Bus A duluan 1 jam (07.00–08.00) ➔ Jarak_Duluan = 50 × 1 = 50 km. Sisa jarak = 290 − 50 = 240 km. Maka t = 240 ÷ (50 + 70) = 2 jam setelah pukul 08.00 = 10.00! Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q29",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Andi bersepeda motor berangkat pukul 08.00 dengan kecepatan 45 km/jam. Pukul 09.00, Budi menyusul dari tempat yang sama dengan kecepatan 60 km/jam. Pukul berapa Budi menyusul Andi?",
+    "options": [
+      "11.00",
+      "11.30",
+      "12.00",
+      "12.30",
+      "13.00"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Kecepatan susul-menyusul searah.\n⚡ Rumus Cepat Umum: t_susul (setelah orang ke-2 berangkat) = (v_depan × Δt_selisih) ÷ (v_belakang − v_depan)!\n✅ Langkah & Kunci: t = (45 × 1) ÷ (60 − 45) = 45 ÷ 15 = 3 jam setelah pukul 09.00 = 12.00. Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q30",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Sinta pergi dari rumah ke kantor dengan kecepatan 40 km/jam dan pulang melalui jalan yang sama dengan kecepatan 60 km/jam. Berapa kecepatan rata-rata pulang-pergi Sinta?",
+    "options": [
+      "45 km/jam",
+      "48 km/jam",
+      "50 km/jam",
+      "52 km/jam",
+      "54 km/jam"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Kecepatan rata-rata harmonik pada jarak pergi = jarak pulang.\n⚡ Rumus Cepat Umum: v_rata = (2 × v₁ × v₂) ÷ (v₁ + v₂) — AWAS jebakan (40+60)/2 = 50!\n✅ Langkah & Kunci: v_rata = (2 × 40 × 60) ÷ (40 + 60) = 4.800 ÷ 100 = 48 km/jam. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q31",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Rata-rata nilai ujian 40 siswa adalah 76. Jika rata-rata nilai siswa pria 72 dan siswa wanita 82, berapakah jumlah siswa pria di kelas tersebut?",
+    "options": [
+      "16 orang",
+      "18 orang",
+      "20 orang",
+      "24 orang",
+      "26 orang"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Menentukan jumlah anggota kelompok dari rata-rata gabungan.\n⚡ Rumus Cepat Umum: Trik Timbangan Silang ➔ n_pria : n_wanita = |R_gab − R_wanita| : |R_gab − R_pria|!\n✅ Langkah & Kunci: n_pria : n_wanita = |76 − 82| : |76 − 72| = 6 : 4 = 3 : 2. Jumlah Pria = (3 ÷ 5) × 40 = 24 orang! Kunci: D."
+  },
+  {
+    "id": "cpns-drill11-q32",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Rata-rata nilai 15 siswa adalah 74. Setelah nilai 1 siswa susulan digabungkan, rata-ratanya naik menjadi 75. Berapakah nilai siswa susulan tersebut?",
+    "options": [
+      "84",
+      "86",
+      "88",
+      "90",
+      "92"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Menentukan nilai data baru yang mengubah rata-rata.\n⚡ Rumus Cepat Umum: Nilai Baru = R_baru + (n_lama × ΔR_kenaikan) — hitung 3 detik tanpa kali puluhan!\n✅ Langkah & Kunci: R_baru = 75, n_lama = 15, ΔR = +1 ➔ Nilai Baru = 75 + (15 × 1) = 90! (Cek manual: 16×75 − 15×74 = 1.200 − 1.110 = 90). Kunci: D."
+  },
+  {
+    "id": "cpns-drill11-q33",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Sebuah sepatu seharga Rp400.000 mendapat diskon bertingkat 25% + 20%. Berapa rupiah harga akhir yang harus dibayar?",
+    "options": [
+      "Rp220.000",
+      "Rp230.000",
+      "Rp240.000",
+      "Rp250.000",
+      "Rp260.000"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Menghitung harga bayar akhir pada diskon ganda.\n⚡ Rumus Cepat Umum: Harga Bayar = Awal × (100% − d₁%) × (100% − d₂%)!\n✅ Langkah & Kunci: Bayar = Rp400.000 × 75% × 80% = Rp300.000 × 0,8 = Rp240.000 (AWAS jebakan diskon langsung 45% = Rp220.000!). Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q34",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Setelah mendapat diskon 20%, harga sebuah blender menjadi Rp320.000. Berapakah harga awal blender sebelum diskon?",
+    "options": [
+      "Rp380.000",
+      "Rp384.000",
+      "Rp390.000",
+      "Rp400.000",
+      "Rp420.000"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Mengembalikan harga awal sebelum diskon.\n⚡ Rumus Cepat Umum: Harga Awal = Harga Akhir ÷ (100% − %Diskon) — JANGAN ditambah 20% dari Rp320.000!\n✅ Langkah & Kunci: Harga Awal = Rp320.000 ÷ 80% = Rp320.000 × (5/4) = Rp400.000. Kunci: D."
+  },
+  {
+    "id": "cpns-drill11-q35",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Pedagang membeli 1 karung beras dengan bruto 50 kg dan tara 2% seharga Rp588.000. Jika ia menjual beras Rp13.500/kg, berapa total keuntungannya?",
+    "options": [
+      "Rp62.500",
+      "Rp73.500",
+      "Rp84.000",
+      "Rp87.000",
+      "Rp92.000"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Aritmetika sosial Bruto–Tara–Netto dan keuntungan.\n⚡ Rumus Cepat Umum: Netto = Bruto × (100% − %Tara); Untung = (Netto × Harga_Jual) − Modal!\n✅ Langkah & Kunci: Tara = 2% × 50 = 1 kg ➔ Netto = 49 kg. Penjualan = 49 × Rp13.500 = Rp661.500. Untung = Rp661.500 − Rp588.000 = Rp73.500. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q36",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Perbandingan umur Ibu dan Rina sekarang adalah 7 : 3. Jika selisih umur mereka adalah 24 tahun, berapa umur Rina 5 tahun yang akan datang?",
+    "options": [
+      "18 tahun",
+      "21 tahun",
+      "23 tahun",
+      "25 tahun",
+      "28 tahun"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Perbandingan umur memanfaatkan selisih umur konstan.\n⚡ Rumus Cepat Umum: 1 bagian = Selisih Umur ÷ Selisih Rasio; jangan lupa tambahkan waktu (+5 tahun)!\n✅ Langkah & Kunci: Selisih rasio = 7 − 3 = 4 bagian = 24 tahun ➔ 1 bagian = 6 tahun. Umur Rina sekarang = 3 × 6 = 18 tahun ➔ 5 tahun lagi = 23 tahun. Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q37",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Rudi menabung Rp6.000.000 di bank dengan bunga tunggal 8% per tahun. Berapa total tabungan Rudi setelah 9 bulan?",
+    "options": [
+      "Rp6.320.000",
+      "Rp6.360.000",
+      "Rp6.400.000",
+      "Rp6.420.000",
+      "Rp6.480.000"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Perhitungan bunga tunggal tabungan dalam satuan bulan.\n⚡ Rumus Cepat Umum: Bunga = Modal × (bulan ÷ 12) × %Bunga_per_tahun.\n✅ Langkah & Kunci: Bunga = Rp6.000.000 × (9/12) × 8% = Rp6.000.000 × (3/4) × 0,08 = Rp360.000. Total tabungan = Rp6.360.000. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q38",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Dalam pertemuan 12 delegasi, setiap peserta berjabat tangan sekali satu sama lain. Berapa total jabat tangan yang terjadi?",
+    "options": [
+      "48 kali",
+      "60 kali",
+      "66 kali",
+      "72 kali",
+      "132 kali"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Kombinasi 2 unsur C(n, 2) pada kasus jabat tangan.\n⚡ Rumus Cepat Umum: Total Jabat Tangan = n(n − 1) ÷ 2.\n✅ Langkah & Kunci: Total = (12 × 11) ÷ 2 = 6 × 11 = 66 kali. Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q39",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Enam orang pengurus rapat akan duduk mengelilingi sebuah meja bundar. Berapa banyak cara menyusun posisi duduk mereka?",
+    "options": [
+      "24 cara",
+      "60 cara",
+      "120 cara",
+      "360 cara",
+      "720 cara"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Permutasi siklis (duduk melingkar).\n⚡ Rumus Cepat Umum: Susunan melingkar n orang = (n − 1)! — BUKAN n!!\n✅ Langkah & Kunci: (6 − 1)! = 5! = 5 × 4 × 3 × 2 × 1 = 120 cara. Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q40",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "question": "Rina membelanjakan 1/4 uangnya untuk buku, lalu 1/3 dari SISANYA untuk tas. Jika sisa uang Rina sekarang Rp150.000, berapa uang mula-mula Rina?",
+    "options": [
+      "Rp240.000",
+      "Rp270.000",
+      "Rp300.000",
+      "Rp360.000",
+      "Rp400.000"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Pecahan bertahap 'dari sisanya'.\n⚡ Rumus Cepat Umum: Rumus Faktor Sisa ➔ Sisa Akhir = Awal × (1 − f₁) × (1 − f₂)!\n✅ Langkah & Kunci: Rp150.000 = Awal × (3/4) × (2/3) = Awal × (1/2) ➔ Awal = Rp150.000 × 2 = Rp300.000! Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q41",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "question": "KERING : LEMBAP = ... : ...",
+    "options": [
+      "Panas : Terik",
+      "Terang : Gelap",
+      "Hujan : Basah",
+      "Tinggi : Puncak",
+      "Dingin : Beku"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Analogi hubungan antonim (lawan sifat langsung).\n⚡ Rumus Cepat Umum: Buat kalimat jembatan 1 arah: 'KERING adalah lawan sifat dari LEMBAP' ➔ cari pasangan antonim murni!\n✅ Langkah & Kunci: Lawan langsung dari TERANG adalah GELAP (opsi lain sinonim/tingkatan/sebab-akibat). Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q42",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "question": "ARSITEK : BANGUNAN = ... : ...",
+    "options": [
+      "Gunting : Penjahit",
+      "Komponis : Lagu",
+      "Panggung : Aktor",
+      "Pasien : Dokter",
+      "Buku : Perpustakaan"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Analogi Profesi ➔ Karya yang Dirancang/Diciptakan (arah kiri ➔ kanan!).\n⚡ Rumus Cepat Umum: Jembatan 1 arah: 'ARSITEK merancang/menciptakan BANGUNAN' — coret opsi yang terbalik arah (Pasien:Dokter, Gunting:Penjahit)!\n✅ Langkah & Kunci: KOMPONIS menciptakan LAGU (sejajar profesi ➔ karya). Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q43",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "question": "BAIT : PUISI = ... : ...",
+    "options": [
+      "Kertas : Pena",
+      "Adegan : Drama",
+      "Penulis : Novel",
+      "Bunga : Kebun",
+      "Halaman : Membaca"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Analogi Bagian Penyusun ➔ Keseluruhan Karya.\n⚡ Rumus Cepat Umum: Kalimat jembatan: 'Kumpulan BAIT menyusun sebuah PUISI'.\n✅ Langkah & Kunci: Kumpulan ADEGAN menyusun sebuah DRAMA (hubungan bagian ➔ utuh paling presisi). Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q44",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "question": "GERIMIS : BADAI = ... : ...",
+    "options": [
+      "Lapar : Makan",
+      "Hangat : Mendidih",
+      "Pagi : Malam",
+      "Awan : Langit",
+      "Kecil : Sempit"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Analogi Tingkatan Intensitas (Ringan ➔ Ekstrem).\n⚡ Rumus Cepat Umum: Jembatan: 'GERIMIS yang meningkat sangat ekstrem menjadi BADAI'.\n✅ Langkah & Kunci: HANGAT yang meningkat sangat ekstrem menjadi MENDIDIH. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q45",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "question": "GANDUM : TEPUNG : ROTI = ... : ... : ...",
+    "options": [
+      "Beras : Sawah : Nasi",
+      "Kayu : Pulp : Kertas",
+      "Susu : Sapi : Keju",
+      "Air : Minum : Gelas",
+      "Besi : Berat : Jembatan"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Analogi 3 kata rantai pengolahan (Bahan Mentah ➔ Bahan Setengah Jadi ➔ Produk Jadi).\n⚡ Rumus Cepat Umum: Cek urutan 1➔2➔3 harus konsisten (coret Beras:Sawah dan Susu:Sapi karena posisi bahan/sumber tertukar!).\n✅ Langkah & Kunci: KAYU diolah menjadi PULP (bubur kayu) lalu menjadi KERTAS. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q46",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "question": "Semua peserta CAT membawa kartu ujian. Sebagian pendaftar di aula adalah peserta CAT. Simpulan yang sah adalah...",
+    "options": [
+      "Semua pendaftar di aula membawa kartu ujian.",
+      "Sebagian pendaftar di aula membawa kartu ujian.",
+      "Semua yang membawa kartu ujian adalah pendaftar di aula.",
+      "Tidak ada pendaftar di aula yang membawa kartu ujian.",
+      "Sebagian peserta CAT tidak membawa kartu ujian."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Silogisme kategorik dengan Hukum Sebagian.\n⚡ Rumus Cepat Umum: Coret istilah perantara ('peserta CAT') + jika ada 1 premis 'Sebagian', kesimpulan WAJIB 'Sebagian'!\n✅ Langkah & Kunci: Sebagian pendaftar di aula ➔ (peserta CAT) ➔ membawa kartu ujian. Jadi: Sebagian pendaftar di aula membawa kartu ujian. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q47",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "question": "Jika server pemeliharaan aktif, maka portal pendaftaran ditutup sementara. Saat ini portal pendaftaran tetap terbuka. Simpulan yang sah adalah...",
+    "options": [
+      "Server pemeliharaan sedang aktif.",
+      "Server pemeliharaan tidak aktif.",
+      "Portal pendaftaran akan segera ditutup.",
+      "Sebagian server pemeliharaan aktif.",
+      "Tidak dapat disimpulkan."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Penarikan kesimpulan Modus Tollens.\n⚡ Rumus Cepat Umum: Premis 1: P ➔ Q; Premis 2: ~Q ⟹ Kesimpulan SAH: ~P!\n✅ Langkah & Kunci: P = server pemeliharaan aktif; Q = portal ditutup. Fakta: portal terbuka (~Q). Maka ~P = Server pemeliharaan tidak aktif. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q48",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "question": "Jika nilai TIU mencapai ambang batas, maka Raka lolos tahap SKD. Raka tidak mencapai ambang batas TIU. Simpulan yang sah adalah...",
+    "options": [
+      "Raka pasti tidak lolos tahap SKD.",
+      "Raka tetap lolos tahap SKD.",
+      "Raka mengikuti ujian ulang.",
+      "Tidak dapat disimpulkan apakah Raka lolos tahap SKD.",
+      "Semua peserta tidak lolos SKD."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Jebakan sesat pikir menyangkal anteseden (~P tidak menjamin ~Q!).\n⚡ Rumus Cepat Umum: Pada (P ➔ Q), jika premis 2 adalah ~P (bukan ~Q!), TIDAK ADA kesimpulan pasti tentang Q (kecuali ada kata 'hanya jika')!\n✅ Langkah & Kunci: Premis hanya menyatakan P ➔ Q dan ~P. Dalam logika formal, ~P ⇏ ~Q, sehingga Tidak dapat disimpulkan. Kunci: D."
+  },
+  {
+    "id": "cpns-drill11-q49",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "question": "Ingkaran (negasi) yang tepat dari pernyataan 'Semua pegawai hadir tepat waktu dan mengenakan seragam dinas' adalah...",
+    "options": [
+      "Semua pegawai tidak hadir tepat waktu dan tidak berseragam dinas.",
+      "Ada pegawai yang tidak hadir tepat waktu atau tidak mengenakan seragam dinas.",
+      "Ada pegawai yang tidak hadir tepat waktu dan tidak mengenakan seragam dinas.",
+      "Semua pegawai hadir tepat waktu atau tidak berseragam dinas.",
+      "Tidak ada pegawai yang hadir tepat waktu."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Hukum De Morgan + Negasi Kuantor Universal.\n⚡ Rumus Cepat Umum: Negasi(Semua) = Ada/Sebagian; Negasi(P DAN Q) = ~P ATAU ~Q!\n✅ Langkah & Kunci: 'Semua' ➔ 'Ada', 'dan' ➔ 'atau', serta ingkari kedua klausanya ➔ Ada pegawai yang tidak hadir tepat waktu ATAU tidak mengenakan seragam dinas. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q50",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "question": "Pernyataan yang ekuivalen (setara) dengan kalimat 'Jika jalan tol lancar, maka pengiriman tiba pagi hari' adalah...",
+    "options": [
+      "Jika pengiriman tiba pagi hari, maka jalan tol lancar.",
+      "Jika jalan tol macet, maka pengiriman tidak tiba pagi hari.",
+      "Jika pengiriman tidak tiba pagi hari, maka jalan tol tidak lancar.",
+      "Jalan tol lancar dan pengiriman tidak tiba pagi hari.",
+      "Jalan tol tidak lancar dan pengiriman tiba pagi hari."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Ekuivalensi Kontraposisi implikasi.\n⚡ Rumus Cepat Umum: (P ➔ Q) selalu setara 100% dengan Kontraposisinya (~Q ➔ ~P) — balik posisi + negasikan keduanya!\n✅ Langkah & Kunci: ~Q ➔ ~P = 'Jika pengiriman tidak tiba pagi hari, maka jalan tol tidak lancar'. Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q51",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "question": "Lima peserta (A, B, C, D, E) antre wawancara. (1) D berada di urutan pertama. (2) B selalu tepat di depan C. (3) E bukan di urutan terakhir. (4) A tepat di belakang C. Urutan antrean dari pertama ke terakhir yang pasti benar adalah...",
+    "options": [
+      "D, E, B, C, A",
+      "D, B, C, A, E",
+      "D, B, C, E, A",
+      "E, D, B, C, A",
+      "D, A, B, C, E"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Penalaran analitis urutan linier dengan blok menempel.\n⚡ Rumus Cepat Umum: Kunci syarat mutlak (D = #1) + gabungkan blok menempel [B-C-A], lalu coret opsi yang melanggar syarat (3) E ≠ terakhir!\n✅ Langkah & Kunci: Blok menempel adalah [B-C-A] (3 slot berurutan). Slot 1 = D. Karena E tidak boleh di slot 5 (#terakhir), maka E wajib di slot 2 ➔ urutan tunggal: D, E, B, C, A! Kunci: A."
+  },
+  {
+    "id": "cpns-drill11-q52",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "question": "Enam orang (P, Q, R, S, T, U) duduk di meja bundar. (1) P berhadapan dengan S. (2) Q di sebelah kanan P. (3) R berhadapan dengan T. Jika U duduk di antara S dan T, siapakah yang berhadapan dengan Q?",
+    "options": [
+      "P",
+      "R",
+      "S",
+      "T",
+      "U"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Penalaran analitis posisi duduk melingkar (pasangan berhadapan).\n⚡ Rumus Cepat Umum: Pada meja bundar 6 kursi, ada TEPAT 3 pasang berhadapan! Langsung pasangkan yang disebut — sisanya PASTI saling berhadapan!\n✅ Langkah & Kunci: Pasangan 1: P ↔ S. Pasangan 2: R ↔ T. Tersisa hanya Q dan U ➔ Q PASTI berhadapan dengan U (tidak perlu menggambar posisi kanan-kiri)! Kunci: E."
+  },
+  {
+    "id": "cpns-drill11-q53",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "question": "Skor ujian 5 siswa: Nilai Rini lebih tinggi dari Sari, tetapi lebih rendah dari Tono. Nilai Budi lebih tinggi dari Tono, sedangkan nilai Dani lebih rendah dari Sari. Siapakah peraih nilai tertinggi kedua?",
+    "options": [
+      "Budi",
+      "Tono",
+      "Rini",
+      "Sari",
+      "Dani"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pengurutan peringkat menggunakan simbol pertidaksamaan (>).\n⚡ Rumus Cepat Umum: Ubah setiap kalimat langsung menjadi rantai '>' tanpa membaca ulang!\n✅ Langkah & Kunci: Rini > Sari; Tono > Rini; Budi > Tono; Sari > Dani ➔ Rantai utuh: Budi > Tono > Rini > Sari > Dani. Tertinggi kedua = Tono! Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q54",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "question": "Jadwal piket Senin–Jumat diisi 5 staf (F, G, H, I, J) masing-masing 1 hari. (1) H piket pada Rabu. (2) F piket tepat sehari sebelum G. (3) I piket setelah H. Jika J piket pada Jumat, siapakah yang piket pada Selasa?",
+    "options": [
+      "F",
+      "G",
+      "H",
+      "I",
+      "J"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Penjadwalan 5 hari dengan blok 2 hari berurutan.\n⚡ Rumus Cepat Umum: Kunci dulu hari pasti (Rabu = H, Jumat = J), lalu tempatkan I setelah H (Kamis), maka blok [F–G] otomatis mengisi sisa 2 hari berurutan!\n✅ Langkah & Kunci: Rabu = H, Jumat = J. Karena I setelah H, I WAJIB di Kamis. Tersisa Senin–Selasa untuk blok [F sebelum G] ➔ Senin = F, Selasa = G! Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q55",
+    "packageId": "paket-drill-master",
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "question": "Empat mata kuliah (Matematika, Fisika, Kimia, Biologi) dijadwalkan pukul 08.00, 10.00, 13.00, dan 15.00. (1) Fisika tidak di jam pertama. (2) Kimia tepat setelah Matematika. (3) Biologi di jam terakhir (15.00). Mata kuliah pukul 10.00 adalah...",
+    "options": [
+      "Matematika",
+      "Fisika",
+      "Kimia",
+      "Biologi",
+      "Tidak dapat ditentukan"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Penjadwalan slot waktu terbatas.\n⚡ Rumus Cepat Umum: Kunci Biologi = 15.00, lalu cek tempat blok [Matematika ➔ Kimia] agar Fisika tidak di 08.00!\n✅ Langkah & Kunci: Slot 15.00 = Biologi. Sisa 08.00, 10.00, 13.00. Karena Fisika ≠ 08.00, maka blok [Matematika–Kimia] WAJIB di 08.00–10.00 (dan Fisika = 13.00). Jadi pukul 10.00 = Kimia! Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q56",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Ketentuan konstitusional yang menegaskan bahwa khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan tercantum dalam...",
+    "options": [
+      "Pasal 1 ayat (1) UUD NRI 1945",
+      "Pasal 18 ayat (1) UUD NRI 1945",
+      "Pasal 25A UUD NRI 1945",
+      "Pasal 37 ayat (5) UUD NRI 1945",
+      "Pembukaan UUD NRI 1945 Alinea II"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Finalitas bentuk NKRI dalam konstitusi (Pasal 37 ayat 5 UUD NRI 1945).\n⚡ Trik Cepat Membedakan Opsi: Bedakan 4 Pasal NKRI: 1(1) = Negara Kesatuan berbentuk Republik; 18 = Pemda/Otonomi; 25A = Negara Kepulauan; 37(5) = Bentuk NKRI TIDAK DAPAT DIUBAH!\n✅ Langkah & Kunci: Pasal 37 ayat (5) UUD NRI 1945 secara tegas mengunci bentuk NKRI sebagai kesepakatan final bangsa. Kunci: D."
+  },
+  {
+    "id": "cpns-drill11-q57",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Berdasarkan UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, manakah yang termasuk 6 urusan pemerintahan ABSOLUT yang sepenuhnya menjadi kewenangan Pemerintah Pusat?",
+    "options": [
+      "Pendidikan, Kesehatan, dan Pekerjaan Umum",
+      "Politik Luar Negeri, Pertahanan, Keamanan, Yustisi, Moneter & Fiskal Nasional, serta Agama",
+      "Pertahanan, Perdagangan, Pariwisata, Pertanian, Kehutanan, dan Agama",
+      "Keamanan, Transportasi Daerah, Kesehatan, Sosial, Yustisi, dan Pajak Daerah",
+      "Moneter, Perumahan Rakyat, Lingkungan Hidup, Agama, Politik LN, dan Koperasi"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pembagian urusan absolut Pemerintah Pusat vs urusan konkuren daerah (UU No. 23/2014).\n⚡ Trik Cepat Membedakan Opsi: Hafalkan singkatan 6 Urusan Absolut Pusat: 'PO-PER-KE-YUS-MON-AG' (Politik LN, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, Agama)!\n✅ Langkah & Kunci: Hanya pilihan B yang memuat tepat keenam urusan absolut pemerintah pusat. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q58",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Sebuah pemerintah daerah menerbitkan peraturan daerah yang membentuk kebijakan mata uang lokal sendiri untuk mendorong UMKM. Ditinjau dari prinsip NKRI dan UU No. 23/2014, kebijakan tersebut keliru karena...",
+    "options": [
+      "UMKM belum siap memakai mata uang baru.",
+      "Kebijakan moneter dan mata uang merupakan urusan absolut Pemerintah Pusat.",
+      "Pemerintah daerah harus meminta izin Bank Dunia terlebih dahulu.",
+      "Peraturan daerah hanya berlaku di wilayah perdesaan.",
+      "Mata uang lokal hanya boleh diterbitkan oleh DPRD tingkat provinsi."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Batas otonomi daerah dalam kerangka negara kesatuan.\n⚡ Trik Cepat Membedakan Opsi: Ingat 'MON' dalam PO-PER-KE-YUS-MON-AG: urusan Moneter & Fiskal Nasional (termasuk mata uang) mutlak wewenang Pusat!\n✅ Langkah & Kunci: Daerah otonom tidak boleh mengatur urusan absolut pusat seperti moneter/mata uang. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q59",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Penyerahan urusan pemerintahan oleh Pemerintah Pusat kepada daerah otonom berdasarkan asas otonomi untuk diatur dan diurus sendiri disebut asas...",
+    "options": [
+      "Dekonsentrasi",
+      "Desentralisasi",
+      "Tugas Pembantuan",
+      "Sentralisasi",
+      "Medebewind"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Tiga asas penyelenggaraan pemerintahan daerah di NKRI (UU No. 23/2014).\n⚡ Trik Cepat Membedakan Opsi: Desentralisasi = PENYERAHAN urusan ke daerah otonom; Dekonsentrasi = PELIMPAHAN sebagian urusan pusat ke Gubernur sebagai wakil pusat; Tugas Pembantuan (Medebewind) = PENUGASAN pusat ke daerah/desa!\n✅ Langkah & Kunci: Penyerahan urusan kepada daerah otonom untuk diurus sendiri adalah Desentralisasi. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q60",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Pelimpahan sebagian urusan pemerintahan yang menjadi kewenangan Pemerintah Pusat kepada Gubernur sebagai wakil Pemerintah Pusat di daerah disebut...",
+    "options": [
+      "Desentralisasi",
+      "Dekonsentrasi",
+      "Tugas Pembantuan",
+      "Otonomi Khusus",
+      "Privatisasi"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Peran ganda Gubernur sebagai kepala daerah otonom sekaligus wakil Pemerintah Pusat.\n⚡ Trik Cepat Membedakan Opsi: Kata kunci 'pelimpahan ke Gubernur sebagai wakil Pemerintah Pusat' PASTI = Dekonsentrasi!\n✅ Langkah & Kunci: Pelimpahan wewenang pusat kepada Gubernur selaku wakil pusat adalah Dekonsentrasi. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q61",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Makna strategis paling fundamental dari Deklarasi Djuanda 13 Desember 1957 bagi keutuhan wilayah NKRI adalah...",
+    "options": [
+      "Membatasi pelayaran kapal nelayan tradisional hanya sampai 3 mil dari pantai.",
+      "Menegaskan bahwa laut di antara pulau-pulau Indonesia adalah penghubung dan bagian utuh wilayah NKRI, bukan pemisah.",
+      "Mengubah sistem pemerintahan Indonesia dari presidensial menjadi parlementer.",
+      "Menetapkan pembagian wilayah Indonesia menjadi tiga zona waktu.",
+      "Menyerahkan pengelolaan selat strategis kepada organisasi maritim internasional."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Deklarasi Djuanda 1957 sebagai tonggak Konsep Negara Kepulauan (Archipelagic State).\n⚡ Trik Cepat Membedakan Opsi: Sebelum 1957 (Ordonansi 1939), laut antar-pulau dianggap laut bebas (3 mil); Deklarasi Djuanda menyatukan laut & pulau sebagai 1 kesatuan utuh (dikuatkan Pasal 25A & UNCLOS 1982)!\n✅ Langkah & Kunci: Deklarasi Djuanda menegaskan laut sebagai penghubung dan satu kesatuan wilayah NKRI. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q62",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Berdasarkan Konvensi Hukum Laut PBB (UNCLOS 1982), batas wilayah laut Indonesia di mana negara memiliki hak berdaulat untuk mengeksplorasi dan memanfaatkan sumber daya alam hayati maupun non-hayati hingga 200 mil laut dari garis pangkal disebut...",
+    "options": [
+      "Laut Teritorial",
+      "Zona Tambahan",
+      "Zona Ekonomi Eksklusif (ZEE)",
+      "Perairan Pedalaman",
+      "Laut Lepas"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Tiga zona batas maritim NKRI menurut UNCLOS 1982.\n⚡ Trik Cepat Membedakan Opsi: Hafal 3 angka sakti: Laut Teritorial = 12 mil (kedaulatan penuh), Zona Tambahan = 24 mil, ZEE = 200 mil (hak berdaulat eksplorasi ekonomi/SDA)!\n✅ Langkah & Kunci: Batas 200 mil laut untuk hak berdaulat pemanfaatan SDA adalah ZEE. Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q63",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Pasal 25A UUD NRI 1945 menegaskan bahwa Negara Kesatuan Republik Indonesia adalah sebuah negara kepulauan yang berciri Nusantara dengan wilayah yang batas-batas dan hak-haknya ditetapkan dengan...",
+    "options": [
+      "Peraturan Presiden",
+      "Peraturan Pemerintah",
+      "Undang-Undang",
+      "Peraturan Daerah",
+      "Keputusan Menteri"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Bunyi eksplisit Pasal 25A UUD NRI 1945 tentang wilayah NKRI.\n⚡ Trik Cepat Membedakan Opsi: Dalam UUD 1945, ketentuan batas wilayah negara, bendera, bahasa, dan hak dasar warga selalu ditetapkan dengan UNDANG-UNDANG (bukan Perpres/Perda)!\n✅ Langkah & Kunci: Pasal 25A menetapkan bahwa batas-batas dan hak-hak wilayah NKRI diatur dengan Undang-Undang. Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q64",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Negara mengakui dan menghormati satuan-satuan pemerintahan daerah yang bersifat khusus atau bersifat istimewa (seperti Aceh, DKI Jakarta, DI Yogyakarta, dan Papua) sebagaimana diatur dalam...",
+    "options": [
+      "Pasal 18B ayat (1) UUD NRI 1945",
+      "Pasal 20 ayat (1) UUD NRI 1945",
+      "Pasal 27 ayat (1) UUD NRI 1945",
+      "Pasal 30 ayat (2) UUD NRI 1945",
+      "Pasal 33 ayat (3) UUD NRI 1945"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Otonomi khusus/istimewa (desentralisasi asimetris) dalam Pasal 18B UUD NRI 1945.\n⚡ Trik Cepat Membedakan Opsi: Pasal 18B(1) = daerah khusus/istimewa; Pasal 18B(2) = kesatuan masyarakat hukum adat!\n✅ Langkah & Kunci: Pengakuan daerah khusus/istimewa diatur dalam Pasal 18B ayat (1) UUD NRI 1945. Kunci: A."
+  },
+  {
+    "id": "cpns-drill11-q65",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Indonesia sempat berubah bentuk menjadi Republik Indonesia Serikat (RIS) hasil KMB, tetapi hanya bertahan kurang dari 8 bulan sebelum kembali ke NKRI pada 17 Agustus 1950. Alasan utama kembalinya Indonesia ke NKRI adalah...",
+    "options": [
+      "Sistem federal mempermudah campur tangan kolonial dan tidak sesuai cita-cita persatuan Proklamasi 1945.",
+      "Negara-negara bagian tidak memiliki sumber daya alam sama sekali.",
+      "PBB melarang negara berkembang memakai bentuk federal.",
+      "Konstitusi RIS tidak mengatur sistem perpajakan.",
+      "Indonesia ingin menghapus pemerintahan provinsi sepenuhnya."
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Sejarah Mosi Integral Natsir & kembalinya NKRI 17 Agustus 1950.\n⚡ Trik Cepat Membedakan Opsi: Bentuk RIS (federal) adalah taktik pecah-belah Belanda; rakyat di negara-negara bagian justru menuntut bersatu kembali ke NKRI (Mosi Integral Mohammad Natsir)!\n✅ Langkah & Kunci: RIS dinilai memecah persatuan bangsa dan bertentangan dengan semangat Proklamasi 1945. Kunci: A."
+  },
+  {
+    "id": "cpns-drill11-q66",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Perbedaan paling mendasar antara Negara Kesatuan (NKRI) dengan Negara Serikat (Federal) terletak pada...",
+    "options": [
+      "Jumlah penduduk dan luas wilayahnya.",
+      "Kedaulatan tertinggi hanya dipegang satu pemerintahan pusat, sedangkan daerah bukan negara berdaulat sendiri.",
+      "Negara kesatuan tidak boleh memiliki gubernur dan bupati.",
+      "Negara serikat tidak memiliki undang-undang dasar nasional.",
+      "Negara kesatuan tidak mengenal otonomi daerah."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Karakteristik yuridis Negara Kesatuan (Unitary State) vs Negara Serikat (Federal).\n⚡ Trik Cepat Membedakan Opsi: Di NKRI hanya ada 1 kedaulatan (pusat) & 1 UUD; otonomi daerah tetap ada, tetapi daerah BUKAN negara bagian yang punya konstitusi/kedaulatan sendiri!\n✅ Langkah & Kunci: Kedaulatan tunggal berada di tangan pemerintah pusat, sementara daerah menjalankan otonomi dalam koridor NKRI. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q67",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Pemerintah membangun Pos Lintas Batas Negara (PLBN) modern dan akses listrik-internet di pulau-pulau terluar (wilayah 3T). Kebijakan ini mencerminkan penguatan NKRI dalam aspek Wawasan Nusantara karena...",
+    "options": [
+      "Mengubah kawasan perbatasan menjadi zona tertutup tanpa aktivitas ekonomi.",
+      "Menjadikan wilayah perbatasan sebagai beranda depan kedaulatan negara dan mewujudkan pemerataan pembangunan.",
+      "Memindahkan seluruh ibu kota provinsi ke wilayah perbatasan.",
+      "Menghapus kewenangan pemerintah kabupaten di wilayah 3T.",
+      "Membatasi interaksi perdagangan antar-provinsi."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Wawasan Nusantara — perbatasan sebagai beranda depan NKRI & kesatuan ekonomi.\n⚡ Trik Cepat Membedakan Opsi: Paradigma modern NKRI memandang pulau terluar/perbatasan sebagai BERANDA DEPAN (bukan halaman belakang) demi kedaulatan & keadilan pembangunan!\n✅ Langkah & Kunci: Pembangunan PLBN & infrastruktur 3T meneguhkan kedaulatan sekaligus pemerataan seluruh NKRI. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q68",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Pasal 18A ayat (2) UUD NRI 1945 mengatur bahwa hubungan keuangan, pelayanan umum, serta pemanfaatan sumber daya alam antara Pemerintah Pusat dan Pemerintah Daerah dilaksanakan secara...",
+    "options": [
+      "Sepihak berdasarkan instruksi kementerian terkait.",
+      "Adil dan selaras berdasarkan undang-undang.",
+      "Seragam tanpa memperhatikan kekhususan potensi daerah.",
+      "Tertutup demi efisiensi anggaran negara.",
+      "Bebas sesuai keputusan kepala daerah masing-masing."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Hubungan keuangan & SDA Pusat–Daerah dalam Pasal 18A ayat (2) UUD NRI 1945.\n⚡ Trik Cepat Membedakan Opsi: Ingat 2 kata kunci Pasal 18A(2): 'ADIL dan SELARAS berdasarkan undang-undang' (mengakui keragaman daerah sambil menjaga keseimbangan nasional)!\n✅ Langkah & Kunci: Pasal 18A ayat (2) menegaskan pelaksanaan yang adil dan selaras berdasarkan undang-undang. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q69",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Sebuah peraturan daerah tentang retribusi ternyata bertentangan dengan Undang-Undang yang lebih tinggi dan menghambat distribusi pangan antarprovinsi. Langkah konstitusional yang paling tepat dalam sistem NKRI adalah...",
+    "options": [
+      "Membiarkan perda berlaku karena daerah memiliki otonomi penuh.",
+      "Melakukan evaluasi, pembatalan/uji materiil sesuai mekanisme hukum nasional agar selaras dengan kepentingan NKRI.",
+      "Membubarkan DPRD kabupaten tersebut secara langsung.",
+      "Meminta daerah tetangga membalas dengan retribusi serupa.",
+      "Menutup jalur distribusi pangan hingga pemilu daerah berikutnya."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Hierarki peraturan perundang-undangan & batas otonomi daerah dalam NKRI.\n⚡ Trik Cepat Membedakan Opsi: Otonomi daerah TIDAK boleh melanggar UU nasional atau memecah kesatuan ekonomi Nusantara; penyelesaiannya lewat mekanisme evaluasi/uji materiil resmi (MA)!\n✅ Langkah & Kunci: Perda yang bertentangan dengan UU & kepentingan nasional diselesaikan melalui mekanisme evaluasi/uji materiil sesuai hukum. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q70",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "question": "Dalam sistem pemerintahan NKRI berdasarkan Pasal 4 ayat (1) UUD NRI 1945, kekuasaan pemerintahan negara (eksekutif) dipegang oleh...",
+    "options": [
+      "Majelis Permusyawaratan Rakyat",
+      "Presiden Republik Indonesia menurut Undang-Undang Dasar",
+      "Dewan Perwakilan Rakyat bersama DPD",
+      "Mahkamah Agung sebagai lembaga tertinggi",
+      "Perdana Menteri yang bertanggung jawab kepada parlemen"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Sistem Presidensial dalam NKRI (Pasal 4 ayat 1 UUD NRI 1945).\n⚡ Trik Cepat Membedakan Opsi: NKRI menganut sistem PRESIDENSIAL (Presiden = Kepala Negara sekaligus Kepala Pemerintahan, tanpa Perdana Menteri)!\n✅ Langkah & Kunci: Pasal 4 ayat (1) menyatakan Presiden Republik Indonesia memegang kekuasaan pemerintahan menurut UUD. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q71",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "question": "Manakah kalimat berikut yang merupakan kalimat EFEKTIF sesuai kaidah EYD V dan tata bahasa baku?",
+    "options": [
+      "Meskipun hujan turun sangat deras, tetapi para relawan tetap menyalurkan bantuan.",
+      "Bagi seluruh peserta ujian CPNS diharap segera memasuki ruangan.",
+      "Saat meninjau proyek jembatan, kerusakan pilar segera dilaporkan.",
+      "Meskipun hujan turun sangat deras, para relawan tetap menyalurkan bantuan.",
+      "Para hadirin sekalian dimohon berdiri sejenak."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: 4 cacat utama kalimat tidak efektif (konjungsi ganda, subjek hilang karena preposisi, subjek menggantung, pleonasme).\n⚡ Trik Cepat Membedakan Opsi: Coret A (konjungsi ganda 'Meskipun...tetapi'), B (preposisi 'Bagi' menghilangkan subjek), C (subjek menggantung: kerusakan tidak bisa meninjau!), E (boros 'Para hadirin sekalian')!\n✅ Langkah & Kunci: Hanya pilihan D yang memakai satu konjungsi secara tepat dan memiliki subjek-predikat jelas. Kunci: D."
+  },
+  {
+    "id": "cpns-drill11-q72",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "question": "Manakah kelompok kata berikut yang SELURUHNYA merupakan kata BAKU sesuai KBBI Edisi Terbaru?",
+    "options": [
+      "apotik, praktek, resiko, analisa",
+      "teoritis, handal, shahih, debitur",
+      "apotek, praktik, risiko, analisis",
+      "nasehat, azas, kongkrit, amandemen",
+      "teoretis, praktek, andal, kreditor"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Daftar kata baku wajib hafal KBBI untuk TWK CPNS.\n⚡ Trik Cepat Membedakan Opsi: Ingat pasangan baku: apotek (bukan apotik), praktik (bukan praktek), risiko (bukan resiko), analisis (bukan analisa), teoretis, andal, sahih, debitor, nasihat, asas, konkret, amendemen!\n✅ Langkah & Kunci: Seluruh kata pada opsi C (apotek, praktik, risiko, analisis) 100% baku KBBI. Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q73",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "question": "Penulisan huruf kapital pada arah mata angin dan nama geografi yang BENAR sesuai EYD V terdapat pada kalimat...",
+    "options": [
+      "Kapal riset itu berlayar ke arah Selatan menuju pulau terluar.",
+      "Angin muson bertiup kencang dari Barat ke Timur sepanjang pekan.",
+      "Tim konservasi mengamati migrasi satwa ke arah selatan kawasan Sumatra Selatan.",
+      "Penduduk Desa sukamaju bergotong royong membersihkan sungai.",
+      "Rombongan pelajar berkunjung ke selat Sunda pada hari Senin."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Kaidah huruf kapital EYD V untuk arah mata angin & nama geografi.\n⚡ Trik Cepat Membedakan Opsi: Arah mata angin biasa ('ke arah selatan') = HURUF KECIL; kapital HANYA jika melekat pada nama diri geografi ('Sumatra Selatan', 'Selat Sunda')!\n✅ Langkah & Kunci: Opsi C tepat menulis 'ke arah selatan' (kecil) dan 'Sumatra Selatan' (kapital). Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q74",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "question": "Penggunaan tanda koma (,) yang TEPAT sesuai kaidah EYD V ditunjukkan oleh kalimat...",
+    "options": [
+      "Rina tidak berangkat ke kantor, karena sedang mengikuti pelatihan daring.",
+      "Budi menyatakan, bahwa laporan keuangan telah diverifikasi.",
+      "Proyek ini bukan milik satu divisi, melainkan tanggung jawab seluruh tim.",
+      "Agar target tercapai seluruh anggota tim bekerja sama sejak pagi.",
+      "Kami akan menunda kegiatan tersebut, jika cuaca memburuk."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Aturan emas pemakaian tanda koma sebelum konjungsi intrakalimat (EYD V).\n⚡ Trik Cepat Membedakan Opsi: WAJIB koma sebelum 'melainkan, sedangkan, tetapi'; DILARANG koma sebelum 'karena, bahwa, jika' jika anak kalimat berada di BELAKANG induk kalimat!\n✅ Langkah & Kunci: Opsi C tepat memakai koma sebelum konjungsi pertentangan 'melainkan'. Kunci: C."
+  },
+  {
+    "id": "cpns-drill11-q75",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "question": "(1) Pemanfaatan panel surya di sekolah menekan tagihan listrik bulanan. (2) Penggunaan lampu LED otomatis mengurangi pemborosan energi di ruang kelas. (3) Program daur ulang kertas berhasil memangkas limbah kantor hingga 40%. (4) Berbagai langkah efisiensi tersebut membuktikan bahwa budaya ramah lingkungan di sekolah dapat dijalankan secara nyata dan terukur. Jenis paragraf tersebut adalah...",
+    "options": [
+      "Deduktif",
+      "Induktif",
+      "Ineratif",
+      "Campuran",
+      "Naratif"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pola penalaran paragraf berdasarkan letak kalimat utama.\n⚡ Trik Cepat Membedakan Opsi: Kalimat (1)–(3) berupa contoh/fakta khusus, lalu kalimat (4) merangkum semuanya dengan penanda 'Berbagai langkah ... tersebut membuktikan' di AKHIR ➔ Induktif!\n✅ Langkah & Kunci: Kalimat utama berada di akhir paragraf (kalimat 4) sebagai simpulan payung ➔ Paragraf Induktif. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q76",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "question": "Untuk mendorong warga membayar iuran tepat waktu, sebagian pengurus mengusulkan mencetak foto dan nama lengkap warga yang menunggak di grup media sosial umum. Penolakan terhadap usulan ini paling tepat didasarkan pada pengamalan...",
+    "options": [
+      "Sila Pertama Pancasila",
+      "Sila Kedua Pancasila",
+      "Sila Ketiga Pancasila",
+      "Sila Keempat Pancasila",
+      "Sila Kelima Pancasila"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pengamalan Sila ke-2 Pancasila (martabat manusia, empati & perlindungan privasi individu).\n⚡ Trik Cepat Membedakan Opsi: Ingat pembeda Sila 2 vs Sila 5: Sila 2 fokus pada HARKAT, MARTABAT, & EMPATI terhadap pribadi manusia (menghindari permaluan/perundungan publik)!\n✅ Langkah & Kunci: Menjaga martabat dan privasi warga dari tekanan sosial publik merupakan cerminan Sila Kedua Pancasila. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q77",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "question": "Pemerintah mengalokasikan subsidi transportasi perintis agar warga pulau terluar memperoleh harga bahan pokok yang setara dengan wilayah perkotaan. Kebijakan tersebut paling mencerminkan...",
+    "options": [
+      "Sila Pertama Pancasila",
+      "Sila Kedua Pancasila",
+      "Sila Ketiga Pancasila",
+      "Sila Keempat Pancasila",
+      "Sila Kelima Pancasila"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Pengamalan Sila ke-5 Pancasila (keadilan sosial & pemerataan akses ekonomi).\n⚡ Trik Cepat Membedakan Opsi: Kata kunci 'pemerataan pembangunan, subsidi adil, akses layanan setara bagi masyarakat luas' PASTI mengarah ke Sila Kelima!\n✅ Langkah & Kunci: Pemerataan harga dan akses kebutuhan pokok di pulau terluar merupakan wujud nyata Sila Kelima Pancasila. Kunci: E."
+  },
+  {
+    "id": "cpns-drill11-q78",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "question": "Pancasila disebut sebagai ideologi terbuka yang memiliki tiga dimensi: realitas, idealitas, dan fleksibilitas. Yang dimaksud dimensi FLEKSIBILITAS adalah...",
+    "options": [
+      "Kelima sila Pancasila boleh diganti menyesuaikan ideologi global.",
+      "Nilai dasar Pancasila dapat dikembangkan dan diterapkan mengikuti perkembangan zaman tanpa mengubah nilai dasarnya.",
+      "Pancasila bersumber dari nilai nyata yang hidup di masyarakat Indonesia sejak dahulu.",
+      "Pancasila memuat cita-cita luhur yang ingin dicapai bangsa Indonesia.",
+      "Setiap daerah bebas menafsirkan ulang rumusan resmi kelima sila."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Tiga dimensi Pancasila sebagai Ideologi Terbuka (Realitas, Idealitas, Fleksibilitas).\n⚡ Trik Cepat Membedakan Opsi: Realitas = berakar dari budaya nyata; Idealitas = memuat cita-cita luhur; Fleksibilitas = adaptif terhadap zaman TANPA mengubah 5 nilai dasarnya!\n✅ Langkah & Kunci: Fleksibilitas berarti mampu mengikuti perkembangan iptek dan zaman tanpa mengubah nilai dasar Pancasila. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q79",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "question": "Dalam festival seni kampus lintas daerah, seorang panitia mengusulkan menyederhanakan semua tarian adat menjadi satu gerakan seragam agar latihan lebih cepat. Sikap yang paling sesuai dengan Bhinneka Tunggal Ika adalah...",
+    "options": [
+      "Menyetujui penyeragaman agar acara selesai lebih cepat dan hemat biaya.",
+      "Mempertahankan kekhasan tiap tarian daerah sambil mengoordinasikan susunan acara yang kolaboratif dan setara.",
+      "Hanya menampilkan tarian dari daerah dengan jumlah mahasiswa terbanyak.",
+      "Menghapus seluruh penampilan tari daerah dan menggantinya dengan musik modern.",
+      "Memisahkan penonton berdasarkan asal daerah masing-masing."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Bhinneka Tunggal Ika — persatuan yang merawat kekhasan, bukan penyeragaman paksa.\n⚡ Trik Cepat Membedakan Opsi: Coret opsi penyeragaman paksa (A, D) maupun eksklusivisme/pemisahan (C, E) — pilih kolaborasi yang menghargai kekhasan tiap budaya!\n✅ Langkah & Kunci: Menjaga keunikan tarian daerah dalam kolaborasi setara merupakan wujud autentik Bhinneka Tunggal Ika. Kunci: B."
+  },
+  {
+    "id": "cpns-drill11-q80",
+    "packageId": "paket-drill-master",
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "question": "Rekan kerja baru dari daerah lain memiliki logat bicara yang berbeda sehingga beberapa pegawai menirukannya sebagai bahan candaan. Tindakan yang mencerminkan Bhinneka Tunggal Ika adalah...",
+    "options": [
+      "Ikut tertawa agar suasana kantor terasa akrab dan santai.",
+      "Diam saja karena menganggap hal itu sekadar candaan biasa.",
+      "Menegur secara santun agar rekan menghargai keragaman logat dan berinteraksi secara setara tanpa merendahkan.",
+      "Meminta rekan baru tersebut segera mengubah logatnya agar tidak diejek lagi.",
+      "Memindahkan rekan baru ke ruang kerja terpisah agar tidak diganggu."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Menghapus stereotip/ejekan budaya di lingkungan kerja.\n⚡ Trik Cepat Membedakan Opsi: Opsi terbaik Bhinneka Tunggal Ika selalu tegas menolak perendahan identitas budaya dengan cara santun & menjaga ruang kerja inklusif!\n✅ Langkah & Kunci: Menegur santun dan membangun interaksi setara menjaga harmoni keberagaman tanpa memaksa asimilasi. Kunci: C."
   }
 ];

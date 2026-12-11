@@ -29,7 +29,7 @@ window.formatMathFractions = function(text) {
 };
 
 // ===================================================================
-// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v36.0)
+// PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v37.0)
 // ===================================================================
 window.forceAppUpdate = async function() {
   if (window.sfx && typeof window.sfx.playSuccess === "function") {
@@ -9819,6 +9819,7 @@ window.renderHomeDashboard = function () {
           <p><strong>${pkgCount} Paket Tryout CAT (${qTotal.toLocaleString("id-ID")} Soal)</strong> TWK, TIU &amp; TKP lengkap dengan Timer BKN, 50 Tabel HTML tajam, Pembahasan Rumus Cepat, <strong>${notesCount} Hal Smart Notes</strong> &amp; <strong>${pkgCount + 1} File PDF</strong>!</p>
           <div class="hbf-actions">
             <button type="button" class="hbf-btn primary" onclick="switchTab('cpns')">🚀 Mulai Tryout CAT</button>
+            <button type="button" class="hbf-btn ghost" onclick="switchTab('cpns'); if(window.cpnsOpenAiClinic) cpnsOpenAiClinic('Numerik - Perbandingan Kuantitatif', 'formulas')">🧠 Klinik AI &amp; Rumus</button>
             <button type="button" class="hbf-btn ghost" onclick="openCpnsSmartNotesFromHome()">📓 Smart Notes (${notesCount} Hal)</button>
           </div>
         </article>

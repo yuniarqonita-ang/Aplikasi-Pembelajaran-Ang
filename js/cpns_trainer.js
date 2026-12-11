@@ -2145,6 +2145,7 @@
             <p class="stc-warn-note">⚠️ Jangan terkecoh skor mentah ${t.rawPct}%! Ada <strong>${t.luckyRight} soal</strong> yang benar tapi ditandai nebak/ragu/belum paham.</p>
           ` : ""}
           <div class="stc-actions">
+            <button type="button" class="cpns-mini-act-btn ai" onclick="if(window.cpnsOpenAiClinic) cpnsOpenAiClinic('${safeTopic}', 'formulas')">🧠 Bedah AI &amp; Rumus</button>
             <button type="button" class="cpns-mini-act-btn notes" onclick="cpnsOpenSmartNoteForTopic('${safeTopic}')">📓 Smart Notes</button>
             <button type="button" class="cpns-mini-act-btn drill" onclick="cpnsLaunchTopicDrill('${safeTopic}')">
               ${zoneType === "lucky" ? "🎯 Uji Ulang Biar Paham" : (zoneType === "need" ? "🚀 Latih Topik Ini" : "⚡ Pertajam")}
@@ -2294,10 +2295,13 @@
           ${renderFontBar()}
         </div>
 
-        <!-- 5 APP SUB-TABS (KLIK LANGSUNG GANTI HALAMAN, ZERO SCROLL!) -->
+        <!-- 6 APP SUB-TABS (KLIK LANGSUNG GANTI HALAMAN, ZERO SCROLL!) -->
         <div class="cpns-subtabs-bar" role="tablist">
           <button type="button" class="cpns-subtab-btn ${activeHub === 'tryout' ? 'active' : ''}" onclick="cpnsSetHubTab('tryout')">
             📝 Paket Tryout (${packages.length})
+          </button>
+          <button type="button" class="cpns-subtab-btn clinic-pill ${activeHub === 'clinic' ? 'active' : ''}" onclick="cpnsSetHubTab('clinic')">
+            🧠 Klinik AI &amp; Rumus Cepat
           </button>
           <button type="button" class="cpns-subtab-btn ${activeHub === 'stats' ? 'active' : ''}" onclick="cpnsSetHubTab('stats')">
             📊 Statistik &amp; Peta Belajar${masterySum.totalLucky > 0 ? ` (🎲${masterySum.totalLucky})` : (masterySum.all.length > 0 ? ` (${masterySum.truePct}%)` : '')}
@@ -2319,7 +2323,9 @@
         </div>
       </div>
 
-      ${activeHub === "stats" ? renderStatsSubTab() : activeHub === "tryout" ? `
+      ${activeHub === "clinic"
+        ? (typeof window.renderCpnsAiClinicTab === "function" ? window.renderCpnsAiClinicTab(masterySum) : "")
+        : activeHub === "stats" ? renderStatsSubTab() : activeHub === "tryout" ? `
         <!-- PASSING GRADE & QUICK SMART NOTES PDF STRIP -->
         <div class="cpns-pg-mini-bar">
           <span>🇮🇩 TWK: <strong>${formasi.ruleType === "per-subtest" ? "PG ≥ 65" : "Maks 150"}</strong></span>
@@ -2956,6 +2962,11 @@
                     <span>${zoneLabel}</span>
                     <span>✅${ts.confidentRight || 0} • 🎲${ts.luckyRight || 0} • ❌${ts.wrong || 0}</span>
                   </div>
+                  ${ts.status !== "strong" ? `
+                    <button type="button" class="tbi-ai-jump" onclick="if(window.cpnsOpenAiClinic) cpnsOpenAiClinic('${escapeHtml(ts.topic).replace(/'/g, "\\'")}', 'formulas')">
+                      🧠 Bedah Rumus Cepat &amp; Drill Topik Ini ▸
+                    </button>
+                  ` : ""}
                 </div>
               `;
             }).join("")}
@@ -3283,6 +3294,12 @@
   // ===================================================================
   // MAIN RENDER ENTRYPOINT
   // ===================================================================
+  window.cpnsGetWeakTopicsText = function() {
+    const s = getCumulativeMasterySummary();
+    const arr = [...(s.needStudy || []), ...(s.luckyWatch || [])];
+    return arr.length ? arr.map(t => `${t.topic} (${t.truePct}%)`).join(", ") : "Numerik - Perbandingan Kuantitatif, Numerik - Soal Cerita";
+  };
+
   window.renderCpnsStudio = function() {
     const container = document.getElementById("cpns-content-area");
     if (!container) return;
