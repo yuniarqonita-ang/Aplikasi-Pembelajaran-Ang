@@ -284,6 +284,22 @@
               answer: chain
             };
           }
+        },
+        {
+          id: "pk-xy-tanda",
+          tag: "POLA 11 • SANG TUTOR ALJABAR TANDA!",
+          title: "Aljabar Tanda (xy < 0 & y < x) + Coret Penambah/Pengurang Sama",
+          formula: "xy < 0 dan y < x  ⟹  PASTI x > 0 & y < 0!   |   Angka penambah/pengurang sama di X & Y LANGSUNG CORET!",
+          when: "Soal hanya memberi syarat tanda seperti xy < 0 & y < x (P = x − y vs Q = x + y), atau pecahan panjang berawalan angka sama (10 − 1/21 + 1/22).",
+          simulate() {
+            const x = pick([2, 3, 4, 5, 7]);
+            const y = -pick([1, 2, 3, 4, 6]);
+            return {
+              soal: `Diketahui xy < 0 dan y < x. Bandingkan P = x − y dan Q = x + y! (Contoh uji acak: x = ${x}, y = ${y})`,
+              steps: `Karena xy < 0 dan y < x, PASTI x positif & y negatif! Kurangkan P − Q = (x − y) − (x + y) = −2y > 0! Uji x = ${x}, y = ${y}: P = ${x - y} vs Q = ${x + y} ➔ SELALU P > Q!`,
+              answer: "P > Q (berlaku untuk SEMUA angka memenuhi syarat!)"
+            };
+          }
         }
       ]
     },
@@ -448,6 +464,31 @@
               soal: `Dalam sebuah rapat terdapat ${n} peserta. Jika setiap peserta saling berjabat tangan tepat satu kali, berapa total jabat tangan yang terjadi?`,
               steps: `Urutan tidak penting (A–B sama dengan B–A) ➔ pakai rumus sakti n(n−1)/2 = (${n} × ${n - 1}) ÷ 2 = ${n * (n - 1)} ÷ 2 = ${ans} jabat tangan!`,
               answer: `${ans} jabat tangan`
+            };
+          }
+        },
+        {
+          id: "sc-campuran-pw",
+          tag: "RUMUS SAKTI #9 • SANG TUTOR HOTS!",
+          title: "Pekerja Campuran (Pria & Wanita / 2 Tipe Mesin Beda Laju)",
+          formula: "1) t_P = (P₁ × H₁) ÷ P₂  &  t_W = (W₁ × H₂) ÷ W₂    ➔    2) t_gabung = (t_P × t_W) ÷ (t_P + t_W)",
+          when: "Pekerjaan selesai dalam H₁ hari oleh P₁ pria ATAU H₂ hari oleh W₁ wanita. Berapa hari jika dikerjakan P₂ pria DAN W₂ wanita bersama?",
+          simulate() {
+            const sets = [
+              [10, 6, 18, 5, 2, 3],
+              [12, 5, 15, 6, 3, 5],
+              [8, 9, 12, 6, 3, 2],
+              [6, 10, 10, 9, 2, 3],
+              [15, 4, 20, 3, 3, 2]
+            ];
+            const [p1, h1, w1, h2, p2, w2] = pick(sets);
+            const tP = (p1 * h1) / p2;
+            const tW = (w1 * h2) / w2;
+            const ans = (tP * tW) / (tP + tW);
+            return {
+              soal: `Pekerjaan selesai dalam ${h1} hari oleh ${p1} pria ATAU ${h2} hari oleh ${w1} wanita. Berapa hari jika dikerjakan ${p2} pria DAN ${w2} wanita bersama?`,
+              steps: `Langkah 1 (berbalik nilai): ${p2} pria = (${p1}×${h1})÷${p2} = ${fmtNum(tP)} hari; ${w2} wanita = (${w1}×${h2})÷${w2} = ${fmtNum(tW)} hari. Langkah 2 (Kali bagi Tambah): (${fmtNum(tP)} × ${fmtNum(tW)}) ÷ (${fmtNum(tP)} + ${fmtNum(tW)}) = ${fmtNum(ans)} hari!`,
+              answer: `${fmtNum(ans)} hari`
             };
           }
         }
@@ -1213,7 +1254,7 @@
   }
 
   function genSoalCerita(patternIdx) {
-    const p = patternIdx != null ? patternIdx % 10 : rInt(0, 9);
+    const p = patternIdx != null ? patternIdx % 11 : rInt(0, 10);
 
     if (p === 0) {
       // Proyek terhenti
@@ -1411,20 +1452,47 @@
       };
     }
 
-    // p === 9: Jabat tangan / Kombinasi
-    const n = pick([8, 10, 12, 14, 15, 16, 20]);
-    const res = (n * (n - 1)) / 2;
-    const sh = shuffleOpts(`${res} kali`, [
-      `${n * (n - 1)} kali`, `${res + n} kali`, `${res - n} kali`, `${res + 5} kali`
+    if (p === 9) {
+      // Jabat tangan / Kombinasi
+      const n = pick([8, 10, 12, 14, 15, 16, 20]);
+      const res = (n * (n - 1)) / 2;
+      const sh = shuffleOpts(`${res} kali`, [
+        `${n * (n - 1)} kali`, `${res + n} kali`, `${res - n} kali`, `${res + 5} kali`
+      ]);
+      return {
+        patternId: p, subtest: "TIU", topic: "Numerik - Soal Cerita",
+        question: `Pada pembukaan rapat koordinasi hadir ${n} kepala divisi. Jika setiap orang saling berjabat tangan tepat satu kali satu sama lain, berapa total jabat tangan yang terjadi?`,
+        options: sh.options, answer: sh.answer,
+        explanation:
+          `🎯 Inti Konsep: Kombinasi 2 unsur C(n, 2) pada kasus jabat tangan/pertandingan.\n` +
+          `⚡ Rumus Cepat Umum: Total = n(n − 1) ÷ 2.\n` +
+          `✅ Langkah & Kunci: Total = (${n} × ${n - 1}) ÷ 2 = ${n * (n - 1)} ÷ 2 = ${res} kali. Kunci: ${sh.answer}.`
+      };
+    }
+
+    // p === 10: Pekerja Campuran Pria & Wanita (Sang Tutor HOTS!)
+    const sets = [
+      [10, 6, 18, 5, 2, 3],
+      [12, 5, 15, 6, 3, 5],
+      [8, 9, 12, 6, 3, 2],
+      [6, 10, 10, 9, 2, 3],
+      [15, 4, 20, 3, 3, 2]
+    ];
+    const [p1, h1, w1, h2, p2, w2] = pick(sets);
+    const tP = (p1 * h1) / p2;
+    const tW = (w1 * h2) / w2;
+    const ans = (tP * tW) / (tP + tW);
+    const sh = shuffleOpts(`${fmtNum(ans)} hari`, [
+      `${fmtNum(ans + 3)} hari`, `${fmtNum(ans + 6)} hari`, `${fmtNum(Math.max(2, ans - 3))} hari`, `${fmtNum(Math.round((tP + tW) / 2))} hari`
     ]);
     return {
       patternId: p, subtest: "TIU", topic: "Numerik - Soal Cerita",
-      question: `Pada pembukaan rapat koordinasi hadir ${n} kepala divisi. Jika setiap orang saling berjabat tangan tepat satu kali satu sama lain, berapa total jabat tangan yang terjadi?`,
+      question: `Suatu pekerjaan dapat diselesaikan dalam ${h1} hari oleh ${p1} pekerja pria ATAU dalam ${h2} hari oleh ${w1} pekerja wanita. Berapa hari pekerjaan itu selesai jika dikerjakan bersama oleh ${p2} pria DAN ${w2} wanita?`,
       options: sh.options, answer: sh.answer,
       explanation:
-        `🎯 Inti Konsep: Kombinasi 2 unsur C(n, 2) pada kasus jabat tangan/pertandingan.\n` +
-        `⚡ Rumus Cepat Umum: Total = n(n − 1) ÷ 2.\n` +
-        `✅ Langkah & Kunci: Total = (${n} × ${n - 1}) ÷ 2 = ${n * (n - 1)} ÷ 2 = ${res} kali. Kunci: ${sh.answer}.`
+        `🎯 Inti Konsep: Pekerja campuran beda produktivitas (Sang Tutor HOTS BKN).\n` +
+        `⚡ Rumus Cepat Umum: Cari t_P = (P₁×H₁)÷P₂ dan t_W = (W₁×H₂)÷W₂, lalu gabung pakai (t_P × t_W) ÷ (t_P + t_W)!\n` +
+        `✅ Langkah & Kunci: t_P = (${p1}×${h1})÷${p2} = ${fmtNum(tP)} hari; t_W = (${w1}×${h2})÷${w2} = ${fmtNum(tW)} hari. Gabung = (${fmtNum(tP)}×${fmtNum(tW)})÷(${fmtNum(tP)}+${fmtNum(tW)}) = ${fmtNum(ans)} hari! Kunci: ${sh.answer}.`
     };
   }
 

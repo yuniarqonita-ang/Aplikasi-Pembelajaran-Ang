@@ -962,21 +962,21 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
   .toc-grid {{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2.2px 5px;
+    gap: 1.9px 5px;
     margin-top: 2px;
   }}
   .toc-chip {{
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3.5px;
     background: #ffffff;
     border: 1px solid #cbd5e1;
-    border-radius: 5.5px;
-    padding: 1.9px 5px;
-    font-size: 6.5pt;
+    border-radius: 5px;
+    padding: 1.6px 4.5px;
+    font-size: 6.25pt;
     color: #0f172a;
     font-weight: 600;
-    line-height: 1.12;
+    line-height: 1.1;
   }}
   .toc-hal {{
     background: #eef2ff;
