@@ -26,6 +26,9 @@ PACKAGE_FILENAMES = {
     "paket-skd43": "Tryout_9_Try_Out_SKD_43_110_Soal.pdf",
     "paket-skd44": "Tryout_10_Try_Out_SKD_44_110_Soal.pdf",
     "paket-drill-master": "Tryout_11_Drill_Intensif_Numerik_Verbal_NKRI_80_Soal.pdf",
+    "paket-resmi-2026": "Tryout_12_SKD_Resmi_KepmenPAN_RB_674_2026_110_Soal.pdf",
+    "paket-master-2026": "Tryout_13_Master_Sang_Tutor_Big_Bank_SKD_2026_110_Soal.pdf",
+    "paket-cat-bkn-2026": "Tryout_14_Simulasi_CAT_BKN_Resmi_110_Soal_dan_Cara_Cepat.pdf",
 }
 
 SMART_NOTES_FILENAME = "Ringkasan_Materi_Smart_Notes_CPNS_2026_2027.pdf"
@@ -962,28 +965,28 @@ def build_smart_notes_html(mats, pkgs, total_questions=0):
   .toc-grid {{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.9px 5px;
+    gap: 1.4px 5px;
     margin-top: 2px;
   }}
   .toc-chip {{
     display: flex;
     align-items: center;
-    gap: 3.5px;
+    gap: 3px;
     background: #ffffff;
     border: 1px solid #cbd5e1;
     border-radius: 5px;
-    padding: 1.6px 4.5px;
-    font-size: 6.25pt;
+    padding: 1.2px 4px;
+    font-size: 5.95pt;
     color: #0f172a;
     font-weight: 600;
-    line-height: 1.1;
+    line-height: 1.08;
   }}
   .toc-hal {{
     background: #eef2ff;
     color: #312e81;
     font-weight: 900;
-    padding: 1.5px 6px;
-    border-radius: 5px;
+    padding: 1px 5px;
+    border-radius: 4px;
     white-space: nowrap;
   }}
   .toc-sub {{

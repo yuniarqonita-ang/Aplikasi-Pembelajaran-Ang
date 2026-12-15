@@ -491,6 +491,39 @@
               answer: `${fmtNum(ans)} hari`
             };
           }
+        },
+        {
+          id: "sc-zonawaktu-rata",
+          tag: "RUMUS SAKTI #10 • CAT BKN ASLI!",
+          title: "Beda Zona Waktu (WIB–WITA–WIT) & Rata-Rata Tambah 1 Data",
+          formula: "WITA = WIB+1 • WIT = WIB+2 (Samakan Zona Dulu!)   |   Nilai ke-(n+1) = x̄_baru + n_awal × (x̄_baru − x̄_lama)",
+          when: "Soal pesawat lintas zona waktu (Bali/Makassar/Papua ke Jakarta) ATAU nilai rata-rata naik setelah 1 orang baru bergabung.",
+          simulate() {
+            if (Math.random() < 0.5) {
+              const depWita = pick([6, 7, 8, 9]);
+              const dur = pick([2, 3, 4, 5]);
+              const depWib = depWita - 1;
+              const arrWib = depWib + dur;
+              const v = pick([350, 375, 400, 450, 500]);
+              const s = v * dur;
+              return {
+                soal: `Pesawat berangkat dari Bali pukul 0${depWita}.00 WITA dan tiba di Jakarta pukul ${arrWib < 10 ? "0" : ""}${arrWib}.00 WIB dengan kecepatan ${v} km/jam. Berapa jarak kedua kota?`,
+                steps: `Samakan zona dulu! WITA = WIB + 1 jam ➔ 0${depWita}.00 WITA = 0${depWib}.00 WIB. Lama terbang t = ${arrWib}.00 − 0${depWib}.00 = ${dur} jam (BUKAN ${dur - 1} jam!). Jarak s = ${v} × ${dur} = ${fmtNum(s)} km!`,
+                answer: `${fmtNum(s)} km`
+              };
+            } else {
+              const n = pick([4, 5, 6, 8, 9]);
+              const avg1 = pick([70, 72, 75, 78, 80]);
+              const delta = pick([1, 2, 3]);
+              const avg2 = avg1 + delta;
+              const valNew = avg2 + n * delta;
+              return {
+                soal: `Rata-rata nilai ${n} siswa adalah ${avg1}. Setelah siswa ke-${n + 1} bergabung, rata-rata naik menjadi ${avg2}. Berapa nilai siswa ke-${n + 1}?`,
+                steps: `Rumus 3 Detik tanpa kali angka besar: x_baru = x̄_baru + (n_awal × kenaikan) = ${avg2} + (${n} × ${delta}) = ${avg2} + ${n * delta} = ${valNew}!`,
+                answer: `${valNew}`
+              };
+            }
+          }
         }
       ]
     },
@@ -573,6 +606,20 @@
             const samples = [
               { soal: "Jika lulus passing grade, maka lolos SKD. Budi tidak lolos SKD.", steps: "P = lulus PG, Q = lolos SKD. Premis 2 adalah ~Q (tidak lolos SKD). Pakai Modus Tollens (~Q ➔ ~P): Budi tidak lulus passing grade!", answer: "Budi tidak lulus passing grade" },
               { soal: "Ingkaran (negasi) dari: 'Semua siswa rajin belajar'.", steps: "Ingat pasangan negasi sakti: 'Semua A adalah B' ⟺ negasinya 'Ada/Sebagian A yang TIDAK B' (BUKAN 'Semua A tidak B')!", answer: "Ada/Sebagian siswa yang tidak rajin belajar" }
+            ];
+            return pick(samples);
+          }
+        },
+        {
+          id: "vs-pasti-bukan-mungkin",
+          tag: "HUKUM #3 • JEBAKAN CAT BKN!",
+          title: "Anti-Jebakan Kata 'Mungkin' (Ponens & Tollens = PASTI vs ~P = Tidak Sah!)",
+          formula: "P➔Q + P ⟹ PASTI Q   |   P➔Q + ~Q ⟹ PASTI ~P   |   P➔Q + ~P ⟹ TIDAK DAPAT DISIMPULKAN!",
+          when: "Opsi jawaban menjebak dengan kata 'mungkin/bisa jadi' pada Modus Ponens/Tollens, atau premis 2 menyangkal sebab (~P).",
+          simulate() {
+            const samples = [
+              { soal: "Jika server gangguan (P), maka peserta tidak tepat waktu (~Q). Faktanya peserta tepat waktu (Q). Kesimpulan?", steps: "Ini Modus Tollens (P➔~Q dan Q)! Kesimpulan deduktif bersifat MUTLAK/PASTI: 'Server PASTI tidak gangguan' — JANGAN pilih opsi 'mungkin tidak gangguan'!", answer: "Server PASTI tidak gangguan (bukan 'mungkin'!)" },
+              { soal: "Jika Yuni & Yani bertemu (P), mereka sarapan bersama (Q). Hari ini Yuni tidak bisa menemui Yani (~P). Kesimpulan?", steps: "Hati-hati! Premis 2 adalah ~P (menolak sebab)! Hukum logika: P➔Q dan ~P TIDAK DAPAT DITARIK KESIMPULAN (jangan menebak 'tidak sarapan bersama' atau 'Yani sehat')!", answer: "Tidak dapat ditarik kesimpulan!" }
             ];
             return pick(samples);
           }
@@ -662,6 +709,46 @@
               answer: fmtNum(res)
             };
           }
+        },
+        {
+          id: "nb-aljabar-bkn",
+          tag: "RUMUS 3 DETIK • CAT BKN ASLI!",
+          title: "Pemfaktoran Kelompok (a+b)(c+d), Selisih Kuadrat a²−b² & Cari Digit Hilang",
+          formula: "ac+ad+bc+bd = (a+b)(c+d)   |   a²−b² = (a+b)(a−b)   |   Cari digit 6M5 × k = N ➔ langsung N ÷ k!",
+          when: "Soal aljabar 4 suku, soal 'diketahui jumlah & selisih, ditanya selisih kuadrat', atau perkalian berhuruf tengah.",
+          simulate() {
+            const mode = pick(["grp", "sq", "dig"]);
+            if (mode === "grp") {
+              const cd = pick([12, 14, 15, 16, 18]);
+              const ab = pick([5, 6, 7, 8, 9]);
+              const prod = ab * cd;
+              return {
+                soal: `Jika c + d = ${cd} dan ac + ad + bc + bd = ${prod}, maka nilai dari a + b + c + d adalah ...`,
+                steps: `Faktorkan 3 detik: ac + ad + bc + bd = (a + b)(c + d) = ${prod}! Maka (a + b) = ${prod} ÷ ${cd} = ${ab}. Jadi a + b + c + d = ${ab} + ${cd} = ${ab + cd}! (Awas jangan berhenti di ${ab}!)`,
+                answer: `${ab + cd}`
+              };
+            } else if (mode === "sq") {
+              const diff = pick([4, 6, 8, 10]);
+              const sum = pick([24, 28, 32, 36, 40]);
+              return {
+                soal: `Selisih dua bilangan adalah ${diff}, sedangkan jumlah kedua bilangan itu adalah ${sum}. Berapa selisih kuadrat kedua bilangan tersebut?`,
+                steps: `JANGAN cari a dan b satu-satu! Pakai a² − b² = (a + b)(a − b) ➔ langsung KALIKAN: ${sum} × ${diff} = ${fmtNum(sum * diff)} dalam 2 detik!`,
+                answer: `${fmtNum(sum * diff)}`
+              };
+            } else {
+              const d1 = pick([4, 5, 6, 7]);
+              const m = rInt(2, 8);
+              const d3 = pick([3, 5, 7]);
+              const k = pick([6, 7, 8, 9]);
+              const n3 = d1 * 100 + m * 10 + d3;
+              const tot = n3 * k;
+              return {
+                soal: `Jika ${d1}M${d3} × ${k} = ${fmtNum(tot)}, maka nilai digit M adalah ...`,
+                steps: `Langsung BAGI BALIK! ${fmtNum(tot)} ÷ ${k} = ${n3}. Cocokkan dengan ${d1}M${d3} ➔ digit tengah M = ${m}!`,
+                answer: `M = ${m}`
+              };
+            }
+          }
         }
       ]
     },
@@ -703,6 +790,20 @@
               { soal: "Serial 4 langkah: Panah ↑(1 titik) ➔ →(2 titik) ➔ ↓(3 titik) ➔ ?.", steps: "Lacak 2 elemen: Panah putar 90° searah jarum jam (↑ ➔ → ➔ ↓ ➔ ←), titik +1 (1 ➔ 2 ➔ 3 ➔ 4)!", answer: "Panah ← dengan 4 titik!" }
             ];
             return pick(samples);
+          }
+        },
+        {
+          id: "fig-cermin-bkn",
+          tag: "TRIK 5 DETIK • CAT BKN ASLI!",
+          title: "Deteksi Rotasi 2D vs Pencerminan (Flip) dengan Trik 'Tangan Kiri-Kanan'",
+          formula: "Berdiri di Sudut/Pusat menghadap Elemen A ➔ Cek Elemen B ada di KIRI (CCW) atau KANAN (CW)!",
+          when: "Soal Figural Ketidaksamaan di mana semua gambar tampak identik namun diputar ke arah berbeda (4 rotasi murni + 1 hasil cermin!).",
+          simulate() {
+            return {
+              soal: "5 sudut lancip memiliki 1 garis Kotak Hitam (■) dan 1 garis Panah Lingkaran (◎→). Bagaimana cari 1 gambar yang BEDA dalam 5 detik?",
+              steps: "Berdiri di titik sudut menghadap ke garis Kotak (■)! Di 4 gambar (hasil rotasi biasa), garis Panah (◎→) selalu di sisi KIRI (CCW). Pada 1 gambar hasil CERMIN/FLIP, garis Panah pindah ke sisi KANAN (CW) — itulah jawabannya!",
+              answer: "Gambar hasil pencerminan (sisi Kiri↔Kanan terbalik)!"
+            };
           }
         }
       ]

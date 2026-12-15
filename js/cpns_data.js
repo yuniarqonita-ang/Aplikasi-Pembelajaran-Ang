@@ -1,10 +1,7 @@
 /* ===================================================================
-   CPNS_DATA.JS - Bank Soal & Pustaka Materi SKD CPNS 2026/2027
-   Sumber: 28_29_30 Arsip Latihan Soal CPNS 2026 (330 Soal) +
-           Sukses CPNS 2026/2027 JadiASN (25 Soal + Rangkuman & Carcep) +
-           Try Out SKD 39 Terurut 1-110 (110 Soal + Tabel & Figural) +
-           Try Out SKD 40 Lengkap 1-110 (110 Soal + Tabel, Figural & BerAKHLAK)
-   Total: 575 Soal HOTS Tervalidasi + 24 Modul Smart Notes Warna-Warni
+   CPNS_DATA.JS - Bank Soal & Pustaka Materi SKD CPNS 2026/2027 (v40.0)
+   Total: 14 Paket Tryout • 1425 Soal HOTS Tervalidasi • 53 Modul Smart Notes
+   Termasuk: KepmenPAN-RB 674/2026 + Simulasi CAT BKN Resmi (Paket 14, 110 Soal + Rumus Cepat)
    =================================================================== */
 
 window.CPNS_PACKAGES = [
@@ -232,6 +229,24 @@ window.CPNS_PACKAGES = [
     },
     "maxScore": 550,
     "pdfFile": "downloads/cpns/Tryout_13_Master_Sang_Tutor_Big_Bank_SKD_2026_110_Soal.pdf"
+  },
+  {
+    "id": "paket-cat-bkn-2026",
+    "title": "Paket Tryout 14 — Simulasi CAT BKN Resmi (110 Soal Asli + Rumus Cepat)",
+    "subtitle": "110 Soal Asli Web Simulasi CAT BKN (35 TWK • 30 TIU + 4 Figural SVG • 45 TKP) Lengkap Kunci 100% & Trik 5 Detik",
+    "badge": "CAT BKN ASLI 🏛️",
+    "icon": "🏛️",
+    "color": "linear-gradient(135deg, #4f46e5, #0891b2)",
+    "totalQuestions": 110,
+    "durationFull": 100,
+    "durationMini": 30,
+    "passingGrade": {
+      "TWK": 65,
+      "TIU": 80,
+      "TKP": 166
+    },
+    "maxScore": 550,
+    "pdfFile": "downloads/cpns/Tryout_14_Simulasi_CAT_BKN_Resmi_110_Soal_dan_Cara_Cepat.pdf"
   }
 ];
 
@@ -4087,6 +4102,234 @@ window.CPNS_STUDY_MATERIALS = {
     ],
     "carcep": "Soal Pekerja Campuran Pria & Wanita langsung selesai 15 detik: ubah jadi waktu masing-masing tim kecil (t_P dan t_W), lalu langsung 'Kali dibagi Tambah'!",
     "penting": "Pada perbandingan pecahan negatif seperti −1/462 vs −1/552, ingat garis bilangan: angka yang lebih dekat ke nol (−1/552) nilainya LEBIH BESAR!"
+  },
+  "Peta Cepat TWK CAT BKN: Dimensi Pancasila & Sejarah": {
+    "pageNum": 51,
+    "subtest": "TWK",
+    "title": "Peta Cepat TWK CAT BKN: Dimensi Pancasila, Kerajaan Singasari–Majapahit, Dwipantara & Sistem AS",
+    "ribbonTitle": "Peta TWK CAT BKN: Dimensi Pancasila, Sejarah & Sistem AS",
+    "sectionATitle": "A. 3 Dimensi Pancasila (Alfian) & Sifat Norma Dasar Wajib Hafal",
+    "sectionAIntro": "Soal simulasi CAT BKN paling sering menjebak peserta pada definisi 3 Dimensi Pancasila, makna Norma Dasar, serta sejarah Nusantara (Singasari–Majapahit, Kitab Sutasoma, Dwipantara, & Panitia 9)!",
+    "clipboards": [
+      {
+        "icon": "🌍",
+        "title": "Dimensi Realitas",
+        "text": "Nilai Pancasila mencerminkan kondisi objektif / kenyataan nyata yang hidup & berkembang di masyarakat (bukan khayalan). Kata kunci: OBJEKTIF & NYATA!"
+      },
+      {
+        "icon": "🌟",
+        "title": "Idealitas & Fleksibilitas",
+        "text": "IDEALITAS = cita-cita & harapan masa depan yang menggugah semangat. FLEKSIBILITAS (Pengembangan) = luwes/terbuka mengikuti perkembangan zaman!"
+      },
+      {
+        "icon": "⚖️",
+        "title": "Norma Dasar = Normatif",
+        "text": "Sebagai Norma Dasar (Staatsfundamentalnorm), nilai Pancasila bersifat NORMATIF (menjadi aturan/pedoman hukum tertinggi yang wajib ditaati, bukan sekadar angan-angan)!"
+      }
+    ],
+    "flowLabel": "3 Jebakan Sejarah Nusantara & Konstitusi Paling Sering Keluar di CAT BKN:",
+    "flowSteps": [
+      {
+        "icon": "👑",
+        "label": "1. Raja Singasari (K-A-T-R-K):",
+        "text": "Ken Arok ➔ Anusapati ➔ Tohjaya ➔ Ranggawuni ➔ Kertanegara. Raden Wijaya BUKAN Singasari (pendiri Majapahit)!"
+      },
+      {
+        "icon": "📜",
+        "label": "2. Kitab & Julukan Nusantara:",
+        "text": "TAN-SUTA = Mpu Tantular (Sutasoma: Bhinneka). PRA-NEGARA = Mpu Prapanca (Negarakertagama). Dwipantara = Pulau Seberang!"
+      },
+      {
+        "icon": "🏛️",
+        "label": "3. Piagam Jakarta & Sistem AS:",
+        "text": "Ketua Panitia 9 = Ir. Soekarno (Radjiman = Ketua BPUPKI). Sistem AS = Presidensial Federasi (Presiden BUKAN hanya simbol negara)!"
+      }
+    ],
+    "sectionBTitle": "B. Peta Anti-Tertukar Lambang Pancasila, Kerukunan & Negara Hukum",
+    "sectionBIntro": "Banyak peserta kehilangan 20–30 poin TWK hanya karena tertukar detail dasar seperti lambang sila ke-2, definisi toleransi beragama, dan batas kebebasan berpendapat!",
+    "sectionBSub": "Empat Kunci Cepat TWK CAT BKN",
+    "arrowPoints": [
+      {
+        "icon": "⛓️",
+        "label": "5 Lambang Sila",
+        "text": "Sila 1 Bintang (Ketuhanan) • Sila 2 RANTAI (Kemanusiaan, BUKAN persaudaraan!) • Sila 3 Beringin (Persatuan) • Sila 4 Banteng (Musyawarah) • Sila 5 Padi-Kapas (Keadilan Sosial)."
+      },
+      {
+        "icon": "🤝",
+        "label": "Tri Kerukunan",
+        "text": "Toleransi beragama di Indonesia = menghargai aktivitas INTERN umat beragama, ANTARumat beragama, dan umat beragama dengan PEMERINTAH (bukan bebas gonta-ganti agama tiap saat!)."
+      },
+      {
+        "icon": "🇺🇸",
+        "label": "Presidensial AS",
+        "text": "AS: Federasi + Presidensial + pemisahan kekuasaan tegas (Trias Politica) + Presiden = Kepala Negara SEKALIGUS Kepala Pemerintahan! Yang 'hanya simbol' itu sistem PARLEMENTER!"
+      },
+      {
+        "icon": "⚖️",
+        "label": "Rule of Law & HAM",
+        "text": "HAM di Indonesia TIDAK mutlak (dibatasi Pasal 28J UUD 1945: hormati hak orang lain & UU). Pemalsuan dokumen pejabat meruntuhkan kepastian hukum & public trust (KTUN tidak batal otomatis tanpa proses hukum)!"
+      }
+    ],
+    "wajibHafal": [
+      "Raja Singasari urut K-A-T-R-K: Ken Arok, Anusapati, Tohjaya, Ranggawuni (Wisnuwardhana), Kertanegara. Raden Wijaya = Raja ke-1 Majapahit!",
+      "Julukan India (Sanskerta) untuk Nusantara: Dwipantara = Pulau Seberang (Ramayana) • Jawadwipa = Pulau Padi/Jelai • Suwarnadwipa = Pulau Emas (Sumatra).",
+      "Panitia Sembilan (Piagam Jakarta 22 Juni 1945): Ketua Ir. Soekarno, Wakil Moh. Hatta + 7 anggota (Maramis, Abikoesno, Kahar Muzakir, Agus Salim, Achmad Soebardjo, Wachid Hasyim, Moh. Yamin). Dr. Radjiman = Ketua BPUPKI!",
+      "Pengamalan Sila ke-2 di kepemimpinan: memberikan pekerjaan kepada bawahan SESUAI KODRAT KEMANUSIAANNYA (adil, manusiawi, sesuai kapasitas). Konsepsi Pancasila: meletakkan KEPENTINGAN UMUM di atas kepentingan pribadi & golongan!"
+    ],
+    "carcep": "Trik 5 Detik TWK CAT BKN: (1) Hafalkan singkatan K-A-T-R-K (Singasari), TAN-SUTA vs PRA-NEGARA, dan Dwipa-Antara = Pulau Seberang; (2) Pada soal paragraf Bahasa Indonesia, jika kalimat terakhir diawali 'Oleh karena itu / Jadi / Dengan demikian', maka paragraf INDUKTIF ➔ Ide Pokok ada di KALIMAT TERAKHIR!",
+    "penting": "Jangan remehkan soal TWK hafalan klasik di simulasi CAT BKN! 6 soal hafalan (Dimensi Realitas, Normatif, Raja Singasari, Rantai=Kemanusiaan, Mpu Tantular, Dwipantara) bernilai 30 POIN UTUH — cukup menentukan lolos tidaknya Passing Grade TWK (65)!"
+  },
+  "Rumus Kilat 5 Detik TIU CAT BKN: Aljabar, Waktu & Logika": {
+    "pageNum": 52,
+    "subtest": "TIU",
+    "title": "Rumus Kilat 5 Detik TIU CAT BKN: Pemfaktoran, Selisih Kuadrat, Zona Waktu, Susul & Modus Logika",
+    "ribbonTitle": "Rumus 5 Detik TIU BKN: Aljabar, Zona Waktu & Logika!",
+    "sectionATitle": "A. 3 Rumus Aljabar & Aritmetika Kilat Langganan CAT BKN",
+    "sectionAIntro": "Semua soal hitung di simulasi CAT BKN punya jalan pintas 3–5 detik yang berlaku untuk ANGKA BERAPA PUN! Berhenti menghitung manual panjang agar waktu 100 menit tetap longgar!",
+    "clipboards": [
+      {
+        "icon": "🧩",
+        "title": "Faktor Kelompok",
+        "text": "ac + ad + bc + bd = (a+b)(c+d)! Jika c+d = K dan hasilnya M ➔ langsung (a+b) = M/K, lalu a+b+c+d = (M/K) + K! Contoh: 96/16 + 16 = 6 + 16 = 22!"
+      },
+      {
+        "icon": "⚡",
+        "title": "Selisih Kuadrat",
+        "text": "a² − b² = (a + b)(a − b)! Diketahui jumlah = J dan selisih = S ➔ JANGAN cari a dan b! Langsung KALIKAN: J × S! Contoh: 32 × 6 = 192 (2 detik)!"
+      },
+      {
+        "icon": "📊",
+        "title": "Rata-Rata Tambah 1",
+        "text": "Data ke-(n+1) = x̄_baru + n_awal × (x̄_baru − x̄_lama)! Contoh: 5 siswa rata 75, masuk ke-6 jadi 76 ➔ 76 + 5×(1) = 81 tanpa mengalikan 456 − 375!"
+      }
+    ],
+    "flowLabel": "3 Rumus Soal Cerita Kecepatan, Zona Waktu & Pecahan Cepat:",
+    "flowSteps": [
+      {
+        "icon": "✈️",
+        "label": "1. Beda Zona Waktu:",
+        "text": "WIB (+0) < WITA (+1) < WIT (+2)! Selalu samakan ke 1 zona dulu! 06.00 WITA = 05.00 WIB ➔ tiba 09.00 WIB ➔ lama t = 4 jam (BUKAN 3 jam)!"
+      },
+      {
+        "icon": "🏍️",
+        "label": "2. Susul-Menyusul:",
+        "text": "t_susul = Δs / (v_cepat − v_lambat)! Jika selisih jarak 30 km, v=100 & 50 ➔ t = 30/50 jam = 3/5 × 60 = 36 menit! Kerja bareng unit/menit = (v₁+v₂) × t!"
+      },
+      {
+        "icon": "🔢",
+        "label": "3. Digit & Pecahan:",
+        "text": "Cari digit tengah 6M5 × 7 = 4445 ➔ bagi balik 4445 ÷ 7 = 635 (M=3)! Pecahan 70/240 + 50/360 + 2,1/7,2 ➔ jadikan per-72 dulu (21+10+21)/72 = 13/18!"
+      }
+    ],
+    "sectionBTitle": "B. Hukum Wajib Silogisme (Anti Jebakan Kata 'Mungkin') & Figural 5 Detik",
+    "sectionBIntro": "Jebakan terbesar TIU di CAT BKN adalah memilih kata 'mungkin' saat kesimpulan sebenarnya PASTI (Modus Ponens & Tollens), atau memaksakan kesimpulan saat premis berupa ~P!",
+    "sectionBSub": "Empat Hukum Emas Logika & Figural",
+    "arrowPoints": [
+      {
+        "icon": "✅",
+        "label": "Modus Ponens (PASTI)",
+        "text": "P ➔ Q dan fakta P ➔ Kesimpulan PASTI Q! Contoh: 'Jika pulang ➔ kakak cuci baju' + 'Aku pulang' ➔ Kakak PASTI mencuci baju (JANGAN pilih 'mungkin'!)."
+      },
+      {
+        "icon": "🛡️",
+        "label": "Modus Tollens (PASTI)",
+        "text": "P ➔ Q dan fakta ~Q ➔ Kesimpulan PASTI ~P! Contoh: 'Jika server gangguan ➔ telat' + 'Tepat waktu (~Q)' ➔ Server PASTI tidak gangguan (JANGAN pilih 'mungkin'!)."
+      },
+      {
+        "icon": "🚫",
+        "label": "Jebakan ~P (TIDAK SAH)",
+        "text": "P ➔ Q dan fakta ~P (menolak sebab!) ➔ TIDAK DAPAT DITARIK KESIMPULAN! Jangan mengarang akibat lain di luar premis (hukum Denying the Antecedent)!"
+      },
+      {
+        "icon": "🔄",
+        "label": "Trik Figural Cermin",
+        "text": "Pada Figural Ketidaksamaan, cek ROTASI 2D vs CERMIN (Flip)! Berdiri di sudut menghadap garis Kotak: jika 4 gambar menempatkan Panah di KIRI & 1 gambar di KANAN ➔ yang di KANAN PASTI BEDA!"
+      }
+    ],
+    "wajibHafal": [
+      "Hafalkan 4 Rumus 3 Detik: (1) ac+ad+bc+bd = (a+b)(c+d); (2) a²−b² = (a+b)(a−b); (3) x_baru = x̄₂ + n₁(x̄₂−x̄₁); (4) t_susul = Δs / (v₂ − v₁).",
+      "Konversi Zona Waktu Indonesia WAJIB: WITA = WIB + 1 jam (Bali/Kalimantan Timur/Sulawesi); WIT = WIB + 2 jam (Maluku/Papua). Dari timur ke barat jam MUNDUR!",
+      "Trik Figural Serial Multi-Elemen (Soal 50 BKN): Pisahkan elemennya! Lacak elemen TENGAH dulu (siku L putar +90° CW: ┌ ➔ ┐ ➔ ┘ ➔ └ ➔ ┌ ➔ ┐) untuk langsung mencoret 2–3 opsi salah dalam 3 detik!",
+      "Sinonim klasik KBBI yang sering muncul: Redum = Temaram (redup/suram); Bijak = Bijaksana/Arif; Antonim Kaku = Fleksibel; Optimis × Pesimis."
+    ],
+    "carcep": "Checklist 10 Detik Anti-Jebakan TIU: (1) Ketemu P➔Q + P atau P➔Q + ~Q ➔ cari jawaban PASTI (coret 'mungkin'); (2) Ketemu P➔Q + ~P ➔ pilih 'Tidak dapat ditarik kesimpulan'; (3) Ketemu jumlah & selisih minta selisih kuadrat ➔ LANGSUNG KALI (J × S)!",
+    "penting": "PERHATIAN BESAR! Di Simulasi CAT BKN, peserta sering kehilangan 15 poin TIU hanya dari 3 soal logika (Q47, Q58, Q64) karena tertukar kapan harus menjawab PASTI vs TIDAK DAPAT DITARIK KESIMPULAN. Hafalkan tabel Ponens–Tollens–~P di atas agar 100% sapu bersih!"
+  },
+  "Kode Skor 5 TKP CAT BKN: Anti-Gratifikasi & Profesionalisme": {
+    "pageNum": 53,
+    "subtest": "TKP",
+    "title": "Kode Skor 5 TKP CAT BKN: Anti-Gratifikasi, Kepemimpinan Teladan, Proaktif & Profesionalisme",
+    "ribbonTitle": "Kode Skor 5 TKP BKN: Integritas, Proaktif & Profesional!",
+    "sectionATitle": "A. 3 Pola Paling Sering Turun dari Skor 5 ke Skor 4 di TKP CAT BKN",
+    "sectionAIntro": "Banyak peserta merasa jawaban TKP-nya sudah baik, padahal baru dapat Skor 3 atau 4! Kenali 3 jebakan halus yang paling sering membedakan Skor 5 vs Skor 4 di soal asli CAT BKN!",
+    "clipboards": [
+      {
+        "icon": "🚀",
+        "title": "Proaktif vs Pasif",
+        "text": "Ditunjuk atasan melakukan hal baru (menulis ulasan/lomba pegawai): Skor 5 = AMBIL PELUANG untuk menggali potensi & mempersiapkan diri (bukan lempar ke teman atau sekadar mengajak orang lain)!"
+      },
+      {
+        "icon": "🛡️",
+        "title": "Anti-Gratifikasi Elegan",
+        "text": "Teman kerja beri uang balas jasa: Skor 5 = TOLAK & BERI PENGERTIAN (proporsional). Tim audit ditawari suap: sebagai anggota tim, Skor 5 = BERI MASUKAN KE KETUA TIM untuk menolak (patuh hierarki)!"
+      },
+      {
+        "icon": "🎯",
+        "title": "Akar Masalah + Tuntas",
+        "text": "Dinding kantor bocor ➔ Skor 5: Pindah ruang kerja agar tukang bekerja MAKSIMAL (bukan cuma geser barang). Lantai licin hujan ➔ Skor 5: Jaga kebersihan lantai agar TETAP KERING (selesaikan akar masalah)!"
+      }
+    ],
+    "flowLabel": "3 Prinsip Penentu Skor 5 pada Kasus Keluarga, Penempatan & Keuangan:",
+    "flowSteps": [
+      {
+        "icon": "✈️",
+        "label": "1. Penempatan Luar Pulau:",
+        "text": "Sumpah ASN = siap ditempatkan di seluruh NKRI! Skor 5: TERIMA tugas dengan konsekuensi keluarga ditinggal sementara (tanpa menuntut syarat berat)!"
+      },
+      {
+        "icon": "💰",
+        "label": "2. Skala Prioritas Dana:",
+        "text": "Banyak pengeluaran saat anak minta pesta ultah ➔ Skor 5: Ucapan & kado saja (tetap sayang, tanpa memaksakan/utang). Dapat bonus ➔ Belanjakan seperlunya lalu ditabung!"
+      },
+      {
+        "icon": "💬",
+        "label": "3. Empati Sebelum Tegas:",
+        "text": "Anak malas sekolah / suka berkelahi ➔ Skor 5: PAHAMI PERMASALAHANNYA dulu & bantu selesaikan (bukan langsung keras/tegas tanpa tahu sebab)!"
+      }
+    ],
+    "sectionBTitle": "B. 4 Kode Emas TKP CAT BKN (Wajib Hafal Menjelang Ujian)",
+    "sectionBIntro": "Dengan menguasai 4 kode di bawah ini, kamu bisa tembus skor TKP 195–210+ (jauh di atas Passing Grade 166) hanya dengan memindai kata kunci opsi dalam 25 detik per soal!",
+    "sectionBSub": "Empat Kode Emas Skor 5 TKP",
+    "arrowPoints": [
+      {
+        "icon": "👑",
+        "label": "Keteladanan (Role Model)",
+        "text": "Senior sering telat (sebagai junior) ➔ Skor 5: Beri contoh datang lebih awal. Staf sering telat (sebagai pimpinan) ➔ Skor 5: Datang lebih awal sembari mengajak staf turut serta!"
+      },
+      {
+        "icon": "⚖️",
+        "label": "Inovasi Taat Aturan",
+        "text": "Bisa kerja lebih cepat tapi menerobos aturan ➔ Skor 5: Gunakan cara baru DENGAN SYARAT TIDAK MELANGGAR peraturan perundangan! Efisien = YA, tabrak hukum = HARAM!"
+      },
+      {
+        "icon": "🧠",
+        "label": "Berpikir Kritis & Reflektif",
+        "text": "Perintah orang tua ➔ Menimbang terlebih dahulu (kritis & bijak). Ide ditolak/kalah lomba/kinerja rendah ➔ Introspeksi/evaluasi diri + siapkan ide lebih baik!"
+      },
+      {
+        "icon": "🤝",
+        "label": "Solusi Konkret & Sehat",
+        "text": "Sahabat pakai narkoba ➔ Skor 5: Ajak REHABILITASI (solusi medis & hukum paling tepat). Konflik rekan ➔ Cari solusi bersama lewat komunikasi baik. Pelanggan protes ➔ Evaluasi & perpendek prosedur tanpa turunkan mutu!"
+      }
+    ],
+    "wajibHafal": [
+      "TKP Aspek Pengembangan Diri: Jangan menolak tantangan baru dari atasan hanya karena merasa 'belum ahli' — opsi 'menggali potensi diri' & 'mempersiapkan diri' SELALU Skor 5!",
+      "TKP Aspek Profesionalisme Batas Tugas: Jika pasangan punya masalah yang mengganggu kerjanya ➔ Skor 5: Menyemangati agar melewati masa sulitnya (dukungan moral tanpa mengambil alih pekerjaan profesional kantor pasangan!).",
+      "TKP Aspek Pelaporan/Hierarki: Sebagai anggota tim audit yang ditawari suap ➔ beri masukan kepada ketua tim agar menolak (jangan melangkahi jalur komando tim, jangan pula menunggu pasif!).",
+      "TKP Aspek Inisiatif Komunikasi: Ingin ikut ekskul bela diri ➔ Skor 5: Segera melobi orang tua agar diizinkan (proaktif berkomunikasi), bukan menunggu pasif."
+    ],
+    "carcep": "Rumus 3 Detik Saring Opsi TKP: (1) Coret opsi Emosi/Baper/Bohong/Pasif/Melanggar Hukum (Skor 1–2); (2) Antara 2 opsi positif tersisa, pilih yang PALING PROAKTIF, MENYELESAIKAN AKAR MASALAH, SESUAI HIERARKI/ATURAN, & MENGEMBANGKAN DIRI!",
+    "penting": "Selisih 1 poin saja di 20 soal TKP (Skor 4 vs Skor 5) bernilai 20 POIN TOTAL! Perhatikan jebakan halus antara 'baik tapi pasif/bersyarat' (Skor 4) versus 'proaktif, tuntas & tanpa syarat' (Skor 5)!"
   }
 };
 
@@ -34662,5 +34905,2325 @@ window.CPNS_QUESTION_BANK = [
       "E": 1
     },
     "explanation": "🎯 Aspek TKP (Anti Radikalisme) — Kisi-Kisi KepmenPAN-RB 674/2026.\n⚡ Rumus Cepat Skor 5: Utamakan sikap proaktif, solutif, berintegritas, inklusif, & sesuai regulasi/SOP.\n✅ Urutan Bobot [B(5) > A(4) > C(3) > D(2) > E(1)]: Opsi B bijak bermedia, mencegah polarisasi SARA, dan mendukung penyelesaian berbasis hukum."
+  },
+  {
+    "id": "cpns-bkn2026-q001",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 1,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Nilai-nilai yang terkandung di dalam Pancasila harus mampu mencerminkan kondisi objektif yang sedang berkembang di masyarakat. Pernyataan tersebut merupakan wujud nilai Pancasila dari dimensi ....",
+    "options": [
+      "Integritas",
+      "Kualitas",
+      "Idealitas",
+      "Fleksibilitas",
+      "Realitas"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: 3 Dimensi Ideologi Terbuka Pancasila menurut Dr. Alfian (Realitas, Idealitas, Fleksibilitas).\n⚡ Cara Cepat 3 Detik: Ketemu kata kunci 'KONDISI OBJEKTIF / KENYATAAN yang hidup di masyarakat' ➔ PASTI Dimensi REALITAS (Real = Nyata)!\n✅ Pembahasan: Dimensi Realitas berarti nilai dasar Pancasila bersumber dari realitas budaya dan kehidupan nyata bangsa Indonesia. Idealitas = cita-cita/harapan masa depan; Fleksibilitas = keluwesan mengikuti perkembangan zaman; Integritas & Kualitas bukan nama dimensi Pancasila. Kunci: E."
+  },
+  {
+    "id": "cpns-bkn2026-q002",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 2,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Siapa tokoh perumus Piagam Jakarta?",
+    "options": [
+      "Soekarno",
+      "Moh. Hatta",
+      "Radjiman",
+      "Ahmad Subardjo",
+      "Sayuti Melik"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Sejarah Perumusan Dasar Negara — Panitia Sembilan (Piagam Jakarta, 22 Juni 1945).\n⚡ Cara Cepat 3 Detik: Piagam Jakarta dirumuskan oleh Panitia Sembilan yang DIKETUAI oleh Ir. Soekarno! Jangan tertukar: Dr. Radjiman Wedyodiningrat adalah Ketua BPUPKI (BUKAN anggota Panitia Sembilan)!\n✅ Pembahasan: Kunci bank soal CAT BKN adalah A (Soekarno) sebagai Ketua sekaligus tokoh utama perumus Piagam Jakarta. Catatan penting: Moh. Hatta (Wakil Ketua) dan Ahmad Subardjo (Anggota) juga bagian dari Panitia Sembilan, sedangkan Radjiman = Ketua BPUPKI dan Sayuti Melik = pengetik naskah Proklamasi. Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q003",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 3,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Demokrasi",
+    "difficulty": "CAT-BKN",
+    "question": "Dalam pelaksanaan demokrasi, masyarakat memiliki tanggung jawab untuk memilih pemimpin berdasarkan integritas, kemampuan, dan rekam jejak. Apabila masyarakat memilih pemimpin secara asal-asalan atau tergiur oleh politik uang, maka dampak yang paling berbahaya bagi bangsa dan negara adalah ....",
+    "options": [
+      "Meningkatnya partisipasi masyarakat dalam pemilu",
+      "Terpilihnya pemimpin yang berpotensi tidak kompeten dan mengabaikan kepentingan rakyat",
+      "Berkurangnya biaya kampanye politik",
+      "Mempercepat proses pergantian kepemimpinan nasional",
+      "Menguatnya hubungan antara masyarakat dan elite politik"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Demokrasi Berkualitas, Integritas Pemilu & Bahaya Politik Uang (Money Politics).\n⚡ Cara Cepat 3 Detik: Cari dampak NEGATIF paling substansial terhadap kualitas pemerintahan & rakyat ➔ pemimpin tidak kompeten + abaikan rakyat (B)!\n✅ Pembahasan: Politik uang menciptakan transaksi kekuasaan sehingga pemimpin terpilih cenderung mengejar balik modal/korupsi dan abai pada aspirasi rakyat. Opsi A, C, D, E justru tidak sesuai fakta bahaya politik uang. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q004",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 4,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Sebagai norma dasar, Pancasila mengandung makna bahwa nilainya bersifat ...",
+    "options": [
+      "Fleksibel",
+      "Normatif",
+      "Rigid",
+      "Imperatif",
+      "Semantik"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Kedudukan Pancasila sebagai Norma Dasar (Staatsfundamentalnorm / Grundnorm).\n⚡ Cara Cepat 3 Detik: Kata kunci soal 'Sebagai NORMA dasar' ➔ jawaban utamanya 'NORMATIF' (menjadi pedoman/kaidah hukum tertinggi yang wajib ditaati)!\n✅ Pembahasan: Bersifat Normatif artinya nilai Pancasila bukan sekadar slogan/angan-angan, melainkan menjadi dasar kaidah hukum dan tolok ukur bagi seluruh peraturan di bawahnya (UUD 1945 s.d. Perda). Catatan: Imperatif menekankan daya paksa hukum, sedangkan Fleksibel merujuk pada sifat ideologi terbuka terhadap perkembangan zaman, bukan definisi langsung 'norma dasar'. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q005",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 5,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Sejarah",
+    "difficulty": "CAT-BKN",
+    "question": "Berikut yang bukan merupakan raja dari kerajaan Singasari adalah ...",
+    "options": [
+      "Tohjaya",
+      "Ken Arok",
+      "Raden Wijaya",
+      "Ranggawuni",
+      "Anusapati"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Sejarah Kerajaan Nusantara — Silsilah Raja Singasari vs Majapahit.\n⚡ Rumus Hafalan 3 Detik (K-A-T-R-K): Urutan 5 Raja Singasari = Ken Arok ➔ Anusapati ➔ Tohjaya ➔ Ranggawuni (Wisnuwardhana) ➔ Kertanegara! Selain 5 itu BUKAN Singasari!\n✅ Pembahasan: Ken Arok justru PENDIRI & raja pertama Kerajaan Singasari (1222 M). Yang BUKAN raja Singasari adalah Raden Wijaya (C), karena Raden Wijaya adalah pendiri dan raja pertama Kerajaan Majapahit (1293 M, menantu Kertanegara). Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q006",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 6,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Seorang pemimpin seharusnya memberikan pekerjaan kepada bawahannya dengan bijaksana yaitu?",
+    "options": [
+      "Selalu memberikan contoh pada setiap pekerjaan",
+      "Memberikan pekerjaan sesuai dengan kodrat kemanusiaannya",
+      "Memilih dengan teliti pekerjaan yang pantas akan diberikan",
+      "Melakukan pengecekan langsung terhadap semua hasil bawahan",
+      "Menasehati setiap agar melakukan pekerjaan dengan baik"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pengamalan Pancasila Sila ke-2 (Kemanusiaan yang Adil dan Beradab) dalam Kepemimpinan.\n⚡ Cara Cepat 3 Detik: Soal klasik BKN 'memberikan pekerjaan dengan bijaksana' menguji Sila ke-2 ➔ kata kunci: 'KODRAT KEMANUSIAANNYA' (adil, manusiawi, sesuai batas kemampuan)!\n✅ Pembahasan: Memberikan pekerjaan sesuai kodrat kemanusiaannya berarti pemimpin memperlakukan bawahan secara bermartabat, tidak eksploitatif, dan sesuai kapasitas fisiknya/kompetensinya. Opsi D (pengecekan langsung semua hasil) bukan cara 'memberikan pekerjaan', melainkan pengawasan mikro. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q007",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 7,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Putusan yang diambil dalam musyawarah mufakat serta diliputi dengan semangat kekeluargaan adalah dengan?",
+    "options": [
+      "Mengutamakan putusan golongan yang berkuasa",
+      "Melaksanakan hasil putusan bersama",
+      "Mempertahankan pendapat golongan yang sefaham",
+      "Meninggalkan ruang rapat karena berbeda pendapat",
+      "Menghormati pendapat yang disampaikan"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pengamalan Pancasila Sila ke-4 (Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan).\n⚡ Cara Cepat 3 Detik: Fokus kata kunci soal adalah 'PUTUSAN yang diambil' (tahap SETELAH musyawarah diputuskan) ➔ maka wujudnya adalah MELAKSANAKAN hasil putusan bersama (B)!\n✅ Pembahasan: Sesuai butir Sila ke-4 TAP MPR No. I/MPR/2003, setiap peserta musyawarah wajib menerima dan melaksanakan hasil keputusan bersama dengan iktikad baik dan rasa tanggung jawab. Opsi E terjadi saat proses diskusi, bukan tindak lanjut atas putusan. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q008",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 8,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD 1945)",
+    "difficulty": "CAT-BKN",
+    "question": "Di era digital, tidak jarang suatu kasus hukum baru mendapatkan perhatian serius dan penanganan yang cepat setelah menjadi viral di media sosial. Fenomena tersebut dapat menimbulkan persepsi tertentu di masyarakat. Berdasarkan prinsip negara hukum, kondisi yang paling perlu menjadi perhatian adalah ....",
+    "options": [
+      "Masyarakat menjadi lebih aktif menggunakan media sosial untuk mencari hiburan",
+      "Penegakan hukum berpotensi dianggap tidak konsisten apabila respons lebih dipengaruhi tekanan opini publik daripada prinsip keadilan dan prosedur hukum",
+      "Seluruh kasus hukum harus diselesaikan melalui media sosial sebelum diproses oleh aparat",
+      "Viralitas suatu kasus merupakan syarat utama agar seseorang memperoleh keadilan",
+      "Media sosial dapat menggantikan fungsi lembaga penegak hukum"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Prinsip Negara Hukum (Pasal 1 Ayat (3) UUD 1945) — Equality Before the Law & Kepastian Hukum.\n⚡ Cara Cepat 3 Detik: Negara hukum wajib bekerja berdasarkan PROSEDUR HUKUM & KEADILAN, bukan 'no viral no justice' (tekanan opini publik) ➔ langsung kunci B!\n✅ Pembahasan: Jika aparat baru bergerak cepat saat kasus viral, kepercayaan publik terhadap konsistensi dan objektivitas penegakan hukum akan runtuh. Opsi C, D, E bertentangan dengan prinsip rule of law; A tidak relevan. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q009",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 9,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD 1945)",
+    "difficulty": "CAT-BKN",
+    "question": "Pemerintah menetapkan kebijakan pembangunan infrastruktur di berbagai daerah untuk meningkatkan konektivitas dan pertumbuhan ekonomi. Dalam pelaksanaannya, mahasiswa dan masyarakat secara aktif melakukan pengawasan melalui diskusi publik, penyampaian aspirasi, serta pelaporan apabila ditemukan dugaan penyimpangan. Pengawasan tersebut dilakukan secara objektif dan sesuai ketentuan hukum yang berlaku. Berdasarkan ilustrasi tersebut, peran mahasiswa dan masyarakat dalam mengawal kebijakan pemerintah penting karena ...",
+    "options": [
+      "Menunjukkan bahwa seluruh kebijakan pemerintah harus mendapatkan persetujuan masyarakat sebelum dilaksanakan.",
+      "Menjamin bahwa pelaksanaan kebijakan berjalan transparan, akuntabel, serta sesuai dengan kepentingan umum dan prinsip demokrasi.",
+      "Membuktikan bahwa pemerintah tidak mampu menjalankan kebijakan tanpa campur tangan masyarakat dan kaum terpelajar.",
+      "Memberikan kewenangan kepada masyarakat untuk membatalkan kebijakan pemerintah yang dianggap tidak sesuai.",
+      "Menggantikan fungsi lembaga negara yang memiliki tugas pengawasan terhadap jalannya pemerintahan."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Partisipasi Publik & Good Governance (Transparansi dan Akuntabilitas) dalam Demokrasi.\n⚡ Cara Cepat 3 Detik: Coret opsi ekstrem ('harus persetujuan semua', 'membatalkan sepihak', 'menggantikan lembaga negara') ➔ pilih yang konstitusional & proporsional: transparan + akuntabel (B)!\n✅ Pembahasan: Kontrol sosial masyarakat melengkapi pengawasan formal agar kebijakan tepat sasaran, transparan, dan akuntabel sesuai semangat demokrasi tanpa mengambil alih kewenangan konstitusional lembaga negara. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q010",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 10,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "difficulty": "CAT-BKN",
+    "question": "Ketimpangan kualitas pendidikan antara desa dan kota yang berlangsung dalam jangka panjang berpotensi menimbulkan berbagai dampak terhadap kehidupan berbangsa dan bernegara. Dampak yang paling berbahaya bagi persatuan nasional adalah ....",
+    "options": [
+      "Timbulnya rasa kecemburuan karena ketertinggalan infrastruktur antarwilayah",
+      "Berkurangnya kebutuhan tenaga pendidik di kota besar dan meningkatnya kebutuhan tenaga pendidik di pedesaan.",
+      "Menurunnya angka pembangunan gedung infrastruktur pemerintah daerah.",
+      "Berkurangnya jumlah peserta didik di pedesaan",
+      "Meningkatnya kesenjangan kualitas sumber daya manusia yang dapat memicu ketidakadilan sosial antarwilayah."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Keadilan Sosial (Sila ke-5) & Ketahanan Persatuan Nasional (NKRI).\n⚡ Cara Cepat 3 Detik: Hubungkan 2 kata kunci soal: 'KUALITAS PENDIDIKAN' (outputnya = SDM!) + 'PERSATUAN NASIONAL' (ancamannya = ketidakadilan sosial antarwilayah!) ➔ E!\n✅ Pembahasan: Ketimpangan pendidikan jangka panjang menciptakan jurang kualitas SDM antara desa dan kota, yang memicu ketimpangan ekonomi serta rasa ketidakadilan sosial antarwilayah—ancaman nyata bagi integrasi nasional. Opsi B hanya efek teknis distribusi guru dan tidak langsung mengancam persatuan nasional; A hanya menyoroti infrastruktur fisik, bukan kualitas SDM pendidikan. Kunci: E."
+  },
+  {
+    "id": "cpns-bkn2026-q011",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 11,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Apa nama sidang yang menghasilkan dasar negara?",
+    "options": [
+      "BPUPKI",
+      "PPKI",
+      "KNIP",
+      "MPRS",
+      "PPSS"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Sejarah Lahirnya Pancasila — Sidang I BPUPKI vs Sidang I PPKI.\n⚡ Cara Cepat 3 Detik: Merumuskan/menghasilkan rancangan dasar negara = BPUPKI (Sidang I, 29 Mei–1 Juni 1945)! Mengesahkan secara konstitusional = PPKI (18 Agustus 1945)!\n✅ Pembahasan: BPUPKI (Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia) dalam sidang pertamanya khusus membahas dan menghasilkan perumusan dasar negara Indonesia merdeka (Pancasila). Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q012",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 12,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Apa arti lambang rantai pada Pancasila?",
+    "options": [
+      "Keadilan sosial",
+      "Persatuan",
+      "Kemanusiaan",
+      "Persaudaraan",
+      "Kedamaian"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Makna 5 Lambang Perisai Garuda Pancasila.\n⚡ Rumus Hafalan 3 Detik: 1 Bintang (Ketuhanan) • 2 RANTAI (KEMANUSIAAN yang Adil & Beradab) • 3 Beringin (Persatuan) • 4 Banteng (Kerakyatan) • 5 Padi-Kapas (Keadilan Sosial)!\n✅ Pembahasan: Rantai emas bermata persegi (laki-laki) dan bulat (perempuan) saling menyambung melambangkan Sila ke-2, yaitu KEMANUSIAAN yang adil dan beradab (C) — hubungan antarmanusia yang saling membantu tanpa membeda-bedakan. Jangan terkecoh memilih 'Persaudaraan' (D)! Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q013",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 13,
+    "subtest": "TWK",
+    "topic": "Integritas",
+    "difficulty": "CAT-BKN",
+    "question": "Penggunaan dokumen negara palsu seperti ijazah, paspor, atau sertifikat tanah diatur ketat dalam hukum pidana (Pasal 263/264 KUHP). Dilihat dari prinsip negara hukum (rule of law) sesuai Pasal 1 Ayat (3) UUD 1945, dampak mendasar pemalsuan dokumen negara oleh pejabat publik terhadap legitimasi tata kelola pemerintahan adalah ....",
+    "options": [
+      "Mendorong munculnya regulasi baru yang membatasi hak pendidikan warga negara",
+      "Menurunkan daya saing ekonomi nasional di tingkat internasional",
+      "Mencederai kepastian hukum dan meruntuhkan kepercayaan publik (public trust) terhadap keabsahan produk hukum negara",
+      "Mengakibatkan pembatalan seluruh keputusan tata usaha negara yang dibuat oleh pejabat tersebut secara otomatis tanpa proses peradilan",
+      "Menyebabkan hilangnya status kewarganegaraan pelaku secara permanen"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Negara Hukum (Pasal 1 Ayat (3) UUD 1945), Integritas Pejabat & Asas Hukum Administrasi.\n⚡ Cara Cepat 3 Detik: Di Hukum Administrasi Negara berlaku asas 'praesumptio iustae causa' (KTUN TIDAK batal otomatis tanpa putusan pengadilan/pejabat berwenang ➔ coret D!). Fokus soal: dampak pada LEGITIMASI tata kelola ➔ kepastian hukum & public trust (C)!\n✅ Pembahasan: Jika pejabat publik sendiri memalsukan dokumen negara, masyarakat kehilangan kepercayaan (public trust) terhadap keabsahan dokumen dan kepastian hukum negara. Opsi D keliru secara hukum administrasi; E tidak berdasar (pidana pemalsuan tidak menghilangkan kewarganegaraan). Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q014",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 14,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD 1945)",
+    "difficulty": "CAT-BKN",
+    "question": "Dalam negara demokrasi, setiap warga negara memiliki hak untuk menyampaikan pendapat dan melakukan pengawasan sosial sesuai ketentuan hukum. Apabila terjadi intimidasi atau teror terhadap aktivis yang menyampaikan kritik secara damai, maka dampak yang paling berbahaya bagi kehidupan berbangsa dan bernegara adalah ....",
+    "options": [
+      "Meningkatnya kehati-hatian masyarakat dalam menyampaikan aspirasi",
+      "Berkurangnya perbedaan pendapat di ruang publik",
+      "Menurunnya kebebasan berpendapat serta melemahnya kontrol masyarakat terhadap jalannya pemerintahan",
+      "Menguatnya stabilitas politik melalui pembatasan kritik",
+      "Memperlambat proses pengambilan kebijakan pemerintah"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Kebebasan Berpendapat (Pasal 28E Ayat (3) UUD 1945) & Kontrol Sosial Demokrasi.\n⚡ Cara Cepat 3 Detik: Intimidasi kritik damai menimbulkan efek gentar (chilling effect) ➔ kebebasan berpendapat jatuh & kontrol publik ke pemerintah melemah (C)!\n✅ Pembahasan: Tanpa kritik damai yang aman, pemerintahan kehilangan mekanisme checks and balances dari warga sehingga rawan penyalahgunaan kekuasaan. Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q015",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 15,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "CAT-BKN",
+    "question": "Bela negara tidak selalu berarti mengangkat senjata. Di masa kini, ancaman yang paling nyata seringkali muncul dalam bentuk serangan siber dan penyebaran berita bohong (hoax) yang dapat memecah belah persatuan. Peran paling konkret seorang warga negara sebagai bentuk bela negara dalam situasi ini adalah ...",
+    "options": [
+      "Melaporkan setiap akun sosial media yang bertentangan dengan pandangan politik kita",
+      "Melakukan cross-check setiap berita yang muncul di sosial media kemudian menyaring setiap informasi yang didapat",
+      "Bersikap acuh dan tidak peduli terhadap apapun berita yang tersebar di sosial media",
+      "Menyerang balik setiap akun sosial media yang menyebarkan berita bohong",
+      "Berhenti mengikuti akun-akun buzzer politik"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Bela Negara Non-Fisik (UU No. 3/2002 & UU No. 23/2019) — Literasi Digital Anti-Hoaks.\n⚡ Cara Cepat 3 Detik: Rumus Bela Negara di era digital = 'Saring Sebelum Sharing' (verifikasi/cross-check fakta) ➔ B!\n✅ Pembahasan: Memverifikasi (cross-check) dan menyaring berita sebelum dibagikan adalah tindakan bela negara paling konkret dan positif untuk memutus rantai hoaks pemecah belah bangsa. Opsi A subjektif/intoleran, C pasif, D main hakim sendiri. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q016",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 16,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Dalam pembangunan fasilitas publik, pemerintah membuka ruang konsultasi dan menerima masukan dari masyarakat. Berbagai kelompok masyarakat memberikan kritik dan saran secara santun berdasarkan data yang valid. Nilai kebangsaan yang paling tercermin dari kondisi tersebut adalah ...",
+    "options": [
+      "Dominasi kelompok masyarakat terhadap pemerintah.",
+      "Penghapusan kewenangan pemerintah dalam pengambilan keputusan.",
+      "Kebebasan tanpa batas dalam menyampaikan pendapat.",
+      "Penyerahan seluruh tanggung jawab pembangunan kepada masyarakat.",
+      "Pelaksanaan demokrasi yang mendorong partisipasi warga negara dalam pembangunan."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Demokrasi Pancasila (Sila ke-4) — Demokrasi Partisipatif Berbasis Data & Santun.\n⚡ Cara Cepat 3 Detik: Coret 4 opsi ekstrem ('dominasi', 'penghapusan kewenangan', 'tanpa batas', 'penyerahan seluruh') ➔ tinggal 1 jawaban proporsional: E!\n✅ Pembahasan: Pemerintah membuka konsultasi publik dan warga memberi masukan santun berbasis data merupakan perwujudan ideal demokrasi partisipatif yang kolaboratif. Kunci: E."
+  },
+  {
+    "id": "cpns-bkn2026-q017",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 17,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "CAT-BKN",
+    "question": "Penulis kitab Sutasoma yang di dalamnya terdapat semboyan Bhinneka Tunggal Ika adalah ...",
+    "options": [
+      "Mpu Panuluh",
+      "Mpu Kanwa",
+      "Mpu Prapanca",
+      "Mpu Tantular",
+      "Mpu Sedah"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Sejarah Semboyan Bhinneka Tunggal Ika (Kakawin Sutasoma, Kerajaan Majapahit).\n⚡ Rumus Hafalan 3 Detik: Ingat pasangan 'TAN-SUTA' = Mpu TANTULAR menulis Kitab SUTASOMA (Bhinneka Tunggal Ika)! Sedangkan 'PRA-NEGARA' = Mpu PRAPANCA menulis Kitab NEGARAKERTAGAMA (kata 'Pancasila')!\n✅ Pembahasan: Jangan sampai tertukar! Mpu Tantular (D) menulis Kakawin Sutasoma yang memuat kalimat 'Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa'. Mpu Prapanca menulis Negarakertagama; Mpu Kanwa menulis Arjunawiwaha; Mpu Sedah & Mpu Panuluh menulis Bharatayuddha. Kunci: D."
+  },
+  {
+    "id": "cpns-bkn2026-q018",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 18,
+    "subtest": "TWK",
+    "topic": "Integritas",
+    "difficulty": "CAT-BKN",
+    "question": "Anggaran Pendapatan dan Belanja Negara (APBN) disusun untuk sebesar-besarnya kemakmuran rakyat. Oleh karena itu, penggunaan anggaran negara harus dilakukan secara efektif, efisien, dan tepat sasaran. Apabila terjadi pemborosan anggaran dalam penyelenggaraan pemerintahan, dampak yang paling merugikan bagi bangsa dan negara adalah ....",
+    "options": [
+      "Meningkatnya aktivitas birokrasi di lingkungan pemerintahan",
+      "Bertambahnya jumlah program kerja kementerian dan lembaga",
+      "Berkurangnya kepercayaan masyarakat terhadap pengelolaan keuangan negara dan terhambatnya pembangunan",
+      "Meningkatnya ketergantungan masyarakat terhadap bantuan pemerintah",
+      "Mempercepat proses pengambilan keputusan di tingkat pusat"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Pengelolaan Keuangan Negara (Pasal 23 UUD 1945) & Akuntabilitas Publik.\n⚡ Cara Cepat 3 Detik: Pemborosan uang rakyat (APBN) berdampak ganda: meruntuhkan KEPERCAYAAN publik + MENGHAMBAT PEMBANGUNAN kesejahteraan ➔ C!\n✅ Pembahasan: APBN bersumber dari pajak dan kekayaan negara untuk kemakmuran rakyat. Pemborosan menghilangkan alokasi dana produktif sehingga pembangunan terhambat dan legitimasi pemerintah menurun. Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q019",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 19,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Konsepsi Pancasila tentang hubungan antara manusia dan masyarakatnya adalah terciptanya keselarasan dan keseimbangan yang berarti?",
+    "options": [
+      "Mengutamakan kepentingan umum dan mendahulukan kepentingan pribadi dan golongan",
+      "Melepaskan diri demi kepentingan umum dan meletakkan kepentingan pribadi sebagai yang pertama",
+      "Memperlakukan dengan sama antara kepentingan umum dan kepentingan pribadi",
+      "Meletakkan kepentingan umum di atas kepentingan pribadi dan golongan",
+      "Melepaskan kepentingan umum dan mengutamakan kepentingan pribadi dan golongan"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Paham Monodualis / Integralistik Pancasila (Hubungan Individu vs Masyarakat).\n⚡ Cara Cepat 3 Detik: Baca teliti jebakan kontradiksi! Opsi A & B bertolak belakang di dalam kalimatnya sendiri ('kepentingan umum' tapi 'pribadi sebagai yang pertama' = SALAH)! Pancasila jelas meletakkan KEPENTINGAN UMUM DI ATAS kepentingan pribadi & golongan ➔ D!\n✅ Pembahasan: Sesuai pengamalan Sila ke-3 & Sila ke-5, Pancasila menghormati hak individu namun dalam kondisi berbenturan selalu menempatkan kepentingan bangsa/umum di atas kepentingan pribadi dan golongan (D). Kunci: D."
+  },
+  {
+    "id": "cpns-bkn2026-q020",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 20,
+    "subtest": "TWK",
+    "topic": "Integritas",
+    "difficulty": "CAT-BKN",
+    "question": "Seorang ASN di bagian pelayanan publik mendapati seorang warga yang ingin mengurus administrasi namun berkasnya tidak lengkap. Warga tersebut mencoba menyelipkan sejumlah uang ke dalam map dengan harapan prosesnya tetap bisa berjalan karena ia sangat membutuhkannya untuk urusan mendesak. Tindakan paling tepat yang mencerminkan integritas tinggi adalah ...",
+    "options": [
+      "Menerima uang tersebut dengan niat membantu warga, namun tetap meminta warga melengkapi berkas di kemudian hari",
+      "Menolak uang tersebut dengan tegas dan meminta warga pulang untuk melengkapi berkas sesuai prosedur yang berlaku",
+      "Menolak uang tersebut, menjelaskan prosedur secara santun, serta memberikan arahan atau solusi bagaimana warga bisa melengkapi berkas dengan cepat",
+      "Melaporkan warga tersebut kepada pihak berwajib atas upaya gratifikasi tanpa memberikan penjelasan lebih lanjut",
+      "Mengabaikan uang tersebut dan memproses berkas seadanya agar tidak terjadi perdebatan di ruang publik"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Integritas Anti-Suap/Gratifikasi + Nilai BerAKHLAK (Berorientasi Pelayanan & Akuntabel).\n⚡ Cara Cepat 3 Detik: Rumus Emas Integritas Pelayanan = TOLAK SUAP + SANTUN + BERI SOLUSI PROSEDURAL (C)! Lebih lengkap daripada B yang sekadar menyuruh pulang!\n✅ Pembahasan: Opsi C menjaga integritas tanpa kompromi (menolak uang) sekaligus menjalankan fungsi pelayan publik yang ramah, komunikatif, dan membantu warga melengkapi syarat sesuai SOP. Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q021",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 21,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Sejarah",
+    "difficulty": "CAT-BKN",
+    "question": "Dahulu Indonesia pernah diberi nama Dwipantara oleh India, apakah artinya?",
+    "options": [
+      "Pulau Seberang",
+      "Negara Padi",
+      "Negara Emas",
+      "Negara Perantara",
+      "Kepulauan Laut Selatan"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Etimologi Sejarah Nama Nusantara (Kitab Ramayana, Bahasa Sanskerta).\n⚡ Rumus Hafalan 3 Detik: Dwipa = Pulau, Antara = Luar/Seberang ➔ DWIPANTARA = PULAU SEBERANG (A)! Jangan terkecoh kata 'antara' lalu memilih 'perantara' (D)!\n✅ Pembahasan: Dalam epos Ramayana dari India, wilayah kepulauan Indonesia disebut 'Dwipantara' yang berarti Pulau Seberang (pulau-pulau di seberang lautan). Bandingkan: Jawadwipa = Pulau Padi/Jelai (B), Suwarnadwipa = Pulau Emas (C). Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q022",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 22,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Pancasila sila ke-3 mengandung makna ...?",
+    "options": [
+      "Persatuan Indonesia",
+      "Kemanusiaan yang adil dan beradab",
+      "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan",
+      "Keadilan sosial bagi seluruh rakyat Indonesia",
+      "Ketuhanan Yang Maha Esa"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Urutan Lima Sila Pancasila (Pembukaan UUD 1945 Alinea ke-4).\n⚡ Cara Cepat 2 Detik: Sila 1 Ketuhanan • Sila 2 Kemanusiaan • Sila 3 PERSATUAN INDONESIA (A) • Sila 4 Kerakyatan • Sila 5 Keadilan Sosial!\n✅ Pembahasan: Sila ke-3 Pancasila berbunyi 'Persatuan Indonesia' yang menekankan semangat nasionalisme, cinta tanah air, dan menjaga keutuhan NKRI. Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q023",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 23,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Sejarah",
+    "difficulty": "CAT-BKN",
+    "question": "Siapa pencipta lagu Indonesia Raya?",
+    "options": [
+      "WR Supratman",
+      "Ismail Marzuki",
+      "Hj Yetti",
+      "Bambang Tri",
+      "Husein Mutahar"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Lagu Kebangsaan RI (Pasal 36B UUD 1945 & UU No. 24 Tahun 2009).\n⚡ Cara Cepat 2 Detik: Lagu Kebangsaan 'Indonesia Raya' diciptakan oleh Wage Rudolf (WR) Supratman dan pertama kali diperdengarkan pada Sumpah Pemuda 28 Oktober 1928!\n✅ Pembahasan: WR Supratman (A) adalah pencipta Indonesia Raya. Ismail Marzuki mencipta Halo-Halo Bandung/Rayuan Pulau Kelapa; Husein Mutahar mencipta Hari Merdeka (17 Agustus) & Syukur. Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q024",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 24,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Pancasila)",
+    "difficulty": "CAT-BKN",
+    "question": "Dalam sebuah verifikasi berkas penerimaan CPNS, ditemukan bahwa seorang calon peserta diduga menggunakan ijazah palsu dari perguruan tinggi yang tidak terakreditasi untuk memenuhi kualifikasi pendidikan. Tindakan pemalsuan ijazah ini tidak hanya melanggar ketentuan hukum pidana, tetapi juga merusak tatanan kebangsaan. Analisis keterkaitannya dengan pilar kebangsaan menunjukkan bahwa pelanggaran terbesar dari tindakan tersebut berada pada aspek ....",
+    "options": [
+      "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan, karena tidak menghargai keputusan kelembagaan negara.",
+      "Keadilan Sosial bagi Seluruh Rakyat Indonesia, karena merampas hak warga negara lain yang berjuang secara jujur dan kompeten.",
+      "Persatuan Indonesia, karena berpotensi memecah belah keharmonisan antarpegawai di instansi pemerintah.",
+      "Kemanusiaan yang Adil dan Beradab, karena melanggar hak asasi institusi pendidikan yang mengeluarkan gelar.",
+      "Ketuhanan Yang Maha Esa, karena perbuatan bohong hanya berdampak pada dosa individu pelakunya."
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pengamalan Pancasila Sila ke-5 (Keadilan Sosial) dalam Seleksi ASN yang Fair.\n⚡ Cara Cepat 3 Detik: Curang dalam seleksi publik = merampas hak/kesempatan adil warga negara lain yang berjuang jujur ➔ pelanggaran SILA KE-5 (Keadilan Sosial) = B!\n✅ Pembahasan: Setiap warga berhak memperoleh kesempatan yang sama dalam pemerintahan secara jujur dan meritokratis. Pemalsuan ijazah mencederai asas keadilan sosial dan merampas hak peserta lain yang berkompetisi secara jujur. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q025",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 25,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "CAT-BKN",
+    "question": "Toleransi dalam kehidupan antar umat beragama berarti...",
+    "options": [
+      "Persebaran agama dapat dilakukan kepada siapa saja dan dimana saja",
+      "Setiap agama memiliki tujuan dan cara ibadah yang sama kepada Tuhan",
+      "Tersedianya tempat beribadah bagi semua umat beragama dan berdekatan",
+      "Setiap orang boleh berganti dan berpindah agama setiap saat bila dikehendaki",
+      "Menghargai aktivitas inter dan umat beragama serta pemerintah"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Toleransi Beragama & Konsep Tri Kerukunan Umat Beragama di Indonesia.\n⚡ Cara Cepat 3 Detik: Ingat TRI KERUKUNAN UMAT BERAGAMA Indonesia: (1) Kerukunan INTERN umat seagama, (2) ANTARumat beragama, dan (3) Umat beragama dengan PEMERINTAH ➔ langsung kunci E!\n✅ Pembahasan: Toleransi bukan menyamakan cara ibadah (B salah/sinkretisme), bukan propaganda bebas ke pemeluk agama lain (A salah), dan bukan sekadar bebas gonta-ganti agama tiap saat (D salah). Makna utuhnya adalah saling menghargai aktivitas intern, antarumat beragama, serta bersinergi dengan pemerintah (E). Kunci: E."
+  },
+  {
+    "id": "cpns-bkn2026-q026",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 26,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (Bhinneka Tunggal Ika)",
+    "difficulty": "CAT-BKN",
+    "question": "Semboyan Bhinneka Tunggal Ika memberikan pelajaran bagi rakyat Indonesia agar ...",
+    "options": [
+      "Tidak terbawa arus kebudayaan asing",
+      "Bangsa Indonesia hendaknya dibentuk atas satu kesamaan budaya",
+      "Bangsa Indonesia tetap bersatu di atas keberagaman",
+      "Bangsa Indonesia harus dapat bersaing dengan bangsa-bangsa lain",
+      "Semua orang mempunyai hak dan kewajiban yang sama mengenai bangsa Indonesia"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Makna Filosofis Semboyan Negara Bhinneka Tunggal Ika (Pasal 36A UUD 1945).\n⚡ Cara Cepat 2 Detik: Arti harfiah 'Bhinneka Tunggal Ika' = Berbeda-beda tetapi tetap satu jua ➔ BERSATU DI ATAS KEBERAGAMAN (C)!\n✅ Pembahasan: B salah karena justru memaksakan penyeragaman budaya; E merujuk pada asas kesetaraan warga di depan hukum (Pasal 27 UUD 1945), bukan inti langsung semboyan Bhinneka Tunggal Ika. Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q027",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 27,
+    "subtest": "TWK",
+    "topic": "Nasionalisme & Pendidikan",
+    "difficulty": "CAT-BKN",
+    "question": "Guru memiliki peran penting dalam membentuk karakter, meningkatkan kualitas sumber daya manusia, dan memajukan bangsa. Oleh karena itu, peningkatan kualitas serta kesejahteraan guru perlu menjadi perhatian negara karena ....",
+    "options": [
+      "Guru merupakan satu-satunya penentu keberhasilan pembangunan nasional",
+      "Kesejahteraan guru hanya berpengaruh pada lingkungan sekolah",
+      "Peningkatan kesejahteraan guru bertujuan mengurangi jumlah sekolah di daerah",
+      "Seluruh tanggung jawab pendidikan berada pada pemerintah pusat",
+      "Guru yang berkualitas dan sejahtera dapat meningkatkan mutu pendidikan serta mencetak generasi bangsa yang unggul"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Amanat Mencerdaskan Kehidupan Bangsa (Pembukaan UUD 1945 & Pasal 31 UUD 1945).\n⚡ Cara Cepat 3 Detik: Coret kata ekstrem pembatas ('satu-satunya', 'hanya berpengaruh', 'seluruh tanggung jawab di pusat') ➔ tinggal E yang logis & konstitusional!\n✅ Pembahasan: Guru yang kompeten dan sejahtera dapat fokus meningkatkan mutu pembelajaran sehingga mencetak SDM unggul bagi kemajuan bangsa. Kunci: E."
+  },
+  {
+    "id": "cpns-bkn2026-q028",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 28,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD 1945)",
+    "difficulty": "CAT-BKN",
+    "question": "Seorang mahasiswa berpendapat bahwa semakin aktif masyarakat mengawasi kebijakan pemerintah, semakin baik kualitas demokrasi. Mahasiswa lain berpendapat bahwa pengawasan yang berlebihan justru dapat menghambat efektivitas pemerintahan. Berdasarkan prinsip demokrasi konstitusional, posisi yang paling tepat adalah ...",
+    "options": [
+      "Pengawasan harus dihilangkan agar pemerintah dapat bekerja secara efektif.",
+      "Pemerintah harus menerima seluruh tuntutan masyarakat tanpa pengecualian.",
+      "Pengawasan hanya boleh dilakukan oleh lembaga negara.",
+      "Pengawasan diperlukan untuk menjaga akuntabilitas, namun harus dilakukan secara proporsional, objektif, dan sesuai hukum.",
+      "Efektivitas pemerintahan lebih penting daripada akuntabilitas publik."
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Demokrasi Konstitusional — Keseimbangan Akuntabilitas dan Efektivitas Pemerintahan.\n⚡ Cara Cepat 3 Detik: Dalam soal TWK dua sudut pandang berseberangan, JAWABAN BENAR selalu sintesis tengah yang PROPORSIONAL, OBJEKTIF, & SESUAI HUKUM ➔ D!\n✅ Pembahasan: Opsi A, B, C, E semuanya berat sebelah/ekstrem. Demokrasi konstitusional menempatkan pengawasan publik sebagai pengawal akuntabilitas yang berjalan objektif dalam koridor hukum. Kunci: D."
+  },
+  {
+    "id": "cpns-bkn2026-q029",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 29,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD 1945)",
+    "difficulty": "CAT-BKN",
+    "question": "Dalam sistem demokrasi, penggunaan kekuasaan untuk menekan atau mengkriminalisasi tokoh yang memiliki pandangan berbeda dengan elite politik dapat menimbulkan dampak jangka panjang bagi kehidupan berbangsa dan bernegara. Salah satu dampak yang paling berbahaya adalah ....",
+    "options": [
+      "Meningkatnya kehati-hatian tokoh masyarakat dalam menyampaikan kritik",
+      "Terciptanya stabilitas politik karena berkurangnya oposisi",
+      "Munculnya rasa takut para putra terbaik bangsa untuk terlibat dalam pemerintahan",
+      "Menguatnya kewibawaan pemerintah di mata masyarakat",
+      "Berkurangnya dinamika politik dalam demokrasi"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Negara Hukum Demokratis & Bahaya Kriminalisasi Perbedaan Pendapat.\n⚡ Cara Cepat 3 Detik: Kriminalisasi terhadap tokoh kritis menimbulkan krisis regenerasi & ketakutan putra terbaik bangsa untuk mengabdi dalam pemerintahan ➔ C!\n✅ Pembahasan: Jika berbeda pendapat berisiko dikriminalisasi, tokoh-tokoh berintegritas dan berkapasitas tinggi akan enggan terjun melayani negara, sehingga kualitas kepemimpinan nasional jangka panjang merosot. Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q030",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 30,
+    "subtest": "TWK",
+    "topic": "Bela Negara",
+    "difficulty": "CAT-BKN",
+    "question": "Sesuai dengan semangat UUD 1945, setiap warga negara berhak mendapatkan pendidikan. Namun, pada kenyataannya masih banyak kelompok marginal yang kesulitan mengaksesnya. Sikap seorang warga negara yang mencerminkan rasa tanggung jawab sosial terhadap fenomena ini adalah ...",
+    "options": [
+      "Menyalahkan pemerintah secara terus-menerus tanpa melakukan aksi nyata di lingkungan sekitar",
+      "Membentuk atau bergabung komunitas relawan mengajar untuk membantu warga yang membutuhkan",
+      "Menyarankan agar anak-anak marginal tersebut bekerja saja daripada sekolah",
+      "Memaklumi kondisi tersebut karena anggaran pendidikan dialihkan untuk program yang lain",
+      "Menyarankan agar anak-anak marginal tersebut belajar secara otodidak"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Hak Pendidikan (Pasal 31 UUD 1945) & Partisipasi Tanggung Jawab Sosial Warga.\n⚡ Cara Cepat 3 Detik: Cari aksi NYATA, KONKRET, dan SOLUTIF dari warga negara ➔ bergabung/membentuk relawan mengajar (B)!\n✅ Pembahasan: Opsi A hanya menyalahkan, C memutus hak pendidikan anak, D pasif, E lepas tangan. Membantu lewat komunitas relawan mengajar adalah wujud nyata kepedulian dan bela negara bidang pendidikan. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q031",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 31,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD 1945)",
+    "difficulty": "CAT-BKN",
+    "question": "Di antara pernyataan berikut yang tidak tepat berkaitan dengan sistem pemerintahan di Amerika Serikat adalah ...",
+    "options": [
+      "Bentuk negara federasi",
+      "Presiden hanya sebagai simbol negara saja",
+      "Menerapkan sistem pemerintahan presidensial",
+      "Terdapat pemisahan yang keras antara lembaga legislatif, eksekutif, dan yudikatif",
+      "Pemilihan presiden dan wakil presiden dalam satu paket secara langsung"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Perbandingan Sistem Pemerintahan — Presidensial (Amerika Serikat) vs Parlementer.\n⚡ Cara Cepat 3 Detik: Di sistem PRESIDENSIAL (AS & Indonesia), Presiden = Kepala Negara SEKALIGUS Kepala Pemerintahan (BUKAN hanya simbol!). Yang presiden/rajanya 'hanya simbol negara' adalah sistem PARLEMENTER (Inggris, Singapura, Jerman) ➔ yang TIDAK TEPAT adalah B!\n✅ Pembahasan: Amerika Serikat adalah prototipe negara Federasi (A benar) dengan sistem Presidensial (C benar), pemisahan kekuasaan tegas/strict separation of powers (D benar!), serta pemilihan Presiden–Wapres satu paket (E benar). Jadi yang salah mutlak adalah B! Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q032",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 32,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (NKRI)",
+    "difficulty": "CAT-BKN",
+    "question": "Seorang pejabat berpendapat bahwa pembangunan sekolah di desa terpencil tidak perlu menjadi prioritas karena jumlah siswanya relatif sedikit dibandingkan sekolah di kota. Jika ditinjau dari prinsip negara kesatuan dan hak konstitusional warga negara, tanggapan yang paling tepat adalah ...",
+    "options": [
+      "Pendapat tersebut tepat karena pembangunan harus mempertimbangkan efisiensi anggaran semata.",
+      "Setiap warga negara memiliki hak yang sama untuk memperoleh pendidikan yang layak tanpa membedakan lokasi tempat tinggalnya.",
+      "Jumlah siswa yang sedikit membuat pembangunan sekolah di desa menjadi tidak mendesak.",
+      "Pendidikan di desa dapat sepenuhnya digantikan oleh pendidikan daring sehingga pembangunan sekolah tidak sepenuhnya diperlukan.",
+      "Pemerintah pusat perlu memprioritaskan terhadap pendidikan di wilayah perkotaan dibandingkan wilayah pedesaan"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Hak Konstitusional Pendidikan (Pasal 31 Ayat (1) UUD 1945) & Keadilan Wilayah NKRI.\n⚡ Cara Cepat 3 Detik: Pasal 31 Ayat (1) UUD 1945: 'SETIAP warga negara berhak mendapat pendidikan' — tidak boleh diskriminatif berdasarkan jumlah siswa atau lokasi desa terpencil ➔ B!\n✅ Pembahasan: Dalam negara kesatuan yang menjunjung keadilan sosial, hak pendidikan anak desa terpencil setara dengan anak kota (B). Opsi D keliru secara realitas maupun konstitusi karena desa terpencil sering terkendala jaringan internet & gawai sehingga sekolah fisik tetap vital! Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q033",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 33,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD 1945)",
+    "difficulty": "CAT-BKN",
+    "question": "Dalam negara demokrasi, mahasiswa sering disebut sebagai agent of social control. Namun, pada praktiknya terdapat perdebatan mengenai batas antara pengawasan kebijakan pemerintah dan upaya delegitimasi institusi negara. Sekelompok mahasiswa melakukan kajian terhadap program bantuan sosial dan menemukan indikasi ketidaktepatan sasaran. Hasil kajian kemudian dipublikasikan disertai rekomendasi perbaikan tanpa menyerukan penolakan terhadap pemerintah maupun program tersebut. Berdasarkan ilustrasi tersebut, alasan yang paling tepat mengenai pentingnya pengawalan kebijakan pemerintah oleh mahasiswa adalah ...",
+    "options": [
+      "Pengawasan bertujuan memastikan setiap kebijakan sesuai dengan kepentingan kelompok masyarakat yang melakukan pengawasan.",
+      "Pengawasan dilakukan agar mahasiswa dapat memiliki kewenangan evaluasi yang dimiliki pemerintah.",
+      "Pengawasan merupakan instrumen demokrasi yang memperkuat akuntabilitas tanpa menghilangkan legitimasi pemerintah sebagai pelaksana kebijakan.",
+      "Pengawasan diperlukan karena pemerintah pada dasarnya tidak mampu mengawasi kebijakannya sendiri.",
+      "Pengawasan bertujuan membatasi kewenangan pemerintah agar tidak dapat menjalankan kebijakan secara otoriter"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Peran Agent of Social Control — Kritik Konstruktif vs Delegitimasi.\n⚡ Cara Cepat 3 Detik: Cocokkan kalimat ilustrasi ('disertai rekomendasi perbaikan TANPA menyerukan penolakan terhadap pemerintah') dengan opsi ➔ 'memperkuat akuntabilitas TANPA menghilangkan legitimasi pemerintah' (C)!\n✅ Pembahasan: Kritik berbasis data disertai rekomendasi perbaikan menjaga keseimbangan demokrasi: meningkatkan kualitas & akuntabilitas program pemerintah sekaligus tetap menghormati legitimasi konstitusional pelaksana kebijakan. Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q034",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 34,
+    "subtest": "TWK",
+    "topic": "Pilar Negara (UUD 1945)",
+    "difficulty": "CAT-BKN",
+    "question": "UUD 1945 menjamin kebebasan berserikat, berkumpul, dan mengeluarkan pendapat. Namun, dalam pelaksanaannya, seseorang tidak boleh mengeluarkan pendapat yang melanggar hak orang lain atau mengganggu ketertiban umum. Hal ini menunjukkan bahwa hak asasi manusia di Indonesia ...",
+    "options": [
+      "Bersifat mutlak dan tidak dapat diganggu gugat oleh siapapun termasuk negara",
+      "Dibatasi oleh kewajiban untuk menghormati hak orang lain dan aturan undang-undang yang berlaku",
+      "Hanya berlaku bagi warga negara yang sudah menjalankan kewajibannya secara penuh",
+      "Dapat dicabut sewaktu-waktu oleh pemerintah jika dianggap membahayakan stabilitas nasional",
+      "Merupakan pemberian negara yang sewaktu-waktu bisa dibatasi sesuai selera penguasa"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Pembatasan HAM secara Konstitusional — Pasal 28J Ayat (1) & (2) UUD NRI 1945.\n⚡ Cara Cepat 3 Detik: Hafalkan Pasal 28J UUD 1945: HAM di Indonesia TIDAK mutlak, melainkan dibatasi oleh KEWAJIBAN menghormati hak orang lain + pembatasan ditetapkan dengan UNDANG-UNDANG ➔ B!\n✅ Pembahasan: Opsi A salah (kebebasan berpendapat bukan mutlak tanpa batas); D & E sewenang-wenang ('selera penguasa' melanggar negara hukum). Pasal 28J mengatur pembatasan hanya lewat UU demi menghormati hak orang lain dan ketertiban umum. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q035",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 35,
+    "subtest": "TWK",
+    "topic": "Bahasa Indonesia",
+    "difficulty": "CAT-BKN",
+    "question": "Perhatikan paragraf berikut! 'Membaca buku secara rutin dapat meningkatkan wawasan dan kemampuan berpikir kritis. Selain itu, membaca juga membantu seseorang memperkaya kosakata dan meningkatkan kemampuan komunikasi. Oleh karena itu, budaya membaca perlu ditanamkan sejak usia dini.' Ide pokok paragraf tersebut adalah?",
+    "options": [
+      "Membaca meningkatkan kosakata.",
+      "Membaca meningkatkan kemampuan komunikasi.",
+      "Pentingnya menanamkan budaya membaca sejak dini.",
+      "Manfaat membaca bagi pengembangan diri.",
+      "Cara meningkatkan kemampuan berpikir kritis."
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Menentukan Ide Pokok Paragraf Induktif (Bahasa Indonesia TWK).\n⚡ Cara Cepat 3 Detik: Cari konjungsi simpulan di akhir paragraf! Ada kata 'OLEH KARENA ITU,' di kalimat terakhir ➔ 100% Paragraf INDUKTIF, maka ide pokoknya adalah inti kalimat terakhir: pentingnya menanamkan budaya membaca sejak dini (C)!\n✅ Pembahasan: Kalimat 1 dan 2 merupakan kalimat penjelas (rincian alasan/manfaat membaca) yang mengantarkan pada kalimat utama/kesimpulan di kalimat 3 ('budaya membaca perlu ditanamkan sejak usia dini'). A & B hanya rincian parsial. Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q036",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 36,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "CAT-BKN",
+    "question": "KONSTITUSI : NEGARA = ALGORITMA : ...",
+    "options": [
+      "Komputer",
+      "Data",
+      "Program",
+      "Operator",
+      "Sistem"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Analogi Hubungan 'Aturan/Pedoman Dasar Pembentuk Cara Kerja'.\n⚡ Cara Cepat 3 Detik: Buat kalimat jembatan yang sama persis: 'KONSTITUSI adalah aturan dasar yang mengatur jalannya NEGARA' ➔ 'ALGORITMA adalah aturan/langkah dasar yang mengatur jalannya PROGRAM' (C)!\n✅ Pembahasan: Komputer adalah perangkat keras (fisik), Data adalah bahan olahan, Operator adalah manusia pengguna. Yang secara langsung disusun & dijalankan oleh aturan algoritma adalah Program (C). Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q037",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 37,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret",
+    "difficulty": "CAT-BKN",
+    "question": "Deret angka: 2, 4, 8, 16, ... Angka selanjutnya adalah...",
+    "options": [
+      "24",
+      "28",
+      "30",
+      "32",
+      "36"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Deret Geometri Rasio Tetap (×2).\n⚡ Rumus Cepat 2 Detik: Setiap suku dikali 2 (`2 → 4 → 8 → 16`) ➔ `16 × 2 = 32`!\n✅ Pembahasan: Deret pangkat dua (`2¹, 2², 2³, 2⁴, 2⁵`). Suku ke-5 = `2⁵ = 32` (D). Kunci: D."
+  },
+  {
+    "id": "cpns-bkn2026-q038",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 38,
+    "subtest": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "CAT-BKN",
+    "question": "Jika c + d = 16 dan ac + ad + bc + bd = 96. Maka nilai dari a + b + c + d = ?",
+    "options": [
+      "6",
+      "12",
+      "18",
+      "22",
+      "24"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Pemfaktoran Aljabar 4 Suku (Distributif Kelompok).\n⚡ Rumus Cepat 3 Detik: Ingat identitas sakti `ac + ad + bc + bd = (a + b)(c + d)`! Langsung bagi saja: `a + b = 96 ÷ 16 = 6`, lalu jumlahkan: `a + b + c + d = 6 + 16 = 22`!\n✅ Pembahasan: `ac + ad + bc + bd = a(c + d) + b(c + d) = (a + b)(c + d) = 96`. Karena `c + d = 16`, maka `(a + b) × 16 = 96 ➔ a + b = 6`. Hati-hati jebakan A (`6` baru nilai `a + b`-nya!). Yang ditanya `a + b + c + d = 6 + 16 = 22` (D). Kunci: D."
+  },
+  {
+    "id": "cpns-bkn2026-q039",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 39,
+    "subtest": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "CAT-BKN",
+    "question": "Jika 7 + X = 15 maka nilai X adalah...",
+    "options": [
+      "8",
+      "7",
+      "6",
+      "9",
+      "10"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Persamaan Linear Satu Variabel (PLSV).\n⚡ Cara Cepat 2 Detik: Pindah ruas `X = 15 − 7 = 8`!\n✅ Pembahasan: `7 + 8 = 15`, sehingga `X = 8` (A). Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q040",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 40,
+    "subtest": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "CAT-BKN",
+    "question": "Jika 6M5 × 7 = 4.445, maka nilai M pada perkalian tersebut adalah ....",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Operasi Kebalikan Perkalian & Analisis Digit (Kriptaritma Sederhana).\n⚡ Cara Cepat 3 Detik: Langsung BAGI BALIK `4.445 ÷ 7`! `44 ÷ 7 = 6` (sisa 2) ➔ `24 ÷ 7 = 3` (sisa 3) ➔ `35 ÷ 7 = 5`. Jadi `6M5 = 635` ➔ `M = 3`!\n✅ Pembahasan (Cara Alternatif Digit Puluhan): `5 × 7 = 35` (tulis 5, simpan `3`). Agar digit puluhan hasil perkalian adalah `4`, maka `7 × M + 3` harus berakhiran `4` ➔ `7 × M` berakhiran `1` ➔ hanya `M = 3` (`7 × 3 = 21`)! Cek: `635 × 7 = 4.445` cocok 100%! Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q041",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 41,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret",
+    "difficulty": "CAT-BKN",
+    "question": "Suatu seri angka sebagai berikut: 5, 7, 11, 19, 35, ..., ..., seri selanjutnya adalah ...",
+    "options": [
+      "67, 131",
+      "45, 120",
+      "42, 110",
+      "40, 100",
+      "38, 95"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Deret Bertingkat Beda Geometri (Selisih ×2 Tiap Langkah).\n⚡ Rumus Cepat 3 Detik: Cek selisihnya: `+2, +4, +8, +16` (selalu dikali 2!). Lanjut `+32` dan `+64` ➔ `35 + 32 = 67` dan `67 + 64 = 131`! (Atau rumus `2n − 3`: `2(35)−3 = 67`, `2(67)−3 = 131`)!\n✅ Pembahasan: Beda antar suku membentuk barisan geometri `2, 4, 8, 16, 32, 64`. Jadi dua suku berikutnya adalah `67` dan `131` (A). Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q042",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 42,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret",
+    "difficulty": "CAT-BKN",
+    "question": "5, 6, 7, 5, 6, 7, 8, 5, 6, 7, 8, 9, ..., ...",
+    "options": [
+      "5, 6",
+      "7, 6",
+      "9, 10",
+      "12, 9",
+      "10, 9"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Deret Pola Kelompok Berulang Progresif.\n⚡ Cara Cepat 3 Detik: Potong setiap kali angka `5` muncul! Kelompok 1: `(5, 6, 7)` [3 angka] • Kelompok 2: `(5, 6, 7, 8)` [4 angka] • Kelompok 3: `(5, 6, 7, 8, 9)` [5 angka] ➔ Kelompok 4 mulai lagi dari `5, 6`!\n✅ Pembahasan: Setiap blok selalu diawali `5` dan bertambah 1 angka di ujungnya (sampai 7, lalu 8, lalu 9, lalu 10). Setelah `9`, blok baru dimulai kembali dari `5, 6` (A). Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q043",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 43,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret",
+    "difficulty": "CAT-BKN",
+    "question": "A B D G K ...",
+    "options": [
+      "O dan V",
+      "M dan O",
+      "O dan N",
+      "N dan O",
+      "P"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Deret Huruf Bertingkat (+1, +2, +3, +4, +5).\n⚡ Rumus Cepat 3 Detik: Ubah ke nomor urut alfabet: `A(1) → B(2) [+1] → D(4) [+2] → G(7) [+3] → K(11) [+4]` ➔ berikutnya `+5` = `11 + 5 = 16` = huruf **P**!\n✅ Pembahasan: Urutan ke-16 dalam abjad adalah P (patokan cepat: `E=5, J=10, O=15, T=20` ➔ setelah O(15) adalah P(16)!). Semua opsi lain salah karena memulai dari O/M/N. Kunci: E."
+  },
+  {
+    "id": "cpns-bkn2026-q044",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 44,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "CAT-BKN",
+    "question": "Ani berangkat dari Bali pukul 06.00 WITA tiba di Jakarta pukul 09.00 WIB. Jika kecepatan pesawat adalah 375 km/jam. Berapakah jarak kedua kota tersebut?",
+    "options": [
+      "1501 m",
+      "1125 km",
+      "1500 km",
+      "2073 m",
+      "5492 km"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Jarak–Kecepatan–Waktu dengan Konversi Zona Waktu Indonesia (WITA ➔ WIB).\n⚡ Rumus Cepat Zona Waktu: `WITA = WIB + 1 jam`! Ubah berangkat dulu ke WIB: `06.00 WITA = 05.00 WIB`. Lama terbang `t = 09.00 − 05.00 = 4 jam` ➔ Jarak `s = v × t = 375 × 4 = 1.500 km`!\n✅ Pembahasan: Awas jebakan B (`1.125 km` = `375 × 3 jam`) bagi yang lupa menyamakan zona waktu! Karena Bali (WITA) lebih cepat 1 jam dari Jakarta (WIB), pukul 06.00 WITA sama dengan 05.00 WIB, sehingga total waktu tempuh 4 jam ➔ `375 × 4 = 1.500 km` (C). Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q045",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 45,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "CAT-BKN",
+    "question": "Rata-rata nilai ujian 5 siswa adalah 75. Jika nilai siswa ke-6 ditambahkan, rata-rata menjadi 76. Nilai siswa ke-6 adalah ...",
+    "options": [
+      "84",
+      "82",
+      "81",
+      "80",
+      "78"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Statistika Rata-Rata Gabungan (Penambahan 1 Data Baru).\n⚡ Rumus Cepat 3 Detik: `Nilai Baru = Rata-rata Baru + (Jumlah Awal × Kenaikan Rata-rata)` = `76 + (5 × 1) = 81`! Tidak perlu mengalikan angka besar!\n✅ Pembahasan (Bukti Klasik): Jumlah nilai 6 siswa = `6 × 76 = 456`; jumlah nilai 5 siswa = `5 × 75 = 375`. Maka nilai siswa ke-6 = `456 − 375 = 81` (C). Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q046",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 46,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "CAT-BKN",
+    "question": "Kata yang memiliki makna berlawanan dengan 'Kaku' adalah...",
+    "options": [
+      "Panjang",
+      "Kaku",
+      "Keras",
+      "Lemah",
+      "Fleksibel"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Antonim (Lawan Kata) KBBI.\n⚡ Cara Cepat 2 Detik: 'Kaku' = keras/tidak dapat dilenturkan/tidak luwes ➔ lawannya 'FLEKSIBEL' (lentur/luwes/mudah menyesuaikan) = E!\n✅ Pembahasan: Keras adalah sinonim kaku; Lemah lawan kuat; Panjang lawan pendek. Kunci: E."
+  },
+  {
+    "id": "cpns-bkn2026-q047",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 47,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "CAT-BKN",
+    "question": "Jika aplikasi CAT mengalami gangguan server, maka peserta tidak dapat menyelesaikan ujian tepat waktu. Peserta dapat menyelesaikan ujian tepat waktu. Kesimpulan yang paling tepat adalah ...",
+    "options": [
+      "Server pasti tidak mengalami gangguan.",
+      "Aplikasi CAT pasti berjalan tanpa error.",
+      "Server mungkin tidak mengalami gangguan.",
+      "Peserta mengerjakan tes dengan baik",
+      "Soal aplikasi CAT tergolong mudah"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Penarikan Kesimpulan Silogisme — Hukum MODUS TOLLENS.\n⚡ Rumus Cepat 3 Detik: `P ➔ ~Q` (gangguan server ➔ tidak tepat waktu) dan fakta `Q` (tepat waktu) ➔ kesimpulan logika deduktif adalah MUTLAK/PASTI `~P` = Server PASTI tidak mengalami gangguan (A)! JANGAN pilih kata 'mungkin' (C)!\n✅ Pembahasan: Modus Tollens adalah hukum deduksi yang bersifat PASTI (100% valid), bukan kemungkinan! Opsi B keliru karena terlalu luas ('tanpa error' jenis lain di luar gangguan server tidak dibahas premis); D & E asumsi di luar premis. Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q048",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 48,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "CAT-BKN",
+    "question": "Seorang anak bernama Joko setiap pagi selalu berolahraga memutari sebuah lapangan dengan keliling 0,5 km. Apabila dengan kecepatan lari 5 km/jam Joko mampu memutari lapangan sebanyak 5 kali, berapa lamakah Joko lari setiap paginya?",
+    "options": [
+      "10 menit",
+      "20 menit",
+      "30 menit",
+      "40 menit",
+      "50 menit"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Hubungan Jarak Tempuh Total, Kecepatan, dan Waktu (`t = s / v`).\n⚡ Rumus Cepat 3 Detik: `s_total = 5 putaran × 0,5 km = 2,5 km`. Waktu `t = 2,5 / 5 = 0,5 jam = 30 menit`!\n✅ Pembahasan: Karena `2,5` tepat setengah dari `5`, waktu tempuhnya setengah jam = `0,5 × 60 menit = 30 menit` (C). Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q049",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 49,
+    "subtest": "TIU",
+    "topic": "Verbal - Penalaran Analitis",
+    "difficulty": "CAT-BKN",
+    "question": "Dalam suatu rapat terdapat enam orang: P, Q, R, S, T, dan U.\n- Jika P hadir maka Q hadir.\n- Jika R hadir maka S tidak hadir.\n- Jika T tidak hadir maka U hadir.\n- P hadir.\n- S hadir.\nSiapakah yang pasti tidak hadir?",
+    "options": [
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Penalaran Analitis — Gabungan Modus Ponens & Modus Tollens.\n⚡ Cara Cepat 5 Detik: Langsung cari premis yang mengandung kata 'TIDAK HADIR' di sisi kanan! Ada: `R hadir ➔ S tidak hadir`. Karena fakta `S hadir`, pakai Modus Tollens ➔ **R PASTI TIDAK HADIR** (B)!\n✅ Pembahasan: Dari `P hadir` & `P ➔ Q` diperoleh `Q hadir`. Dari `S hadir` & `R ➔ ~S` diperoleh `~R` (**R pasti tidak hadir**). Sementara T dan U tidak memiliki fakta awal sehingga belum bisa dipastikan. Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q050",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 50,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "CAT-BKN",
+    "question": "Pilihlah gambar yang tepat untuk melanjutkan pola serial berikut!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Figural Serial Multi-Elemen (Siku-L Pusat + Outline Bintang 8-Sudut).\n⚡ Cara Cepat 5 Detik (Pecah Jadi 2 Elemen!): (1) Siku-L di tengah berputar +90° searah jarum jam (CW) tiap kotak: `┌ ➔ ┐ ➔ ┘ ➔ └ ➔ ┌ ➔` selanjutnya PASTI **`┐`** (langsung CORET B & D yang memakai `└`!); (2) Outline bintang berjalan 1 ruas ke arah CCW: ekor atas berkurang 1 ruas (tinggal garis tegak lurus ➔ CORET A!) dan kepala bawah bertambah TEPAT 1 ruas miring turun-kanan (➔ CORET E yang loncat 2 ruas!).\n✅ Pembahasan: Satu-satunya gambar yang memiliki siku tengah `┐`, garis atas tegak lurus, dan pertambahan tepat 1 ruas di ujung bawah adalah Gambar C. Kunci: C.",
+    "imageSrc": "assets/cpns_bkn_p14/q50_stem.svg",
+    "optionImages": [
+      "assets/cpns_bkn_p14/q50_A.svg",
+      "assets/cpns_bkn_p14/q50_B.svg",
+      "assets/cpns_bkn_p14/q50_C.svg",
+      "assets/cpns_bkn_p14/q50_D.svg",
+      "assets/cpns_bkn_p14/q50_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-bkn2026-q051",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 51,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "CAT-BKN",
+    "question": "Gambar yang tidak sesuai pola adalah ...",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Figural Ketidaksamaan — Rotasi 2D Murni vs Pencerminan (Flip/Chirality).\n⚡ Cara Cepat 5 Detik (Trik 'Tangan Kiri-Kanan'): Bayangkan kamu berdiri di titik sudut menghadap ke garis KOTAK HITAM (`■`). Pada Gambar A, B, C, dan E, garis PANAH-LINGKARAN (`◎→`) selalu berada di sisi KIRI (berlawanan jarum jam / CCW dari garis kotak — semuanya hasil rotasi biasa!). Hanya Gambar D yang menempatkan panah di sisi KANAN (searah jarum jam / CW — hasil CERMIN/FLIP)!\n✅ Pembahasan: Gambar A, B, C, dan E adalah bangun identik yang hanya diputar-putar di bidang datar, sedangkan Gambar D telah dicerminkan sehingga tidak mungkin berimpit meski diputar ke segala arah. Kunci: D.",
+    "optionImages": [
+      "assets/cpns_bkn_p14/q51_A.svg",
+      "assets/cpns_bkn_p14/q51_B.svg",
+      "assets/cpns_bkn_p14/q51_C.svg",
+      "assets/cpns_bkn_p14/q51_D.svg",
+      "assets/cpns_bkn_p14/q51_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-bkn2026-q052",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 52,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "CAT-BKN",
+    "question": "Seorang anak bernama Aruna dalam 1 menit dapat membuat 10 simpul pita, sedangkan Shafa dapat membuat 20 simpul dalam 1 menit, dan keduanya selesai setelah Shafa bekerja selama 1 jam maka banyak simpul yang dihasilkan oleh keduanya adalah ...",
+    "options": [
+      "900",
+      "1800",
+      "1950",
+      "2250",
+      "2700"
+    ],
+    "answer": "B",
+    "explanation": "🎯 Inti Konsep: Soal Cerita Produktivitas Gabungan (Kerja Bersama).\n⚡ Rumus Cepat 3 Detik: `Total Output = (Kecepatan₁ + Kecepatan₂) × Waktu` = `(10 + 20) simpul/menit × 60 menit = 30 × 60 = 1.800 simpul`!\n✅ Pembahasan: Dalam 1 jam (60 menit), Aruna menghasilkan `10 × 60 = 600` simpul dan Shafa menghasilkan `20 × 60 = 1.200` simpul. Total keduanya = `600 + 1.200 = 1.800` simpul (B). Kunci: B."
+  },
+  {
+    "id": "cpns-bkn2026-q053",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 53,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret",
+    "difficulty": "CAT-BKN",
+    "question": "Perhatikan pola berikut: 3, 7, 15, 31, 63, ... Angka selanjutnya adalah ...",
+    "options": [
+      "95",
+      "101",
+      "111",
+      "127",
+      "134"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Deret Pola `×2 + 1` (atau `2ⁿ − 1`).\n⚡ Rumus Cepat 2 Detik: Tiap suku dikali 2 lalu tambah 1 (`3→7→15→31→63`) ➔ `63 × 2 + 1 = 127`! (Atau cek selisih `+4, +8, +16, +32, +64 ➔ 63 + 64 = 127`)!\n✅ Pembahasan: Barisan ini adalah `2²−1, 2³−1, 2⁴−1, 2⁵−1, 2⁶−1`, sehingga suku berikutnya adalah `2⁷ − 1 = 128 − 1 = 127` (D). Kunci: D."
+  },
+  {
+    "id": "cpns-bkn2026-q054",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 54,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "CAT-BKN",
+    "question": "Kata yang memiliki makna sama dengan 'Bijak' adalah...",
+    "options": [
+      "Bodoh",
+      "Arif",
+      "Rakut",
+      "Bijaksana",
+      "Bohong"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Sinonim (Persamaan Kata) KBBI.\n⚡ Cara Cepat 2 Detik: Dalam KBBI, arti langsung kata 'bijak' adalah selalu menggunakan akal budinya; pandai; mahir = **BIJAKSANA** (D)!\n✅ Pembahasan: Catatan: Kata 'Arif' (B) dalam tesaurus juga bersinonim erat dengan bijaksana/cerdik, namun padanan langsung dan kunci baku pada bank soal simulasi CAT ini adalah D (Bijaksana). Kunci: D."
+  },
+  {
+    "id": "cpns-bkn2026-q055",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 55,
+    "subtest": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "CAT-BKN",
+    "question": "Selisih dua bilangan adalah 6, dan jika kedua bilangan dijumlahkan hasilnya adalah 32. Berapa selisih dari kuadrat kedua bilangan tersebut?",
+    "options": [
+      "192",
+      "198",
+      "204",
+      "216",
+      "288"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Identitas Aljabar Selisih Dua Kuadrat.\n⚡ Rumus Cepat 2 Detik: `a² − b² = (a + b)(a − b)`! JANGAN cari nilai `a` dan `b` satu per satu! Langsung KALIKAN jumlah × selisih: `32 × 6 = 192`!\n✅ Pembahasan (Cek Bukti Manual): `a = (32+6)/2 = 19`, `b = (32−6)/2 = 13`. Maka `19² − 13² = 361 − 169 = 192` (A) — jauh lebih cepat pakai `32 × 6 = 192`! Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q056",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 56,
+    "subtest": "TIU",
+    "topic": "Numerik - Soal Cerita",
+    "difficulty": "CAT-BKN",
+    "question": "Revita pergi ke kampus dengan menggunakan ojek online yang kecepatannya 50 km/jam. Jika Yohana menyusul di belakangnya sejauh 30 km dengan mengendarai sepeda motor pribadi yang kecepatannya 100 km/jam, maka Yohana dapat menyusul Revita setelah?",
+    "options": [
+      "10 menit",
+      "15 menit",
+      "36 menit",
+      "45 menit",
+      "52 menit"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Soal Cerita Gerak Susul-Menyusul (Searah).\n⚡ Rumus Cepat 3 Detik: `t_susul = Δs / (v_cepat − v_lambat)` = `30 / (100 − 50) = 30/50 = 3/5 jam` ➔ ubah ke menit: `(3/5) × 60 = 36 menit`!\n✅ Pembahasan: Karena bergerak searah, Yohana memperpendek jarak 30 km dengan kecepatan relatif `100 − 50 = 50 km/jam`. Waktu susul = `30/50 jam = 0,6 jam = 36 menit` (C). Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q057",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 57,
+    "subtest": "TIU",
+    "topic": "Numerik - Deret",
+    "difficulty": "CAT-BKN",
+    "question": "Suatu seri angka sebagai berikut: 2, 4, 7, 11, 16, ..., ..., seri selanjutnya adalah ...",
+    "options": [
+      "17, 18",
+      "20, 22",
+      "22, 29",
+      "24, 32",
+      "29, 35"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Deret Aritmetika Bertingkat 2 (Beda +1 Tiap Langkah).\n⚡ Rumus Cepat 3 Detik: Cek selisih antar suku: `+2, +3, +4, +5` ➔ lanjut `+6` dan `+7`! Jadi `16 + 6 = 22` dan `22 + 7 = 29`!\n✅ Pembahasan: Pola penjumlahan naik satu per satu (`+2, +3, +4, +5, +6, +7`), menghasilkan dua angka berikutnya `22, 29` (C). Kunci: C."
+  },
+  {
+    "id": "cpns-bkn2026-q058",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 58,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "CAT-BKN",
+    "question": "Jika Yuni dan Yani bertemu, mereka akan makan sarapan bersama. Hari ini Yuni sakit sehingga tidak bisa menemui Yani. Kesimpulan yang paling tepat adalah ...",
+    "options": [
+      "Yani juga sakit",
+      "Yuni dan Yani tidak makan bersama",
+      "Yani sarapan seorang diri",
+      "Yani tidak sakit dan sarapan seorang diri",
+      "Tidak dapat ditarik kesimpulan"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Jebakan Logika Deduktif — Menolak Anteseden (Denying the Antecedent: `P ➔ Q` & `~P`).\n⚡ Rumus Cepat 3 Detik: HAFALKAN! Jika premis berbentuk `P ➔ Q` lalu fakta kedua adalah `~P` (syarat awal tidak terpenuhi), maka secara logika formal **TIDAK DAPAT DITARIK KESIMPULAN** (E)!\n✅ Pembahasan: Premis hanya mengatakan 'Yuni tidak bisa menemui Yani', bukan berarti Yani tidak datang menemui Yuni atau tidak makan bersama dengan cara lain; premis juga TIDAK menyebut kondisi kesehatan Yani maupun apakah Yani sarapan sendiri (D & C asumsi liar, B melanggar hukum logika `P ➔ Q, ~P ⇏ ~Q`). Kunci: E."
+  },
+  {
+    "id": "cpns-bkn2026-q059",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 59,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "CAT-BKN",
+    "question": "Manakah gambar yang memiliki prinsip, pola, atau karakteristik yang berbeda dibandingkan gambar lainnya?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Figural Ketidaksamaan — Hubungan Busur Lengkung terhadap Jumlah Sisi Trapesium.\n⚡ Cara Cepat 5 Detik: Cek berapa SISI trapesium yang dilewati/ditutup oleh garis lengkung luar! Pada gambar A, B, C, dan D, lengkungan membentang melewati DUA SISI bertetangga (1 sisi miring + 1 sisi sejajar, menghubungkan 2 sudut berseberangan). Hanya pada gambar E, lengkungan menempel pada SATU SISI miring saja!\n✅ Pembahasan: A, B, C, D seluruhnya memiliki pola busur yang melingkupi 2 sisi berdekatan (membentuk ujung sudut di luar trapesium), sedangkan E hanya membentuk kuping kecil pada 1 sisi miring kiri. Kunci: E.",
+    "imageSrc": "assets/cpns_bkn_p14/q59_stem.svg"
+  },
+  {
+    "id": "cpns-bkn2026-q060",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 60,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "CAT-BKN",
+    "question": "P1: Semua pegawai yang memperoleh promosi memiliki nilai kinerja tinggi.\nP2: Sebagian pegawai yang memiliki nilai kinerja tinggi mengikuti pelatihan kepemimpinan.\nP3: Tidak ada peserta pelatihan kepemimpinan yang pernah mendapat sanksi disiplin.\nKesimpulan yang pasti benar adalah ...",
+    "options": [
+      "Semua pegawai yang mendapat promosi mengikuti pelatihan kepemimpinan.",
+      "Semua pegawai bernilai tinggi tidak pernah mendapat sanksi disiplin.",
+      "Sebagian pegawai yang mendapat promosi tidak pernah mendapat sanksi disiplin.",
+      "Semua peserta pelatihan kepemimpinan memperoleh promosi.",
+      "Pegawai yang pernah mendapat sanksi disiplin tidak mungkin mengikuti pelatihan kepemimpinan."
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Silogisme Kategoris 3 Premis & Konversi Pernyataan Universal Negatif (`Tidak ada A yang B ⟺ Tidak ada B yang A`).\n⚡ Cara Cepat 5 Detik: Hati-hati jebakan C! Himpunan Promosi (P) dan Pelatihan (L) sama-sama di dalam Kinerja Tinggi (K), tapi KEDUANYA BELUM TENTU BERIRISAN! Langsung baca P3: 'Tidak ada peserta L yang pernah kena sanksi S' ➔ dibalik ekuivalen 100%: 'Yang pernah kena sanksi S tidak mungkin peserta L' = E!\n✅ Pembahasan: Secara himpunan `L ∩ S = ∅` selalu setara dengan `S ∩ L = ∅` (E pasti benar). A, B, D melakukan generalisasi ilegal ('semua'); C belum pasti karena irisan `P` dan `L` bisa kosong. Kunci: E."
+  },
+  {
+    "id": "cpns-bkn2026-q061",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 61,
+    "subtest": "TIU",
+    "topic": "Numerik - Berhitung",
+    "difficulty": "CAT-BKN",
+    "question": "Perhatikan soal pecahan berikut! Berapakah hasil dari 70/240 + 50/360 + 12/120 + 2,1/7,2 = ...",
+    "options": [
+      "38/45",
+      "75/90",
+      "148/180",
+      "295/360",
+      "593/720"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Penjumlahan Pecahan Campuran & Desimal dengan Trik Penyederhanaan Penyebut Kembar.\n⚡ Rumus Cepat 10 Detik: Coret nol & kelompokkan dulu yang berpenyebut kelipatan 72!\n• `70/240 = 7/24 = 21/72`\n• `50/360 = 5/36 = 10/72`\n• `2,1/7,2 = 21/72` (sama persis dengan suku ke-1!)\nJumlah 3 suku ini = `(21 + 10 + 21)/72 = 52/72 = 13/18`! Lalu tambah `12/120 = 1/10` ➔ `13/18 + 1/10 = (65 + 9)/90 = 74/90 = 148/180`!\n✅ Pembahasan: Nilai eksaknya `37/45 = 74/90 = 148/180 = 296/360 = 592/720`. Cek 5 opsi: A (`38/45` salah), B (`75/90` salah), **C (`148/180` TEPAT!)**, D (`295/360` salah), E (`593/720` salah). Kunci: C.",
+    "imageSrc": "assets/cpns_bkn_p14/q61_stem.svg"
+  },
+  {
+    "id": "cpns-bkn2026-q062",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 62,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "CAT-BKN",
+    "question": "Sinonim kata 'Redum' adalah ....",
+    "options": [
+      "Karsa",
+      "Relikui",
+      "Mega",
+      "Temaram",
+      "Sadrah"
+    ],
+    "answer": "D",
+    "explanation": "🎯 Inti Konsep: Sinonim Kosakata Langka KBBI.\n⚡ Trik Hafalan 3 Detik: 'REDUM' mirip bunyinya dengan 'REDUP / SURAM' ➔ sinonimnya **TEMARAM** (kurang terang/redup) = D!\n✅ Pembahasan: Arti opsi lain menurut KBBI: Karsa = daya/kehendak; Relikui = peninggalan barang keramat/suci; Mega = awan; Sadrah = pasrah/berserah diri. Kunci: D."
+  },
+  {
+    "id": "cpns-bkn2026-q063",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 63,
+    "subtest": "TIU",
+    "topic": "Verbal - Analogi",
+    "difficulty": "CAT-BKN",
+    "question": "Antonim kata 'Optimis' adalah ...",
+    "options": [
+      "Pesimis",
+      "Apatis",
+      "Fanatik",
+      "Negatif",
+      "Harmonis"
+    ],
+    "answer": "A",
+    "explanation": "🎯 Inti Konsep: Antonim (Lawan Kata) Umum.\n⚡ Cara Cepat 2 Detik: Optimis (berpengharapan baik) × **PESIMIS** (bersikap tidak punya harapan baik/mudah putus asa) = A!\n✅ Pembahasan: Apatis berarti acuh tak acuh (lawannya peduli/empatik), bukan lawan langsung optimis. Kunci: A."
+  },
+  {
+    "id": "cpns-bkn2026-q064",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 64,
+    "subtest": "TIU",
+    "topic": "Verbal - Silogisme",
+    "difficulty": "CAT-BKN",
+    "question": "Premis 1 : Jika aku pulang maka kakak akan mencuci baju.\nPremis 2 : Aku pulang.\nKesimpulan yang paling tepat adalah ...",
+    "options": [
+      "Kakak bisa jadi mencuci baju",
+      "Kakak mungkin akan mencuci baju",
+      "Kakak tidak mencuci baju",
+      "Tidak dapat ditarik kesimpulan",
+      "Kakak mencuci baju"
+    ],
+    "answer": "E",
+    "explanation": "🎯 Inti Konsep: Penarikan Kesimpulan Silogisme — Hukum MODUS PONENS.\n⚡ Rumus Cepat 3 Detik: `P ➔ Q` (jika pulang ➔ kakak cuci baju) dan fakta `P` (aku pulang) ➔ kesimpulan logika deduktif adalah PASTI `Q` = **Kakak mencuci baju** (E)! JANGAN tergoda kata 'mungkin' (B) atau 'bisa jadi' (A)!\n✅ Pembahasan: Sama persis dengan jebakan Q47! Dalam logika formal, Modus Ponens menghasilkan kesimpulan mutlak/pasti, bukan probabilitas. Kunci: E."
+  },
+  {
+    "id": "cpns-bkn2026-q065",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 65,
+    "subtest": "TIU",
+    "topic": "Figural & Spasial",
+    "difficulty": "CAT-BKN",
+    "question": "Tentukan hubungan yang sesuai antara gambar 3 dan 4 dengan memilih gambar yang sesuai!",
+    "options": [
+      "Gambar A",
+      "Gambar B",
+      "Gambar C",
+      "Gambar D",
+      "Gambar E"
+    ],
+    "answer": "C",
+    "explanation": "🎯 Inti Konsep: Figural Analogi — Pencerminan Elemen Garis + Posisi Titik Tetap.\n⚡ Cara Cepat 5 Detik: Cek 2 elemen dari Gambar 1 ➔ Gambar 2: (1) 3 titik hitam di atas **TETAP DIAM** (jumlah tetap 3); (2) garpu 3 garis **DIBALIK 180°** menjauhi titik! Terapkan ke Gambar 3 (2 titik kanan + sudut `<`): (1) 2 titik di kanan TETAP 2 (CORET B & E yang punya 3 titik!); (2) sudut `<` dibalik jadi **`>`** dengan jumlah garis tetap 2 (CORET D yang tidak dibalik & CORET A yang tiba-tiba menambah garis tengah!).\n✅ Pembahasan: Satu-satunya opsi dengan 2 titik di kanan dan sudut `>` (2 garis) adalah Gambar C. Kunci: C.",
+    "imageSrc": "assets/cpns_bkn_p14/q65_stem.svg",
+    "optionImages": [
+      "assets/cpns_bkn_p14/q65_A.svg",
+      "assets/cpns_bkn_p14/q65_B.svg",
+      "assets/cpns_bkn_p14/q65_C.svg",
+      "assets/cpns_bkn_p14/q65_D.svg",
+      "assets/cpns_bkn_p14/q65_E.svg"
+    ]
+  },
+  {
+    "id": "cpns-bkn2026-q066",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 66,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "CAT-BKN",
+    "question": "Seorang pasien/pengunjung mengeluh karena pelayanan yang diberikan restoran Anda bertele-tele. Maka tindakan yang Anda lakukan sebagai kepala bidang pelayanan adalah ...",
+    "options": [
+      "Tetap menjaga prosedur untuk menjaga mutu pelayanan",
+      "Membuka restoran lebih awal sehingga pengunjung lebih cepat dilayani",
+      "Mengevaluasi masukan pengunjung sehingga bila memungkinkan memperpendek prosedur tanpa mengurangi mutu pelayanan",
+      "Memperbanyak jumlah tenaga pelayan dan sebagian pengunjung dipersilahkan untuk langsung ke menu untuk segera disajikan",
+      "Biarkan saja"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "D": 4,
+      "B": 3,
+      "A": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Pelayanan Publik (Evaluasi & Penyederhanaan Prosedur).\n⚡ Rumus Cepat Skor 5: Cari opsi yang MENERIMA KELUHAN + MENGEVALUASI + MENYEDERHANAKAN PROSEDUR TANPA MENURUNKAN MUTU!\n✅ Urutan Bobot [C(5) > D(4) > B(3) > A(2) > E(1)]: Opsi C langsung menjawab akar keluhan 'bertele-tele' secara sistematis, terukur, dan tetap menjaga standar mutu."
+  },
+  {
+    "id": "cpns-bkn2026-q067",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 67,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Pada saat atasan saya menulis buku baru dan meminta saya menuliskan ulasannya, padahal saya tidak terlalu bisa menulis, tanggapan saya adalah ...",
+    "options": [
+      "Saya gunakan kesempatan ini untuk menggali potensi lain diri saya",
+      "Saya berkata jujur ke pimpinan agar digantikan oleh orang yang lebih mampu saja",
+      "Saya coba-coba saja siapa tahu menang",
+      "Saya langsung mengundurkan diri dari perlombaan daripada saya malu",
+      "Mendaftarkan teman saya yang lebih mampu"
+    ],
+    "answer": "A",
+    "scores": {
+      "A": 5,
+      "B": 4,
+      "C": 3,
+      "E": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP: Profesionalisme & Semangat Belajar Berkelanjutan (Pengembangan Diri).\n⚡ Rumus Cepat Skor 5: Bila diberi kepercayaan/tantangan baru oleh atasan yang belum kita kuasai, Skor 5 SELALU MENERIMA TANTANGAN UNTUK BELAJAR & MENGGALI POTENSI DIRI (A), bukan langsung menolak/melempar ke orang lain (B)!\n✅ Urutan Bobot [A(5) > B(4) > C(3) > E(2) > D(1)]: Opsi A mencerminkan growth mindset, kepercayaan diri sehat, dan siap berkembang memenuhi amanah pimpinan."
+  },
+  {
+    "id": "cpns-bkn2026-q068",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 68,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "CAT-BKN",
+    "question": "Agar bisa ikut kegiatan bela diri yang merupakan ekstrakurikuler di sekolah, maka Anda akan ...",
+    "options": [
+      "Segera melobi orang tua agar diizinkan",
+      "Menunggu surat resmi dari sekolah sebelum mengutarakannya kepada orang tua",
+      "Izin kepada orang tua beberapa jam sebelum Anda berangkat",
+      "Meminta rekan Anda untuk membantu dalam izin kepada orang tua Anda",
+      "Tidak jadi ikut kegiatan itu karena tampaknya mustahil orang tua Anda mengizinkan"
+    ],
+    "answer": "A",
+    "scores": {
+      "A": 5,
+      "B": 4,
+      "C": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Inisiatif Komunikasi & Kemauan Berusaha (Sosial Budaya / Jejaring Kerja).\n⚡ Rumus Cepat Skor 5: Pilih tindakan PROAKTIF berkomunikasi langsung & persuasif (A), dibanding pasif menunggu surat (B)!\n✅ Urutan Bobot [A(5) > B(4) > C(3) > D(2) > E(1)]: Opsi A menunjukkan keberanian berkomunikasi langsung, inisiatif tinggi, dan antusiasme positif untuk meyakinkan orang tua."
+  },
+  {
+    "id": "cpns-bkn2026-q069",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 69,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Sebagai asisten pribadi, Anda mendapat tugas untuk menjaga anak atasan Anda karena beliau sedang bertugas di luar kota, sedangkan Anda tidak terlalu menyukai keadaan yang berisik, maka Anda akan ...",
+    "options": [
+      "Menolak permintaan atasan",
+      "Pura-pura ada janji",
+      "Pasrah",
+      "Menuruti perintah atasan dengan berat hati",
+      "Menitipkannya pada pembantu"
+    ],
+    "answer": "D",
+    "scores": {
+      "D": 5,
+      "C": 4,
+      "E": 3,
+      "B": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP: Loyalitas, Amanah & Profesionalisme Tugas Asisten Pribadi.\n⚡ Rumus Cepat Skor 5: Karena posisi di soal adalah ASISTEN PRIBADI (bukan staf umum) & atasan sedang dinas luar kota, menolak mentah-mentah (A) atau berbohong (B) = Skor terendah! Opsi terbaik yang tetap menjalankan amanah langsung adalah D!\n✅ Urutan Bobot [D(5) > C(4) > E(3) > B(2) > A(1)]: Dari 5 opsi klasik BKN ini, hanya D yang secara langsung melaksanakan perintah/amanah atasan tanpa lari, berbohong, atau melempar tanggung jawab."
+  },
+  {
+    "id": "cpns-bkn2026-q070",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 70,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Menurut pegawai Anda, Anda adalah seorang yang ...",
+    "options": [
+      "Rajin",
+      "Amanah",
+      "Supel",
+      "Tegas",
+      "Disiplin"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "D": 3,
+      "A": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP: Integritas & Kepemimpinan ASN.\n⚡ Rumus Cepat Skor 5: Untuk seorang pemimpin di mata pegawainya, sifat tertinggi yang memayungi kejujuran, kepercayaan, dan tanggung jawab adalah AMANAH (B)!\n✅ Urutan Bobot [B(5) > E(4) > D(3) > A(2) > C(1)]: Amanah (dapat dipercaya mengemban tanggung jawab publik) adalah nilai inti ASN BerAKHLAK tertinggi di atas sekadar rajin atau supel."
+  },
+  {
+    "id": "cpns-bkn2026-q071",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 71,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Anak Anda meminta ulang tahunnya dirayakan. Pada saat yang bersamaan Anda memiliki banyak pengeluaran. Maka yang Anda lakukan adalah ...",
+    "options": [
+      "Memberikan ucapan dan kado saja",
+      "Mengupayakan untuk tetap merayakan",
+      "Mengatakan lain kali saja",
+      "Meminjam uang agar dapat merayakan acara tersebut",
+      "Memberi selamat lewat media sosial miliknya"
+    ],
+    "answer": "A",
+    "scores": {
+      "A": 5,
+      "B": 4,
+      "C": 3,
+      "E": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP: Pengendalian Diri & Manajemen Skala Prioritas Keuangan.\n⚡ Rumus Cepat Skor 5: Cari solusi WIN-WIN yang realistis secara finansial (tidak memaksakan pesta/tidak berutang) namun tetap penuh perhatian ➔ ucapan dan kado sederhana (A)!\n✅ Urutan Bobot [A(5) > B(4) > C(3) > E(2) > D(1)]: Opsi A menjaga kesehatan keuangan keluarga sekaligus tetap membahagiakan anak secara bijak. Opsi D (berutang) adalah manajemen finansial terburuk."
+  },
+  {
+    "id": "cpns-bkn2026-q072",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 72,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Saat pikiran saya sedang terasa jenuh dengan pekerjaan saya biasanya ...",
+    "options": [
+      "Berjalan-jalan sebentar di taman untuk menyegarkan pikiran",
+      "Beristirahat sebentar kemudian melanjutkan pekerjaan yang masih ada",
+      "Menonton TV terlebih dahulu",
+      "Browsing internet atau bermain Facebook",
+      "Bermain game sebentar di ponsel"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "E": 3,
+      "C": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP: Manajemen Stres & Orientasi Penyelesaian Tugas.\n⚡ Rumus Cepat Skor 5: Istirahat sejenak BOLEH, tapi wajib ada kata kunci LANJUT MENYELESAIKAN PEKERJAAN (B)!\n✅ Urutan Bobot [B(5) > A(4) > E(3) > C(2) > D(1)]: Opsi B menunjukkan keseimbangan self-management dan tanggung jawab menuntaskan pekerjaan tanpa terdistraksi media sosial/TV."
+  },
+  {
+    "id": "cpns-bkn2026-q073",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 73,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "CAT-BKN",
+    "question": "Jika ada salah seorang pelanggan mengkritik pekerjaan yang dilakukan oleh tim Anda, maka Anda akan...",
+    "options": [
+      "Mengucapkan terima kasih kepada klien tersebut dan berpikir bahwa sarannya juga pernah Anda sarankan kepada tim",
+      "Mengiyakan saja apa yang ia sarankan",
+      "Menolak saran dari klien tersebut",
+      "Segera membahas saran tersebut kepada rekan-rekan tim Anda",
+      "Menyampaikan saran tersebut kepada atasan Anda"
+    ],
+    "answer": "D",
+    "scores": {
+      "D": 5,
+      "E": 4,
+      "A": 3,
+      "B": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP: Jejaring Kerja & Pelayanan Publik Kolaboratif.\n⚡ Rumus Cepat Skor 5: Kritik terhadap kerja TIM harus diselesaikan bersama TIM secara cepat & terbuka (D), bukan merasa paling benar sendiri (A)!\n✅ Urutan Bobot [D(5) > E(4) > A(3) > B(2) > C(1)]: Opsi D responsif, kolaboratif, dan langsung menggerakkan evaluasi internal tim untuk memperbaiki layanan."
+  },
+  {
+    "id": "cpns-bkn2026-q074",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 74,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Banyak senior di kantor yang datang terlambat saat kerja, saya sebagai junior yang baru masuk ...",
+    "options": [
+      "Tidak ikut",
+      "Memberi contoh dengan datang lebih awal",
+      "Tergantung perintah pimpinan",
+      "Ikut kebiasaan yang sudah ada",
+      "Menegur senior"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "E": 3,
+      "C": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP: Integritas Disiplin & Keteladanan Santun.\n⚡ Rumus Cepat Skor 5: Sebagai junior menghadapi budaya buruk senior, paling elegan & berdampak adalah MENJADI TELADAN (datang lebih awal = B), bukan pasif (A) atau menegur tanpa etika (E)!\n✅ Urutan Bobot [B(5) > A(4) > E(3) > C(2) > D(1)]: Opsi B menjaga integritas disiplin sekaligus membawa pengaruh positif tanpa menimbulkan konflik vertikal."
+  },
+  {
+    "id": "cpns-bkn2026-q075",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 75,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Biasanya teman kerja menerima uang transportasi apabila sedang melakukan kegiatan audit, mengenai hal ini ...",
+    "options": [
+      "Biasa saja",
+      "Bukan merupakan korupsi",
+      "Asal tidak mewah tidak apa-apa",
+      "Sebaiknya beli sendiri",
+      "Memberikan penjelasan kepada auditor mengenai kode etik"
+    ],
+    "answer": "E",
+    "scores": {
+      "E": 5,
+      "D": 4,
+      "C": 3,
+      "B": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP: Integritas Anti-Gratifikasi & Penegakan Kode Etik.\n⚡ Rumus Cepat Skor 5: Pemberian uang transport dari objek audit termasuk gratifikasi terlarang ➔ Skor 5 SELALU mengedukasi/mengingatkan KODE ETIK (E)!\n✅ Urutan Bobot [E(5) > D(4) > C(3) > B(2) > A(1)]: Opsi E proaktif menjaga integritas tim audit secara edukatif dan sesuai aturan kode etik auditor."
+  },
+  {
+    "id": "cpns-bkn2026-q076",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 76,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Agar orang tua Anda setuju membelikan Anda laptop baru, maka Anda akan ...",
+    "options": [
+      "Menjelaskan kondisi Anda sekarang sehingga mereka tergerak untuk membelikan Anda laptop",
+      "Merengek-rengek seharian",
+      "Meminta kakak Anda untuk menyampaikan maksud Anda itu kepada orang tua",
+      "Menyerahkan uang tabungan Anda agar bisa membeli laptop dan meminta orang tua untuk melengkapi kekurangannya",
+      "Meminjam laptop kakak Anda saja"
+    ],
+    "answer": "D",
+    "scores": {
+      "D": 5,
+      "A": 4,
+      "E": 3,
+      "C": 2,
+      "B": 1
+    },
+    "explanation": "🎯 Aspek TKP: Kemandirian, Usaha Nyata & Tanggung Jawab.\n⚡ Rumus Cepat Skor 5: Jangan cuma meminta/mengeluh — tunjukkan KONTRIBUSI & USAHA MANDIRI terlebih dahulu (tabungan sendiri = D)!\n✅ Urutan Bobot [D(5) > A(4) > E(3) > C(2) > B(1)]: Opsi D memperlihatkan kemandirian finansial, tanggung jawab, dan kesungguhan nyata."
+  },
+  {
+    "id": "cpns-bkn2026-q077",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 77,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "CAT-BKN",
+    "question": "Karena suatu hal, tunjangan bulanan Anda sebagai pegawai dialihkan ke fasilitas internet dan lainnya. Dengan kebijakan baru ini Anda akan ...",
+    "options": [
+      "Marah-marah",
+      "Menurunkan performa kinerja",
+      "Berusaha mencari pendapatan lain tanpa mengganggu pekerjaan dan tugas utama",
+      "Menerima keputusan tersebut dan membuat perencanaan keuangan",
+      "Mengajukan mutasi"
+    ],
+    "answer": "D",
+    "scores": {
+      "D": 5,
+      "C": 4,
+      "E": 3,
+      "B": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP: Kemampuan Beradaptasi & Loyalitas Kebijakan Instansi.\n⚡ Rumus Cepat Skor 5: Hadapi perubahan kebijakan organisasi secara adaptif, lapang dada, & solutif menata ulang perencanaan pribadi (D)!\n✅ Urutan Bobot [D(5) > C(4) > E(3) > B(2) > A(1)]: Opsi D menerima kebijakan resmi dengan dewasa serta langsung mengatur ulang manajemen keuangan pribadi tanpa menurunkan kinerja."
+  },
+  {
+    "id": "cpns-bkn2026-q078",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 78,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Tim saya diberi iming-iming imbalan yang cukup besar dari suatu kantor yang kami audit, sikap saya sebagai anggota tim adalah ...",
+    "options": [
+      "Menerima asal ketua tim mengizinkan",
+      "Menolak apabila yang lain juga menolak",
+      "Memberi masukan ke ketua tim agar menolak imbalan tersebut",
+      "Mendatangi pimpinan kantor dan menjelaskan bahwa hal tersebut tidak benar",
+      "Menunggu petunjuk atasan"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "D": 4,
+      "E": 3,
+      "B": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP: Integritas Anti-Suap + Etika Hierarki Tim Audit.\n⚡ Rumus Cepat Skor 5: Perhatikan peran Anda: 'sebagai ANGGOTA TIM'! Jalur paling berintegritas sekaligus tertib struktur tim adalah memberi masukan tegas ke KETUA TIM agar menolak imbalan (C), bukan melangkahi ketua tim langsung mendatangi pimpinan objek audit (D)!\n✅ Urutan Bobot [C(5) > D(4) > E(3) > B(2) > A(1)]: Opsi C tegas menolak gratifikasi dan tetap menjaga soliditas serta tata kelola komando tim audit."
+  },
+  {
+    "id": "cpns-bkn2026-q079",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 79,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "CAT-BKN",
+    "question": "Hujan yang turun membuat lantai kantor menjadi licin dan kotor. Maka agar pelanggan merasa nyaman yang perlu Anda lakukan adalah ...",
+    "options": [
+      "Menjaga kebersihan lantai agar tetap kering",
+      "Membuat jalur darurat agar pelanggan tetap nyaman",
+      "Menyediakan tempat penitipan alas kaki",
+      "Memasang kardus di sepanjang jalan agar lantai tetap kering",
+      "Melarang setiap karyawan atau pengunjung masuk kantor dalam keadaan basah"
+    ],
+    "answer": "A",
+    "scores": {
+      "A": 5,
+      "C": 4,
+      "B": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Pelayanan Publik — Solusi Tepat pada Akar Masalah Kenyamanan & Keselamatan.\n⚡ Rumus Cepat Skor 5: Masalah utamanya = LANTAI LICIN & KOTOR ➔ solusi paling langsung, rapi, dan profesional adalah menjaga kebersihan lantai agar tetap kering (A), bukan solusi darurat yang merepotkan (B/D)!\n✅ Urutan Bobot [A(5) > C(4) > B(3) > D(2) > E(1)]: Opsi A langsung menghilangkan risiko terpeleset dan menjaga estetika ruang layanan tetap bersih dan nyaman."
+  },
+  {
+    "id": "cpns-bkn2026-q080",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 80,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Menurut saya bekerja bukan hanya sekadar untuk mencari uang, tetapi bekerja adalah sarana belajar untuk meningkatkan kualitas diri, untuk itu saya ...",
+    "options": [
+      "Bekerja keras setiap waktu",
+      "Berusaha sekuat tenaga demi keluarga",
+      "Berusaha sekuat tenaga dan memberikan terbaik",
+      "Melakukan apa saja demi kesuksesan",
+      "Bekerja secara profesional dan sungguh-sungguh"
+    ],
+    "answer": "E",
+    "scores": {
+      "E": 5,
+      "C": 4,
+      "A": 3,
+      "B": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP: Profesionalisme & Etos Kerja ASN.\n⚡ Rumus Cepat Skor 5: Cari kata kunci emas ASN: 'PROFESIONAL dan SUNGGUH-SUNGGUH' (E)!\n✅ Urutan Bobot [E(5) > C(4) > A(3) > B(2) > D(1)]: Opsi E paling tepat menggambarkan standar mutu kerja ASN; D ('melakukan apa saja') berbahaya karena bisa menabrak etika/aturan."
+  },
+  {
+    "id": "cpns-bkn2026-q081",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 81,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Anda mendapatkan bonus tahunan dari kantor, maka Anda akan ...",
+    "options": [
+      "Menabung",
+      "Membelanjakan seperlunya kemudian ditabung",
+      "Segera membelanjakannya hingga habis",
+      "Membantu sesama",
+      "Membayar hutang"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "D": 3,
+      "E": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP: Pengendalian Diri & Pengelolaan Keuangan Bijak.\n⚡ Rumus Cepat Skor 5: Pilih pengelolaan keuangan yang SEIMBANG & BIJAK — memenuhi kebutuhan seperlunya lalu menabung sisanya (B)!\n✅ Urutan Bobot [B(5) > A(4) > D(3) > E(2) > C(1)]: Opsi B menunjukkan kedewasaan finansial (proporsional, tidak boros seperti C, dan berorientasi masa depan)."
+  },
+  {
+    "id": "cpns-bkn2026-q082",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 82,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Musim hujan mengakibatkan dinding tempat Anda bekerja bocor. Maka yang akan Anda lakukan adalah ...",
+    "options": [
+      "Memindahkan benda-benda agar tidak basah",
+      "Meminta cleaning service untuk membersihkan",
+      "Memindahkan ruang kerja ke area yang lebih nyaman",
+      "Segera memanggil tukang bangunan",
+      "Memindahkan ruang kerja agar tukang bangunan dapat bekerja maksimal"
+    ],
+    "answer": "E",
+    "scores": {
+      "E": 5,
+      "D": 4,
+      "A": 3,
+      "C": 2,
+      "B": 1
+    },
+    "explanation": "🎯 Aspek TKP: Problem Solving Menyeluruh & Efektivitas Kerja.\n⚡ Rumus Cepat Skor 5: Bandingkan solusi parsial (A cuma geser barang) vs solusi TUNTAS (E: memindahkan ruang kerja SEKALIGUS memfasilitasi tukang memperbaiki akar kebocoran secara maksimal)!\n✅ Urutan Bobot [E(5) > D(4) > A(3) > C(2) > B(1)]: Opsi E menyelesaikan dua hal sekaligus: operasional kerja tetap aman dan perbaikan dinding berjalan cepat dan maksimal."
+  },
+  {
+    "id": "cpns-bkn2026-q083",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 83,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "CAT-BKN",
+    "question": "Pasangan Anda memiliki masalah hingga mengganggu produktivitasnya bekerja. Maka bantuan yang Anda berikan dalam bentuk ...",
+    "options": [
+      "Menasihatinya agar mengambil cuti",
+      "Menyemangati agar dapat melewati masa sulitnya",
+      "Menasihati agar melupakan masalah",
+      "Membiarkannya larut dalam kesendirian hingga mau bangkit dari keterpurukannya",
+      "Membantu tugas-tugasnya yang terbengkalai"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "A": 3,
+      "C": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP: Empati Sosial & Batas Profesionalisme Kerja.\n⚡ Rumus Cepat Skor 5: Dukungan terbaik untuk masalah pribadi yang mengganggu kerja adalah DUKUNGAN MORAL/SEMANGAT agar ia bangkit mandiri (B), bukan mengambil alih tugas kantornya yang bersifat tanggung jawab profesional pribadi (E)!\n✅ Urutan Bobot [B(5) > E(4) > A(3) > C(2) > D(1)]: Opsi B memberdayakan secara emosional sekaligus menghormati integritas dan kerahasiaan tugas pekerjaan pasangan."
+  },
+  {
+    "id": "cpns-bkn2026-q084",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 84,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Anda merasa diberi beban kerja lebih berat daripada rekan Anda yang lain, maka Anda akan ...",
+    "options": [
+      "Bangga",
+      "Merasa tidak adil",
+      "Mengerjakannya dengan sungguh-sungguh",
+      "Lelah",
+      "Tidak sanggup bekerja lagi"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "A": 4,
+      "D": 3,
+      "B": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Profesionalisme & Ketangguhan Mental Kerja.\n⚡ Rumus Cepat Skor 5: Jangan mengeluh atau merasa tidak adil — jadikan kepercayaan beban kerja sebagai bukti dedikasi dengan MENGERJAKAN SUNGGUH-SUNGGUH (C)!\n✅ Urutan Bobot [C(5) > A(4) > D(3) > B(2) > E(1)]: Opsi C mencerminkan tindakan nyata penuh tanggung jawab dibanding sekadar perasaan bangga (A) atau keluhan (B/D/E)."
+  },
+  {
+    "id": "cpns-bkn2026-q085",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 85,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "CAT-BKN",
+    "question": "Ketika diberi saran oleh teman, Anda akan ...",
+    "options": [
+      "Marah",
+      "Menerima apabila itu memang baik buat Anda",
+      "Tidak memedulikannya",
+      "Melihat dahulu siapa yang mengkritik",
+      "Biasa saja"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "D": 3,
+      "C": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP: Keterbukaan Diri & Jejaring Kerja.\n⚡ Rumus Cepat Skor 5: Selektif positif & terbuka terhadap masukan konstruktif (B) tanpa pandang bulu siapa yang memberi saran!\n✅ Urutan Bobot [B(5) > E(4) > D(3) > C(2) > A(1)]: Opsi B objektif menilai isi saran (bukan orangnya seperti D) dan mau memperbaiki diri."
+  },
+  {
+    "id": "cpns-bkn2026-q086",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 86,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "CAT-BKN",
+    "question": "Anda sedang membaca buku favorit Anda. Tiba-tiba ada orang yang ingin menanyakan sesuatu pada Anda. Maka yang Anda lakukan adalah ...",
+    "options": [
+      "Mengalihkan fokus dan menyimak pertanyaan",
+      "Jika sedang membaca buku saya tidak pernah memperhatikan sekeliling saya",
+      "Segera menutup buku dan mendengarkan pertanyaan orang tersebut",
+      "Menjawab pertanyaan tanpa mengalihkan pandangan dari buku",
+      "Membiarkan orang tersebut bertanya pada orang lain"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "A": 4,
+      "D": 3,
+      "E": 2,
+      "B": 1
+    },
+    "explanation": "🎯 Aspek TKP: Pelayanan Publik & Etika Komunikasi Interpersonal.\n⚡ Rumus Cepat Skor 5: Penghormatan tertinggi kepada lawan bicara/penanya adalah menghentikan sejenak hobi pribadi (menutup buku) dan mendengarkan penuh perhatian (C)!\n✅ Urutan Bobot [C(5) > A(4) > D(3) > E(2) > B(1)]: Opsi C paling santun, responsif, dan menunjukkan empati penuh saat dimintai bantuan."
+  },
+  {
+    "id": "cpns-bkn2026-q087",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 87,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Anda mengetahui ada kompetisi untuk nominasi pegawai berprestasi di kantor Anda, maka sikap Anda akan ...",
+    "options": [
+      "Mempersiapkan diri untuk memenangkan kompetisi itu",
+      "Mengajak rekan-rekan Anda untuk turut serta dalam kompetisi itu",
+      "Berusaha menjaga agar informasi tersebut jangan sampai diketahui oleh rekan-rekan Anda",
+      "Ikut serta dalam kompetisi itu jika saya tidak sibuk",
+      "Menghubungi pimpinan Anda bahwa sebaiknya Anda saja yang dipilih"
+    ],
+    "answer": "A",
+    "scores": {
+      "A": 5,
+      "B": 4,
+      "D": 3,
+      "C": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Semangat Berprestasi (Achievement Orientation).\n⚡ Rumus Cepat Skor 5: Pada soal nominasi/kompetisi pegawai berprestasi, aspek utamanya adalah SEMANGAT BERPRESTASI pribadi ➔ Skor 5: MEMPERSIAPKAN DIRI sebaik mungkin (A)! Mengajak rekan (B) skor 4 karena belum menunjukkan persiapan prestasi diri sendiri!\n✅ Urutan Bobot [A(5) > B(4) > D(3) > C(2) > E(1)]: Opsi A menunjukkan motivasi tinggi, inisiatif belajar, dan daya saing sehat untuk memberikan kinerja terbaik."
+  },
+  {
+    "id": "cpns-bkn2026-q088",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 88,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Jika ada kesalahan kecil yang tidak diketahui orang lain, saya akan...",
+    "options": [
+      "Menyembunyikannya",
+      "Pura-pura diam",
+      "Tidak mengakui kesalahan",
+      "Menyalahkan orang lain",
+      "Memperbaikinya"
+    ],
+    "answer": "E",
+    "scores": {
+      "E": 5,
+      "B": 4,
+      "A": 3,
+      "C": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP: Integritas Diri (Jujur Meski Tidak Diawasi).\n⚡ Rumus Cepat Skor 5: Definisi sejati integritas = berbuat benar saat tidak ada orang melihat ➔ langsung MEMPERBAIKINYA (E)!\n✅ Urutan Bobot [E(5) > B(4) > A(3) > C(2) > D(1)]: Opsi E menunjukkan tanggung jawab penuh dan komitmen kualitas kerja tanpa menunggu ditegur."
+  },
+  {
+    "id": "cpns-bkn2026-q089",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 89,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Teman kerja saya memberikan sejumlah uang atas balas jasa, sikap saya ...",
+    "options": [
+      "Menolak dan memberi pengertian",
+      "Menolak dan melaporkannya ke KPK",
+      "Menolak karena jumlahnya sedikit",
+      "Menerima karena rekanan masih saudara",
+      "Menerima asal pimpinan ikut menerima"
+    ],
+    "answer": "A",
+    "scores": {
+      "A": 5,
+      "B": 4,
+      "C": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Integritas Anti-Gratifikasi & Etika Jejaring Kerja.\n⚡ Rumus Cepat Skor 5: Pemberi adalah TEMAN KERJA (balas jasa) dan uang sudah ditolak ➔ Skor 5: MENOLAK & MEMBERI PENGERTIAN (A, tegas + edukatif + proporsional)! Langsung melapor ke KPK (B) kurang proporsional sebelum ada unsur tindak pidana/paksaan!\n✅ Urutan Bobot [A(5) > B(4) > C(3) > D(2) > E(1)]: Opsi A menjaga integritas sekaligus mendidik rekan kerja tanpa merusak relasi secara berlebihan."
+  },
+  {
+    "id": "cpns-bkn2026-q090",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 90,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "CAT-BKN",
+    "question": "Setiap pagi teman selalu mengajak beli jajanan terlebih dahulu sebelum masuk kelas, memang biasanya kami selalu datang lebih pagi, maka sikap saya ...",
+    "options": [
+      "Ikut ajakan membeli jajanan",
+      "Meminta teman untuk tidak jajan",
+      "Menasihati teman agar sarapan terlebih dahulu sebelum ke sekolah",
+      "Meminta teman agar membawa makan ke sekolah saja",
+      "Menolak ajakannya"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "D": 4,
+      "B": 3,
+      "E": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP: Kepedulian Sosial & Pengaruh Positif terhadap Lingkungan.\n⚡ Rumus Cepat Skor 5: Cari opsi yang PEDULI + EDUKATIF + MEMBANGUN KEBIASAAN SEHAT ➔ menasihati teman agar sarapan dulu dari rumah (C)!\n✅ Urutan Bobot [C(5) > D(4) > B(3) > E(2) > A(1)]: Opsi C santun, peduli kesehatan teman, dan memberi solusi kebiasaan pagi yang jauh lebih baik daripada sekadar melarang atau ikut jajan."
+  },
+  {
+    "id": "cpns-bkn2026-q091",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 91,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Ketika saya kalah dalam suatu kompetisi, hal yang saya lakukan adalah ...",
+    "options": [
+      "Berputus asa",
+      "Menyesal kenapa saya bisa gagal",
+      "Melakukan introspeksi dan melangkah ke depan",
+      "Melakukan penenangan diri kemudian bergerak ke depan",
+      "Menceritakan masalah kita ke orang lain agar terasa lebih ringan"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "D": 4,
+      "E": 3,
+      "B": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP: Pengendalian Diri & Resiliensi (Bangkit dari Kegagalan).\n⚡ Rumus Cepat Skor 5: Kunci bangkit terbaik = INTROSPEKSI (evaluasi penyebab gagal) + MELANGKAH KE DEPAN (C)!\n✅ Urutan Bobot [C(5) > D(4) > E(3) > B(2) > A(1)]: Opsi C tidak hanya menenangkan emosi (D), tetapi juga mencari pelajaran konkret untuk menang di kesempatan berikutnya."
+  },
+  {
+    "id": "cpns-bkn2026-q092",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 92,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Saya mendapat tawaran untuk menjadi kepala sekolah, tetapi saya harus penempatan kerja ke luar pulau di saat orang tua saya sedang sakit-sakitan, sikap yang saya ambil ...",
+    "options": [
+      "Menolak tawaran tersebut",
+      "Menerima jika diberi uang pindah dengan jumlah yang besar",
+      "Menerima tawaran tersebut asalkan keluarga juga ikut pindah",
+      "Menerima tawaran tersebut dengan konsekuensi keluarga saya tinggalkan sementara",
+      "Meminta agar promosi jabatan di kota tempat tinggal saja"
+    ],
+    "answer": "D",
+    "scores": {
+      "D": 5,
+      "C": 4,
+      "E": 3,
+      "B": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP: Profesionalisme & Kesediaan Penempatan Seluruh Wilayah NKRI.\n⚡ Rumus Cepat Skor 5: Ingat sumpah ASN! Siap ditempatkan di seluruh NKRI TANPA SYARAT transaksional! Opsi D menerima amanah tanpa memberatkan orang tua yang sedang sakit untuk ikut pindah jauh (C bersyarat & berisiko bagi kesehatan orang tua)!\n✅ Urutan Bobot [D(5) > C(4) > E(3) > B(2) > A(1)]: Opsi D paling tinggi komitmen pengabdian dan profesionalismenya (keluarga tetap terawat di rumah asal sambil terus dipantau)."
+  },
+  {
+    "id": "cpns-bkn2026-q093",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 93,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "CAT-BKN",
+    "question": "Sebagai seorang ayah, Anda memiliki salah seorang anak yang sangat susah diatur dan suka berkelahi, maka Anda akan ...",
+    "options": [
+      "Menegurnya di depan umum",
+      "Menegurnya dengan keras",
+      "Menanyakan permasalahannya",
+      "Membiarkannya",
+      "Mencoba mengetahui permasalahannya dan mencoba membantu menyelesaikannya"
+    ],
+    "answer": "E",
+    "scores": {
+      "E": 5,
+      "C": 4,
+      "B": 3,
+      "A": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP: Empati, Pengendalian Diri & Pemecahan Masalah Tuntas.\n⚡ Rumus Cepat Skor 5: Rumus Emas = PAHAMI AKAR MASALAH + BANTU SELESAIKAN (E)! Lebih tuntas daripada hanya bertanya (C)!\n✅ Urutan Bobot [E(5) > C(4) > B(3) > A(2) > D(1)]: Opsi E menggabungkan empati komunikatif dengan pendampingan solusi nyata tanpa kekerasan atau mempermalukan di depan umum."
+  },
+  {
+    "id": "cpns-bkn2026-q094",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 94,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Saya diminta mengerjakan tugas yang bukan tanggung jawab saya maka saya akan...",
+    "options": [
+      "Menolak sepenuhnya",
+      "Mencari solusi terbaik",
+      "Melimpahkan ke orang lain",
+      "Menyerahkan kepada atasan",
+      "Menangis semalaman"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "C": 3,
+      "A": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Problem Solving & Profesionalisme Fleksibel.\n⚡ Rumus Cepat Skor 5: Jangan menolak kaku (A) atau lempar sepihak (C) — pilih pendekatan konstruktif MENCARI SOLUSI TERBAIK (B)!\n✅ Urutan Bobot [B(5) > D(4) > C(3) > A(2) > E(1)]: Opsi B menunjukkan kedewasaan koordinasi untuk memastikan pekerjaan organisasi tetap berjalan efektif sesuai porsi."
+  },
+  {
+    "id": "cpns-bkn2026-q095",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 95,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Saya bisa menyelesaikan pekerjaan dalam durasi yang lebih singkat dengan sedikit menerobos aturan normal yang ada, maka sebaiknya ...",
+    "options": [
+      "Saya menggunakan cara yang biasa digunakan sehingga tidak timbul permasalahan",
+      "Saya gunakan cara yang baru dengan syarat tidak melanggar peraturan perundangan yang ada",
+      "Saya gunakan cara yang lain meskipun waktunya juga sama sebulan",
+      "Saya meminta petunjuk atasan",
+      "Saya gunakan cara yang baru yang penting pekerjaan dapat selesai lebih cepat dan rapi"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "A": 3,
+      "C": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Kreativitas/Inovasi yang Taat Hukum & Integritas.\n⚡ Rumus Cepat Skor 5: INOVATIF + CEPAT = BAGUS, tapi HARAM melanggar hukum/perundangan ➔ B ('cara baru dengan syarat tidak melanggar peraturan perundangan')!\n✅ Urutan Bobot [B(5) > D(4) > A(3) > C(2) > E(1)]: Opsi B memadukan efisiensi inovasi dengan kepatuhan mutlak pada regulasi. Opsi E berbahaya karena menghalalkan pelanggaran aturan."
+  },
+  {
+    "id": "cpns-bkn2026-q096",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 96,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Agar semua staf di kantor Anda datang tepat waktu seperti yang tertulis dalam tata tertib kantor, maka sebagai pimpinan kantor Anda akan ...",
+    "options": [
+      "Memberikan penghargaan kepada staf yang paling patuh",
+      "Menempel tata tertib dan sanksi keterlambatan di banyak tempat yang mudah terbaca oleh para staf",
+      "Memberikan sanksi yang tegas kepada setiap pelanggaran",
+      "Datang lebih awal terlebih dahulu sembari mengajak para staf Anda untuk turut serta dengan Anda",
+      "Membentuk sebuah komisi penegakan disiplin"
+    ],
+    "answer": "D",
+    "scores": {
+      "D": 5,
+      "A": 4,
+      "B": 3,
+      "C": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Kepemimpinan Teladan (Ing Ngarsa Sung Tuladha).\n⚡ Rumus Cepat Skor 5: Pemimpin terbaik memimpin lewat CONTOH NYATA + AJAKAN PERSUASIF (D), bukan hanya ancaman sanksi (C)!\n✅ Urutan Bobot [D(5) > A(4) > B(3) > C(2) > E(1)]: Opsi D membangun budaya disiplin yang lahir dari keteladanan langsung pemimpin dan ajakan positif."
+  },
+  {
+    "id": "cpns-bkn2026-q097",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 97,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "CAT-BKN",
+    "question": "Gagasan saya sering tidak dipertimbangkan dalam rapat, mengenai hal ini sebaiknya saya ...",
+    "options": [
+      "Berusaha sekuat tenaga agar pendapat saya didengarkan pimpinan",
+      "Bersikap biasa saja karena kadangkala ada ide lain yang lebih baik",
+      "Introspeksi diri terlebih dahulu mungkin dalam menyampaikan ide saya ada kesalahan",
+      "Saya gunakan sebagai bahan pembenahan diri",
+      "Mungkin ide yang saya sampaikan kurang berguna buat organisasi oleh karena itu di kemudian hari sebisa mungkin saya beri ide yang lebih baik"
+    ],
+    "answer": "E",
+    "scores": {
+      "E": 5,
+      "C": 4,
+      "D": 3,
+      "B": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP: Kedewasaan Emosi, Introspeksi & Komitmen Kontribusi Organisasi.\n⚡ Rumus Cepat Skor 5: Cari opsi paling LENGKAP: lapang dada evaluasi + KOMITMEN AKSI KE DEPAN memberi ide yang lebih berguna bagi organisasi (E)!\n✅ Urutan Bobot [E(5) > C(4) > D(3) > B(2) > A(1)]: Opsi E melampaui sekadar introspeksi (C/D) karena menyertakan target konkret meningkatkan kualitas kontribusi untuk organisasi."
+  },
+  {
+    "id": "cpns-bkn2026-q098",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 98,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "CAT-BKN",
+    "question": "Saat menghadapi anak Anda bermalas-malasan pergi ke sekolah, Anda akan ...",
+    "options": [
+      "Bersikap tegas",
+      "Mencoba memahami permasalahannya",
+      "Marah",
+      "Membiarkan saja",
+      "Menganggapnya maklum karena mungkin dia lelah"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "A": 4,
+      "E": 3,
+      "D": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP: Empati & Pemecahan Masalah Berbasis Akar Sebab.\n⚡ Rumus Cepat Skor 5: Sebelum bersikap tegas/menghukum (A), gali dulu AKAR MASALAHNYA dengan empati (B — siapa tahu anak dibully, sakit, atau kesulitan belajar)!\n✅ Urutan Bobot [B(5) > A(4) > E(3) > D(2) > C(1)]: Opsi B menunjukkan komunikasi bijak dan solutif agar penanganan tepat sasaran."
+  },
+  {
+    "id": "cpns-bkn2026-q099",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 99,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "CAT-BKN",
+    "question": "Dalam menghadapi peraturan baru, saya akan...",
+    "options": [
+      "Menolak mengikuti",
+      "Menolak perubahan",
+      "Diam dan menunggu",
+      "Mengikuti dengan adaptasi",
+      "Tidak menuruti"
+    ],
+    "answer": "D",
+    "scores": {
+      "D": 5,
+      "C": 4,
+      "A": 3,
+      "E": 2,
+      "B": 1
+    },
+    "explanation": "🎯 Aspek TKP: Adaptabilitas terhadap Perubahan & Kepatuhan Regulasi.\n⚡ Rumus Cepat Skor 5: ASN adaptif langsung MENGIKUTI & BERADAPTASI terhadap peraturan baru (D)!\n✅ Urutan Bobot [D(5) > C(4) > A(3) > E(2) > B(1)]: Opsi D satu-satunya sikap positif, taat aturan, dan lentur menghadapi pembaruan sistem."
+  },
+  {
+    "id": "cpns-bkn2026-q100",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 100,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "CAT-BKN",
+    "question": "Ketika di seminar, Anda bertemu dengan seorang kompetitor Anda, maka sikap Anda ...",
+    "options": [
+      "Pura-pura tidak melihat",
+      "Biasa saja",
+      "Memutar arah",
+      "Menyapanya",
+      "Tersenyum sinis"
+    ],
+    "answer": "D",
+    "scores": {
+      "D": 5,
+      "B": 4,
+      "A": 3,
+      "C": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Jejaring Kerja & Sportivitas Profesional.\n⚡ Rumus Cepat Skor 5: Kompetitor bukan musuh pribadi — tetap ramah, sportif, & bangun relasi dengan MENYAPANYA (D)!\n✅ Urutan Bobot [D(5) > B(4) > A(3) > C(2) > E(1)]: Opsi D mencerminkan kematangan profesional dan etika pergaulan kerja yang sehat."
+  },
+  {
+    "id": "cpns-bkn2026-q101",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 101,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "CAT-BKN",
+    "question": "Anda sering dijadikan bahan pembicaraan oleh rekan kerja Anda yang lain, sikap Anda ...",
+    "options": [
+      "Bangga karena merasa terkenal",
+      "Mengklarifikasi gosip yang beredar dengan baik-baik",
+      "Marah",
+      "Biasa saja",
+      "Menggosip balik"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "D": 4,
+      "A": 3,
+      "C": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Pengendalian Diri & Komunikasi Penyelesaian Konflik.\n⚡ Rumus Cepat Skor 5: Luruskan kesalahpahaman secara PROAKTIF, TENANG, & SANTUN (B) — jangan marah (C) atau membalas gosip (E)!\n✅ Urutan Bobot [B(5) > D(4) > A(3) > C(2) > E(1)]: Opsi B menyelesaikan akar rumor secara dewasa dan menjaga suasana kerja tetap kondusif."
+  },
+  {
+    "id": "cpns-bkn2026-q102",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 102,
+    "subtest": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "CAT-BKN",
+    "question": "Atas segala perkataan dan perintah orang tua saya ...",
+    "options": [
+      "Mempercayainya",
+      "Segera melaksanakan",
+      "Menganggapnya hanya bualan",
+      "Menyanggupi",
+      "Menimbang terlebih dahulu"
+    ],
+    "answer": "E",
+    "scores": {
+      "E": 5,
+      "B": 4,
+      "D": 3,
+      "A": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP: Kematangan Berpikir Kritis & Pengambilan Keputusan Bijak.\n⚡ Rumus Cepat Skor 5: Dalam psikometri TKP ASN, kata 'SEGALA perkataan/perintah' menguji daya kritis & objektivitas ➔ Skor 5: MENIMBANG TERLEBIH DAHULU (E) agar tetap hormat namun tidak melanggar norma/hukum!\n✅ Urutan Bobot [E(5) > B(4) > D(3) > A(2) > C(1)]: Opsi E menunjukkan kedewasaan analitis dan tidak impulsif menelan mentah-mentah tanpa pertimbangan kebenaran."
+  },
+  {
+    "id": "cpns-bkn2026-q103",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 103,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Bulan depan ada kesempatan mengikuti ujian kenaikan pangkat, tetapi atasan Anda justru akan mempromosikan teman kerja Anda, maka sebaiknya Anda ...",
+    "options": [
+      "Saya mengikuti apa kata pimpinan",
+      "Saya meminta teman agar membicarakan ke pimpinan agar saya saja yang mengikuti ujian karena dirasa lebih mampu",
+      "Membicarakan hal ini ke pimpinan agar saya diberi kesempatan",
+      "Bersikap biasa saja karena memang bukan kesempatan saya",
+      "Meminta teman agar saya gantikan"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "A": 4,
+      "D": 3,
+      "B": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Komunikasi Asertif Profesional & Semangat Pengembangan Karier.\n⚡ Rumus Cepat Skor 5: Perjuangkan hak pengembangan karier secara ELEGAN & LANGSUNG ke pimpinan (C), bukan lewat orang ketiga (B/E) atau pasrah apatis (D)!\n✅ Urutan Bobot [C(5) > A(4) > D(3) > B(2) > E(1)]: Opsi C menunjukkan komunikasi dua arah yang asertif, profesional, dan motivasi berkembang tanpa menjatuhkan rekan kerja."
+  },
+  {
+    "id": "cpns-bkn2026-q104",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 104,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Ketika tingkat pencapaian pekerjaan yang Anda lakukan masih rendah, maka Anda akan ...",
+    "options": [
+      "Merasa kecewa",
+      "Berputus asa",
+      "Evaluasi diri",
+      "Meminta bantuan ke rekan lain",
+      "Merasa bahwa Anda telah gagal melaksanakan tugas"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "D": 4,
+      "A": 3,
+      "E": 2,
+      "B": 1
+    },
+    "explanation": "🎯 Aspek TKP: Orientasi pada Perbaikan Berkelanjutan (Continuous Improvement).\n⚡ Rumus Cepat Skor 5: Pencapaian rendah ➔ langkah pertama & paling utama adalah EVALUASI DIRI (C) untuk menemukan titik lemah dan memperbaikinya!\n✅ Urutan Bobot [C(5) > D(4) > A(3) > E(2) > B(1)]: Opsi C mencerminkan kemandirian refleksi dan dorongan kuat memperbaiki performa."
+  },
+  {
+    "id": "cpns-bkn2026-q105",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 105,
+    "subtest": "TKP",
+    "topic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "CAT-BKN",
+    "question": "Dalam menghadapi perubahan teknologi saya akan...",
+    "options": [
+      "Mengabaikannya",
+      "Belajar mengikuti",
+      "Menolak belajar",
+      "Menyuruh orang lain mengerjakan",
+      "Meminta orang lain"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "E": 4,
+      "D": 3,
+      "A": 2,
+      "C": 1
+    },
+    "explanation": "🎯 Aspek TKP: Adaptasi Teknologi Informasi & Komunikasi (TIK).\n⚡ Rumus Cepat Skor 5: Kemajuan TIK WAJIB disambut dengan BELAJAR MENGIKUTI (B) secara mandiri!\n✅ Urutan Bobot [B(5) > E(4) > D(3) > A(2) > C(1)]: Opsi B menunjukkan kesiapan transformasi digital ASN dan kemauan belajar sepanjang hayat."
+  },
+  {
+    "id": "cpns-bkn2026-q106",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 106,
+    "subtest": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "CAT-BKN",
+    "question": "Telepon milik istri/suami Anda berdering, sedangkan istri/suami Anda tidak berada di tempat. Maka yang Anda lakukan ialah ...",
+    "options": [
+      "Membiarkannya",
+      "Mematikan telepon agar tidak mengganggu",
+      "Mengangkat telepon dan mencatat pesan untuknya",
+      "Menyuruh anak Anda untuk mengangkat",
+      "Memanggil istri/suami Anda agar ia cepat mengangkat telepon"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "E": 4,
+      "D": 3,
+      "A": 2,
+      "B": 1
+    },
+    "explanation": "🎯 Aspek TKP: Sikap Responsif, Peduli & Solutif (Pelayanan/Komunikasi).\n⚡ Rumus Cepat Skor 5: Pasangan sedang tidak di tempat ➔ tindakan paling responsif & membantu penelepon sekaligus pasangan adalah mengangkat dan MENCATAT PESAN (C)!\n✅ Urutan Bobot [C(5) > E(4) > D(3) > A(2) > B(1)]: Opsi C mencegah informasi penting/darurat terlewat dengan cara yang tertib dan bertanggung jawab."
+  },
+  {
+    "id": "cpns-bkn2026-q107",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 107,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Menurut saya sikap yang harus ditunjukkan oleh seorang prajurit adalah ...",
+    "options": [
+      "Mengikuti perintah atasan secara loyal",
+      "Berintegritas dan memberikan nilai lebih",
+      "Bersikap jujur dan profesional",
+      "Menciptakan hubungan baik dengan rekan kerja",
+      "Menyelesaikan tugas tepat waktu"
+    ],
+    "answer": "B",
+    "scores": {
+      "B": 5,
+      "C": 4,
+      "A": 3,
+      "E": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP: Integritas & Kinerja Unggul Melebihi Standar.\n⚡ Rumus Cepat Skor 5: Bandingkan B ('Berintegritas + MEMBERIKAN NILAI LEBIH') vs C ('jujur & profesional') — kata kunci 'BERINTEGRITAS + NILAI LEBIH' (melampaui standar minimum) menjadi indikator Skor 5 tertinggi di bank soal TKP!\n✅ Urutan Bobot [B(5) > C(4) > A(3) > E(2) > D(1)]: Opsi B mencakup integritas (kejujuran + konsistensi moral) sekaligus dedikasi kontribusi ekstra."
+  },
+  {
+    "id": "cpns-bkn2026-q108",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 108,
+    "subtest": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Hal pertama yang Anda lakukan ketika datang ke sekolah adalah ...",
+    "options": [
+      "Menyalakan handphone kemudian membuka Facebook",
+      "Sarapan terlebih dahulu di kantin",
+      "Menata ruang kelas",
+      "Menyelesaikan pekerjaan rumah yang tertunda kemarin",
+      "Mempelajari materi yang hari itu akan diajarkan"
+    ],
+    "answer": "E",
+    "scores": {
+      "E": 5,
+      "C": 4,
+      "D": 3,
+      "B": 2,
+      "A": 1
+    },
+    "explanation": "🎯 Aspek TKP: Orientasi pada Persiapan & Kualitas Belajar/Kerja.\n⚡ Rumus Cepat Skor 5: Utamakan persiapan inti tugas utama hari itu ➔ MEMPELAJARI MATERI yang akan diajarkan (E)! (PR seharusnya sudah selesai di rumah, bukan baru dikerjakan di sekolah!)\n✅ Urutan Bobot [E(5) > C(4) > D(3) > B(2) > A(1)]: Opsi E menunjukkan kesiapan kerja/belajar tinggi dan manajemen prioritas yang baik."
+  },
+  {
+    "id": "cpns-bkn2026-q109",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 109,
+    "subtest": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "CAT-BKN",
+    "question": "Ketika menghadapi konflik dengan rekan kerja, sikap yang paling tepat adalah...",
+    "options": [
+      "Menghindari rekan kerja tersebut",
+      "Melaporkan kepada atasan",
+      "Mencari solusi bersama dengan komunikasi yang baik",
+      "Membalas dengan sikap yang sama",
+      "Mengabaikan konflik tersebut"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "B": 4,
+      "E": 3,
+      "A": 2,
+      "D": 1
+    },
+    "explanation": "🎯 Aspek TKP: Jejaring Kerja & Manajemen Konflik.\n⚡ Rumus Cepat Skor 5: Konflik kerja diselesaikan lewat DIALOG & SOLUSI BERSAMA (C), bukan dihindari (A), dibalas (D), atau langsung eskalasi ke atasan sebelum dibicarakan (B)!\n✅ Urutan Bobot [C(5) > B(4) > E(3) > A(2) > D(1)]: Opsi C menjaga keharmonisan tim sekaligus menuntaskan akar perselisihan secara dewasa."
+  },
+  {
+    "id": "cpns-bkn2026-q110",
+    "packageId": "paket-cat-bkn-2026",
+    "num": 110,
+    "subtest": "TKP",
+    "topic": "Anti Radikalisme",
+    "difficulty": "CAT-BKN",
+    "question": "Salah satu sahabat saya memakai obat-obatan terlarang, saya sebagai teman harusnya ...",
+    "options": [
+      "Memberinya nasihat dan semangat agar bisa lepas dari jeratan obat terlarang",
+      "Memberikan pengertian bahaya narkoba",
+      "Mengajaknya untuk mengikuti rehabilitasi dari kecanduan narkoba",
+      "Melaporkannya ke polisi",
+      "Acuh saja karena bukan merupakan masalah saya"
+    ],
+    "answer": "C",
+    "scores": {
+      "C": 5,
+      "A": 4,
+      "B": 3,
+      "D": 2,
+      "E": 1
+    },
+    "explanation": "🎯 Aspek TKP: Kepedulian Sosial, Anti-Penyalahgunaan Narkoba & Solusi Konkret.\n⚡ Rumus Cepat Skor 5: Sesuai UU Narkotika, pengguna/pecandu wajib diselamatkan secara medis & sosial lewat REHABILITASI (C) — tindakan paling konkret & tuntas dibanding sekadar menasihati (A/B)!\n✅ Urutan Bobot [C(5) > A(4) > B(3) > D(2) > E(1)]: Opsi C mengambil langkah nyata penyelamatan yang tepat sasaran, manusiawi, dan sesuai aturan kesehatan/hukum."
   }
 ];

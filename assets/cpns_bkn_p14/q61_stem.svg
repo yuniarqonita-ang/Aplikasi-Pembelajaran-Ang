@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 88" width="520" height="88">
+  <rect x="2" y="2" width="516" height="84" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="20" y="51" font-size="21" font-weight="800" fill="#1e293b" font-family="Segoe UI, Arial">Hasil dari</text>
+  <text x="155" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a" font-family="Segoe UI, Arial">70</text><line x1="129" y1="44" x2="181" y2="44" stroke="#0f172a" stroke-width="2.4"/><text x="155" y="68" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a" font-family="Segoe UI, Arial">240</text>
+  <text x="198" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">+</text>
+  <text x="242" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a" font-family="Segoe UI, Arial">50</text><line x1="216" y1="44" x2="268" y2="44" stroke="#0f172a" stroke-width="2.4"/><text x="242" y="68" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a" font-family="Segoe UI, Arial">360</text>
+  <text x="285" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">+</text>
+  <text x="329" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a" font-family="Segoe UI, Arial">12</text><line x1="303" y1="44" x2="355" y2="44" stroke="#0f172a" stroke-width="2.4"/><text x="329" y="68" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a" font-family="Segoe UI, Arial">120</text>
+  <text x="372" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">+</text>
+  <text x="416" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a" font-family="Segoe UI, Arial">2,1</text><line x1="390" y1="44" x2="442" y2="44" stroke="#0f172a" stroke-width="2.4"/><text x="416" y="68" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a" font-family="Segoe UI, Arial">7,2</text>
+  <text x="476" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">= ...</text>
+</svg>
