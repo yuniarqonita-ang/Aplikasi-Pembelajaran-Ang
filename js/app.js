@@ -285,6 +285,7 @@ const APP_TAB_TITLES = {
   'adventure': { title: '🏠 Akademi Kodi', sub: 'Peta Petualangan & Belajar' },
   'cpns': { title: '🏛️ Studio CPNS 2026/2027', sub: 'CAT BKN • Smart Notes • Adaptif' },
   'pdf-studio': { title: '📄 Studio PDF & 1000 Foto', sub: '100% Gratis • Tanpa Watermark' },
+  'video-studio': { title: '🎬 Studio Video AI', sub: 'Hapus Logo • Edit Audio • Tanpa Batas' },
   'ihsaniyah-test': { title: '🎒 SD Ihsaniyah (27)', sub: 'Math Formative & Division' },
   'math-trainer': { title: '📐 Cambridge Math (100)', sub: 'Bilingual Mathematics Studio' },
   'code-trainer': { title: '💻 Studio Koding (100)', sub: 'HTML • JS • Python • Java • C#' },
@@ -368,7 +369,7 @@ function switchTab(tabName) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   // Global VIP ALL-IN Gate untuk seluruh modul belajar selain Beranda, Trial CPNS, Preview Studio PDF, & Admin Panel
-  const freeEntryTabs = ['adventure', 'cpns', 'pdf-studio', 'admin-panel'];
+  const freeEntryTabs = ['adventure', 'cpns', 'pdf-studio', 'video-studio', 'admin-panel'];
   if (!freeEntryTabs.includes(tabName) && typeof window.kodiCanAccessFullApp === 'function' && !window.kodiCanAccessFullApp()) {
     if (typeof window.kodiRenderTabVipGate === 'function') {
       window.kodiRenderTabVipGate(tabName, meta.title, meta.sub);
@@ -459,6 +460,12 @@ function switchTab(tabName) {
     setKodiSpeech(
       "Selamat datang di Studio PDF & Gambar 100% Gratis! 📄 Gabung hingga 1.000+ foto jadi 1 PDF, kompres ukuran PDF/gambar secara realtime, gabungkan PDF lossless, hingga edit PDF langsung di browser tanpa watermark!",
       "🔒 Semua file diproses 100% lokal di perangkatmu — tidak pernah diupload ke server luar!"
+    );
+  } else if (tabName === 'video-studio') {
+    if (window.renderVideoStudio) renderVideoStudio();
+    setKodiSpeech(
+      "Selamat datang di Studio Video AI & Penghapus Logo Tanpa Batas! 🎬 Arsir logo dengan kuas atau kotak, AI otomatis menghapusnya sampai video berakhir — lengkap dengan edit audio, seimbangkan horizon & warna, potong durasi & ekspor HD!",
+      "🔒 100% diproses lokal di perangkatmu — 0 batas menit, 0 batas penyimpanan server!"
     );
   } else if (tabName === 'dictionary') {
     renderDictionary();
@@ -6194,7 +6201,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   setKodiSpeech(
-    "Semua modul SKD CPNS (1.015 soal & 11 PDF), Studio PDF 1.000 Foto, English/IELTS/TOEFL, Excel/Word, SQL, Coding & Matematika kini tersusun rapi di Beranda!",
+    "Semua modul SKD CPNS (1.425 soal & 15 PDF, Studio Video AI), Studio PDF 1.000 Foto, English/IELTS/TOEFL, Excel/Word, SQL, Coding & Matematika kini tersusun rapi di Beranda!",
     "Ketuk kategori atau kartu studio di bawah untuk langsung belajar — tanpa perlu scroll panjang!"
   );
 });
@@ -9717,6 +9724,13 @@ window.openPdfToolFromHome = function (toolKey) {
   }
 };
 
+window.openVideoToolFromHome = function (toolKey) {
+  switchTab("video-studio");
+  if (typeof window.vsSetTool === "function") {
+    try { window.vsSetTool(toolKey); } catch (_) {}
+  }
+};
+
 window.setHomeCategory = function (cat) {
   if (window.sfx && typeof sfx.playClick === "function") sfx.playClick();
   window._homeActiveCategory = cat || "all";
@@ -9839,6 +9853,24 @@ window.renderHomeDashboard = function () {
             <button type="button" onclick="openPdfToolFromHome('compress')">🗜️ Kompres</button>
             <button type="button" onclick="openPdfToolFromHome('merge')">🔗 Gabung PDF</button>
             <button type="button" onclick="openPdfToolFromHome('edit')">✏️ Edit PDF</button>
+          </div>
+        </article>
+
+        <article class="hb-featured video">
+          <div class="hbf-head">
+            <span class="hbf-ico">🎬</span>
+            <div class="hbf-badges">
+              <span class="hb-tag hot">✨ BARU • 0 BATAS MENIT</span>
+              <span class="hb-tag free">🆓 100% GRATIS</span>
+            </div>
+          </div>
+          <h3>Studio Video AI &amp; Hapus Logo</h3>
+          <p><strong>Arsir logo/ikon dengan kuas AI</strong> ➔ otomatis hilang sampai video berakhir! Lengkap <strong>ubah audio/musik</strong>, <strong>luruskan video miring</strong>, <strong>seimbangkan warna AI</strong>, potong &amp; ekspor HD lokal tanpa batas!</p>
+          <div class="hbf-micro-pills">
+            <button type="button" onclick="openVideoToolFromHome('logo')">🪄 Hapus Logo AI</button>
+            <button type="button" onclick="openVideoToolFromHome('balance')">📐 Seimbangkan</button>
+            <button type="button" onclick="openVideoToolFromHome('color')">🎨 Warna AI</button>
+            <button type="button" onclick="openVideoToolFromHome('audio')">🔊 Edit Audio</button>
           </div>
         </article>
       </div>
