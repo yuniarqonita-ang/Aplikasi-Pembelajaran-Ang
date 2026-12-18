@@ -17693,7 +17693,35 @@ body.light-theme .hb-featured.video {
   flex-direction: column;
   gap: 10px;
 }
-.vs-res-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; color: #6ee7b7; font-size: 0.84rem; }
+.vs-res-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; color: #6ee7b7; font-size: 0.84rem; align-items: center; }
+.vs-speed-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  vertical-align: middle;
+}
+.vs-turbo-banner {
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+.vs-turbo-banner.turbo-on {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.18));
+  border: 1.5px solid rgba(52, 211, 153, 0.6);
+  color: #a7f3d0;
+}
+.vs-turbo-banner.turbo-std {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1.5px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
 .vs-result-player { width: 100%; max-height: 320px; border-radius: 10px; background: #000000; }
 .vs-download-btn {
   display: inline-flex;
@@ -17769,3 +17797,5 @@ body.light-theme .vs-mi-time input,
 body.light-theme .vs-slider-row input[type="number"] { background: #ffffff !important; color: #0f172a !important; border-color: #94a3b8 !important; }
 body.light-theme .vs-result-box { background: #ecfdf5 !important; border-color: #10b981 !important; }
 body.light-theme .vs-res-head { color: #065f46 !important; }
+body.light-theme .vs-turbo-banner.turbo-on { background: #ecfdf5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+body.light-theme .vs-turbo-banner.turbo-std { background: #fffbeb !important; border-color: #f59e0b !important; color: #92400e !important; }

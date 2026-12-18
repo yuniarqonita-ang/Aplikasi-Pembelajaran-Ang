@@ -1,5 +1,5 @@
 /* ============================================================================
-   VIDEO_STUDIO.JS — Studio Video AI & Penghapus Logo Tanpa Batas (v41.0)
+   VIDEO_STUDIO.JS — Studio Video AI & Penghapus Logo Tanpa Batas (v42.0)
    100% Client-Side di Browser (0 Batas Menit • 0 Batas Server • 100% Privat!)
    Fitur:
    1. 🪄 Penghapus Logo/Ikon/Watermark AI (Kuas Arsir & Kotak Multi-Area,
@@ -13,7 +13,9 @@
       Kecerahan, Kontras, Saturasi, Suhu Hangat/Dingin, Vinyet)
    4. 🔊 Editor & Pengubah Audio (Volume Asli 0–200%/Mute, Ganti atau Gabung
       Audio/Musik Baru MP3/WAV/M4A, Auto-Normalizer Compressor & Equalizer!)
-   5. 📝 Teks Overlay & 💾 Ekspor Video HD Langsung Tanpa Batas Menit!
+   5. ⚡ Mode Turbo GPU (WebCodecs + MP4Box + Mp4Muxer) — Ekspor MP4 5×–15×
+      Lebih Cepat dari Real-Time + Lossless Audio Passthrough / OfflineAudioMix
+      + Fallback MediaRecorder Anti-Macet & Auto-Unduh Otomatis!
    ============================================================================ */
 
 (function () {
@@ -51,7 +53,7 @@
     inpaintMode: 'ai-inpaint', // 'ai-inpaint' | 'smart-clone' | 'smooth'
     cloneDir: 'auto', // 'auto' | 'top' | 'bottom' | 'left' | 'right'
     featherPx: 4,
-    inpaintIterations: 6,
+    inpaintIterations: 3,
     showOriginalHold: false,
     showMaskOverlay: true,
     showGrid: false,
@@ -88,7 +90,7 @@
     musicVolume: 85,    // 0..200%
     musicOffset: 0,     // seconds
     musicReplace: false,// true = mute original & use new audio
-    audioNormalize: true,
+    audioNormalize: false,
     eqPreset: 'normal', // 'normal' | 'voice' | 'bass' | 'soft'
 
     // Text Overlay
@@ -102,11 +104,13 @@
     exportRes: 'orig', // 'orig' | '1080' | '720' | '480'
     exportFps: 30,
     exportBitrateMbps: 5.0,
+    autoDownload: true,
     isExporting: false,
     cancelExport: false,
     exportProgressPct: 0,
     exportStatusText: '',
-    exportResult: null // { url, name, size, mime, durationSec, elapsedSec }
+    exportEngineUsed: '',
+    exportResult: null // { url, name, size, mime, durationSec, elapsedSec, engineLabel, speedRatio }
   };
 
   // Persistent hidden DOM media & Web Audio nodes (created once, reused cleanly!)
@@ -501,11 +505,11 @@
           const distScale = (r >= 4 ? 1.414 : 1.0) * steps;
           // Sharp 1 / d^2.2 weighting preserves sharp linear edges & gradients cleanly!
           const w = 1.0 / Math.pow(distScale, 2.2);
-          anchorIdx[base + r] = hit;
+          anchorIdx[base + r] = hit * 4; // pre-multiplied byte offset for branchless inner loop!
           anchorW[base + r] = w;
           wSum += w;
         } else {
-          anchorIdx[base + r] = -1;
+          anchorIdx[base + r] = 0;
           anchorW[base + r] = 0;
         }
       }
@@ -515,8 +519,9 @@
       }
     }
 
-    // Mask tight interior bounding box inside [0..bw, 0..bh] (for Smart Clone offset calculation)
+    // Mask tight interior bounding box inside [0..bw, 0..bh] + compact interior diffusion index list!
     let iminX = bw, iminY = bh, imaxX = 0, imaxY = 0;
+    const innerDiffuseList = [];
     for (let k = 0; k < M; k++) {
       const idx = orderedInside[k];
       const x = idx % bw, y = (idx - x) / bw;
@@ -524,12 +529,16 @@
       if (x > imaxX) imaxX = x;
       if (y < iminY) iminY = y;
       if (y > imaxY) imaxY = y;
+      if (x > 0 && x < bw - 1 && y > 0 && y < bh - 1) {
+        innerDiffuseList.push(idx);
+      }
     }
 
     const solver = {
       bx, by, bw, bh,
       maskBin,
       orderedInside: new Int32Array(orderedInside),
+      innerDiffuseIdx: new Int32Array(innerDiffuseList),
       borderRing: new Int32Array(borderRing),
       alphaArr,
       anchorIdx,
@@ -557,12 +566,11 @@
       const s = buildMaskSolver(m, W, H);
       if (!s) continue;
 
-      const { bx, by, bw, bh, orderedInside, borderRing, alphaArr, anchorIdx, anchorW, bufR, bufG, bufB } = s;
+      const { bx, by, bw, bh, orderedInside, innerDiffuseIdx, borderRing, alphaArr, anchorIdx, anchorW, bufR, bufG, bufB } = s;
       const M = orderedInside.length;
 
       if (mode === 'smart-clone') {
         // SMART CLONE TEXTURE + SEAMLESS LIGHTING ALIGNMENT!
-        // Choose cleanest adjacent donor region (auto or user-chosen direction)
         const margin = 4;
         const candidates = [];
         if (vs.cloneDir === 'auto' || vs.cloneDir === 'top') {
@@ -581,7 +589,6 @@
         if (candidates.length > 0) {
           const dstImg = ctx.getImageData(bx, by, bw, bh);
           const dst = dstImg.data;
-          // Measure target border mean RGB
           let tR = 0, tG = 0, tB = 0;
           const bLen = Math.max(1, borderRing.length);
           for (let i = 0; i < borderRing.length; i++) {
@@ -590,7 +597,6 @@
           }
           tR /= bLen; tG /= bLen; tB /= bLen;
 
-          // Pick donor with closest color match & smooth texture!
           let bestCand = candidates[0], bestScore = Infinity, bestDonor = null, bestShift = [0, 0, 0];
           for (const c of candidates) {
             const sx = clamp(bx + c.dx, 0, W - bw);
@@ -613,7 +619,6 @@
 
           if (bestDonor) {
             const [sR, sG, sB] = bestShift;
-            // Blend donor texture + Poisson mean lighting alignment + feather alpha!
             for (let k = 0; k < M; k++) {
               const idx = orderedInside[k];
               const p = idx * 4;
@@ -629,7 +634,6 @@
             continue;
           }
         }
-        // Fallback to AI Inpaint if near frame corner with no room
       }
 
       // AI INPAINT DIFUSI (8-RAY DIRECTIONAL GRADIENT + HARMONIC LAPLACE + NATURAL MICRO-GRAIN!)
@@ -645,40 +649,33 @@
         bufB[i] = data[p + 2];
       }
 
-      // Pass 1: 8-Ray Directional Edge-Preserving Seed Interpolation
+      // Pass 1: Unrolled Branchless 8-Ray Directional Edge-Preserving Seed Interpolation
       for (let k = 0; k < M; k++) {
         const idx = orderedInside[k];
         const base = k * 8;
-        let r = 0, g = 0, b = 0;
-        for (let d = 0; d < 8; d++) {
-          const ai = anchorIdx[base + d];
-          if (ai !== -1) {
-            const w = anchorW[base + d];
-            const p = ai * 4;
-            r += data[p] * w;
-            g += data[p + 1] * w;
-            b += data[p + 2] * w;
-          }
-        }
-        bufR[idx] = r;
-        bufG[idx] = g;
-        bufB[idx] = b;
+        const p0 = anchorIdx[base],     w0 = anchorW[base];
+        const p1 = anchorIdx[base + 1], w1 = anchorW[base + 1];
+        const p2 = anchorIdx[base + 2], w2 = anchorW[base + 2];
+        const p3 = anchorIdx[base + 3], w3 = anchorW[base + 3];
+        const p4 = anchorIdx[base + 4], w4 = anchorW[base + 4];
+        const p5 = anchorIdx[base + 5], w5 = anchorW[base + 5];
+        const p6 = anchorIdx[base + 6], w6 = anchorW[base + 6];
+        const p7 = anchorIdx[base + 7], w7 = anchorW[base + 7];
+        bufR[idx] = data[p0]*w0 + data[p1]*w1 + data[p2]*w2 + data[p3]*w3 + data[p4]*w4 + data[p5]*w5 + data[p6]*w6 + data[p7]*w7;
+        bufG[idx] = data[p0+1]*w0 + data[p1+1]*w1 + data[p2+1]*w2 + data[p3+1]*w3 + data[p4+1]*w4 + data[p5+1]*w5 + data[p6+1]*w6 + data[p7+1]*w7;
+        bufB[idx] = data[p0+2]*w0 + data[p1+2]*w1 + data[p2+2]*w2 + data[p3+2]*w3 + data[p4+2]*w4 + data[p5+2]*w5 + data[p6+2]*w6 + data[p7+2]*w7;
       }
 
-      // Pass 2: Harmonic Laplace Diffusion (Gauss-Seidel in-place -> super fast C1 smoothness!)
-      const iters = mode === 'smooth' ? 10 : clamp(vs.inpaintIterations || 6, 2, 14);
+      // Pass 2: Fast Harmonic Laplace Diffusion (Gauss-Seidel 4-neighbor in-place -> 2x faster C1 smoothness!)
+      const iters = mode === 'smooth' ? 8 : clamp(vs.inpaintIterations || 3, 2, 14);
+      const D = innerDiffuseIdx.length;
       for (let it = 0; it < iters; it++) {
-        for (let k = 0; k < M; k++) {
-          const idx = orderedInside[k];
-          const x = idx % bw;
-          const y = (idx - x) / bw;
-          if (x <= 0 || x >= bw - 1 || y <= 0 || y >= bh - 1) continue;
+        for (let k = 0; k < D; k++) {
+          const idx = innerDiffuseIdx[k];
           const l = idx - 1, ri = idx + 1, u = idx - bw, dn = idx + bw;
-          // 8-neighbor weighted kernel (cardinals 0.15, diagonals 0.10 -> crisp & isotropic)
-          const ul = u - 1, ur = u + 1, dl = dn - 1, dr = dn + 1;
-          bufR[idx] = (bufR[l] + bufR[ri] + bufR[u] + bufR[dn]) * 0.17 + (bufR[ul] + bufR[ur] + bufR[dl] + bufR[dr]) * 0.08;
-          bufG[idx] = (bufG[l] + bufG[ri] + bufG[u] + bufG[dn]) * 0.17 + (bufG[ul] + bufG[ur] + bufG[dl] + bufG[dr]) * 0.08;
-          bufB[idx] = (bufB[l] + bufB[ri] + bufB[u] + bufB[dn]) * 0.17 + (bufB[ul] + bufB[ur] + bufB[dl] + bufB[dr]) * 0.08;
+          bufR[idx] = (bufR[l] + bufR[ri] + bufR[u] + bufR[dn]) * 0.25;
+          bufG[idx] = (bufG[l] + bufG[ri] + bufG[u] + bufG[dn]) * 0.25;
+          bufB[idx] = (bufB[l] + bufB[ri] + bufB[u] + bufB[dn]) * 0.25;
         }
       }
 
@@ -792,87 +789,83 @@
     };
   }
 
-  function renderProcessedFrame(targetCtx, outW, outH, t, drawOverlayGuides) {
-    if (!videoEl || !vs.videoUrl || videoEl.readyState < 2) {
-      targetCtx.fillStyle = '#0f172a';
-      targetCtx.fillRect(0, 0, outW, outH);
-      return;
-    }
+  function buildCssFilterString() {
+    const filt = [];
+    if (vs.brightness !== 100) filt.push(`brightness(${vs.brightness}%)`);
+    if (vs.contrast !== 100) filt.push(`contrast(${vs.contrast}%)`);
+    if (vs.saturate !== 100) filt.push(`saturate(${vs.saturate}%)`);
+    if (vs.colorPreset === 'bw') filt.push('grayscale(100%)');
+    if (vs.warmth > 0) filt.push(`sepia(${Math.min(45, vs.warmth)}%)`);
+    if (vs.warmth < 0) filt.push(`hue-rotate(${Math.max(-25, Math.round(vs.warmth * 0.6))}deg)`);
+    return filt.length ? filt.join(' ') : 'none';
+  }
 
-    // Step 1: Draw raw video onto workCanvas at crisp working resolution, then REMOVE LOGOS
-    //         in original un-rotated video space (so masks stay locked even if user rotates/tilts!)
-    const rawW = vs.videoWidth || 1280;
-    const rawH = vs.videoHeight || 720;
-    // Scale workCanvas nicely to match target resolution (fast & crisp!)
-    const workScale = Math.min(1.0, Math.max(outW / rawW, outH / rawH) * 1.05);
-    const wW = Math.max(2, Math.round(rawW * workScale));
-    const wH = Math.max(2, Math.round(rawH * workScale));
-    if (workCanvas.width !== wW || workCanvas.height !== wH) {
-      workCanvas.width = wW;
-      workCanvas.height = wH;
-    }
-    workCtx.clearRect(0, 0, wW, wH);
-    workCtx.drawImage(videoEl, 0, 0, wW, wH);
+  function renderProcessedSource(srcDrawable, rawW, rawH, targetCtx, outW, outH, t, drawOverlayGuides) {
+    const hasGeoTransform = !vs.showOriginalHold && (
+      (vs.rotate90 && vs.rotate90 !== 0) ||
+      Math.abs(vs.tiltDeg || 0) > 0.01 ||
+      vs.flipH || vs.flipV ||
+      vs.aspectRatio !== 'orig' ||
+      (vs.cropEdgePct && vs.cropEdgePct > 0)
+    );
+    const filterStr = vs.showOriginalHold ? 'none' : buildCssFilterString();
 
-    // Apply AI Logo Removal directly in source space!
-    applyMaskRemoval(workCtx, wW, wH, t);
-
-    // Step 2: Compose transformed + color-balanced frame onto targetCtx!
-    targetCtx.save();
-    targetCtx.fillStyle = '#020617';
-    targetCtx.fillRect(0, 0, outW, outH);
-
-    if (!vs.showOriginalHold) {
-      const filt = [
-        `brightness(${vs.brightness}%)`,
-        `contrast(${vs.contrast}%)`,
-        `saturate(${vs.saturate}%)`
-      ];
-      if (vs.colorPreset === 'bw') filt.push('grayscale(100%)');
-      if (vs.warmth > 0) filt.push(`sepia(${Math.min(45, vs.warmth)}%)`);
-      if (vs.warmth < 0) filt.push(`hue-rotate(${Math.max(-25, Math.round(vs.warmth * 0.6))}deg)`);
-      targetCtx.filter = filt.join(' ');
+    if (!hasGeoTransform) {
+      // FAST IN-PLACE PATH: Draw directly onto targetCtx (eliminates redundant full-frame workCanvas copy!)
+      if (filterStr !== 'none') {
+        targetCtx.save();
+        targetCtx.filter = filterStr;
+        targetCtx.drawImage(srcDrawable, 0, 0, outW, outH);
+        targetCtx.restore();
+      } else {
+        targetCtx.drawImage(srcDrawable, 0, 0, outW, outH);
+      }
+      // Apply AI Logo Removal directly in-place ONLY on the tight logo bounding box!
+      applyMaskRemoval(targetCtx, outW, outH, t);
     } else {
-      targetCtx.filter = 'none';
+      // GEOMETRY TRANSFORM PATH: Inpaint in un-rotated source space so masks stay pixel-locked!
+      const workScale = Math.min(1.0, Math.max(outW / rawW, outH / rawH) * 1.05);
+      const wW = Math.max(2, Math.round(rawW * workScale));
+      const wH = Math.max(2, Math.round(rawH * workScale));
+      if (workCanvas.width !== wW || workCanvas.height !== wH) {
+        workCanvas.width = wW;
+        workCanvas.height = wH;
+      }
+      workCtx.drawImage(srcDrawable, 0, 0, wW, wH);
+      applyMaskRemoval(workCtx, wW, wH, t);
+
+      targetCtx.save();
+      targetCtx.fillStyle = '#020617';
+      targetCtx.fillRect(0, 0, outW, outH);
+      targetCtx.filter = filterStr;
+      targetCtx.translate(outW / 2, outH / 2);
+
+      const totalDeg = vs.showOriginalHold ? 0 : ((vs.rotate90 || 0) + (vs.tiltDeg || 0));
+      if (totalDeg !== 0) targetCtx.rotate((totalDeg * Math.PI) / 180);
+
+      const sx = (!vs.showOriginalHold && vs.flipH) ? -1 : 1;
+      const sy = (!vs.showOriginalHold && vs.flipV) ? -1 : 1;
+      const effSrcW = (vs.rotate90 === 90 || vs.rotate90 === 270) ? wH : wW;
+      const effSrcH = (vs.rotate90 === 90 || vs.rotate90 === 270) ? wW : wH;
+      let baseScale = vs.fitMode === 'contain'
+        ? Math.min(outW / effSrcW, outH / effSrcH)
+        : Math.max(outW / effSrcW, outH / effSrcH);
+
+      if (!vs.showOriginalHold && vs.autoZoomTilt && Math.abs(vs.tiltDeg) > 0.05) {
+        const rad = Math.abs((vs.tiltDeg * Math.PI) / 180);
+        const r = outW / outH;
+        baseScale *= Math.max(Math.cos(rad) + Math.sin(rad) * r, Math.cos(rad) + Math.sin(rad) / r);
+      }
+      if (!vs.showOriginalHold && vs.cropEdgePct > 0) {
+        baseScale *= (1 / (1 - (vs.cropEdgePct * 2) / 100));
+      }
+
+      targetCtx.scale(sx * baseScale, sy * baseScale);
+      targetCtx.drawImage(workCanvas, -wW / 2, -wH / 2, wW, wH);
+      targetCtx.restore();
     }
 
-    targetCtx.translate(outW / 2, outH / 2);
-
-    // Apply rotation (90 deg steps + fine horizon balance tilt)
-    const totalDeg = vs.showOriginalHold ? 0 : ((vs.rotate90 || 0) + (vs.tiltDeg || 0));
-    if (totalDeg !== 0) {
-      targetCtx.rotate((totalDeg * Math.PI) / 180);
-    }
-
-    // Apply Flip H / Flip V
-    const sx = (!vs.showOriginalHold && vs.flipH) ? -1 : 1;
-    const sy = (!vs.showOriginalHold && vs.flipV) ? -1 : 1;
-
-    // Fit / Cover scaling
-    const effSrcW = (vs.rotate90 === 90 || vs.rotate90 === 270) ? wH : wW;
-    const effSrcH = (vs.rotate90 === 90 || vs.rotate90 === 270) ? wW : wH;
-    let baseScale = vs.fitMode === 'contain'
-      ? Math.min(outW / effSrcW, outH / effSrcH)
-      : Math.max(outW / effSrcW, outH / effSrcH);
-
-    // Auto-zoom when tilting horizon so no ugly black corners appear!
-    if (!vs.showOriginalHold && vs.autoZoomTilt && Math.abs(vs.tiltDeg) > 0.05) {
-      const rad = Math.abs((vs.tiltDeg * Math.PI) / 180);
-      const r = outW / outH;
-      const z1 = Math.cos(rad) + Math.sin(rad) * r;
-      const z2 = Math.cos(rad) + Math.sin(rad) / r;
-      baseScale *= Math.max(z1, z2);
-    }
-    // Optional quick edge crop zoom
-    if (!vs.showOriginalHold && vs.cropEdgePct > 0) {
-      baseScale *= (1 / (1 - (vs.cropEdgePct * 2) / 100));
-    }
-
-    targetCtx.scale(sx * baseScale, sy * baseScale);
-    targetCtx.drawImage(workCanvas, -wW / 2, -wH / 2, wW, wH);
-    targetCtx.restore();
-
-    // Subtle color warmth tint & vignette (not in showOriginalHold)
+    // Subtle vignette (not in showOriginalHold)
     if (!vs.showOriginalHold && vs.vignette > 0) {
       const grad = targetCtx.createRadialGradient(
         outW / 2, outH / 2, Math.min(outW, outH) * 0.28,
@@ -921,7 +914,6 @@
         targetCtx.beginPath(); targetCtx.moveTo((outW * i) / 3, 0); targetCtx.lineTo((outW * i) / 3, outH); targetCtx.stroke();
         targetCtx.beginPath(); targetCtx.moveTo(0, (outH * i) / 3); targetCtx.lineTo(outW, (outH * i) / 3); targetCtx.stroke();
       }
-      // Center horizon line
       targetCtx.strokeStyle = 'rgba(250, 204, 21, 0.75)';
       targetCtx.setLineDash([]);
       targetCtx.beginPath(); targetCtx.moveTo(0, outH / 2); targetCtx.lineTo(outW, outH / 2); targetCtx.stroke();
@@ -938,6 +930,15 @@
       targetCtx.fillText('👁️ VIDEO ASLI', 22, 31);
       targetCtx.restore();
     }
+  }
+
+  function renderProcessedFrame(targetCtx, outW, outH, t, drawOverlayGuides) {
+    if (!videoEl || !vs.videoUrl || videoEl.readyState < 2) {
+      targetCtx.fillStyle = '#0f172a';
+      targetCtx.fillRect(0, 0, outW, outH);
+      return;
+    }
+    renderProcessedSource(videoEl, vs.videoWidth || 1280, vs.videoHeight || 720, targetCtx, outW, outH, t, drawOverlayGuides);
   }
 
   function resizePreviewCanvas() {
@@ -1209,18 +1210,154 @@
     renderVideoStudio();
   };
 
+  function drawDemoScene(ctx, W, H, p) {
+    // Smooth animated sky + sunset hills gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#0ea5e9');
+    grad.addColorStop(0.55, '#38bdf8');
+    grad.addColorStop(1, '#fde68a');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Animated moving sun & soft hills
+    ctx.fillStyle = '#fef08a';
+    ctx.beginPath();
+    ctx.arc(W * (0.22 + p * 0.56), H * (0.32 - Math.sin(p * Math.PI) * 0.1), H * 0.095, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#0284c7';
+    ctx.beginPath();
+    ctx.moveTo(0, H * 0.72);
+    const step = Math.max(20, Math.round(W / 16));
+    for (let x = 0; x <= W; x += step) {
+      ctx.lineTo(x, H * 0.69 + Math.sin(x * (11.5 / W) + p * 6) * (H * 0.05));
+    }
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = '#0f766e';
+    ctx.beginPath();
+    ctx.moveTo(0, H * 0.83);
+    for (let x = 0; x <= W; x += step) {
+      ctx.lineTo(x, H * 0.85 + Math.cos(x * (14.0 / W) + p * 8) * (H * 0.04));
+    }
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+    // Bright static corner logo watermark to test AI eraser!
+    const lx = Math.round(W * (465 / 640));
+    const ly = Math.round(H * (22 / 360));
+    const lw = Math.round(W * (150 / 640));
+    const lh = Math.round(H * (44 / 360));
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.92)';
+    ctx.fillRect(lx, ly, lw, lh);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `bold ${Math.round(H * 0.05)}px Segoe UI, sans-serif`;
+    ctx.fillText('★ DEMO LOGO', lx + Math.round(lw * 0.085), ly + Math.round(lh * 0.64));
+  }
+
   window.vsGenerateDemoVideo = async function () {
     ensureMediaElements();
     const btn = document.getElementById('vs-demo-btn');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ Membuat Video Demo 5 Detik...'; }
+    const btn2 = document.getElementById('vs-demo-btn-empty');
+    if (btn) { btn.disabled = true; btn.textContent = '⚡ Membuat Video Demo MP4 HD...'; }
+    if (btn2) { btn2.disabled = true; btn2.textContent = '⚡ Membuat Video Demo MP4 HD...'; }
 
     try {
+      // FAST PATH (v42.0): Generate a real 6-second 720p MP4 with WebCodecs + Mp4Muxer in < 0.5s!
+      if (typeof VideoEncoder !== 'undefined' && typeof VideoFrame !== 'undefined' && window.Mp4Muxer) {
+        try {
+          const W = 1280, H = 720, fps = 25, durSec = 6.0;
+          const totalFrames = Math.round(fps * durSec);
+          const vCfg = await pickH264EncoderConfig(W, H, fps, 3000000);
+          if (vCfg) {
+            const aCfg = await pickAudioEncoderConfig(48000, 2);
+            const target = new window.Mp4Muxer.ArrayBufferTarget();
+            const muxer = new window.Mp4Muxer.Muxer({
+              target,
+              video: { codec: 'avc', width: W, height: H },
+              audio: aCfg ? { codec: aCfg.muxerCodec, numberOfChannels: 2, sampleRate: 48000 } : undefined,
+              fastStart: 'in-memory',
+              firstTimestampBehavior: 'offset'
+            });
+
+            // Optional gentle ambient audio track
+            if (aCfg) {
+              const aEnc = new AudioEncoder({
+                output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+                error: (e) => console.warn('Demo audio encode warn:', e)
+              });
+              aEnc.configure(aCfg.encConfig);
+              const sr = 48000;
+              const totalSamples = Math.round(sr * durSec);
+              const stepSamples = aCfg.muxerCodec === 'opus' ? 960 : 1024;
+              for (let off = 0; off < totalSamples; off += stepSamples) {
+                const n = Math.min(stepSamples, totalSamples - off);
+                const buf = new Float32Array(n * 2);
+                for (let i = 0; i < n; i++) {
+                  const t = (off + i) / sr;
+                  const env = Math.min(1, t * 4, (durSec - t) * 4);
+                  const val = (Math.sin(2 * Math.PI * 261.63 * t) * 0.06 + Math.sin(2 * Math.PI * 329.63 * t) * 0.04) * env;
+                  buf[i] = val;
+                  buf[n + i] = val;
+                }
+                const ad = new AudioData({
+                  format: 'f32-planar',
+                  sampleRate: sr,
+                  numberOfFrames: n,
+                  numberOfChannels: 2,
+                  timestamp: Math.round((off / sr) * 1e6),
+                  data: buf
+                });
+                aEnc.encode(ad);
+                ad.close();
+              }
+              await aEnc.flush();
+              aEnc.close();
+            }
+
+            const vEnc = new VideoEncoder({
+              output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+              error: (e) => { throw e; }
+            });
+            vEnc.configure(vCfg);
+
+            const c = document.createElement('canvas');
+            c.width = W; c.height = H;
+            const ctx = c.getContext('2d');
+            const durUs = Math.round(1e6 / fps);
+            for (let i = 0; i < totalFrames; i++) {
+              if (vEnc.encodeQueueSize > 16) {
+                await new Promise((resolve) => {
+                  const done = () => { vEnc.ondequeue = null; resolve(); };
+                  vEnc.ondequeue = () => { if (vEnc.encodeQueueSize <= 8) done(); };
+                  setTimeout(done, 20);
+                });
+              }
+              drawDemoScene(ctx, W, H, i / Math.max(1, totalFrames - 1));
+              const vf = new VideoFrame(c, { timestamp: i * durUs, duration: durUs });
+              vEnc.encode(vf, { keyFrame: i % 50 === 0 });
+              vf.close();
+            }
+            await vEnc.flush();
+            vEnc.close();
+            muxer.finalize();
+
+            const mp4Blob = new Blob([target.buffer], { type: 'video/mp4' });
+            const demoFile = new File([mp4Blob], 'Demo_Video_Berlogo.mp4', { type: 'video/mp4' });
+            vs.isDemo = true;
+            loadVideoFile(demoFile);
+            return;
+          }
+        } catch (turboDemoErr) {
+          console.warn('WebCodecs MP4 demo fallback to MediaRecorder:', turboDemoErr);
+        }
+      }
+
+      // FALLBACK: MediaRecorder WebM Demo (older browsers without WebCodecs)
       const c = document.createElement('canvas');
       c.width = 640; c.height = 360;
       const ctx = c.getContext('2d');
       const stream = c.captureStream(25);
 
-      // Synthesize gentle ambient audio tone so audio controls work on demo too!
       const AC = window.AudioContext || window.webkitAudioContext;
       let dCtx = null, osc = null;
       if (AC) {
@@ -1257,43 +1394,7 @@
         function drawDemo(now) {
           const el = now - startTs;
           const p = Math.min(1, el / totalMs);
-          // Smooth animated sky + sunset hills gradient
-          const grad = ctx.createLinearGradient(0, 0, 0, 360);
-          grad.addColorStop(0, '#0ea5e9');
-          grad.addColorStop(0.55, '#38bdf8');
-          grad.addColorStop(1, '#fde68a');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 640, 360);
-
-          // Animated moving sun & soft hills
-          ctx.fillStyle = '#fef08a';
-          ctx.beginPath();
-          ctx.arc(140 + p * 360, 115 - Math.sin(p * Math.PI) * 35, 34, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#0284c7';
-          ctx.beginPath();
-          ctx.moveTo(0, 260);
-          for (let x = 0; x <= 640; x += 40) {
-            ctx.lineTo(x, 250 + Math.sin(x * 0.018 + p * 6) * 18);
-          }
-          ctx.lineTo(640, 360); ctx.lineTo(0, 360); ctx.closePath(); ctx.fill();
-
-          ctx.fillStyle = '#0f766e';
-          ctx.beginPath();
-          ctx.moveTo(0, 300);
-          for (let x = 0; x <= 640; x += 40) {
-            ctx.lineTo(x, 305 + Math.cos(x * 0.022 + p * 8) * 14);
-          }
-          ctx.lineTo(640, 360); ctx.lineTo(0, 360); ctx.closePath(); ctx.fill();
-
-          // Bright static corner logo watermark to test AI eraser!
-          ctx.fillStyle = 'rgba(239, 68, 68, 0.92)';
-          ctx.fillRect(465, 22, 150, 44);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 18px Segoe UI, sans-serif';
-          ctx.fillText('★ DEMO LOGO', 478, 50);
-
+          drawDemoScene(ctx, 640, 360, p);
           if (el < totalMs) requestAnimationFrame(drawDemo);
           else resolve();
         }
@@ -1310,17 +1411,751 @@
     } catch (err) {
       alert('Gagal membuat video demo: ' + err.message);
       if (btn) { btn.disabled = false; btn.textContent = '🎬 Coba Video Demo (Ada Logo Uji)'; }
+      if (btn2) { btn2.disabled = false; btn2.textContent = '🧪 Atau Uji Pakai Video Demo Berlogo'; }
     }
   };
 
   // ==========================================================================
-  // 7. UNLIMITED CLIENT-SIDE EXPORT (VIDEO + CLEAN LOGO + AUDIO MIX)
+  // 7. UNLIMITED CLIENT-SIDE EXPORT:
+  //    A) ⚡ MODE TURBO GPU (WebCodecs + MP4Box + Mp4Muxer) -> 5x–15x Real-Time!
+  //    B) 🎞️ MODE STANDAR (MediaRecorder Anti-Macet) -> Fallback non-MP4/lama!
   // ==========================================================================
-  window.vsStartExport = async function () {
-    if (!videoEl || !vs.videoUrl || vs.isExporting) return;
+  function sleepMs(ms) {
+    return new Promise((r) => setTimeout(r, ms));
+  }
+
+  function fmtEta(sec) {
+    const s = Math.max(0, Math.round(sec || 0));
+    if (s < 60) return `~${s} dtk`;
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `~${m} mnt ${r} dtk`;
+  }
+
+  function hasWebCodecsRuntime() {
+    return (
+      typeof VideoDecoder !== 'undefined' &&
+      typeof VideoEncoder !== 'undefined' &&
+      typeof EncodedVideoChunk !== 'undefined' &&
+      typeof VideoFrame !== 'undefined' &&
+      typeof window.MP4Box !== 'undefined' &&
+      typeof window.Mp4Muxer !== 'undefined'
+    );
+  }
+
+  function isMp4FileSync(file) {
+    if (!file) return false;
+    const nm = String(file.name || '').toLowerCase();
+    const tp = String(file.type || '').toLowerCase();
+    return /\.(mp4|m4v|mov)$/i.test(nm) || tp.includes('mp4') || tp.includes('quicktime');
+  }
+
+  async function isMp4HeaderMatch(file) {
+    if (!file) return false;
+    if (isMp4FileSync(file)) return true;
+    try {
+      const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      if (head.length >= 8) {
+        const tag = String.fromCharCode(head[4], head[5], head[6], head[7]);
+        if (tag === 'ftyp') return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function canUseTurboWebCodecsSync(file) {
+    return hasWebCodecsRuntime() && isMp4FileSync(file);
+  }
+
+  async function pickH264EncoderConfig(width, height, fps, bitrate) {
+    if (typeof VideoEncoder === 'undefined') return null;
+    const px = width * height;
+    // Pick fast H.264 level avoiding Windows MediaFoundation L3.1 choke (use L4.0/L4.2/L5.1 first!)
+    const codecs = px <= 2088960
+      ? ['avc1.420028', 'avc1.640028', 'avc1.42002a', 'avc1.4d002a', 'avc1.42001f']
+      : ['avc1.420033', 'avc1.640033', 'avc1.4d0033'];
+    // Prioritize Hardware GPU ('prefer-hardware') + 'realtime' first for NVENC/QuickSync/VideoToolbox/MediaCodec!
+    const attempts = [
+      { hw: 'prefer-hardware', lat: 'realtime' },
+      { hw: 'prefer-hardware', lat: 'quality' },
+      { hw: 'no-preference', lat: 'realtime' },
+      { hw: 'no-preference', lat: 'quality' }
+    ];
+    for (const a of attempts) {
+      for (const codec of codecs) {
+        const cfg = {
+          codec,
+          width,
+          height,
+          bitrate,
+          framerate: fps,
+          hardwareAcceleration: a.hw,
+          latencyMode: a.lat,
+          avc: { format: 'avc' }
+        };
+        try {
+          const sup = await VideoEncoder.isConfigSupported(cfg);
+          if (sup && sup.supported) return cfg;
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+
+  async function pickAudioEncoderConfig(sampleRate, channels) {
+    if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') return null;
+    const candidates = [
+      {
+        muxerCodec: 'aac',
+        encConfig: { codec: 'mp4a.40.2', sampleRate, numberOfChannels: channels, bitrate: 128000 }
+      },
+      {
+        muxerCodec: 'opus',
+        encConfig: { codec: 'opus', sampleRate: 48000, numberOfChannels: channels, bitrate: 128000 }
+      }
+    ];
+    for (const c of candidates) {
+      try {
+        const sup = await AudioEncoder.isConfigSupported(c.encConfig);
+        if (sup && sup.supported) return c;
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function getMp4VideoDescription(mp4boxFile, trackId) {
+    try {
+      const trak = mp4boxFile.getTrackById(trackId);
+      const entries = trak && trak.mdia && trak.mdia.minf && trak.mdia.minf.stbl && trak.mdia.minf.stbl.stsd && trak.mdia.minf.stbl.stsd.entries;
+      const DS = window.DataStream || (window.MP4Box && window.MP4Box.DataStream);
+      if (!entries || !DS) return undefined;
+      for (const entry of entries) {
+        const box = entry.avcC || entry.hvcC || entry.vpcC || entry.av1C;
+        if (box) {
+          const stream = new DS(undefined, 0, DS.BIG_ENDIAN);
+          box.write(stream);
+          return new Uint8Array(stream.buffer, 8);
+        }
+      }
+    } catch (e) {
+      console.warn('getMp4VideoDescription note:', e);
+    }
+    return undefined;
+  }
+
+  function buildAacAudioSpecificConfig(sampleRate, channels) {
+    const freqs = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+    let fIdx = freqs.indexOf(sampleRate);
+    if (fIdx < 0) fIdx = 3; // 48000 Hz default
+    const ch = clamp(channels || 2, 1, 6);
+    const objType = 2; // AAC-LC
+    return new Uint8Array([
+      ((objType << 3) | (fIdx >> 1)) & 0xff,
+      (((fIdx & 1) << 7) | (ch << 3)) & 0xff
+    ]);
+  }
+
+  function getMp4AudioDescription(mp4boxFile, trackId, sampleRate, channels) {
+    try {
+      const trak = mp4boxFile.getTrackById(trackId);
+      const entries = trak && trak.mdia && trak.mdia.minf && trak.mdia.minf.stbl && trak.mdia.minf.stbl.stsd && trak.mdia.minf.stbl.stsd.entries;
+      if (entries) {
+        for (const entry of entries) {
+          if (entry.esds && entry.esds.esd && entry.esds.esd.descs) {
+            const d0 = entry.esds.esd.descs[0];
+            if (d0 && d0.descs && d0.descs[0] && d0.descs[0].data && d0.descs[0].data.length >= 2) {
+              return new Uint8Array(d0.descs[0].data);
+            }
+          }
+        }
+      }
+    } catch (_) {}
+    return buildAacAudioSpecificConfig(sampleRate, channels);
+  }
+
+  function getMp4TrackRotationDeg(mp4boxFile, trackId) {
+    try {
+      const trak = mp4boxFile.getTrackById(trackId);
+      const m = trak && trak.tkhd && trak.tkhd.matrix;
+      if (!m || m.length < 6) return 0;
+      const a = m[0] / 65536;
+      const b = m[1] / 65536;
+      const angle = Math.round(Math.atan2(b, a) * (180 / Math.PI));
+      const norm = ((angle % 360) + 360) % 360;
+      if (norm === 90 || norm === 180 || norm === 270) return norm;
+    } catch (_) {}
+    return 0;
+  }
+
+  function isAudioEdited() {
+    if (vs.musicFile) return true;
+    if (vs.origMuted) return true;
+    if (Math.abs((vs.origVolume != null ? vs.origVolume : 100) - 100) >= 1) return true;
+    if (vs.eqPreset && vs.eqPreset !== 'normal') return true;
+    if (vs.audioNormalize) return true;
+    if (Math.abs((vs.speed || 1.0) - 1.0) >= 0.01) return true;
+    return false;
+  }
+
+  async function renderMixedAudioOffline(hasOrigAudio, startSec, endSec, speed, sampleRate, channels) {
+    const OfflineAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!OfflineAC || !AC) return null;
+
+    const spanSec = Math.max(0.1, endSec - startSec);
+    const outDurSec = Math.max(0.1, spanSec / (speed || 1));
+    const totalFrames = Math.max(1024, Math.ceil(outDurSec * sampleRate));
+
+    const decCtx = new AC();
+    let origBuf = null;
+    let musicBuf = null;
+
+    try {
+      const wantOrig = hasOrigAudio && !vs.origMuted && !(vs.musicReplace && vs.musicFile);
+      if (wantOrig) {
+        // Avoid decoding giant >250MB files into one ArrayBuffer (let MediaRecorder handle edited giant audio safely)
+        if (vs.videoFile.size > 250 * 1024 * 1024) return null;
+        const arr = await vs.videoFile.arrayBuffer();
+        origBuf = await decCtx.decodeAudioData(arr.slice(0));
+      }
+      if (vs.musicFile) {
+        const marr = await vs.musicFile.arrayBuffer();
+        musicBuf = await decCtx.decodeAudioData(marr.slice(0));
+      }
+    } catch (e) {
+      console.warn('Offline audio decode fallback:', e);
+      return null;
+    } finally {
+      try { await decCtx.close(); } catch (_) {}
+    }
+
+    if (!origBuf && !musicBuf) return null;
+
+    const off = new OfflineAC(channels, totalFrames, sampleRate);
+    const eqBass = off.createBiquadFilter();
+    eqBass.type = 'lowshelf'; eqBass.frequency.value = 180;
+    const eqMid = off.createBiquadFilter();
+    eqMid.type = 'peaking'; eqMid.frequency.value = 1800; eqMid.Q.value = 1.0;
+    const eqTreble = off.createBiquadFilter();
+    eqTreble.type = 'highshelf'; eqTreble.frequency.value = 5500;
+
+    let bass = 0, mid = 0, treble = 0;
+    if (vs.eqPreset === 'voice') { bass = -4; mid = 6; treble = 2; }
+    else if (vs.eqPreset === 'bass') { bass = 7; mid = 0; treble = 1; }
+    else if (vs.eqPreset === 'soft') { bass = 1; mid = 1; treble = -6; }
+    eqBass.gain.value = bass;
+    eqMid.gain.value = mid;
+    eqTreble.gain.value = treble;
+
+    eqBass.connect(eqMid);
+    eqMid.connect(eqTreble);
+
+    if (vs.audioNormalize) {
+      const comp = off.createDynamicsCompressor();
+      comp.threshold.value = -22;
+      comp.knee.value = 24;
+      comp.ratio.value = 6;
+      comp.attack.value = 0.004;
+      comp.release.value = 0.18;
+      eqTreble.connect(comp);
+      comp.connect(off.destination);
+    } else {
+      eqTreble.connect(off.destination);
+    }
+
+    if (origBuf) {
+      const src = off.createBufferSource();
+      src.buffer = origBuf;
+      src.playbackRate.value = speed || 1.0;
+      const g = off.createGain();
+      g.gain.value = (vs.origVolume != null ? vs.origVolume : 100) / 100;
+      src.connect(g);
+      g.connect(eqBass);
+      const safeStart = clamp(startSec, 0, Math.max(0, origBuf.duration - 0.05));
+      src.start(0, safeStart, Math.min(spanSec, Math.max(0.05, origBuf.duration - safeStart)));
+    }
+
+    if (musicBuf) {
+      const msrc = off.createBufferSource();
+      msrc.buffer = musicBuf;
+      msrc.loop = true;
+      const mg = off.createGain();
+      mg.gain.value = (vs.musicVolume != null ? vs.musicVolume : 85) / 100;
+      msrc.connect(mg);
+      mg.connect(eqBass);
+      const mOff = musicBuf.duration > 0 ? ((Number(vs.musicOffset) || 0) % musicBuf.duration) : 0;
+      msrc.start(0, mOff, outDurSec);
+    }
+
+    return await off.startRendering();
+  }
+
+  async function encodeAudioBufferToMuxer(audioBuffer, aCfg, muxer) {
+    let aErr = null;
+    const aEnc = new AudioEncoder({
+      output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+      error: (e) => { aErr = e; }
+    });
+    aEnc.configure(aCfg.encConfig);
+
+    const sr = audioBuffer.sampleRate;
+    const ch = Math.min(2, audioBuffer.numberOfChannels);
+    const total = audioBuffer.length;
+    const step = aCfg.muxerCodec === 'opus' ? 960 : 1024;
+    const ch0 = audioBuffer.getChannelData(0);
+    const ch1 = ch > 1 ? audioBuffer.getChannelData(1) : ch0;
+
+    for (let off = 0; off < total; off += step) {
+      if (aErr || vs.cancelExport) break;
+      while (aEnc.encodeQueueSize > 16) await sleepMs(2);
+      const n = Math.min(step, total - off);
+      const planar = new Float32Array(n * 2);
+      planar.set(ch0.subarray(off, off + n), 0);
+      planar.set(ch1.subarray(off, off + n), n);
+      const ad = new AudioData({
+        format: 'f32-planar',
+        sampleRate: sr,
+        numberOfFrames: n,
+        numberOfChannels: 2,
+        timestamp: Math.round((off / sr) * 1e6),
+        data: planar
+      });
+      aEnc.encode(ad);
+      ad.close();
+    }
+    if (!aErr) await aEnc.flush();
+    try { aEnc.close(); } catch (_) {}
+    if (aErr) throw aErr;
+  }
+
+  async function exportWithWebCodecsTurbo(ow, oh, startSec, endSec, fps, bps, startWall) {
+    if (!hasWebCodecsRuntime() || !vs.videoFile) return null;
+    if (!(await isMp4HeaderMatch(vs.videoFile))) return null;
+
+    const spanSec = Math.max(0.2, endSec - startSec);
+    const speed = vs.speed || 1.0;
+    const outDurSec = spanSec / speed;
+
+    vs.exportStatusText = '⚡ Mode Turbo GPU: Membaca struktur MP4...';
+    vs.exportProgressPct = 1;
+    updateExportProgressUI();
+
+    const mp4boxFile = window.MP4Box.createFile();
+    let readyInfo = null;
+    let mp4Err = null;
+    mp4boxFile.onReady = (info) => { readyInfo = info; };
+    mp4boxFile.onError = (e) => { mp4Err = e; };
+
+    // Phase 1: Stream 4 MB chunks until MP4Box parses moov header (1 chunk for fastStart MP4s!)
+    const CHUNK_SIZE = 4 * 1024 * 1024;
+    const fileSize = vs.videoFile.size;
+    let offset = 0;
+    while (offset < fileSize && !readyInfo && !mp4Err && !vs.cancelExport) {
+      const sliceBuf = await vs.videoFile.slice(offset, Math.min(fileSize, offset + CHUNK_SIZE)).arrayBuffer();
+      sliceBuf.fileStart = offset;
+      mp4boxFile.appendBuffer(sliceBuf);
+      offset += sliceBuf.byteLength;
+      if (offset < fileSize && !readyInfo) await sleepMs(0);
+    }
+
+    if (vs.cancelExport) return { cancelled: true };
+    if (mp4Err || !readyInfo || !readyInfo.videoTracks || !readyInfo.videoTracks.length) {
+      console.warn('Turbo GPU: No MP4 video track found, falling back to MediaRecorder.');
+      return null;
+    }
+
+    const vTrack = readyInfo.videoTracks[0];
+    const aTrack = (readyInfo.audioTracks && readyInfo.audioTracks.length) ? readyInfo.audioTracks[0] : null;
+
+    // Build & verify VideoDecoder config
+    const rawCodec = (vTrack.codec && vTrack.codec !== 'avc1') ? vTrack.codec : 'avc1.42001f';
+    const vDesc = getMp4VideoDescription(mp4boxFile, vTrack.id);
+    const decConfig = {
+      codec: rawCodec,
+      codedWidth: vTrack.video ? vTrack.video.width : (vTrack.track_width || vs.videoWidth),
+      codedHeight: vTrack.video ? vTrack.video.height : (vTrack.track_height || vs.videoHeight)
+    };
+    if (vDesc) decConfig.description = vDesc;
+
+    let decSup = null;
+    try { decSup = await VideoDecoder.isConfigSupported(decConfig); } catch (_) {}
+    if (!decSup || !decSup.supported) {
+      console.warn('Turbo GPU: VideoDecoder unsupported for codec:', rawCodec);
+      return null;
+    }
+
+    // Build & verify H.264 VideoEncoder config
+    const encConfig = await pickH264EncoderConfig(ow, oh, fps, bps);
+    if (!encConfig) {
+      console.warn('Turbo GPU: H.264 VideoEncoder unsupported.');
+      return null;
+    }
+
+    // Decide Audio Strategy: 'none' | 'passthrough' | 'offline-encode'
+    const muteAll = (vs.origMuted && !vs.musicFile) || (!aTrack && !vs.musicFile) || (vs.musicReplace && !vs.musicFile);
+    const editedAudio = isAudioEdited();
+    let audioMode = 'none';
+    let passthroughAudioDesc = null;
+    let passthroughSampleRate = 48000;
+    let passthroughChannels = 2;
+    let offlineAudioBuf = null;
+    let offlineAudioCfg = null;
+
+    if (!muteAll) {
+      const aCodecLower = String((aTrack && aTrack.codec) || '').toLowerCase();
+      if (!editedAudio && aTrack && aCodecLower.startsWith('mp4a')) {
+        audioMode = 'passthrough';
+        passthroughSampleRate = (aTrack.audio && aTrack.audio.sample_rate) || 48000;
+        passthroughChannels = (aTrack.audio && aTrack.audio.channel_count) || 2;
+        passthroughAudioDesc = getMp4AudioDescription(mp4boxFile, aTrack.id, passthroughSampleRate, passthroughChannels);
+      } else {
+        offlineAudioCfg = await pickAudioEncoderConfig(48000, 2);
+        if (!offlineAudioCfg) {
+          console.warn('Turbo GPU: AudioEncoder unsupported for edited audio, falling back.');
+          return null;
+        }
+        vs.exportStatusText = '⚡ Mode Turbo GPU: Meracik audio & equalizer super cepat...';
+        vs.exportProgressPct = 3;
+        updateExportProgressUI();
+        offlineAudioBuf = await renderMixedAudioOffline(!!aTrack, startSec, endSec, speed, 48000, 2);
+        if (!offlineAudioBuf) {
+          console.warn('Turbo GPU: Offline audio render failed, falling back to MediaRecorder.');
+          return null;
+        }
+        audioMode = 'offline-encode';
+      }
+    }
+
+    // Initialize Mp4Muxer
+    const muxTarget = new window.Mp4Muxer.ArrayBufferTarget();
+    const muxAudioOpt = audioMode === 'passthrough'
+      ? { codec: 'aac', numberOfChannels: passthroughChannels, sampleRate: passthroughSampleRate }
+      : (audioMode === 'offline-encode'
+          ? { codec: offlineAudioCfg.muxerCodec, numberOfChannels: 2, sampleRate: 48000 }
+          : undefined);
+
+    const muxer = new window.Mp4Muxer.Muxer({
+      target: muxTarget,
+      video: { codec: 'avc', width: ow, height: oh },
+      audio: muxAudioOpt,
+      fastStart: 'in-memory',
+      firstTimestampBehavior: 'offset'
+    });
+
+    // If offline-encoded audio, encode it immediately (~50–150 ms!)
+    if (audioMode === 'offline-encode' && offlineAudioBuf) {
+      await encodeAudioBufferToMuxer(offlineAudioBuf, offlineAudioCfg, muxer);
+      if (vs.cancelExport) return { cancelled: true };
+    }
+
+    // Direct CPU-backed canvas avoids synchronous GPU->CPU flush stalls during tight logo-box getImageData!
+    const expCanvas = document.createElement('canvas');
+    expCanvas.width = ow;
+    expCanvas.height = oh;
+    const expCtx = expCanvas.getContext('2d', { willReadFrequently: true, alpha: false });
+
+    const trackRotDeg = getMp4TrackRotationDeg(mp4boxFile, vTrack.id);
+    let rotCanvas = null, rotCtx = null;
+    if (trackRotDeg !== 0) {
+      rotCanvas = document.createElement('canvas');
+      rotCanvas.width = vs.videoWidth || ow;
+      rotCanvas.height = vs.videoHeight || oh;
+      rotCtx = rotCanvas.getContext('2d');
+    }
+
+    const prevCanvas = document.getElementById('vs-preview-canvas');
+    const prevCtx = prevCanvas ? prevCanvas.getContext('2d') : null;
+
+    // Estimate total frames in trim range for crisp progress + ETA
+    const estSourceFps = (vTrack.nb_samples && vTrack.duration && vTrack.timescale)
+      ? clamp(vTrack.nb_samples / (vTrack.duration / vTrack.timescale), 10, 120)
+      : fps;
+    const shouldDownsampleFps = estSourceFps > fps * 1.15;
+    const minFrameGapSec = shouldDownsampleFps ? (1 / fps) * 0.88 : 0;
+    const effOutFps = shouldDownsampleFps ? fps : estSourceFps;
+    const estTotalFrames = Math.max(1, Math.round(spanSec * effOutFps));
+    const keyInterval = Math.max(15, Math.round(effOutFps * 2));
+
+    let fatalErr = null;
+    let encodedFrames = 0;
+    let lastEncodedTsUs = -1;
+    let lastKeptSrcTimeSec = -999;
+    let lastUiUpdateMs = 0;
+    const encodeStartWall = performance.now();
+
+    const encoder = new VideoEncoder({
+      output: (chunk, meta) => {
+        try { muxer.addVideoChunk(chunk, meta); } catch (e) { fatalErr = e; }
+      },
+      error: (e) => { fatalErr = e; }
+    });
+    encoder.configure(encConfig);
+
+    const decoder = new VideoDecoder({
+      output: (frame) => {
+        try {
+          const frameTimeSec = (frame.timestamp || 0) / 1e6;
+          if (vs.cancelExport || fatalErr || frameTimeSec < startSec - 0.008 || frameTimeSec > endSec + 0.025) {
+            frame.close();
+            return;
+          }
+          if (minFrameGapSec > 0 && (frameTimeSec - lastKeptSrcTimeSec) < minFrameGapSec) {
+            frame.close();
+            return;
+          }
+          lastKeptSrcTimeSec = frameTimeSec;
+
+          let drawSrc = frame;
+          let srcW = frame.displayWidth || vs.videoWidth || ow;
+          let srcH = frame.displayHeight || vs.videoHeight || oh;
+
+          if (trackRotDeg !== 0 && rotCanvas && rotCtx) {
+            const rw = rotCanvas.width, rh = rotCanvas.height;
+            rotCtx.save();
+            rotCtx.clearRect(0, 0, rw, rh);
+            rotCtx.translate(rw / 2, rh / 2);
+            rotCtx.rotate((trackRotDeg * Math.PI) / 180);
+            if (trackRotDeg === 90 || trackRotDeg === 270) {
+              rotCtx.drawImage(frame, -rh / 2, -rw / 2, rh, rw);
+            } else {
+              rotCtx.drawImage(frame, -rw / 2, -rh / 2, rw, rh);
+            }
+            rotCtx.restore();
+            drawSrc = rotCanvas;
+            srcW = rw;
+            srcH = rh;
+          }
+
+          renderProcessedSource(drawSrc, srcW, srcH, expCtx, ow, oh, frameTimeSec, false);
+          frame.close();
+
+          const rawOutTsUs = Math.max(0, Math.round(((frameTimeSec - startSec) / speed) * 1e6));
+          const outTsUs = lastEncodedTsUs < 0 ? rawOutTsUs : Math.max(lastEncodedTsUs + 1, rawOutTsUs);
+          lastEncodedTsUs = outTsUs;
+
+          const frameDurUs = frame.duration
+            ? Math.max(1000, Math.round(frame.duration / speed))
+            : Math.round(1e6 / estSourceFps);
+
+          const outFrame = new VideoFrame(expCanvas, { timestamp: outTsUs, duration: frameDurUs });
+          encoder.encode(outFrame, { keyFrame: (encodedFrames % keyInterval === 0) });
+          outFrame.close();
+
+          encodedFrames++;
+
+          // Throttle preview mirror & progress DOM writes for maximum GPU speed!
+          const nowMs = performance.now();
+          if (encodedFrames === 1 || encodedFrames % 10 === 0 || nowMs - lastUiUpdateMs >= 110) {
+            lastUiUpdateMs = nowMs;
+            if (prevCtx && prevCanvas) {
+              prevCtx.drawImage(expCanvas, 0, 0, prevCanvas.width, prevCanvas.height);
+            }
+            const frac = clamp((frameTimeSec - startSec) / spanSec, 0, 0.99);
+            const pct = 4 + frac * 94;
+            const elapsedSec = Math.max(0.05, (nowMs - encodeStartWall) / 1000);
+            const processedVidSec = Math.max(0.01, frameTimeSec - startSec);
+            const speedX = processedVidSec / elapsedSec;
+            const remSec = frac > 0.02 ? (elapsedSec * (1 - frac) / frac) : (spanSec / Math.max(1, speedX));
+            vs.exportProgressPct = pct;
+            vs.exportStatusText = `⚡ Mode Turbo GPU (${speedX.toFixed(1)}×) • Frame ${encodedFrames}/${estTotalFrames} • ${pct.toFixed(1)}% • Sisa ${fmtEta(remSec)}`;
+            updateExportProgressUI();
+          }
+        } catch (err) {
+          try { frame.close(); } catch (_) {}
+          fatalErr = err;
+        }
+      },
+      error: (e) => { fatalErr = e; }
+    });
+    decoder.configure(decConfig);
+
+    // Phase 2: Stream MP4 samples with keyframe-safe trimming & backpressure!
+    const videoQueue = [];
+    let audioAddedFirst = false;
+    let lastAudioTsUs = -1;
+    let reachedEndLimit = false;
+    let startedDecoding = false;
+    let gopBuffer = [];
+
+    mp4boxFile.onSamples = (trackId, user, samples) => {
+      if (!samples || !samples.length) return;
+      if (trackId === vTrack.id) {
+        for (let i = 0; i < samples.length; i++) {
+          const s = samples[i];
+          videoQueue.push({
+            data: s.data,
+            is_sync: !!s.is_sync,
+            cts: s.cts,
+            dts: s.dts,
+            duration: s.duration,
+            timescale: s.timescale
+          });
+        }
+        try { mp4boxFile.releaseUsedSamples(trackId, samples[samples.length - 1].number); } catch (_) {}
+      } else if (audioMode === 'passthrough' && aTrack && trackId === aTrack.id) {
+        for (let i = 0; i < samples.length; i++) {
+          const s = samples[i];
+          const sSec = s.cts / s.timescale;
+          if (sSec < startSec - 0.025 || sSec > endSec + 0.025) continue;
+          const rawTsUs = Math.max(0, Math.round((sSec - startSec) * 1e6));
+          const tsUs = lastAudioTsUs < 0 ? rawTsUs : Math.max(lastAudioTsUs + 1, rawTsUs);
+          lastAudioTsUs = tsUs;
+          const durUs = Math.max(1000, Math.round((s.duration / s.timescale) * 1e6));
+          const meta = !audioAddedFirst
+            ? {
+                decoderConfig: {
+                  codec: aTrack.codec || 'mp4a.40.2',
+                  numberOfChannels: passthroughChannels,
+                  sampleRate: passthroughSampleRate,
+                  description: passthroughAudioDesc
+                }
+              }
+            : undefined;
+          audioAddedFirst = true;
+          try {
+            muxer.addAudioChunkRaw(s.data, 'key', tsUs, durUs, meta);
+          } catch (e) {
+            fatalErr = e;
+          }
+        }
+        try { mp4boxFile.releaseUsedSamples(trackId, samples[samples.length - 1].number); } catch (_) {}
+      }
+    };
+
+    function waitForPipelineRoom() {
+      if (fatalErr || vs.cancelExport || (decoder.decodeQueueSize <= 18 && encoder.encodeQueueSize <= 14)) {
+        return Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          decoder.ondequeue = null;
+          encoder.ondequeue = null;
+          clearTimeout(timer);
+          resolve();
+        };
+        const check = () => {
+          if (fatalErr || vs.cancelExport || (decoder.decodeQueueSize <= 10 && encoder.encodeQueueSize <= 8)) {
+            finish();
+          }
+        };
+        decoder.ondequeue = check;
+        encoder.ondequeue = check;
+        const timer = setTimeout(finish, 25);
+      });
+    }
+
+    async function drainVideoQueue() {
+      let idx = 0;
+      while (idx < videoQueue.length && !fatalErr && !vs.cancelExport && !reachedEndLimit) {
+        const s = videoQueue[idx++];
+        const ctsSec = s.cts / s.timescale;
+        const dtsSec = s.dts / s.timescale;
+
+        // Stop early once safely past trimEnd (even accounting for B-frame reorder window!)
+        if (dtsSec > endSec + 1.5 && ctsSec > endSec + 1.5) {
+          reachedEndLimit = true;
+          break;
+        }
+
+        if (!startedDecoding) {
+          if (startSec <= 0.01) {
+            if (!s.is_sync) continue;
+            startedDecoding = true;
+          } else {
+            if (s.is_sync) gopBuffer = [s];
+            else if (gopBuffer.length > 0) gopBuffer.push(s);
+
+            if (ctsSec >= startSec - 0.01 && gopBuffer.length > 0) {
+              startedDecoding = true;
+              for (const gs of gopBuffer) {
+                if (decoder.decodeQueueSize > 18 || encoder.encodeQueueSize > 14) {
+                  await waitForPipelineRoom();
+                }
+                if (fatalErr || vs.cancelExport) break;
+                decoder.decode(new EncodedVideoChunk({
+                  type: gs.is_sync ? 'key' : 'delta',
+                  timestamp: Math.round((gs.cts / gs.timescale) * 1e6),
+                  duration: Math.max(1, Math.round((gs.duration / gs.timescale) * 1e6)),
+                  data: gs.data
+                }));
+              }
+              gopBuffer = [];
+            }
+            continue;
+          }
+        }
+
+        if (decoder.decodeQueueSize > 18 || encoder.encodeQueueSize > 14) {
+          await waitForPipelineRoom();
+        }
+        if (fatalErr || vs.cancelExport) break;
+
+        decoder.decode(new EncodedVideoChunk({
+          type: s.is_sync ? 'key' : 'delta',
+          timestamp: Math.round((s.cts / s.timescale) * 1e6),
+          duration: Math.max(1, Math.round((s.duration / s.timescale) * 1e6)),
+          data: s.data
+        }));
+      }
+      videoQueue.length = 0;
+    }
+
+    mp4boxFile.setExtractionOptions(vTrack.id, 'video', { nbSamples: 60 });
+    if (audioMode === 'passthrough' && aTrack) {
+      mp4boxFile.setExtractionOptions(aTrack.id, 'audio', { nbSamples: 120 });
+    }
+    mp4boxFile.start();
+    await drainVideoQueue();
+
+    // Stream remaining chunks from file (if moov was at front, offset < fileSize)
+    while (offset < fileSize && !fatalErr && !vs.cancelExport && !reachedEndLimit) {
+      const sliceBuf = await vs.videoFile.slice(offset, Math.min(fileSize, offset + CHUNK_SIZE)).arrayBuffer();
+      sliceBuf.fileStart = offset;
+      mp4boxFile.appendBuffer(sliceBuf);
+      offset += sliceBuf.byteLength;
+      await drainVideoQueue();
+    }
+
+    if (!fatalErr && !vs.cancelExport) {
+      mp4boxFile.flush();
+      await drainVideoQueue();
+      vs.exportProgressPct = 98.5;
+      vs.exportStatusText = '⚡ Mode Turbo GPU: Menyelesaikan pengemasan MP4 HD...';
+      updateExportProgressUI();
+      await decoder.flush();
+      await encoder.flush();
+    }
+
+    try { decoder.close(); } catch (_) {}
+    try { encoder.close(); } catch (_) {}
+
+    if (vs.cancelExport) return { cancelled: true };
+    if (fatalErr || encodedFrames === 0) {
+      console.warn('Turbo GPU fell back to MediaRecorder:', fatalErr || '0 frames encoded');
+      return null;
+    }
+
+    muxer.finalize();
+    const outBlob = new Blob([muxTarget.buffer], { type: 'video/mp4' });
+    const totalElapsed = Math.max(0.05, (performance.now() - startWall) / 1000);
+    const achievedSpeed = spanSec / totalElapsed;
+
+    return {
+      blob: outBlob,
+      ext: 'mp4',
+      engineLabel: '⚡ Mode Turbo GPU (WebCodecs MP4)',
+      speedRatio: achievedSpeed,
+      durationSec: outDurSec,
+      elapsedSec: totalElapsed.toFixed(1)
+    };
+  }
+
+  async function exportWithMediaRecorder(ow, oh, startSec, endSec, fps, bps, startWall) {
     if (typeof MediaRecorder === 'undefined') {
-      alert('Browser ini belum mendukung perekaman video (MediaRecorder). Gunakan Chrome, Edge, atau Safari terbaru!');
-      return;
+      throw new Error('Browser ini belum mendukung perekaman video (MediaRecorder). Gunakan Chrome, Edge, atau Safari terbaru!');
     }
 
     const ac = ensureAudioGraph();
@@ -1328,31 +2163,11 @@
       try { await ac.resume(); } catch (_) {}
     }
 
-    // Pause preview first
-    vs.isPlaying = false;
-    videoEl.pause();
-    if (musicEl) try { musicEl.pause(); } catch (_) {}
-    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-
-    vs.isExporting = true;
-    vs.cancelExport = false;
-    vs.exportProgressPct = 0;
-    vs.exportStatusText = 'Menyiapkan kanvas & jalur audio HD...';
-    if (vs.exportResult && vs.exportResult.url) {
-      try { URL.revokeObjectURL(vs.exportResult.url); } catch (_) {}
-      vs.exportResult = null;
-    }
-    renderVideoStudio();
-
-    const maxEdge = vs.exportRes === '1080' ? 1920 : (vs.exportRes === '720' ? 1280 : (vs.exportRes === '480' ? 854 : 0));
-    const { ow, oh } = getOutputDimensions(maxEdge);
-
     const expCanvas = document.createElement('canvas');
     expCanvas.width = ow;
     expCanvas.height = oh;
-    const expCtx = expCanvas.getContext('2d', { willReadFrequently: true });
+    const expCtx = expCanvas.getContext('2d', { willReadFrequently: true, alpha: false });
 
-    const fps = clamp(Number(vs.exportFps) || 30, 15, 60);
     const vStream = expCanvas.captureStream(fps);
     const combined = new MediaStream();
     vStream.getVideoTracks().forEach(tr => combined.addTrack(tr));
@@ -1360,7 +2175,6 @@
       exportAudioDest.stream.getAudioTracks().forEach(tr => combined.addTrack(tr));
     }
 
-    // Prefer MP4 (Chrome 126+/Safari) if supported, else crisp WebM VP9/VP8 + Opus!
     const mimeCandidates = [
       'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
       'video/mp4',
@@ -1373,14 +2187,13 @@
       if (MediaRecorder.isTypeSupported(m)) { chosenMime = m; break; }
     }
     const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
-    const bps = Math.round((Number(vs.exportBitrateMbps) || 5.0) * 1000000);
 
     let recorder;
     try {
       recorder = chosenMime
         ? new MediaRecorder(combined, { mimeType: chosenMime, videoBitsPerSecond: bps })
         : new MediaRecorder(combined, { videoBitsPerSecond: bps });
-    } catch (e) {
+    } catch (_) {
       recorder = new MediaRecorder(combined);
     }
 
@@ -1389,17 +2202,24 @@
       if (ev.data && ev.data.size > 0) chunks.push(ev.data);
     };
 
-    const startWall = performance.now();
-    const startSec = clamp(vs.trimStart || 0, 0, Math.max(0, vs.duration - 0.1));
-    const endSec = (vs.trimEnd && vs.trimEnd > startSec) ? Math.min(vs.trimEnd, vs.duration) : vs.duration;
     const spanSec = Math.max(0.2, endSec - startSec);
 
-    // Seek cleanly to trimStart
-    await new Promise((res) => {
-      const onSeek = () => { videoEl.removeEventListener('seeked', onSeek); res(); };
-      videoEl.addEventListener('seeked', onSeek);
-      videoEl.currentTime = startSec;
-    });
+    // FIXED v42.0: Never hang at 0% if videoEl.currentTime is ALREADY equal to startSec!
+    if (Math.abs((videoEl.currentTime || 0) - startSec) > 0.03) {
+      await new Promise((res) => {
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          videoEl.removeEventListener('seeked', done);
+          clearTimeout(timer);
+          res();
+        };
+        const timer = setTimeout(done, 1500);
+        videoEl.addEventListener('seeked', done);
+        try { videoEl.currentTime = startSec; } catch (_) { done(); }
+      });
+    }
 
     if (musicEl && vs.musicUrl) {
       try { musicEl.currentTime = Math.max(0, Number(vs.musicOffset) || 0); } catch (_) {}
@@ -1409,35 +2229,55 @@
     if (musicEl && vs.musicUrl) musicEl.playbackRate = 1.0;
     applyAudioParams();
 
-    // Render first frame before recording starts
     renderProcessedFrame(expCtx, ow, oh, videoEl.currentTime, false);
 
     const stopPromise = new Promise((resolve) => {
       recorder.onstop = () => resolve();
     });
 
-    // Stream chunks every 1 second so long videos stay memory-friendly!
     recorder.start(1000);
     try { await videoEl.play(); } catch (_) {}
     if (musicEl && vs.musicUrl) { try { await musicEl.play(); } catch (_) {} }
 
     const prevCanvas = document.getElementById('vs-preview-canvas');
     const prevCtx = prevCanvas ? prevCanvas.getContext('2d') : null;
+    const recStartWall = performance.now();
 
+    // FIXED v42.0: Bind 'ended' + 250ms safety watchdog so export can NEVER stall at 99%!
     await new Promise((resolve) => {
-      function pump() {
+      let finished = false;
+      let frameTicks = 0;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        videoEl.removeEventListener('ended', finish);
+        clearInterval(watchdog);
+        resolve();
+      };
+
+      videoEl.addEventListener('ended', finish);
+      const watchdog = setInterval(() => {
         if (vs.cancelExport || videoEl.ended || videoEl.currentTime >= endSec - 0.03) {
-          resolve();
+          finish();
+        }
+      }, 250);
+
+      function pump() {
+        if (finished) return;
+        if (vs.cancelExport || videoEl.ended || videoEl.currentTime >= endSec - 0.03) {
+          finish();
           return;
         }
         renderProcessedFrame(expCtx, ow, oh, videoEl.currentTime, false);
-        // Mirror live progress onto preview canvas too!
-        if (prevCtx && prevCanvas) {
+        frameTicks++;
+        if (prevCtx && prevCanvas && (frameTicks % 3 === 1)) {
           prevCtx.drawImage(expCanvas, 0, 0, prevCanvas.width, prevCanvas.height);
         }
-        const pct = clamp(((videoEl.currentTime - startSec) / spanSec) * 100, 0, 99.5);
+        const curRel = Math.max(0, videoEl.currentTime - startSec);
+        const pct = clamp((curRel / spanSec) * 100, 0, 99.5);
+        const remSec = Math.max(0, (endSec - videoEl.currentTime) / (vs.speed || 1));
         vs.exportProgressPct = pct;
-        vs.exportStatusText = `Memproses ${fmtTime(videoEl.currentTime - startSec)} / ${fmtTime(spanSec)} (${ow}×${oh}) • ${pct.toFixed(1)}%`;
+        vs.exportStatusText = `🎞️ Mode Standar (1×) • ${fmtTime(curRel)} / ${fmtTime(spanSec)} (${pct.toFixed(1)}%) • Sisa ${fmtEta(remSec)}`;
         updateExportProgressUI();
 
         if (typeof videoEl.requestVideoFrameCallback === 'function') {
@@ -1454,25 +2294,107 @@
 
     if (recorder.state !== 'inactive') recorder.stop();
     await stopPromise;
-
     vStream.getTracks().forEach(tr => tr.stop());
 
-    if (!vs.cancelExport && chunks.length > 0) {
-      const outBlob = new Blob(chunks, { type: chosenMime || 'video/webm' });
-      const cleanBase = (vs.videoName || 'Video_Studio_AI').replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_\- ]/g, '_');
-      vs.exportResult = {
-        url: URL.createObjectURL(outBlob),
-        name: `${cleanBase}_Bersih_AI.${ext}`,
-        size: outBlob.size,
-        mime: outBlob.type,
-        durationSec: spanSec / (vs.speed || 1),
-        elapsedSec: ((performance.now() - startWall) / 1000).toFixed(1)
-      };
-      vs.exportProgressPct = 100;
-      vs.exportStatusText = `✅ Selesai! Video bersih siap diunduh (${fmtSize(outBlob.size)})`;
-      if (window.sfx && sfx.playSuccess) sfx.playSuccess();
-    } else {
-      vs.exportStatusText = 'Proses ekspor dibatalkan.';
+    if (vs.cancelExport || chunks.length === 0) return { cancelled: true };
+
+    const outBlob = new Blob(chunks, { type: chosenMime || 'video/webm' });
+    const totalElapsed = Math.max(0.1, (performance.now() - startWall) / 1000);
+    return {
+      blob: outBlob,
+      ext,
+      engineLabel: '🎞️ Mode Standar (MediaRecorder)',
+      speedRatio: spanSec / totalElapsed,
+      durationSec: spanSec / (vs.speed || 1),
+      elapsedSec: totalElapsed.toFixed(1)
+    };
+  }
+
+  function triggerAutoDownload(url, filename) {
+    try {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { try { a.remove(); } catch (_) {} }, 150);
+    } catch (_) {}
+  }
+
+  window.vsStartExport = async function () {
+    if (!videoEl || !vs.videoUrl || vs.isExporting) return;
+
+    // Pause preview first
+    vs.isPlaying = false;
+    videoEl.pause();
+    if (musicEl) try { musicEl.pause(); } catch (_) {}
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+
+    vs.isExporting = true;
+    vs.cancelExport = false;
+    vs.exportProgressPct = 0;
+    vs.exportEngineUsed = '';
+    vs.exportStatusText = 'Menyiapkan mesin ekspor HD...';
+    if (vs.exportResult && vs.exportResult.url) {
+      try { URL.revokeObjectURL(vs.exportResult.url); } catch (_) {}
+      vs.exportResult = null;
+    }
+    renderVideoStudio();
+
+    const maxEdge = vs.exportRes === '1080' ? 1920 : (vs.exportRes === '720' ? 1280 : (vs.exportRes === '480' ? 854 : 0));
+    const { ow, oh } = getOutputDimensions(maxEdge);
+    const fps = clamp(Number(vs.exportFps) || 30, 15, 60);
+    const bps = Math.round((Number(vs.exportBitrateMbps) || 5.0) * 1000000);
+    const startWall = performance.now();
+    const startSec = clamp(vs.trimStart || 0, 0, Math.max(0, vs.duration - 0.1));
+    const endSec = (vs.trimEnd && vs.trimEnd > startSec) ? Math.min(vs.trimEnd, vs.duration) : vs.duration;
+
+    try {
+      // 1) Try ⚡ Mode Turbo GPU (WebCodecs + MP4Box + Mp4Muxer) first for MP4/MOV!
+      let res = null;
+      try {
+        res = await exportWithWebCodecsTurbo(ow, oh, startSec, endSec, fps, bps, startWall);
+      } catch (turboErr) {
+        console.warn('Turbo GPU exception -> fallback to MediaRecorder:', turboErr);
+        res = null;
+      }
+
+      // 2) Graceful seamless fallback to Fixed MediaRecorder for WebM / older browsers!
+      if (!res && !vs.cancelExport) {
+        vs.exportStatusText = '🎞️ Beralih ke Mode Standar Anti-Macet...';
+        updateExportProgressUI();
+        res = await exportWithMediaRecorder(ow, oh, startSec, endSec, fps, bps, startWall);
+      }
+
+      if (res && !res.cancelled && res.blob && res.blob.size > 0) {
+        const cleanBase = (vs.videoName || 'Video_Studio_AI').replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_\- ]/g, '_');
+        const outUrl = URL.createObjectURL(res.blob);
+        const outName = `${cleanBase}_Bersih_AI.${res.ext}`;
+        vs.exportEngineUsed = res.engineLabel;
+        vs.exportResult = {
+          url: outUrl,
+          name: outName,
+          size: res.blob.size,
+          mime: res.blob.type,
+          durationSec: res.durationSec,
+          elapsedSec: res.elapsedSec,
+          engineLabel: res.engineLabel,
+          speedRatio: res.speedRatio
+        };
+        vs.exportProgressPct = 100;
+        vs.exportStatusText = `✅ Selesai dalam ${res.elapsedSec} dtk (${res.speedRatio.toFixed(1)}×) • ${fmtSize(res.blob.size)}`;
+        if (window.sfx && sfx.playSuccess) sfx.playSuccess();
+        if (vs.autoDownload) {
+          triggerAutoDownload(outUrl, outName);
+        }
+      } else {
+        vs.exportStatusText = 'Proses ekspor dibatalkan.';
+      }
+    } catch (err) {
+      console.error('Export error:', err);
+      alert('Gagal mengekspor video: ' + (err && err.message ? err.message : err));
+      vs.exportStatusText = 'Gagal mengekspor video.';
     }
 
     vs.isExporting = false;
@@ -1986,11 +2908,19 @@
 
     // Export & Text Overlay tab
     const trimSpan = Math.max(0, ((vs.trimEnd || vs.duration) - (vs.trimStart || 0)) / (vs.speed || 1));
+    const turboReady = canUseTurboWebCodecsSync(vs.videoFile);
     return `
       <div class="vs-panel">
         <div class="vs-panel-head">
-          <h4>📝 Tambah Teks Sendiri &amp; 💾 Ekspor Video Tanpa Batas</h4>
+          <h4>📝 Tambah Teks Sendiri &amp; ⚡ Ekspor Video Turbo Tanpa Batas</h4>
           <p>Semua proses rendering dilakukan langsung di perangkatmu — <strong>tanpa batasan menit, tanpa batas penyimpanan server, &amp; tanpa watermark aplikasi!</strong></p>
+        </div>
+
+        <div class="vs-turbo-banner ${turboReady ? 'turbo-on' : 'turbo-std'}">
+          ${turboReady
+            ? `⚡ <strong>Mode Turbo GPU Aktif (WebCodecs MP4)</strong> — Langsung pakai akselerasi GPU/WebCodecs (jauh lebih cepat dari rekam 1× biasa + audio passthrough instan tanpa re-encode!). <em>Tips: pilih 720p/480p untuk video panjang agar makin ngebut!</em>`
+            : `🎞️ <strong>Mode Standar Anti-Macet</strong> — Video ini bukan MP4 (atau browser belum mendukung WebCodecs), jadi dirender real-time 1×. <em>Tips: pakai file .MP4 agar ⚡ Mode Turbo GPU aktif!</em>`
+          }
         </div>
 
         <div class="vs-audio-card">
@@ -2014,8 +2944,8 @@
               <select class="vs-select" onchange="vsSetParam('exportRes',this.value,false,false)">
                 <option value="orig" ${vs.exportRes === 'orig' ? 'selected' : ''}>Asli (${vs.videoWidth}×${vs.videoHeight})</option>
                 <option value="1080" ${vs.exportRes === '1080' ? 'selected' : ''}>1080p Full HD</option>
-                <option value="720" ${vs.exportRes === '720' ? 'selected' : ''}>720p HD (Cepat &amp; Tajam)</option>
-                <option value="480" ${vs.exportRes === '480' ? 'selected' : ''}>480p Ringan</option>
+                <option value="720" ${vs.exportRes === '720' ? 'selected' : ''}>720p HD (⚡ Cepat &amp; Tajam)</option>
+                <option value="480" ${vs.exportRes === '480' ? 'selected' : ''}>480p Ringan (⚡ Super Ngebut)</option>
               </select>
             </div>
             <div>
@@ -2036,10 +2966,16 @@
             </div>
           </div>
 
+          <label class="vs-chk-label" style="margin-top:8px;">
+            <input type="checkbox" ${vs.autoDownload ? 'checked' : ''} onchange="vsSetParam('autoDownload',this.checked,false,false)"/>
+            <span>⬇️ Otomatis langsung unduh file video ke perangkat begitu selesai diproses</span>
+          </label>
+
           <div class="vs-summary-strip">
             <span>🪄 Area Logo Dihapus: <strong>${vs.masks.filter(m => m.enabled).length}</strong></span>
             <span>⏱️ Durasi Output: <strong>${fmtTime(trimSpan)}</strong></span>
-            <span>🔊 Audio: <strong>${vs.musicUrl ? (vs.musicReplace ? 'Ganti Audio Baru' : 'Mix Asli + Musik') : (vs.origMuted ? 'Bisu' : 'Asli + EQ')}</strong></span>
+            <span>🔊 Audio: <strong>${vs.musicUrl ? (vs.musicReplace ? 'Ganti Audio Baru' : 'Mix Asli + Musik') : (vs.origMuted ? 'Bisu' : (isAudioEdited() ? 'Asli + EQ/Vol' : 'Asli Lossless'))}</strong></span>
+            <span>🚀 Mesin: <strong>${turboReady ? '⚡ Turbo GPU' : '🎞️ Standar'}</strong></span>
           </div>
 
           ${vs.isExporting ? `
@@ -2049,19 +2985,19 @@
                 <span id="vs-exp-txt">${esc(vs.exportStatusText)}</span>
                 <button type="button" class="vs-mini-btn danger" onclick="vsCancelExport()">⏹️ Batalkan</button>
               </div>
-              <small style="opacity:0.8;">⚠️ Biarkan tab ini tetap terbuka selama proses render agar video &amp; audio terekam mulus 100%.</small>
+              <small style="opacity:0.8;">💡 Biarkan tab ini tetap terbuka selama proses render agar akselerasi GPU berjalan maksimal.</small>
             </div>
           ` : `
             <button type="button" class="vs-export-big-btn" onclick="vsStartExport()">
-              🎬 Proses &amp; Simpan Video Bersih Sekarang (Gratis Tanpa Batas!)
+              ${turboReady ? '⚡ Proses &amp; Simpan Video Bersih (Mode Turbo GPU!)' : '🎬 Proses &amp; Simpan Video Bersih Sekarang (Gratis Tanpa Batas!)'}
             </button>
           `}
 
           ${vs.exportResult ? `
             <div class="vs-result-box">
               <div class="vs-res-head">
-                <strong>✅ Video Bersih Berhasil Dibuat!</strong>
-                <span>${fmtSize(vs.exportResult.size)} • Durasi ${fmtTime(vs.exportResult.durationSec)} • Selesai dalam ${vs.exportResult.elapsedSec} dtk</span>
+                <strong>✅ Video Bersih Berhasil Dibuat! ${vs.exportResult.speedRatio >= 1.5 ? `<span class="vs-speed-pill">⚡ ${vs.exportResult.speedRatio.toFixed(1)}× Lebih Cepat!</span>` : ''}</strong>
+                <span>${esc(vs.exportResult.engineLabel || '')} • ${fmtSize(vs.exportResult.size)} • Durasi ${fmtTime(vs.exportResult.durationSec)} • Selesai dalam <strong>${vs.exportResult.elapsedSec} dtk</strong></span>
               </div>
               <video src="${vs.exportResult.url}" controls playsinline class="vs-result-player"></video>
               <a href="${vs.exportResult.url}" download="${esc(vs.exportResult.name)}" class="vs-download-btn">
