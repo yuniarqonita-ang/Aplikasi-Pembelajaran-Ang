@@ -3309,6 +3309,9 @@
     const container = document.getElementById("cpns-content-area");
     if (!container) return;
 
+    const isActiveExam = (cpnsState.view === "exam" && !!cpnsState.activeExam);
+    document.body.classList.toggle("cpns-exam-active", isActiveExam);
+
     let bodyHtml = "";
     if (cpnsState.view === "exam") {
       bodyHtml = renderExamView();

@@ -110,7 +110,15 @@
     exportProgressPct: 0,
     exportStatusText: '',
     exportEngineUsed: '',
-    exportResult: null // { url, name, size, mime, durationSec, elapsedSec, engineLabel, speedRatio }
+    exportResult: null, // { url, name, size, origSize, savedPct, outDims, mime, durationSec, elapsedSec, engineLabel, speedRatio }
+
+    // Smart Video Compressor (Shrink MB/GB while locking Original Resolution & High Visual Quality!)
+    compressPreset: 'balanced', // 'quality' | 'balanced' | 'max' | 'custom'
+    compressTargetMb: 25,
+    compressKeepRes: true,
+    compressHighProfile: true,
+    compressAudio96k: true,
+    compressCap30Fps: false
   };
 
   // Persistent hidden DOM media & Web Audio nodes (created once, reused cleanly!)
@@ -1467,20 +1475,35 @@
     return hasWebCodecsRuntime() && isMp4FileSync(file);
   }
 
-  async function pickH264EncoderConfig(width, height, fps, bitrate) {
+  async function pickH264EncoderConfig(width, height, fps, bitrate, opts) {
     if (typeof VideoEncoder === 'undefined') return null;
+    const highEff = !!(opts && opts.highEfficiency);
     const px = width * height;
-    // Pick fast H.264 level avoiding Windows MediaFoundation L3.1 choke (use L4.0/L4.2/L5.1 first!)
-    const codecs = px <= 2088960
-      ? ['avc1.420028', 'avc1.640028', 'avc1.42002a', 'avc1.4d002a', 'avc1.42001f']
-      : ['avc1.420033', 'avc1.640033', 'avc1.4d0033'];
-    // Prioritize Hardware GPU ('prefer-hardware') + 'realtime' first for NVENC/QuickSync/VideoToolbox/MediaCodec!
-    const attempts = [
-      { hw: 'prefer-hardware', lat: 'realtime' },
-      { hw: 'prefer-hardware', lat: 'quality' },
-      { hw: 'no-preference', lat: 'realtime' },
-      { hw: 'no-preference', lat: 'quality' }
-    ];
+    // In Compression mode, prefer High Profile (avc1.64xxxx CABAC = ~25% better quality per Mbps!) + VBR!
+    // In standard Turbo mode, prefer fast L4.0/L4.2 avoiding Windows MediaFoundation L3.1 choke!
+    const codecs = highEff
+      ? (px <= 2088960
+          ? ['avc1.640028', 'avc1.64002a', 'avc1.4d002a', 'avc1.420028', 'avc1.42001f']
+          : ['avc1.640033', 'avc1.4d0033', 'avc1.420033'])
+      : (px <= 2088960
+          ? ['avc1.420028', 'avc1.640028', 'avc1.42002a', 'avc1.4d002a', 'avc1.42001f']
+          : ['avc1.420033', 'avc1.640033', 'avc1.4d0033']);
+
+    const attempts = highEff
+      ? [
+          { hw: 'prefer-hardware', lat: 'realtime', bm: 'variable' },
+          { hw: 'prefer-hardware', lat: 'quality',  bm: 'variable' },
+          { hw: 'prefer-hardware', lat: 'realtime', bm: null },
+          { hw: 'no-preference',   lat: 'realtime', bm: 'variable' },
+          { hw: 'no-preference',   lat: 'quality',  bm: null }
+        ]
+      : [
+          { hw: 'prefer-hardware', lat: 'realtime', bm: null },
+          { hw: 'prefer-hardware', lat: 'quality',  bm: null },
+          { hw: 'no-preference',   lat: 'realtime', bm: null },
+          { hw: 'no-preference',   lat: 'quality',  bm: null }
+        ];
+
     for (const a of attempts) {
       for (const codec of codecs) {
         const cfg = {
@@ -1493,6 +1516,7 @@
           latencyMode: a.lat,
           avc: { format: 'avc' }
         };
+        if (a.bm) cfg.bitrateMode = a.bm;
         try {
           const sup = await VideoEncoder.isConfigSupported(cfg);
           if (sup && sup.supported) return cfg;
@@ -1502,16 +1526,17 @@
     return null;
   }
 
-  async function pickAudioEncoderConfig(sampleRate, channels) {
+  async function pickAudioEncoderConfig(sampleRate, channels, audioBitrate) {
     if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') return null;
+    const br = clamp(Number(audioBitrate) || 128000, 64000, 256000);
     const candidates = [
       {
         muxerCodec: 'aac',
-        encConfig: { codec: 'mp4a.40.2', sampleRate, numberOfChannels: channels, bitrate: 128000 }
+        encConfig: { codec: 'mp4a.40.2', sampleRate, numberOfChannels: channels, bitrate: br }
       },
       {
         muxerCodec: 'opus',
-        encConfig: { codec: 'opus', sampleRate: 48000, numberOfChannels: channels, bitrate: 128000 }
+        encConfig: { codec: 'opus', sampleRate: 48000, numberOfChannels: channels, bitrate: br }
       }
     ];
     for (const c of candidates) {
@@ -1728,10 +1753,97 @@
     if (aErr) throw aErr;
   }
 
-  async function exportWithWebCodecsTurbo(ow, oh, startSec, endSec, fps, bps, startWall) {
+  function computeSmartCompressPlan() {
+    const startSec = clamp(vs.trimStart || 0, 0, Math.max(0, (vs.duration || 1) - 0.1));
+    const endSec = (vs.trimEnd && vs.trimEnd > startSec) ? Math.min(vs.trimEnd, vs.duration || startSec + 1) : (vs.duration || 1);
+    const dur = Math.max(0.5, (endSec - startSec) / (vs.speed || 1));
+    const fullDur = Math.max(0.5, vs.duration || dur);
+    const origSize = Math.max(1024, vs.videoSize || 0);
+    const origSpanBytes = origSize * Math.min(1, dur / fullDur);
+    const origTotalBps = (origSpanBytes * 8) / dur;
+    const origVideoBps = Math.max(250000, origTotalBps - 128000);
+
+    const pixels = (vs.videoWidth || 1280) * (vs.videoHeight || 720);
+    // High-Profile H.264 CABAC reference bitrates that preserve crisp visual quality at original resolution
+    const refSharpBps = pixels >= 7000000 ? 10500000  // 4K UHD
+                      : pixels >= 3000000 ? 5500000   // 1440p QHD
+                      : pixels >= 1800000 ? 3000000   // 1080p Full HD
+                      : pixels >= 800000  ? 1650000   // 720p HD
+                      : 900000;                       // 480p / SD
+
+    let targetVideoBps;
+    let audioBps = vs.origMuted ? 0 : (vs.compressAudio96k ? 96000 : 128000);
+    let keyframeSec = 4;
+    let qualityNote = '🟢 Kualitas Sangat Tajam — Hampir Tak Terbedakan dari Asli!';
+    let qualityTier = 'high';
+
+    if (vs.compressPreset === 'quality') {
+      // Visually lossless: keep sharp high-profile bitrate while eliminating camera/recorder bloat!
+      targetVideoBps = Math.min(origVideoBps * 0.56, Math.max(refSharpBps * 0.92, origVideoBps * 0.45));
+      targetVideoBps = Math.max(260000, Math.min(targetVideoBps, origVideoBps * 0.72));
+      keyframeSec = 4;
+      qualityNote = '🟢 Kualitas Maksimal — Detail & ketajaman hampir identik dengan asli!';
+      qualityTier = 'high';
+    } else if (vs.compressPreset === 'balanced') {
+      // Sweet spot: huge MB/GB savings while preserving crisp text, faces, & exact original resolution!
+      targetVideoBps = Math.min(origVideoBps * 0.36, refSharpBps * 0.72);
+      targetVideoBps = Math.max(200000, Math.min(targetVideoBps, origVideoBps * 0.48));
+      keyframeSec = 5;
+      qualityNote = '🟢 Seimbang Pro — Hemat besar (50%–75%) dengan gambar tetap tajam!';
+      qualityTier = 'high';
+    } else if (vs.compressPreset === 'max') {
+      // Maximum MB/GB reduction while STILL keeping original resolution locked!
+      targetVideoBps = Math.min(origVideoBps * 0.22, refSharpBps * 0.42);
+      targetVideoBps = Math.max(160000, Math.min(targetVideoBps, origVideoBps * 0.30));
+      audioBps = vs.origMuted ? 0 : 96000;
+      keyframeSec = 6;
+      qualityNote = '🟡 Hemat Maksimal — Ukuran paling kecil dengan resolusi tetap asli!';
+      qualityTier = 'med';
+    } else {
+      // Custom Target MB (exact bitrate calculator for WhatsApp/Drive/Telegram/Upload limits!)
+      const defaultMb = Math.max(0.5, Number(((origSpanBytes / (1024 * 1024)) * 0.4).toFixed(1)));
+      const targetMb = Math.max(0.2, Number(vs.compressTargetMb) || defaultMb);
+      const targetBytes = targetMb * 1024 * 1024;
+      const targetTotalBps = (targetBytes * 8 * 0.92) / dur; // 8% MP4 overhead + VBR safety margin
+      audioBps = vs.origMuted ? 0 : (targetTotalBps < 550000 ? 64000 : (vs.compressAudio96k ? 96000 : 112000));
+      targetVideoBps = Math.max(140000, targetTotalBps - audioBps);
+      keyframeSec = 5;
+      const ratioToRef = targetVideoBps / refSharpBps;
+      if (ratioToRef >= 0.70) {
+        qualityNote = '🟢 Sangat Tajam — Target ukuran sangat ideal untuk resolusi video ini!';
+        qualityTier = 'high';
+      } else if (ratioToRef >= 0.32) {
+        qualityNote = '🟡 Tajam Efisien — Gambar tetap jelas di resolusi asli!';
+        qualityTier = 'med';
+      } else {
+        qualityNote = '🟠 Kompresi Sangat Ketat — Naikkan sedikit target MB jika ingin detail lebih halus.';
+        qualityTier = 'tight';
+      }
+    }
+
+    const estTotalBps = targetVideoBps + audioBps;
+    const estOutBytes = Math.round((estTotalBps * dur / 8) * 1.05);
+    const estSavingsPct = origSpanBytes > 0 ? clamp(((origSpanBytes - estOutBytes) / origSpanBytes) * 100, -40, 96) : 0;
+
+    return {
+      origSpanBytes,
+      origTotalBps,
+      targetVideoBps: Math.round(targetVideoBps),
+      audioBps,
+      keyframeSec,
+      estOutBytes,
+      estSavingsPct,
+      qualityNote,
+      qualityTier,
+      dur
+    };
+  }
+
+  async function exportWithWebCodecsTurbo(ow, oh, startSec, endSec, fps, bps, startWall, opts) {
     if (!hasWebCodecsRuntime() || !vs.videoFile) return null;
     if (!(await isMp4HeaderMatch(vs.videoFile))) return null;
 
+    const exOpts = opts || {};
     const spanSec = Math.max(0.2, endSec - startSec);
     const speed = vs.speed || 1.0;
     const outDurSec = spanSec / speed;
@@ -1784,8 +1896,8 @@
       return null;
     }
 
-    // Build & verify H.264 VideoEncoder config
-    const encConfig = await pickH264EncoderConfig(ow, oh, fps, bps);
+    // Build & verify H.264 VideoEncoder config (High Profile + VBR when compressing!)
+    const encConfig = await pickH264EncoderConfig(ow, oh, fps, bps, { highEfficiency: !!exOpts.highEfficiency });
     if (!encConfig) {
       console.warn('Turbo GPU: H.264 VideoEncoder unsupported.');
       return null;
@@ -1794,6 +1906,8 @@
     // Decide Audio Strategy: 'none' | 'passthrough' | 'offline-encode'
     const muteAll = (vs.origMuted && !vs.musicFile) || (!aTrack && !vs.musicFile) || (vs.musicReplace && !vs.musicFile);
     const editedAudio = isAudioEdited();
+    const srcAudioBps = (aTrack && aTrack.bitrate) ? aTrack.bitrate : 128000;
+    const wantShrinkAudio = !!(exOpts.forceReencodeAudio && exOpts.targetAudioBps && srcAudioBps > exOpts.targetAudioBps + 14000);
     let audioMode = 'none';
     let passthroughAudioDesc = null;
     let passthroughSampleRate = 48000;
@@ -1803,26 +1917,37 @@
 
     if (!muteAll) {
       const aCodecLower = String((aTrack && aTrack.codec) || '').toLowerCase();
-      if (!editedAudio && aTrack && aCodecLower.startsWith('mp4a')) {
+      if (!editedAudio && !wantShrinkAudio && aTrack && aCodecLower.startsWith('mp4a')) {
         audioMode = 'passthrough';
         passthroughSampleRate = (aTrack.audio && aTrack.audio.sample_rate) || 48000;
         passthroughChannels = (aTrack.audio && aTrack.audio.channel_count) || 2;
         passthroughAudioDesc = getMp4AudioDescription(mp4boxFile, aTrack.id, passthroughSampleRate, passthroughChannels);
       } else {
-        offlineAudioCfg = await pickAudioEncoderConfig(48000, 2);
+        offlineAudioCfg = await pickAudioEncoderConfig(48000, 2, exOpts.targetAudioBps || 128000);
         if (!offlineAudioCfg) {
           console.warn('Turbo GPU: AudioEncoder unsupported for edited audio, falling back.');
           return null;
         }
-        vs.exportStatusText = '⚡ Mode Turbo GPU: Meracik audio & equalizer super cepat...';
+        vs.exportStatusText = exOpts.isCompressMode
+          ? '🗜️ Mengoptimalkan jalur audio super hemat...'
+          : '⚡ Mode Turbo GPU: Meracik audio & equalizer super cepat...';
         vs.exportProgressPct = 3;
         updateExportProgressUI();
         offlineAudioBuf = await renderMixedAudioOffline(!!aTrack, startSec, endSec, speed, 48000, 2);
         if (!offlineAudioBuf) {
-          console.warn('Turbo GPU: Offline audio render failed, falling back to MediaRecorder.');
-          return null;
+          // If shrinking audio failed to decode, fallback safely to passthrough if AAC untouched!
+          if (!editedAudio && aTrack && aCodecLower.startsWith('mp4a')) {
+            audioMode = 'passthrough';
+            passthroughSampleRate = (aTrack.audio && aTrack.audio.sample_rate) || 48000;
+            passthroughChannels = (aTrack.audio && aTrack.audio.channel_count) || 2;
+            passthroughAudioDesc = getMp4AudioDescription(mp4boxFile, aTrack.id, passthroughSampleRate, passthroughChannels);
+          } else {
+            console.warn('Turbo GPU: Offline audio render failed, falling back to MediaRecorder.');
+            return null;
+          }
+        } else {
+          audioMode = 'offline-encode';
         }
-        audioMode = 'offline-encode';
       }
     }
 
@@ -1874,7 +1999,8 @@
     const minFrameGapSec = shouldDownsampleFps ? (1 / fps) * 0.88 : 0;
     const effOutFps = shouldDownsampleFps ? fps : estSourceFps;
     const estTotalFrames = Math.max(1, Math.round(spanSec * effOutFps));
-    const keyInterval = Math.max(15, Math.round(effOutFps * 2));
+    const kfSec = clamp(Number(exOpts.keyframeSec) || 2, 1, 8);
+    const keyInterval = Math.max(15, Math.round(effOutFps * kfSec));
 
     let fatalErr = null;
     let encodedFrames = 0;
@@ -2322,8 +2448,10 @@
     } catch (_) {}
   }
 
-  window.vsStartExport = async function () {
+  async function runUnifiedExport(customOpts) {
     if (!videoEl || !vs.videoUrl || vs.isExporting) return;
+    const opts = customOpts || {};
+    const isCompress = !!opts.isCompressMode;
 
     // Pause preview first
     vs.isPlaying = false;
@@ -2335,17 +2463,24 @@
     vs.cancelExport = false;
     vs.exportProgressPct = 0;
     vs.exportEngineUsed = '';
-    vs.exportStatusText = 'Menyiapkan mesin ekspor HD...';
+    vs.exportStatusText = isCompress
+      ? '🗜️ Menyiapkan kompresi cerdas (menjaga resolusi asli)...'
+      : 'Menyiapkan mesin ekspor HD...';
     if (vs.exportResult && vs.exportResult.url) {
       try { URL.revokeObjectURL(vs.exportResult.url); } catch (_) {}
       vs.exportResult = null;
     }
     renderVideoStudio();
 
-    const maxEdge = vs.exportRes === '1080' ? 1920 : (vs.exportRes === '720' ? 1280 : (vs.exportRes === '480' ? 854 : 0));
+    const effRes = (isCompress && vs.compressKeepRes) ? 'orig' : vs.exportRes;
+    const maxEdge = effRes === '1080' ? 1920 : (effRes === '720' ? 1280 : (effRes === '480' ? 854 : 0));
     const { ow, oh } = getOutputDimensions(maxEdge);
-    const fps = clamp(Number(vs.exportFps) || 30, 15, 60);
-    const bps = Math.round((Number(vs.exportBitrateMbps) || 5.0) * 1000000);
+    const fps = isCompress
+      ? (vs.compressCap30Fps ? 30 : 60)
+      : clamp(Number(vs.exportFps) || 30, 15, 60);
+    const bps = isCompress && opts.targetVideoBps
+      ? Math.round(opts.targetVideoBps)
+      : Math.round((Number(vs.exportBitrateMbps) || 5.0) * 1000000);
     const startWall = performance.now();
     const startSec = clamp(vs.trimStart || 0, 0, Math.max(0, vs.duration - 0.1));
     const endSec = (vs.trimEnd && vs.trimEnd > startSec) ? Math.min(vs.trimEnd, vs.duration) : vs.duration;
@@ -2354,7 +2489,7 @@
       // 1) Try ⚡ Mode Turbo GPU (WebCodecs + MP4Box + Mp4Muxer) first for MP4/MOV!
       let res = null;
       try {
-        res = await exportWithWebCodecsTurbo(ow, oh, startSec, endSec, fps, bps, startWall);
+        res = await exportWithWebCodecsTurbo(ow, oh, startSec, endSec, fps, bps, startWall, opts);
       } catch (turboErr) {
         console.warn('Turbo GPU exception -> fallback to MediaRecorder:', turboErr);
         res = null;
@@ -2362,20 +2497,32 @@
 
       // 2) Graceful seamless fallback to Fixed MediaRecorder for WebM / older browsers!
       if (!res && !vs.cancelExport) {
-        vs.exportStatusText = '🎞️ Beralih ke Mode Standar Anti-Macet...';
+        vs.exportStatusText = isCompress
+          ? '🗜️ Mengompres dengan Mode Standar Anti-Macet...'
+          : '🎞️ Beralih ke Mode Standar Anti-Macet...';
         updateExportProgressUI();
-        res = await exportWithMediaRecorder(ow, oh, startSec, endSec, fps, bps, startWall);
+        res = await exportWithMediaRecorder(ow, oh, startSec, endSec, Math.min(fps, 30), bps, startWall);
       }
 
       if (res && !res.cancelled && res.blob && res.blob.size > 0) {
         const cleanBase = (vs.videoName || 'Video_Studio_AI').replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_\- ]/g, '_');
         const outUrl = URL.createObjectURL(res.blob);
-        const outName = `${cleanBase}_Bersih_AI.${res.ext}`;
+        const hasActiveMasks = vs.masks.some(m => m.enabled);
+        const suffix = isCompress
+          ? (hasActiveMasks ? 'Bersih_Kompres' : 'Kompres_HD')
+          : 'Bersih_AI';
+        const outName = `${cleanBase}_${suffix}.${res.ext}`;
+        const origBytes = vs.videoSize || 0;
+        const savedPct = origBytes > 0 ? (((origBytes - res.blob.size) / origBytes) * 100) : 0;
         vs.exportEngineUsed = res.engineLabel;
         vs.exportResult = {
           url: outUrl,
           name: outName,
           size: res.blob.size,
+          origSize: origBytes,
+          savedPct,
+          outDims: `${ow}×${oh}`,
+          isCompress,
           mime: res.blob.type,
           durationSec: res.durationSec,
           elapsedSec: res.elapsedSec,
@@ -2383,7 +2530,9 @@
           speedRatio: res.speedRatio
         };
         vs.exportProgressPct = 100;
-        vs.exportStatusText = `✅ Selesai dalam ${res.elapsedSec} dtk (${res.speedRatio.toFixed(1)}×) • ${fmtSize(res.blob.size)}`;
+        vs.exportStatusText = isCompress && savedPct > 0
+          ? `✅ Berhasil dikompres! ${fmtSize(origBytes)} ➔ ${fmtSize(res.blob.size)} (Hemat ${savedPct.toFixed(1)}%)`
+          : `✅ Selesai dalam ${res.elapsedSec} dtk (${res.speedRatio.toFixed(1)}×) • ${fmtSize(res.blob.size)}`;
         if (window.sfx && sfx.playSuccess) sfx.playSuccess();
         if (vs.autoDownload) {
           triggerAutoDownload(outUrl, outName);
@@ -2393,12 +2542,41 @@
       }
     } catch (err) {
       console.error('Export error:', err);
-      alert('Gagal mengekspor video: ' + (err && err.message ? err.message : err));
-      vs.exportStatusText = 'Gagal mengekspor video.';
+      alert('Gagal memproses video: ' + (err && err.message ? err.message : err));
+      vs.exportStatusText = 'Gagal memproses video.';
     }
 
     vs.isExporting = false;
     vs.cancelExport = false;
+    renderVideoStudio();
+  }
+
+  window.vsStartExport = async function () {
+    return runUnifiedExport({ isCompressMode: false });
+  };
+
+  window.vsStartCompress = async function () {
+    const plan = computeSmartCompressPlan();
+    return runUnifiedExport({
+      isCompressMode: true,
+      highEfficiency: !!vs.compressHighProfile,
+      keyframeSec: plan.keyframeSec,
+      targetVideoBps: plan.targetVideoBps,
+      targetAudioBps: plan.audioBps,
+      forceReencodeAudio: !!vs.compressAudio96k || vs.compressPreset === 'max' || vs.compressPreset === 'custom'
+    });
+  };
+
+  window.vsSetCompressPreset = function (preset) {
+    vs.compressPreset = preset;
+    if (preset === 'custom' && vs.videoSize > 0) {
+      const defMb = Math.max(0.5, Number(((vs.videoSize / (1024 * 1024)) * 0.4).toFixed(1)));
+      if (!vs.compressTargetMb || vs.compressTargetMb >= vs.videoSize / (1024 * 1024)) {
+        vs.compressTargetMb = defMb;
+      }
+    }
+    if (preset === 'quality') vs.compressAudio96k = false;
+    else if (preset === 'balanced' || preset === 'max') vs.compressAudio96k = true;
     renderVideoStudio();
   };
 
@@ -2725,6 +2903,132 @@
       `;
     }
 
+    if (vs.activeTool === 'compress') {
+      const plan = computeSmartCompressPlan();
+      const turboReady = canUseTurboWebCodecsSync(vs.videoFile);
+      const savedBytes = Math.max(0, plan.origSpanBytes - plan.estOutBytes);
+      const origMbps = (plan.origTotalBps / 1000000).toFixed(2);
+      const targetMbps = (plan.targetVideoBps / 1000000).toFixed(2);
+      return `
+        <div class="vs-panel">
+          <div class="vs-panel-head">
+            <h4>🗜️ Kompres Ukuran MB / GB Video (Jaga Resolusi &amp; Kualitas Gambar!)</h4>
+            <p>Kecilkan ukuran file video puluhan MB hingga bergiga-giga menjadi jauh lebih hemat ruang <strong>tanpa menurunkan resolusi layar (${vs.videoWidth}×${vs.videoHeight})</strong> menggunakan kompresi pintar <strong>H.264 High Profile (CABAC + Variable Bitrate)</strong>!</p>
+          </div>
+
+          <div class="vs-comp-compare-strip">
+            <div class="vs-cc-box orig">
+              <span class="vs-cc-lbl">📦 Ukuran Asli</span>
+              <strong>${fmtSize(plan.origSpanBytes)}</strong>
+              <small>${vs.videoWidth}×${vs.videoHeight} • ~${origMbps} Mbps</small>
+            </div>
+            <div class="vs-cc-arrow">➔</div>
+            <div class="vs-cc-box est">
+              <span class="vs-cc-lbl">🗜️ Perkiraan Hasil</span>
+              <strong>${fmtSize(plan.estOutBytes)}</strong>
+              <small>${vs.compressKeepRes ? `🔒 Tetap ${vs.videoWidth}×${vs.videoHeight}` : 'Ikuti Resolusi Ekspor'} • ~${targetMbps} Mbps</small>
+            </div>
+            <div class="vs-cc-box save">
+              <span class="vs-cc-lbl">✨ Perkiraan Hemat</span>
+              <strong>${plan.estSavingsPct > 0 ? `-${plan.estSavingsPct.toFixed(0)}%` : 'Optimal'}</strong>
+              <small>${savedBytes > 0 ? `Hemat ~${fmtSize(savedBytes)}` : 'Sudah sangat ringkas'}</small>
+            </div>
+          </div>
+
+          <div class="vs-field-group">
+            <label class="vs-sub-lbl">🎚️ Pilih Level Kompresi Pintar (Semua Menjaga Resolusi Asli!):</label>
+            <div class="vs-comp-preset-grid">
+              <button type="button" class="vs-mode-card ${vs.compressPreset === 'quality' ? 'active' : ''}" onclick="vsSetCompressPreset('quality')">
+                <strong>✨ Jaga Kualitas Maksimal</strong>
+                <span>Hemat ~35%–50% • Detail &amp; ketajaman hampir tak terbedakan dari file asli!</span>
+              </button>
+              <button type="button" class="vs-mode-card ${vs.compressPreset === 'balanced' ? 'active' : ''}" onclick="vsSetCompressPreset('balanced')">
+                <strong>⚖️ Seimbang Pro (Rekomendasi)</strong>
+                <span>Hemat ~55%–75% • Paling pas untuk video HP/rekaman GB agar jadi MB ringan tapi tetap tajam!</span>
+              </button>
+              <button type="button" class="vs-mode-card ${vs.compressPreset === 'max' ? 'active' : ''}" onclick="vsSetCompressPreset('max')">
+                <strong>📦 Hemat Ruang Maksimal</strong>
+                <span>Hemat ~70%–85% • Ukuran sekecil mungkin sambil tetap mempertahankan resolusi asli!</span>
+              </button>
+              <button type="button" class="vs-mode-card ${vs.compressPreset === 'custom' ? 'active' : ''}" onclick="vsSetCompressPreset('custom')">
+                <strong>🎯 Target Ukuran Sendiri (MB)</strong>
+                <span>Tentukan sendiri ingin jadi berapa MB (misal 15 MB untuk WA / 50 MB / 200 MB)!</span>
+              </button>
+            </div>
+          </div>
+
+          ${vs.compressPreset === 'custom' ? `
+            <div class="vs-audio-card">
+              <div class="vs-two-col">
+                <div class="vs-slider-row">
+                  <label>🎯 Target Ukuran Video Output (dalam MB):</label>
+                  <input type="number" min="0.5" max="10000" step="0.5" value="${vs.compressTargetMb}" onchange="vsSetParam('compressTargetMb',Math.max(0.5,Number(this.value)||10),false,true)"/>
+                </div>
+                <div class="vs-btn-row" style="align-items:flex-end;">
+                  ${[10, 25, 50, 100, 250].map(mb =>
+                    `<button type="button" class="vs-mini-pill ${Number(vs.compressTargetMb) === mb ? 'active' : ''}" onclick="vsSetParam('compressTargetMb',${mb},false,true)">${mb} MB</button>`
+                  ).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="vs-comp-quality-note tier-${plan.qualityTier}">
+            ${plan.qualityNote}
+          </div>
+
+          <div class="vs-audio-card">
+            <strong style="display:block;margin-bottom:6px;">🛡️ Pengaman Kualitas &amp; Resolusi</strong>
+            <div class="vs-two-col">
+              <label class="vs-chk-label">
+                <input type="checkbox" ${vs.compressKeepRes ? 'checked' : ''} onchange="vsSetParam('compressKeepRes',this.checked,false,true)"/>
+                <span>🔒 <strong>Kunci Resolusi Asli (${vs.videoWidth}×${vs.videoHeight})</strong> — Jangan perkecil ukuran layar!</span>
+              </label>
+              <label class="vs-chk-label">
+                <input type="checkbox" ${vs.compressHighProfile ? 'checked' : ''} onchange="vsSetParam('compressHighProfile',this.checked,false,false)"/>
+                <span>✨ <strong>H.264 High Profile (CABAC + VBR)</strong> — Gambar lebih tajam di bitrate lebih kecil</span>
+              </label>
+              <label class="vs-chk-label">
+                <input type="checkbox" ${vs.compressAudio96k ? 'checked' : ''} onchange="vsSetParam('compressAudio96k',this.checked,false,true)"/>
+                <span>🎧 <strong>Optimalkan Audio ke 96 kbps AAC</strong> — Suara tetap jernih, hemat ekstra MB!</span>
+              </label>
+              <label class="vs-chk-label">
+                <input type="checkbox" ${vs.compressCap30Fps ? 'checked' : ''} onchange="vsSetParam('compressCap30Fps',this.checked,false,false)"/>
+                <span>🎞️ <strong>Batasi ke 30 FPS</strong> (Khusus video 60 FPS agar makin hemat &amp; cepat)</span>
+              </label>
+            </div>
+            <label class="vs-chk-label" style="margin-top:8px;">
+              <input type="checkbox" ${vs.autoDownload ? 'checked' : ''} onchange="vsSetParam('autoDownload',this.checked,false,false)"/>
+              <span>⬇️ Otomatis langsung unduh file hasil kompresi ke perangkat begitu selesai</span>
+            </label>
+          </div>
+
+          ${vs.masks.some(m => m.enabled) ? `
+            <div class="vs-turbo-banner turbo-on" style="margin-bottom:6px;">
+              🪄 <strong>Bonus Sekali Jalan:</strong> ${vs.masks.filter(m => m.enabled).length} area arsir logo aktif juga otomatis ikut terhapus bersih saat kompresi!
+            </div>
+          ` : ''}
+
+          ${vs.isExporting ? `
+            <div class="vs-progress-box">
+              <div class="vs-progress-track"><div id="vs-exp-bar" class="vs-progress-fill" style="width:${vs.exportProgressPct.toFixed(1)}%"></div></div>
+              <div class="vs-progress-meta">
+                <span id="vs-exp-txt">${esc(vs.exportStatusText)}</span>
+                <button type="button" class="vs-mini-btn danger" onclick="vsCancelExport()">⏹️ Batalkan</button>
+              </div>
+              <small style="opacity:0.8;">💡 Biarkan tab ini tetap terbuka selama kompresi berlangsung. 100% lokal tanpa upload &amp; tanpa batas GB!</small>
+            </div>
+          ` : `
+            <button type="button" class="vs-export-big-btn vs-compress-big-btn" onclick="vsStartCompress()">
+              ${turboReady ? '🗜️⚡ Kompres Ukuran Video Sekarang (Mode Turbo GPU • Jaga Resolusi!)' : '🗜️ Kompres Ukuran Video Sekarang (Jaga Resolusi • Gratis Tanpa Batas!)'}
+            </button>
+          `}
+
+          ${renderExportResultBoxHtml()}
+        </div>
+      `;
+    }
+
     if (vs.activeTool === 'balance') {
       return `
         <div class="vs-panel">
@@ -2993,19 +3297,30 @@
             </button>
           `}
 
-          ${vs.exportResult ? `
-            <div class="vs-result-box">
-              <div class="vs-res-head">
-                <strong>✅ Video Bersih Berhasil Dibuat! ${vs.exportResult.speedRatio >= 1.5 ? `<span class="vs-speed-pill">⚡ ${vs.exportResult.speedRatio.toFixed(1)}× Lebih Cepat!</span>` : ''}</strong>
-                <span>${esc(vs.exportResult.engineLabel || '')} • ${fmtSize(vs.exportResult.size)} • Durasi ${fmtTime(vs.exportResult.durationSec)} • Selesai dalam <strong>${vs.exportResult.elapsedSec} dtk</strong></span>
-              </div>
-              <video src="${vs.exportResult.url}" controls playsinline class="vs-result-player"></video>
-              <a href="${vs.exportResult.url}" download="${esc(vs.exportResult.name)}" class="vs-download-btn">
-                ⬇️ Unduh Video (${esc(vs.exportResult.name)})
-              </a>
-            </div>
-          ` : ''}
+          ${renderExportResultBoxHtml()}
         </div>
+      </div>
+    `;
+  }
+
+  function renderExportResultBoxHtml() {
+    if (!vs.exportResult) return '';
+    const r = vs.exportResult;
+    const showSavings = r.origSize > 0 && r.savedPct > 1;
+    return `
+      <div class="vs-result-box">
+        <div class="vs-res-head">
+          <strong>
+            ${r.isCompress ? '🗜️ Video Berhasil Dikompres!' : '✅ Video Bersih Berhasil Dibuat!'}
+            ${showSavings ? `<span class="vs-save-pill">📉 Hemat ${r.savedPct.toFixed(1)}% (${fmtSize(r.origSize)} ➔ ${fmtSize(r.size)})</span>` : ''}
+            ${r.speedRatio >= 1.5 ? `<span class="vs-speed-pill">⚡ ${r.speedRatio.toFixed(1)}× Lebih Cepat!</span>` : ''}
+          </strong>
+          <span>${esc(r.engineLabel || '')} • Resolusi <strong>${esc(r.outDims || `${vs.videoWidth}×${vs.videoHeight}`)}</strong> • ${fmtSize(r.size)} • Durasi ${fmtTime(r.durationSec)} • Selesai dalam <strong>${r.elapsedSec} dtk</strong></span>
+        </div>
+        <video src="${r.url}" controls playsinline class="vs-result-player"></video>
+        <a href="${r.url}" download="${esc(r.name)}" class="vs-download-btn">
+          ⬇️ Unduh Video (${esc(r.name)})
+        </a>
       </div>
     `;
   }
@@ -3023,8 +3338,8 @@
         <header class="vs-hero">
           <div class="vs-hero-left">
             <span class="vs-badge-pill">✨ 100% LOKAL DI PERANGKAT • 0 BATAS MENIT • 0 BATAS PENYIMPANAN</span>
-            <h2>🎬 Studio Video AI &amp; Penghapus Logo Tanpa Batas</h2>
-            <p>Arsir logo/ikon dengan kuas atau kotak ➔ AI otomatis menghapusnya sampai video berakhir + lengkap edit audio, luruskan video miring, seimbangkan warna, potong &amp; ekspor HD!</p>
+            <h2>🎬 Studio Video AI, Kompres MB/GB &amp; Penghapus Logo</h2>
+            <p>Arsir logo/ikon dengan kuas ➔ hilang bersih sepanjang video + <strong>kompres ukuran MB/GB tanpa menurunkan resolusi &amp; ketajaman</strong> + edit audio, luruskan video miring, warna AI &amp; ekspor Turbo GPU!</p>
           </div>
           <div class="vs-hero-actions">
             <label class="vs-upload-main-btn">
@@ -3044,11 +3359,11 @@
             <p>File video kamu diproses langsung di browser perangkat sendiri (tidak pernah diupload ke internet), jadi <strong>tidak ada batasan menit, tidak ada kuota penyimpanan cloud, &amp; 100% menjaga privasi</strong>.</p>
             <div class="vs-feat-pills">
               <span>🪄 Arsir Logo ➔ Hilang Sepanjang Video</span>
-              <span>🎯 AI Inpaint Difusi + Smart Clone</span>
+              <span>🗜️ Kompres MB/GB Jaga Resolusi &amp; Kualitas</span>
+              <span>⚡ Ekspor Mode Turbo GPU (WebCodecs MP4)</span>
               <span>🔊 Ganti / Gabung Audio &amp; Equalizer</span>
               <span>📐 Luruskan Horizon &amp; Rasio 9:16 / 16:9</span>
               <span>🎨 Auto Seimbangkan Warna AI</span>
-              <span>💾 Ekspor HD Tanpa Watermark</span>
             </div>
             <div class="vs-de-btns">
               <label class="vs-export-big-btn" style="display:inline-flex;align-items:center;justify-content:center;width:auto;padding:13px 26px;cursor:pointer;">
@@ -3091,10 +3406,13 @@
             </div>
           </div>
 
-          <!-- 5-TAB STUDIO TOOLBAR -->
+          <!-- 6-TAB STUDIO TOOLBAR -->
           <nav class="vs-tool-tabs" aria-label="Alat Studio Video AI">
             <button type="button" class="vs-ttab ${vs.activeTool === 'logo' ? 'active' : ''}" onclick="vsSetTool('logo')">
               🪄 Hapus Logo AI ${vs.masks.length ? `<span class="vs-cnt">${vs.masks.length}</span>` : ''}
+            </button>
+            <button type="button" class="vs-ttab compress-tab ${vs.activeTool === 'compress' ? 'active' : ''}" onclick="vsSetTool('compress')">
+              🗜️ Kompres MB/GB
             </button>
             <button type="button" class="vs-ttab ${vs.activeTool === 'balance' ? 'active' : ''}" onclick="vsSetTool('balance')">
               📐 Seimbangkan &amp; Potong

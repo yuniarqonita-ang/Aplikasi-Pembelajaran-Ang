@@ -285,7 +285,7 @@ const APP_TAB_TITLES = {
   'adventure': { title: '🏠 Akademi Kodi', sub: 'Peta Petualangan & Belajar' },
   'cpns': { title: '🏛️ Studio CPNS 2026/2027', sub: 'CAT BKN • Smart Notes • Adaptif' },
   'pdf-studio': { title: '📄 Studio PDF & 1000 Foto', sub: '100% Gratis • Tanpa Watermark' },
-  'video-studio': { title: '🎬 Studio Video AI', sub: 'Hapus Logo • Edit Audio • Tanpa Batas' },
+  'video-studio': { title: '🎬 Studio Video AI', sub: 'Hapus Logo • Kompres MB/GB • Edit Audio' },
   'ihsaniyah-test': { title: '🎒 SD Ihsaniyah (27)', sub: 'Math Formative & Division' },
   'math-trainer': { title: '📐 Cambridge Math (100)', sub: 'Bilingual Mathematics Studio' },
   'code-trainer': { title: '💻 Studio Koding (100)', sub: 'HTML • JS • Python • Java • C#' },
@@ -369,6 +369,9 @@ function switchTab(tabName) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   // Global VIP ALL-IN Gate untuk seluruh modul belajar selain Beranda, Trial CPNS, Preview Studio PDF, & Admin Panel
+  if (tabName !== 'cpns') {
+    document.body.classList.remove('cpns-exam-active');
+  }
   const freeEntryTabs = ['adventure', 'cpns', 'pdf-studio', 'video-studio', 'admin-panel'];
   if (!freeEntryTabs.includes(tabName) && typeof window.kodiCanAccessFullApp === 'function' && !window.kodiCanAccessFullApp()) {
     if (typeof window.kodiRenderTabVipGate === 'function') {
@@ -9864,10 +9867,11 @@ window.renderHomeDashboard = function () {
               <span class="hb-tag free">🆓 100% GRATIS</span>
             </div>
           </div>
-          <h3>Studio Video AI &amp; Hapus Logo</h3>
-          <p><strong>Arsir logo/ikon dengan kuas AI</strong> ➔ otomatis hilang sampai video berakhir! Lengkap <strong>ubah audio/musik</strong>, <strong>luruskan video miring</strong>, <strong>seimbangkan warna AI</strong>, potong &amp; ekspor HD lokal tanpa batas!</p>
+          <h3>Studio Video AI, Kompres MB/GB &amp; Hapus Logo</h3>
+          <p><strong>Arsir logo/ikon dengan kuas AI</strong> ➔ hilang bersih sampai akhir + <strong>kompres ukuran MB/GB tanpa menurunkan resolusi &amp; ketajaman</strong>, <strong>ubah audio/musik</strong>, luruskan video miring, warna AI &amp; ekspor Mode Turbo GPU lokal tanpa batas!</p>
           <div class="hbf-micro-pills">
             <button type="button" onclick="openVideoToolFromHome('logo')">🪄 Hapus Logo AI</button>
+            <button type="button" onclick="openVideoToolFromHome('compress')">🗜️ Kompres MB/GB</button>
             <button type="button" onclick="openVideoToolFromHome('balance')">📐 Seimbangkan</button>
             <button type="button" onclick="openVideoToolFromHome('color')">🎨 Warna AI</button>
             <button type="button" onclick="openVideoToolFromHome('audio')">🔊 Edit Audio</button>
