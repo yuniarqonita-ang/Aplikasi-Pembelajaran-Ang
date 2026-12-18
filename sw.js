@@ -1,5 +1,5 @@
 /* Service Worker for Kodi IT Academy PWA */
-const CACHE_NAME = 'kodi-it-academy-v43.0';
+const CACHE_NAME = 'kodi-it-academy-v44.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const ASSETS_TO_CACHE = [
   './js/vendor/mp4-muxer.min.js',
   './js/firebase_config.js',
   './js/firebase_auth_vip.js',
+  './js/math_fmt.js',
   './js/sfx.js',
   './js/speech.js',
   './js/dictionary.js',

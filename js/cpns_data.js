@@ -7901,7 +7901,7 @@ window.CPNS_QUESTION_BANK = [
     "topic": "Numerik - Perbandingan Kuantitatif",
     "rawTopic": "Numerik - Perbandingan Kuantitatif",
     "difficulty": "Sulit",
-    "question": "Diketahui X = √(20262 - 20252) dan Y = 64. Hubungan yang paling tepat antara X dan Y adalah...",
+    "question": "Diketahui X = √(2026² − 2025²) dan Y = 64. Hubungan yang paling tepat antara X dan Y adalah...",
     "options": [
       "X > Y",
       "X < Y",

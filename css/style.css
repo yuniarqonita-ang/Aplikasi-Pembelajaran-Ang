@@ -4040,11 +4040,12 @@ body.light-theme .matching-pin {
   vertical-align: middle;
   text-align: center;
   padding: 0 3px;
-  margin: 0 3px;
+  margin: 1px 3px;
+  color: inherit;
   font-family: 'Cambria Math', 'STIX Two Math', 'Segoe UI', system-ui, sans-serif;
   font-weight: 800;
   line-height: 1;
-  font-size: 0.95em;
+  font-size: 0.94em;
   box-sizing: border-box;
 }
 
@@ -4053,22 +4054,89 @@ body.light-theme .matching-pin {
   display: block;
   font-size: 0.86em;
   line-height: 1.15;
-  padding: 0 2px 3px 2px;
-  border-bottom: 2px solid currentColor;
+  padding: 0 3px 2px 3px;
+  border-bottom: 1.8px solid currentColor;
   width: 100%;
   text-align: center;
   box-sizing: border-box;
+  white-space: nowrap;
 }
 
-/* Denominator (Bottom half - padded symmetrically to balance the 2px border of .num) */
+/* Denominator (Bottom half - padded symmetrically to balance the border of .num) */
 .math-fraction .den {
   display: block;
   font-size: 0.86em;
   line-height: 1.15;
-  padding: 5px 2px 0 2px;
+  padding: 3px 3px 0 3px;
   width: 100%;
   text-align: center;
   box-sizing: border-box;
+  white-space: nowrap;
+}
+
+/* Crisp Uniform Textbook Exponents (Superscripts) & Subscripts */
+.math-sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  top: -0.52em;
+  font-weight: 800;
+  padding-left: 1px;
+  font-family: 'Cambria Math', 'STIX Two Math', 'Segoe UI', system-ui, sans-serif;
+}
+.math-sup .math-fraction {
+  font-size: 0.76em;
+  margin: 0 1px;
+  padding: 0 1px;
+}
+.math-sub {
+  font-size: 0.70em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  bottom: -0.24em;
+  font-weight: 700;
+  padding-left: 1px;
+  font-family: 'Cambria Math', 'STIX Two Math', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Textbook Square Root / Radical with Top Vinculum Bar */
+.math-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 2px;
+  font-family: 'Cambria Math', 'STIX Two Math', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+}
+.math-rad {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.08em;
+  line-height: 1;
+  padding-right: 1px;
+  transform: translateY(1px);
+}
+.math-rad-body {
+  display: inline-flex;
+  align-items: center;
+  border-top: 1.6px solid currentColor;
+  padding: 2px 4px 0 2px;
+  line-height: 1.15;
+}
+
+/* Comfortable line-height wherever stacked fractions appear */
+.cpns-q-stem:has(.math-fraction),
+.cpns-opt-text:has(.math-fraction),
+.exp-block-body:has(.math-fraction),
+.sn-sheet:has(.math-fraction),
+.clinic-card:has(.math-fraction) {
+  line-height: 2.05;
+}
+code.exp-math-chip {
+  line-height: 1.75;
+  vertical-align: baseline;
 }
 
 /* Binary Operators & Relational Symbols Centered on the Math Axis */
@@ -4077,9 +4145,9 @@ body.light-theme .matching-pin {
   align-items: center;
   justify-content: center;
   vertical-align: middle;
-  font-size: 1.16em;
+  font-size: 1.14em;
   font-weight: 800;
-  margin: 0 5px;
+  margin: 0 4px;
   line-height: 1;
   color: #38bdf8;
   user-select: none;
@@ -4095,22 +4163,17 @@ body.light-theme .matching-pin {
   font-weight: 800;
   margin-right: 3px;
   line-height: 1;
-}
-
-body.light-theme .math-fraction .num {
-  border-bottom-color: #0f172a !important;
-}
-
-body.light-theme .math-fraction {
-  color: #0f172a !important;
+  color: inherit;
 }
 
 body.light-theme .math-op {
   color: #0284c7 !important;
 }
 
-body.light-theme .math-whole {
-  color: #0f172a !important;
+@media print {
+  .math-fraction { break-inside: avoid; page-break-inside: avoid; }
+  .math-fraction .num { border-bottom: 1.6px solid #000000 !important; }
+  .math-rad-body { border-top: 1.5px solid #000000 !important; }
 }
 
 /* ==============================================================================

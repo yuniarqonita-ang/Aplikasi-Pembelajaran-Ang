@@ -1,32 +1,10 @@
-// Stacked Mathematical Fractions Formatter (Donald Knuth Math Axis & Collinear Operator Alignment)
-window.formatMathFractions = function(text) {
-  if (!text || typeof text !== "string") return text || "";
-  
-  // 1. Mixed numbers (e.g., "2 1/2" or "3 3/4")
-  var formatted = text.replace(/(^|\s)(\d+)\s+(\d+)\/(\d+)(?=[^\d\/]|$)/g, function(match, prefix, whole, num, den) {
-    return prefix + '<span class="math-expr"><span class="math-whole">' + whole + '</span><span class="math-fraction"><span class="num">' + num + '</span><span class="den">' + den + '</span></span></span>';
-  });
-
-  // 2. Standalone fractions (e.g., "3/4" or "-5/8")
-  formatted = formatted.replace(/(^|[^a-zA-Z0-9_\/])(-?\d+)\/(\d+)(?![a-zA-Z0-9_\/])/g, function(match, prefix, num, den) {
-    return prefix + '<span class="math-fraction"><span class="num">' + num + '</span><span class="den">' + den + '</span></span>';
-  });
-
-  // 3. Mathematical operators & relations collinear on the Math Axis
-  var tokens = formatted.split(/(<[^>]+>)/g);
-  for (var i = 0; i < tokens.length; i++) {
-    if (!tokens[i].startsWith('<')) {
-      tokens[i] = tokens[i].replace(/(\s*)([\+\=\u00D7\u00F7\u00B1\u2260\u2248])(\s*)/g, function(m, sp1, op, sp2) {
-        return ' <span class="math-op">' + op + '</span> ';
-      });
-      // True mathematical minus sign (Unicode U+2212)
-      tokens[i] = tokens[i].replace(/(^|\s|\d)(\-)(\s|\d|$)/g, function(m, left, op, right) {
-        return left + ' <span class="math-op">&minus;</span> ' + right;
-      });
-    }
-  }
-  return tokens.join('').replace(/\s{2,}/g, ' ');
-};
+// Universal Stacked Math Fractions, Exponents & Roots (delegates to js/math_fmt.js v44.0!)
+if (typeof window.formatMathFractions !== "function") {
+  window.formatMathFractions = function(text) {
+    if (typeof window.formatMathHtml === "function") return window.formatMathHtml(text);
+    return text || "";
+  };
+}
 
 // ===================================================================
 // PEMBERSIHAN CACHE TOTAL & PEMBARUAN SISTEM APLIKASI (v40.0)
@@ -6978,6 +6956,9 @@ function renderMathTrainer() {
       </div>
     </div>
   `;
+  if (typeof window.formatMathInElement === "function") {
+    window.formatMathInElement(container);
+  }
 }
 
 
@@ -7105,7 +7086,7 @@ window.submitMathAnswer = function() {
                 🎉 Luar Biasa! Jawabanmu Benar (Cambridge Standard Pass)!
               </div>
               <div style="font-size: 0.88rem; color: #e2e8f0; line-height: 1.45;">
-                ${result.explanation || chal.explanation}
+                ${formatMathFractions(result.explanation || chal.explanation)}
               </div>
             </div>
             <button class="btn-primary" style="background: var(--accent-green); border: none; padding: 8px 16px; font-weight: 800;" onclick="navMathChallenge(1)">
@@ -7130,7 +7111,7 @@ window.submitMathAnswer = function() {
             ⚠️ Jawaban Belum Tepat, Yuk Coba Lagi!
           </div>
           <div style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.45; margin-bottom: 6px;">
-            ${result.feedback}
+            ${formatMathFractions(result.feedback)}
           </div>
           <div style="font-size: 0.82rem; color: #fde68a;">
             💡 <em>Tips: Cermati kembali cara kerja pada Kasus A di sebelah kiri atau klik tombol Petunjuk Nalar Kodi!</em>
@@ -7370,6 +7351,9 @@ function renderIhsaniyahTest() {
       <div id="ihs-save-toast" style="display: none; margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #86efac; font-size: 0.85rem; font-weight: 700;"></div>
     </div>
   `;
+  if (typeof window.formatMathInElement === "function") {
+    window.formatMathInElement(container);
+  }
 }
 
 // Render Identity Gate (Form Siswa Sebelum Masuk)

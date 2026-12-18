@@ -237,9 +237,10 @@
   }
 
   function formatInlineRich(escaped) {
-    return escaped
+    const rich = escaped
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/`([^`]+)`/g, '<code class="exp-math-chip">$1</code>');
+    return typeof window.formatMathHtml === 'function' ? window.formatMathHtml(rich) : rich;
   }
 
   function formatExplanationHtml(raw) {
@@ -3328,6 +3329,9 @@
         ${bodyHtml}
       </div>
     `;
+    if (typeof window.formatMathInElement === "function") {
+      window.formatMathInElement(container);
+    }
   };
 
   // Pre-render on DOM ready so tab is always ready immediately

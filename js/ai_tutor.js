@@ -137,6 +137,11 @@ class KodiAIEngine {
       </div>
     `;
 
+    // Format math expressions (stacked fractions, exponents, roots) inside AI explanations!
+    if (typeof window.formatMathInElement === "function") {
+      window.formatMathInElement(container);
+    }
+
     // Scroll feedback into view smoothly
     container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
@@ -237,6 +242,9 @@ class KodiAIEngine {
       `;
 
       thread.innerHTML += aiMsgHtml;
+      if (typeof window.formatMathInElement === "function") {
+        window.formatMathInElement(thread);
+      }
       thread.scrollTop = thread.scrollHeight;
       sfx.playSuccess();
     }, 450);
